@@ -75,8 +75,9 @@ La guia se publica automaticamente via GitHub Pages.
 ```
 css-master-guide/
 ├── index.html              # Archivo principal (guia completa)
-├── css-master-guide.html   # Archivo original
-├── README.md               # Documentacion
+├── README.md               # Documentacion del repositorio
+├── docs/
+│   └── ARCHITECTURE.md     # Documentacion tecnica de la arquitectura
 └── .gitignore
 ```
 
@@ -90,7 +91,7 @@ La guia es un **archivo HTML autocontenido** (~300KB, ~3900 lineas). No requiere
 2. Registra la seccion en el array `SECTIONS` (JavaScript)
 3. Agrega el link en el navbar y drawer movil
 
-Consulta `css-master-guide-docs.md` para documentacion completa de la arquitectura.
+Consulta `docs/ARCHITECTURE.md` para documentacion completa de la arquitectura.
 
 ## Licencia
 
