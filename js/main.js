@@ -89,8 +89,11 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 // ── THEME ────────────────────────────────
+function getSystemTheme() {
+  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+}
 function initTheme() {
-  const t = localStorage.getItem('cmg-theme') || 'dark';
+  const t = localStorage.getItem('cmg-theme') || getSystemTheme();
   applyTheme(t, false);
 }
 function applyTheme(t, notify = true) {
@@ -102,6 +105,12 @@ function applyTheme(t, notify = true) {
 document.getElementById('theme-toggle').addEventListener('click', () => {
   const cur = document.documentElement.getAttribute('data-theme');
   applyTheme(cur === 'dark' ? 'light' : 'dark');
+});
+// Auto-detect system theme changes
+window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+  if (!localStorage.getItem('cmg-theme')) {
+    applyTheme(e.matches ? 'dark' : 'light', false);
+  }
 });
 
 // ── PARTICLES ────────────────────────────
@@ -256,37 +265,71 @@ function initActiveNav() {
 const navToggle = document.getElementById('nav-toggle');
 const mobileMenu = document.getElementById('mobile-menu');
 const sidebar = document.getElementById('sidebar');
+let lastFocusedElement = null;
 
 navToggle.addEventListener('click', () => {
   const isOpen = mobileMenu.classList.contains('open');
   if (isOpen) { closeSidebar(); }
   else {
+    lastFocusedElement = document.activeElement;
     mobileMenu.classList.add('open');
     mobileMenu.setAttribute('aria-hidden', 'false');
     sidebar.classList.add('open');
     navToggle.setAttribute('aria-expanded', 'true');
+    const firstLink = sidebar.querySelector('a, button');
+    if (firstLink) firstLink.focus();
   }
 });
 document.getElementById('close-menu').addEventListener('click', closeSidebar);
 document.getElementById('menu-overlay').addEventListener('click', closeSidebar);
 document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeSidebar));
 
+// Focus trap for drawer
+sidebar.addEventListener('keydown', (e) => {
+  if (e.key !== 'Tab') return;
+  const focusable = sidebar.querySelectorAll('a[href], button, [tabindex]:not([tabindex="-1"])');
+  if (!focusable.length) return;
+  const first = focusable[0];
+  const last = focusable[focusable.length - 1];
+  if (e.shiftKey && document.activeElement === first) {
+    e.preventDefault(); last.focus();
+  } else if (!e.shiftKey && document.activeElement === last) {
+    e.preventDefault(); first.focus();
+  }
+});
+
+// Escape closes drawer
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'Escape' && mobileMenu.classList.contains('open')) {
+    closeSidebar();
+    if (lastFocusedElement) lastFocusedElement.focus();
+  }
+});
+
 function closeSidebar() {
   mobileMenu.classList.remove('open');
   mobileMenu.setAttribute('aria-hidden', 'true');
   sidebar.classList.remove('open');
   navToggle.setAttribute('aria-expanded', 'false');
+  if (lastFocusedElement) { lastFocusedElement.focus(); lastFocusedElement = null; }
 }
 
 // ── FULL-TEXT SEARCH ─────────────────────
 function initSearch() {
   const input = document.getElementById('search-input');
   const results = document.getElementById('search-results');
+  let activeIdx = -1;
+  function updateActive() {
+    const items = results.querySelectorAll('.search-item');
+    items.forEach((el, i) => el.classList.toggle('active', i === activeIdx));
+    if (activeIdx >= 0 && items[activeIdx]) items[activeIdx].scrollIntoView({ block: 'nearest' });
+  }
   input.addEventListener('input', () => {
     const q = input.value.toLowerCase().trim();
     results.innerHTML = '';
     results.style.display = 'none';
     input.setAttribute('aria-expanded', 'false');
+    activeIdx = -1;
     if (!q) return;
     const hits = SECTIONS.filter(s =>
       s.label.toLowerCase().includes(q) ||
@@ -304,16 +347,23 @@ function initSearch() {
       a.className = 'search-item';
       a.href = '#' + s.id;
       a.innerHTML = `<i class="fa ${s.icon}" style="margin-right:.5rem;color:var(--accent);font-size:.78rem;"></i><strong>${s.num} · ${s.label}</strong>${kw ? `<small>${kw}</small>` : ''}`;
-      a.addEventListener('click', () => { results.style.display = 'none'; input.value = ''; input.setAttribute('aria-expanded', 'false'); });
+      a.addEventListener('click', () => { results.style.display = 'none'; input.value = ''; input.setAttribute('aria-expanded', 'false'); activeIdx = -1; });
       results.appendChild(a);
     });
     results.style.display = 'block';
     input.setAttribute('aria-expanded', 'true');
   });
-  document.addEventListener('click', e => {
-    if (!e.target.closest('.search-wrap')) { results.style.display = 'none'; input.setAttribute('aria-expanded', 'false'); }
+  input.addEventListener('keydown', e => {
+    const items = results.querySelectorAll('.search-item');
+    if (e.key === 'Escape') { results.style.display = 'none'; input.value = ''; input.setAttribute('aria-expanded', 'false'); activeIdx = -1; return; }
+    if (!items.length) return;
+    if (e.key === 'ArrowDown') { e.preventDefault(); activeIdx = Math.min(activeIdx + 1, items.length - 1); updateActive(); }
+    else if (e.key === 'ArrowUp') { e.preventDefault(); activeIdx = Math.max(activeIdx - 1, 0); updateActive(); }
+    else if (e.key === 'Enter' && activeIdx >= 0) { e.preventDefault(); items[activeIdx].click(); input.blur(); }
   });
-  input.addEventListener('keydown', e => { if (e.key === 'Escape') { results.style.display = 'none'; input.value = ''; } });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.search-wrap')) { results.style.display = 'none'; input.setAttribute('aria-expanded', 'false'); activeIdx = -1; }
+  });
 }
 
 // ── TABS ─────────────────────────────────
@@ -543,21 +593,42 @@ function showQuestion(id, body, qs, state) {
     <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
     <div class="quiz-q-num">Pregunta ${state.current + 1} de ${tot}</div>
     <div class="quiz-q">${q.q}</div>
-    <div class="quiz-opts">
+    <div class="quiz-opts" role="radiogroup" aria-label="Opciones de respuesta">
       ${q.opts.map((o, i) => `
-        <div class="quiz-opt" tabindex="0" role="option"
+        <div class="quiz-opt" tabindex="${i===0?'0':'-1'}" role="radio" aria-checked="false"
           onclick="answerQuiz(${i},'${id}',this)"
-          onkeydown="if(event.key==='Enter'||event.key===' ')this.click()">
+          onkeydown="handleQuizKey(event,${i},'${id}')">
           <span class="opt-icon">${String.fromCharCode(65 + i)}</span>${o}
         </div>`).join('')}
     </div>
-    <div class="quiz-feedback" id="qfb-${id}"></div>
+    <div class="quiz-feedback" id="qfb-${id}" aria-live="polite" role="status"></div>
     <div class="quiz-controls" id="qctrl-${id}" style="display:none;">
       <button class="quiz-btn" onclick="nextQuestion('${id}')">
         <i class="fa fa-chevron-right"></i> ${state.current + 1 < tot ? 'Siguiente' : 'Ver resultado'}
       </button>
     </div>`;
   body._state = state;
+}
+
+function handleQuizKey(e, idx, id) {
+  const body = document.getElementById(`qbody-${id}`);
+  const opts = body.querySelectorAll('.quiz-opt');
+  if (e.key === 'ArrowDown' || e.key === 'ArrowRight') {
+    e.preventDefault();
+    const next = (idx + 1) % opts.length;
+    opts[next].focus();
+    opts[next].setAttribute('tabindex', '0');
+    opts[idx].setAttribute('tabindex', '-1');
+  } else if (e.key === 'ArrowUp' || e.key === 'ArrowLeft') {
+    e.preventDefault();
+    const prev = (idx - 1 + opts.length) % opts.length;
+    opts[prev].focus();
+    opts[prev].setAttribute('tabindex', '0');
+    opts[idx].setAttribute('tabindex', '-1');
+  } else if (e.key === 'Enter' || e.key === ' ') {
+    e.preventDefault();
+    answerQuiz(idx, id, opts[idx]);
+  }
 }
 
 function answerQuiz(idx, id, el) {
@@ -568,7 +639,11 @@ function answerQuiz(idx, id, el) {
   // Already answered
   if (body.querySelector('.quiz-opt.correct') || body.querySelector('.quiz-opt.wrong')) return;
   const opts = body.querySelectorAll('.quiz-opt');
-  opts.forEach((o, i) => o.classList.add(i === q.ans ? 'correct' : (i === idx ? 'wrong' : 'locked')));
+  opts.forEach((o, i) => {
+    o.classList.add(i === q.ans ? 'correct' : (i === idx ? 'wrong' : 'locked'));
+    if (i === idx || i === q.ans) o.setAttribute('aria-checked', 'true');
+    o.setAttribute('tabindex', '-1');
+  });
   const correct = idx === q.ans;
   if (correct) state.score++;
   const fb = document.getElementById(`qfb-${id}`);
