@@ -15,7 +15,6 @@
 - **Sidebar TOC** con favoritos, filtro por nivel y progreso
 - **Buscador interno** que indexa propiedades CSS y palabras clave
 - **100% responsive** - funciona en pantallas de 320px a 4K
-- **Archivo unico** - sin build tools ni instalacion necesaria
 
 ## Contenido
 
@@ -74,22 +73,30 @@ La guia se publica automaticamente via GitHub Pages.
 
 ```
 css-master-guide/
-├── index.html              # Archivo principal (guia completa)
-├── README.md               # Documentacion del repositorio
+├── index.html              # Pagina principal
+├── css/
+│   └── styles.css          # Estilos CSS (~815 lineas)
+├── js/
+│   └── main.js             # JavaScript (~1100 lineas)
 ├── docs/
-│   └── ARCHITECTURE.md     # Documentacion tecnica de la arquitectura
+│   └── ARCHITECTURE.md     # Documentacion tecnica
+├── README.md
 └── .gitignore
 ```
 
 ## Desarrollo
 
-La guia es un **archivo HTML autocontenido** (~300KB, ~3900 lineas). No requiere servidor, build tools ni instalacion.
-
 ### Como extender
 
 1. Agrega una nueva `<section>` en `index.html`
-2. Registra la seccion en el array `SECTIONS` (JavaScript)
+2. Registra la seccion en el array `SECTIONS` en `js/main.js`
 3. Agrega el link en el navbar y drawer movil
+
+### Archivos clave
+
+- `index.html` — Estructura HTML (secciones, nav, sidebar, footer)
+- `css/styles.css` — Todos los estilos (tokens, layout, responsive, componentes)
+- `js/main.js` — Toda la logica interactiva (quizzes, demos, buscador, temas)
 
 Consulta `docs/ARCHITECTURE.md` para documentacion completa de la arquitectura.
 

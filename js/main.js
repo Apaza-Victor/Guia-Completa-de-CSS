@@ -1,0 +1,1103 @@
+﻿/* ══════════════════════════════════════
+   CSS MASTER GUIDE · JavaScript v2.0
+══════════════════════════════════════ */
+
+// ── SEARCH INDEX ──────────────────────────
+const SECTIONS = [
+  {id:'intro',num:'01',label:'Introducción',level:'basic',icon:'fa-circle-info',keywords:['qué es css','historia','cascada','incluir','link','style','inline','versiones']},
+  {id:'sintaxis',num:'02',label:'Sintaxis',level:'basic',icon:'fa-code',keywords:['selector','propiedad','valor','regla','comentario','punto y coma','llave']},
+  {id:'selectores',num:'03',label:'Selectores',level:'basic',icon:'fa-crosshairs',keywords:['universal','etiqueta','clase','id','descendiente','hijo','atributo','hermano','agrupacion','not']},
+  {id:'colores',num:'04',label:'Colores',level:'basic',icon:'fa-palette',keywords:['rgb','rgba','hsl','hsla','hex','hexadecimal','oklch','opacity','color','transparente']},
+  {id:'tipografia',num:'05',label:'Tipografía',level:'basic',icon:'fa-font',keywords:['font-family','font-size','font-weight','line-height','letter-spacing','text-align','text-transform','google fonts','clamp']},
+  {id:'boxmodel',num:'06',label:'Box Model',level:'basic',icon:'fa-box',keywords:['margin','padding','border','content','box-sizing','border-box','outline','width','height']},
+  {id:'display',num:'07',label:'Display',level:'basic',icon:'fa-table-cells',keywords:['block','inline','inline-block','none','flex','grid','contents','display']},
+  {id:'position',num:'08',label:'Position',level:'mid',icon:'fa-location-dot',keywords:['static','relative','absolute','fixed','sticky','z-index','inset','top','left','right','bottom']},
+  {id:'flexbox',num:'09',label:'Flexbox',level:'mid',icon:'fa-arrows-left-right',keywords:['flex','flex-direction','justify-content','align-items','flex-wrap','gap','flex-grow','order','align-self','flex-basis']},
+  {id:'grid',num:'10',label:'CSS Grid',level:'mid',icon:'fa-border-all',keywords:['grid','grid-template-columns','grid-template-rows','grid-area','auto-fit','minmax','fr','gap','span','areas']},
+  {id:'transiciones',num:'11',label:'Transiciones',level:'mid',icon:'fa-film',keywords:['transition','ease','linear','cubic-bezier','duration','delay','timing function']},
+  {id:'transformaciones',num:'12',label:'Transformaciones',level:'mid',icon:'fa-rotate',keywords:['transform','translate','rotate','scale','skew','perspective','transform-origin','3d']},
+  {id:'animaciones',num:'13',label:'Animaciones',level:'mid',icon:'fa-wand-magic-sparkles',keywords:['animation','keyframes','iteration','fill-mode','play-state','alternate','forwards','infinite']},
+  {id:'variables',num:'14',label:'Variables CSS',level:'mid',icon:'fa-sliders',keywords:['custom properties','--variable','var()','root','setproperty','tema','dark mode','light mode']},
+  {id:'pseudoclases',num:'15',label:'Pseudo-clases',level:'mid',icon:'fa-colon',keywords:[':hover',':focus',':nth-child',':first-child',':last-child',':not',':checked','::before','::after','::selection','::placeholder','::first-letter','focus-visible']},
+  {id:'responsive',num:'16',label:'Responsive',level:'mid',icon:'fa-mobile-screen',keywords:['media query','breakpoint','mobile first','viewport','min-width','max-width','orientation','tablet','movil']},
+  {id:'filtros',num:'17',label:'Filtros CSS',level:'adv',icon:'fa-wand-sparkles',keywords:['filter','blur','brightness','contrast','grayscale','hue-rotate','saturate','backdrop-filter','clip-path','glassmorphism','drop-shadow']},
+  {id:'funciones',num:'18',label:'Funciones CSS',level:'adv',icon:'fa-calculator',keywords:['calc','min()','max()','clamp()','env()','is()','where()','has()','rem','vw','vh','fr','unidades']},
+  {id:'errores',num:'19',label:'Errores comunes',level:'mid',icon:'fa-bug',keywords:['!important','outline none','pixel','reflow','especificidad','contraste','accesibilidad','focus','inline','box-sizing']},
+  {id:'formularios',num:'20',label:'Formularios',level:'mid',icon:'fa-square-check',keywords:['form','input','checkbox','radio','select','appearance','accent-color','valid','invalid','required','placeholder-shown','disabled']},
+  {id:'counters',num:'21',label:'CSS Counters',level:'mid',icon:'fa-list-ol',keywords:['counter-reset','counter-increment','content','counter()','numeracion','lista','contador']},
+  {id:'aspectratio',num:'22',label:'Aspect Ratio',level:'mid',icon:'fa-expand',keywords:['aspect-ratio','video','imagen','responsive','proporcion','16/9','object-fit','object-position']},
+  {id:'logical',num:'23',label:'Logical Properties',level:'adv',icon:'fa-arrows-left-right-to-line',keywords:['margin-inline','padding-block','inset-inline','rtl','ltr','logical properties','multi-idioma','writing-mode']},
+  {id:'multicolumn',num:'24',label:'Multi-column',level:'mid',icon:'fa-table-columns',keywords:['columns','column-count','column-gap','column-rule','break-inside','periodico','revista']},
+  {id:'shapes',num:'25',label:'CSS Shapes',level:'adv',icon:'fa-shapes',keywords:['shape-outside','shape-margin','clip-path','float','texto','forma']},
+  {id:'scrollanim',num:'26',label:'Scroll Animations',level:'adv',icon:'fa-arrow-down-up-across-line',keywords:['animation-timeline','scroll()','view()','scroll-driven','parallax']},
+  {id:'print',num:'27',label:'Print CSS',level:'mid',icon:'fa-print',keywords:['@media print','page-break','print-color-adjust','imprimir','pdf']},
+  {id:'scrollbars',num:'28',label:'Custom Scrollbars',level:'mid',icon:'fa-arrows-up-down',keywords:['scrollbar','webkit-scrollbar','scrollbar-color','scrollbar-width']},
+  {id:'proyecto',num:'29',label:'Proyecto Final',level:'adv',icon:'fa-rocket',keywords:['landing page','proyecto','completo','práctica','final']},
+];
+
+// ── QUIZ DATA ──────────────────────────────
+const QUIZZES = {
+  intro:[
+    {q:'¿Qué significa CSS?',opts:['Cascading Style Sheets','Creative Style System','Custom Sheet Syntax','Code Style Standard'],ans:0,exp:'CSS = Cascading Style Sheets (Hojas de Estilo en Cascada).'},
+    {q:'¿Cuál es la forma RECOMENDADA de incluir CSS?',opts:['Atributo style en HTML','Tag style en el body','Archivo .css externo con link','Directamente en el HTML'],ans:2,exp:'El archivo externo es la práctica más mantenible y permite caché del navegador.'},
+    {q:'¿Qué significa "en cascada"?',opts:['Se carga de arriba a abajo','En conflicto gana la regla más específica','Solo funciona en Chrome','El CSS fluye como agua'],ans:1,exp:'En conflicto, gana la regla más específica; en empate, la última definida.'},
+  ],
+  selectores:[
+    {q:'¿Qué selector tiene MAYOR especificidad?',opts:['p','#id','.clase','*'],ans:1,exp:'Los IDs tienen especificidad (0,1,0,0) — mayor que clases (0,0,1,0) y elementos (0,0,0,1).'},
+    {q:'¿Qué selecciona "div > p"?',opts:['Todos los p dentro de div','Solo los p hijos DIRECTOS de div','El primer p de un div','Los p después de div'],ans:1,exp:'El selector > selecciona solo hijos directos, no descendientes en niveles más profundos.'},
+    {q:'¿Cuál selector aplica a elementos con atributo href?',opts:['a.href','a[href]','a:href','a#href'],ans:1,exp:'La notación [atributo] selecciona elementos que tienen ese atributo HTML.'},
+  ],
+  flexbox:[
+    {q:'¿Qué propiedad alinea items en el eje PRINCIPAL?',opts:['align-items','align-content','justify-content','flex-direction'],ans:2,exp:'justify-content distribuye el espacio en el eje principal (horizontal por defecto con row).'},
+    {q:'¿Qué valor de flex-direction apila elementos en columna?',opts:['row','column','flex','grid'],ans:1,exp:'flex-direction: column hace que los items se apilen verticalmente.'},
+    {q:'¿Qué propiedad controla el espacio entre flex items?',opts:['margin','padding','gap','space'],ans:2,exp:'gap controla el espacio entre filas y columnas tanto en Flexbox como en Grid.'},
+  ],
+  responsive:[
+    {q:'¿Qué breakpoint corresponde a tablets en Bootstrap 5?',opts:['576px','768px','992px','1200px'],ans:1,exp:'md comienza en 768px y aplica a tablets. sm es 576px para móviles grandes.'},
+    {q:'¿Qué enfoque es "Mobile First"?',opts:['Diseñar para desktop primero','Diseñar para móvil y escalar con min-width','Diseñar dos versiones distintas','No usar media queries'],ans:1,exp:'Mobile First: base para móvil, escala hacia pantallas mayores con min-width.'},
+    {q:'¿Qué at-rule declara un punto de ruptura?',opts:['@breakpoint','@screen','@media','@viewport'],ans:2,exp:'@media es la at-rule que contiene las condiciones del punto de ruptura responsive.'},
+  ],
+  funciones:[
+    {q:'¿Qué hace clamp(1rem, 3vw, 2rem)?',opts:['Siempre devuelve 3vw','Devuelve 3vw pero nunca menos de 1rem ni más de 2rem','Devuelve el mayor entre 1rem y 2rem','Solo funciona en Grid'],ans:1,exp:'clamp(min, preferred, max): el valor preferido acotado entre mínimo y máximo.'},
+    {q:'¿Para qué sirve calc()?',opts:['Calcular colores','Operar con unidades CSS mixtas','Solo sumar porcentajes','Calcular especificidad'],ans:1,exp:'calc() permite operaciones matemáticas con diferentes unidades: calc(100% - 2rem).'},
+    {q:'¿Qué unidad es exclusiva de CSS Grid?',opts:['rem','vw','fr','%'],ans:2,exp:'fr (fracción) representa una fracción del espacio disponible, exclusiva de Grid.'},
+  ],
+};
+
+// ── INIT ──────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  AOS.init({duration:550, once:true, offset:50});
+  initTheme();
+  buildTOC();
+  initSearch();
+  initActiveNav();
+  initParticles();
+  animateStats();
+  updateFlex();
+  updateGrid();
+  initQuizzes();
+  restoreDoneState();
+  // Auto-run live editors
+  setTimeout(() => {
+    runEditor('le1');
+    runEditor('le-anim');
+    runEditor('le-proj');
+  }, 400);
+  document.getElementById('footer-year').textContent = new Date().getFullYear();
+  document.getElementById('pp-year').textContent = new Date().getFullYear();
+  Prism.highlightAll();
+});
+
+// ── THEME ────────────────────────────────
+function initTheme() {
+  const t = localStorage.getItem('cmg-theme') || 'dark';
+  applyTheme(t, false);
+}
+function applyTheme(t, notify = true) {
+  document.documentElement.setAttribute('data-theme', t);
+  document.getElementById('theme-icon').className = t === 'dark' ? 'fa fa-sun' : 'fa fa-moon';
+  localStorage.setItem('cmg-theme', t);
+  if (notify) showToast(t === 'dark' ? '🌙 Modo oscuro activado' : '☀️ Modo claro activado', 'success');
+}
+document.getElementById('theme-toggle').addEventListener('click', () => {
+  const cur = document.documentElement.getAttribute('data-theme');
+  applyTheme(cur === 'dark' ? 'light' : 'dark');
+});
+
+// ── PARTICLES ────────────────────────────
+function initParticles() {
+  const c = document.getElementById('particles-container');
+  if (!c) return;
+  const colors = ['#6366f1','#a78bfa','#06b6d4','#10b981','#f59e0b'];
+  for (let i = 0; i < 16; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const sz = Math.random() * 8 + 4;
+    p.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;animation-duration:${Math.random()*14+8}s;animation-delay:${Math.random()*10}s;background:${colors[i % colors.length]};`;
+    c.appendChild(p);
+  }
+}
+
+// ── ANIMATED STATS ───────────────────────
+function animateStats() {
+  const heroStats = document.querySelector('.hero-stats');
+  if (!heroStats) return;
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      e.target.querySelectorAll('.stat-num[data-target]').forEach(el => {
+        const target = +el.dataset.target;
+        const suffix = el.querySelector('span')?.textContent || '';
+        let cur = 0;
+        const step = Math.max(1, Math.floor(target / 30));
+        const t = setInterval(() => {
+          cur = Math.min(cur + step, target);
+          el.innerHTML = cur + '<span>' + suffix + '</span>';
+          if (cur >= target) clearInterval(t);
+        }, 30);
+      });
+      obs.unobserve(e.target);
+    });
+  }, { threshold: 0.5 });
+  obs.observe(heroStats);
+}
+
+// ── TOC BUILDER ──────────────────────────
+function buildTOC() {
+  const nav = document.getElementById('toc-nav');
+  const favs = JSON.parse(localStorage.getItem('cmg-favs') || '[]');
+  const done = JSON.parse(localStorage.getItem('cmg-done') || '[]');
+  const lvlMap = { basic: 'lvl-basic', mid: 'lvl-mid', adv: 'lvl-adv' };
+  const lvlText = { basic: 'B', mid: 'M', adv: 'A' };
+  SECTIONS.forEach(s => {
+    const a = document.createElement('a');
+    a.href = `#${s.id}`;
+    a.className = 'toc-link' + (done.includes(s.id) ? ' done-section' : '');
+    a.dataset.section = s.id;
+    a.dataset.level = s.level;
+    const isFav = favs.includes(s.id);
+    a.innerHTML = `<span class="toc-num">${s.num}</span><span class="toc-level ${lvlMap[s.level]}">${lvlText[s.level]}</span><span style="flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${s.label}</span><i class="fa fa-star fav-star${isFav ? ' active' : ''}" title="Favorito" data-id="${s.id}"></i>`;
+    a.addEventListener('click', () => { if (window.innerWidth <= 1100) closeSidebar(); });
+    nav.appendChild(a);
+  });
+  // Fav stars
+  document.querySelectorAll('.fav-star').forEach(star => {
+    star.addEventListener('click', e => {
+      e.preventDefault(); e.stopPropagation();
+      const id = star.dataset.id;
+      let f = JSON.parse(localStorage.getItem('cmg-favs') || '[]');
+      if (f.includes(id)) { f = f.filter(x => x !== id); star.classList.remove('active'); showToast('Favorito eliminado', 'warning'); }
+      else { f.push(id); star.classList.add('active'); showToast('⭐ Guardado en favoritos', 'success'); }
+      localStorage.setItem('cmg-favs', JSON.stringify(f));
+      refreshFavsPanel();
+    });
+  });
+  refreshFavsPanel();
+}
+
+function refreshFavsPanel() {
+  const panel = document.getElementById('sidebar-favs');
+  const f = JSON.parse(localStorage.getItem('cmg-favs') || '[]');
+  if (!f.length) { panel.className = 'sidebar-favs'; panel.innerHTML = ''; return; }
+  panel.className = 'sidebar-favs has-favs';
+  panel.innerHTML = f.map(id => {
+    const s = SECTIONS.find(x => x.id === id);
+    return s ? `<a href="#${s.id}" class="fav-chip"><i class="fa ${s.icon}"></i> ${s.label}</a>` : '';
+  }).join('');
+}
+
+// ── LEVEL FILTER ─────────────────────────
+function filterLevel(level, btn) {
+  document.querySelectorAll('.sf-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
+  btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true');
+  document.querySelectorAll('.toc-link').forEach(a => {
+    a.style.display = (level === 'all' || a.dataset.level === level) ? 'flex' : 'none';
+  });
+}
+
+// ── MARK DONE ────────────────────────────
+function markDone(id, btn) {
+  let done = JSON.parse(localStorage.getItem('cmg-done') || '[]');
+  if (done.includes(id)) {
+    done = done.filter(x => x !== id);
+    btn.classList.remove('is-done');
+    btn.innerHTML = '<i class="fa fa-check"></i> Completado';
+    showToast('Sección desmarcada', 'warning');
+  } else {
+    done.push(id);
+    btn.classList.add('is-done');
+    btn.innerHTML = '<i class="fa fa-check-circle"></i> ¡Completado!';
+    showToast('✅ ¡Sección completada!', 'success');
+  }
+  localStorage.setItem('cmg-done', JSON.stringify(done));
+  document.querySelectorAll('.toc-link').forEach(a => {
+    if (a.dataset.section === id) a.classList.toggle('done-section', done.includes(id));
+  });
+  document.querySelectorAll('.mobile-link').forEach(a => {
+    if (a.getAttribute('href') === '#' + id) a.classList.toggle('done', done.includes(id));
+  });
+}
+
+function restoreDoneState() {
+  const done = JSON.parse(localStorage.getItem('cmg-done') || '[]');
+  done.forEach(id => {
+    const btn = document.querySelector(`[onclick="markDone('${id}',this)"]`);
+    if (btn) { btn.classList.add('is-done'); btn.innerHTML = '<i class="fa fa-check-circle"></i> ¡Completado!'; }
+    document.querySelectorAll('.mobile-link').forEach(a => { if (a.getAttribute('href') === '#' + id) a.classList.add('done'); });
+  });
+}
+
+// ── PROGRESS BAR & BACK TO TOP ───────────
+window.addEventListener('scroll', () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = max > 0 ? Math.round(window.scrollY / max * 100) : 0;
+  const bar = document.getElementById('progress-bar');
+  bar.style.width = pct + '%';
+  bar.setAttribute('aria-valuenow', pct);
+  document.getElementById('back-top').classList.toggle('visible', window.scrollY > 400);
+}, { passive: true });
+
+document.getElementById('back-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+// ── ACTIVE NAV ───────────────────────────
+function initActiveNav() {
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      const id = e.target.id;
+      document.querySelectorAll('.toc-link').forEach(l => l.classList.toggle('active', l.dataset.section === id));
+      document.querySelectorAll('#desktop-nav a').forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+    });
+  }, { rootMargin: '-15% 0px -75% 0px' });
+  document.querySelectorAll('.content-section').forEach(s => obs.observe(s));
+}
+
+// ── MOBILE MENU (single unified toggle) ──
+const navToggle = document.getElementById('nav-toggle');
+const mobileMenu = document.getElementById('mobile-menu');
+const sidebar = document.getElementById('sidebar');
+
+navToggle.addEventListener('click', () => {
+  const isOpen = mobileMenu.classList.contains('open');
+  if (isOpen) { closeSidebar(); }
+  else {
+    mobileMenu.classList.add('open');
+    mobileMenu.setAttribute('aria-hidden', 'false');
+    sidebar.classList.add('open');
+    navToggle.setAttribute('aria-expanded', 'true');
+  }
+});
+document.getElementById('close-menu').addEventListener('click', closeSidebar);
+document.getElementById('menu-overlay').addEventListener('click', closeSidebar);
+document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeSidebar));
+
+function closeSidebar() {
+  mobileMenu.classList.remove('open');
+  mobileMenu.setAttribute('aria-hidden', 'true');
+  sidebar.classList.remove('open');
+  navToggle.setAttribute('aria-expanded', 'false');
+}
+
+// ── FULL-TEXT SEARCH ─────────────────────
+function initSearch() {
+  const input = document.getElementById('search-input');
+  const results = document.getElementById('search-results');
+  input.addEventListener('input', () => {
+    const q = input.value.toLowerCase().trim();
+    results.innerHTML = '';
+    results.style.display = 'none';
+    input.setAttribute('aria-expanded', 'false');
+    if (!q) return;
+    const hits = SECTIONS.filter(s =>
+      s.label.toLowerCase().includes(q) ||
+      s.id.includes(q) ||
+      s.keywords.some(k => k.includes(q))
+    );
+    if (!hits.length) {
+      results.innerHTML = `<div class="search-empty">Sin resultados para "${q}"</div>`;
+      results.style.display = 'block';
+      return;
+    }
+    hits.forEach(s => {
+      const kw = s.keywords.filter(k => k.includes(q)).slice(0, 2).join(', ');
+      const a = document.createElement('a');
+      a.className = 'search-item';
+      a.href = '#' + s.id;
+      a.innerHTML = `<i class="fa ${s.icon}" style="margin-right:.5rem;color:var(--accent);font-size:.78rem;"></i><strong>${s.num} · ${s.label}</strong>${kw ? `<small>${kw}</small>` : ''}`;
+      a.addEventListener('click', () => { results.style.display = 'none'; input.value = ''; input.setAttribute('aria-expanded', 'false'); });
+      results.appendChild(a);
+    });
+    results.style.display = 'block';
+    input.setAttribute('aria-expanded', 'true');
+  });
+  document.addEventListener('click', e => {
+    if (!e.target.closest('.search-wrap')) { results.style.display = 'none'; input.setAttribute('aria-expanded', 'false'); }
+  });
+  input.addEventListener('keydown', e => { if (e.key === 'Escape') { results.style.display = 'none'; input.value = ''; } });
+}
+
+// ── TABS ─────────────────────────────────
+function switchTab(btn, panelId) {
+  const section = btn.closest('.content-section') || document.body;
+  section.querySelectorAll('.tab-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+  section.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active'); btn.setAttribute('aria-selected', 'true');
+  const panel = document.getElementById(panelId);
+  if (panel) panel.classList.add('active');
+}
+
+// ── ACCORDION ────────────────────────────
+function toggleAcc(header) {
+  const body = header.nextElementSibling;
+  const isOpen = header.classList.contains('open');
+  // Close all open in same section
+  const section = header.closest('.content-section');
+  if (section) {
+    section.querySelectorAll('.acc-header.open').forEach(h => {
+      h.classList.remove('open');
+      h.nextElementSibling.classList.remove('open');
+    });
+  }
+  if (!isOpen) { header.classList.add('open'); body.classList.add('open'); }
+}
+
+// ── QUIZ COLLAPSE TOGGLE ──────────────────
+function toggleQuiz(header) {
+  const box = header.closest('.quiz-box');
+  if (box) box.classList.toggle('open');
+}
+
+// ── COPY CODE ────────────────────────────
+function copyCode(btn) {
+  const code = btn.closest('.code-wrap').querySelector('code');
+  navigator.clipboard.writeText(code.textContent).then(() => {
+    btn.innerHTML = '<i class="fa fa-check"></i> ¡Copiado!';
+    btn.style.color = '#10b981';
+    setTimeout(() => { btn.innerHTML = '<i class="fa fa-copy"></i> Copiar'; btn.style.color = ''; }, 2000);
+  }).catch(() => showToast('No se pudo copiar al portapapeles', 'warning'));
+}
+
+// ── TOAST (inyección única de keyframes) ──
+const _toastStyle = document.createElement('style');
+_toastStyle.textContent = '@keyframes toastIn{from{opacity:0;transform:translateX(-20px)}to{opacity:1;transform:translateX(0)}}@keyframes toastOut{to{opacity:0;transform:translateX(-20px)}}';
+document.head.appendChild(_toastStyle);
+
+function showToast(msg, type = 'info') {
+  const icons = { success: 'fa-check-circle', warning: 'fa-triangle-exclamation', info: 'fa-circle-info', error: 'fa-circle-xmark' };
+  const colors = { success: '#10b981', warning: '#f59e0b', info: '#06b6d4', error: '#ef4444' };
+  const c = colors[type] || colors.info;
+  const t = document.createElement('div');
+  t.setAttribute('role', 'alert');
+  t.style.cssText = `background:var(--bg-2);border:1px solid ${c};border-left:4px solid ${c};border-radius:var(--radius-sm);padding:.7rem 1rem;display:flex;align-items:center;gap:.6rem;font-size:.82rem;color:var(--text);box-shadow:var(--shadow);animation:toastIn .3s ease;`;
+  t.innerHTML = `<i class="fa ${icons[type] || icons.info}" style="color:${c};flex-shrink:0;"></i>${msg}`;
+  document.getElementById('toast-wrap').appendChild(t);
+  setTimeout(() => { t.style.animation = 'toastOut .3s ease forwards'; setTimeout(() => t.remove(), 300); }, 3000);
+}
+
+// ── COLOR PICKER ─────────────────────────
+document.getElementById('color-picker').addEventListener('input', function () {
+  const hex = this.value;
+  const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
+  const [h, s, l] = rgbToHsl(r, g, b);
+  document.getElementById('color-hex').textContent = hex;
+  document.getElementById('color-rgb').textContent = `rgb(${r},${g},${b})`;
+  document.getElementById('color-hsl').textContent = `hsl(${h}°,${s}%,${l}%)`;
+  const prev = document.getElementById('color-preview');
+  prev.style.background = hex;
+  prev.style.boxShadow = `0 4px 20px ${hex}66`;
+});
+
+function rgbToHsl(r, g, b) {
+  r /= 255; g /= 255; b /= 255;
+  const max = Math.max(r, g, b), min = Math.min(r, g, b);
+  let h, s, l = (max + min) / 2;
+  if (max === min) { h = s = 0; }
+  else {
+    const d = max - min;
+    s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+    switch (max) {
+      case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+      case g: h = ((b - r) / d + 2) / 6; break;
+      case b: h = ((r - g) / d + 4) / 6; break;
+    }
+  }
+  return [Math.round(h * 360), Math.round(s * 100), Math.round(l * 100)];
+}
+
+function showColor(hex) {
+  document.getElementById('color-picker').value = hex;
+  document.getElementById('color-picker').dispatchEvent(new Event('input'));
+  showToast(`Color ${hex} seleccionado`, 'info');
+}
+document.querySelectorAll('.color-swatch').forEach(sw => {
+  sw.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sw.click(); } });
+});
+
+// ── BOX MODEL SLIDERS ────────────────────
+function updateBoxModel(input, type) {
+  const v = input.value;
+  if (type === 'pad') {
+    document.getElementById('pad-val').textContent = v;
+    document.getElementById('bm-box').style.padding = v + 'px';
+  }
+  if (type === 'brd') {
+    document.getElementById('brd-val').textContent = v;
+    document.getElementById('bm-box').style.border = `${v}px solid rgba(255,255,255,.4)`;
+  }
+  if (type === 'mrg') {
+    document.getElementById('mrg-val').textContent = v;
+    document.getElementById('bm-outer').style.padding = v + 'px';
+    document.getElementById('bm-middle').style.padding = Math.max(0, v - 4) + 'px';
+  }
+}
+
+// ── FLEXBOX SIMULATOR ────────────────────
+function updateFlex() {
+  const c = document.getElementById('flex-container');
+  if (!c) return;
+  const dir = document.getElementById('flex-dir').value;
+  const jc  = document.getElementById('flex-jc').value;
+  const ai  = document.getElementById('flex-ai').value;
+  const fw  = document.getElementById('flex-fw').value;
+  Object.assign(c.style, { flexDirection: dir, justifyContent: jc, alignItems: ai, flexWrap: fw, minHeight: dir.includes('column') ? '200px' : '120px' });
+  const d = document.getElementById('flex-code-display');
+  if (d) d.textContent = `.container {\n  display: flex;\n  flex-direction: ${dir};\n  justify-content: ${jc};\n  align-items: ${ai};\n  flex-wrap: ${fw};\n}`;
+}
+
+// ── GRID SIMULATOR ───────────────────────
+function updateGrid() {
+  const c = document.getElementById('grid-container');
+  if (!c) return;
+  const cols  = document.getElementById('grid-cols').value;
+  const gap   = document.getElementById('grid-gap').value;
+  const n     = +document.getElementById('grid-items').value;
+  c.style.display = 'grid';
+  c.style.gridTemplateColumns = cols;
+  c.style.gap = gap;
+  c.innerHTML = '';
+  const colors = [
+    '135deg,var(--accent),var(--accent-alt)',
+    '135deg,#06b6d4,#3b82f6',
+    '135deg,#10b981,#06b6d4',
+    '135deg,#f59e0b,#ef4444',
+    '135deg,#f43f5e,#a78bfa',
+    '135deg,#8b5cf6,#3b82f6'
+  ];
+  for (let i = 0; i < n; i++) {
+    const d = document.createElement('div');
+    d.className = 'grid-sim-item';
+    d.style.background = `linear-gradient(${colors[i % colors.length]})`;
+    d.textContent = i + 1;
+    c.appendChild(d);
+  }
+  const cd = document.getElementById('grid-code-display');
+  if (cd) cd.textContent = `.grid {\n  display: grid;\n  grid-template-columns: ${cols};\n  gap: ${gap};\n}`;
+}
+
+// ── LIVE EDITOR ──────────────────────────
+function runEditor(id) {
+  const code    = document.getElementById(`${id}-code`);
+  const preview = document.getElementById(`${id}-preview`);
+  if (!code || !preview) return;
+  const doc = preview.contentDocument || preview.contentWindow.document;
+  doc.open(); doc.write(code.value); doc.close();
+}
+
+function copyEditorCode(id) {
+  const code = document.getElementById(`${id}-code`);
+  if (!code) return;
+  navigator.clipboard.writeText(code.value).then(() => showToast('✅ Código copiado al portapapeles', 'success'));
+}
+
+// Auto-run on input with debounce
+document.querySelectorAll('.le-textarea').forEach(ta => {
+  let timer;
+  ta.addEventListener('input', () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => { const id = ta.id.replace('-code', ''); runEditor(id); }, 700);
+  });
+});
+
+// ── VARIABLES THEME SWITCHER ─────────────
+function setThemeColor(primary, alt) {
+  document.documentElement.style.setProperty('--accent', primary);
+  document.documentElement.style.setProperty('--accent-alt', alt);
+  showToast(`Acento cambiado → ${primary}`, 'success');
+}
+document.querySelectorAll('.var-swatch').forEach(sw => {
+  sw.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); sw.click(); } });
+});
+
+// ── RESPONSIVE SIMULATOR ─────────────────
+function setViewport(w, label) {
+  const sim = document.getElementById('viewport-sim');
+  sim.style.width = typeof w === 'number' ? w + 'px' : w;
+  document.getElementById('vp-label').textContent = label;
+}
+
+// ── PDF MODAL ────────────────────────────
+document.getElementById('pdf-btn').addEventListener('click', e => {
+  e.preventDefault();
+  new bootstrap.Modal(document.getElementById('pdfModal')).show();
+});
+
+// ── QUIZ ENGINE ──────────────────────────
+function initQuizzes() {
+  Object.keys(QUIZZES).forEach(id => renderQuiz(id));
+}
+
+function renderQuiz(id) {
+  const body = document.getElementById(`qbody-${id}`);
+  if (!body) return;
+  const qs = QUIZZES[id];
+  const state = { current: 0, score: 0 };
+  body._state = state;
+  showQuestion(id, body, qs, state);
+}
+
+function showQuestion(id, body, qs, state) {
+  const q   = qs[state.current];
+  const tot = qs.length;
+  const pct = Math.round((state.current / tot) * 100);
+  body.innerHTML = `
+    <div class="quiz-progress-bar"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+    <div class="quiz-q-num">Pregunta ${state.current + 1} de ${tot}</div>
+    <div class="quiz-q">${q.q}</div>
+    <div class="quiz-opts">
+      ${q.opts.map((o, i) => `
+        <div class="quiz-opt" tabindex="0" role="option"
+          onclick="answerQuiz(${i},'${id}',this)"
+          onkeydown="if(event.key==='Enter'||event.key===' ')this.click()">
+          <span class="opt-icon">${String.fromCharCode(65 + i)}</span>${o}
+        </div>`).join('')}
+    </div>
+    <div class="quiz-feedback" id="qfb-${id}"></div>
+    <div class="quiz-controls" id="qctrl-${id}" style="display:none;">
+      <button class="quiz-btn" onclick="nextQuestion('${id}')">
+        <i class="fa fa-chevron-right"></i> ${state.current + 1 < tot ? 'Siguiente' : 'Ver resultado'}
+      </button>
+    </div>`;
+  body._state = state;
+}
+
+function answerQuiz(idx, id, el) {
+  const body  = document.getElementById(`qbody-${id}`);
+  const state = body._state;
+  const qs    = QUIZZES[id];
+  const q     = qs[state.current];
+  // Already answered
+  if (body.querySelector('.quiz-opt.correct') || body.querySelector('.quiz-opt.wrong')) return;
+  const opts = body.querySelectorAll('.quiz-opt');
+  opts.forEach((o, i) => o.classList.add(i === q.ans ? 'correct' : (i === idx ? 'wrong' : 'locked')));
+  const correct = idx === q.ans;
+  if (correct) state.score++;
+  const fb = document.getElementById(`qfb-${id}`);
+  fb.className = `quiz-feedback show ${correct ? 'ok' : 'fail'}`;
+  fb.innerHTML = `<i class="fa ${correct ? 'fa-check-circle' : 'fa-times-circle'}"></i> ${correct ? '¡Correcto! ' : 'Incorrecto. '}${q.exp}`;
+  document.getElementById(`qctrl-${id}`).style.display = 'flex';
+  updateScoreBadge(id, state.score, qs.length);
+}
+
+function nextQuestion(id) {
+  const body  = document.getElementById(`qbody-${id}`);
+  const state = body._state;
+  const qs    = QUIZZES[id];
+  state.current++;
+  if (state.current >= qs.length) { showQuizResult(id, body, state, qs.length); }
+  else { showQuestion(id, body, qs, state); }
+}
+
+function showQuizResult(id, body, state, total) {
+  const pct = Math.round(state.score / total * 100);
+  const msg = pct === 100 ? '¡Perfecto! 🏆' : pct >= 70 ? '¡Muy bien! 👏' : pct >= 50 ? 'Bien, sigue practicando.' : 'Repasa la sección e inténtalo de nuevo.';
+  body.innerHTML = `<div class="quiz-result">
+    <div class="quiz-progress-bar" style="margin-bottom:1rem;"><div class="quiz-progress-fill" style="width:${pct}%"></div></div>
+    <div class="quiz-result-score">${state.score}/${total}</div>
+    <div class="quiz-result-msg">${msg}</div>
+    <div class="quiz-controls" style="justify-content:center;margin-top:1rem;">
+      <button class="quiz-btn secondary" onclick="renderQuiz('${id}')"><i class="fa fa-rotate-left"></i> Reintentar</button>
+    </div>
+  </div>`;
+}
+
+function updateScoreBadge(id, score, total) {
+  const badge = document.getElementById(`qscore-${id}`);
+  if (badge) badge.textContent = `${score}/${total}`;
+}
+
+// ── RESOURCES DATA ────────────────────────
+const RESOURCES = [
+  // ── DOCUMENTACIÓN OFICIAL ──
+  {name:'MDN Web Docs – CSS',url:'https://developer.mozilla.org/es/docs/Web/CSS',desc:'La referencia más completa y fiable de CSS. Documentación oficial en español con ejemplos y demos interactivas.',cat:'doc',badge:'es',tag:'Mozilla',highlight:true},
+  {name:'CSS-Tricks',url:'https://css-tricks.com',desc:'El blog de referencia para todo lo relacionado con CSS. Guías, trucos, almanaque de propiedades y mucho más.',cat:'doc',badge:'en',tag:'Blog'},
+  {name:'web.dev / Learn CSS',url:'https://web.dev/learn/css',desc:'Curso gratuito de Google con 26 módulos interactivos. Desde fundamentos hasta características avanzadas.',cat:'doc',badge:'en',tag:'Google',highlight:true},
+  {name:'W3Schools CSS',url:'https://www.w3schools.com/css',desc:'Portal educativo con tutoriales, ejercicios y referencias. Ideal para principiantes con ejemplos en vivo.',cat:'doc',badge:'en',tag:'Tutorial'},
+  {name:'CSS Specification (W3C)',url:'https://www.w3.org/Style/CSS/specs.en.html',desc:'Las especificaciones oficiales del W3C para todos los módulos de CSS. Referencia para entender el estándar.',cat:'doc',badge:'en',tag:'Estándar'},
+  {name:'Can I Use',url:'https://caniuse.com',desc:'Comprueba la compatibilidad de propiedades CSS con todos los navegadores. Imprescindible antes de usar algo nuevo.',cat:'tool',badge:'en',tag:'Compatibilidad',highlight:true},
+
+  // ── EN ESPAÑOL ──
+  {name:'DesarrolloWeb.com – CSS',url:'https://desarrolloweb.com/manuales/manual-css.html',desc:'Manual completo de CSS en español con tutoriales paso a paso, desde selectores hasta animaciones.',cat:'es',badge:'es',tag:'Tutorial'},
+  {name:'Lenguaje CSS',url:'https://lenguajecss.com',desc:'Sitio español dedicado exclusivamente a CSS con artículos, trucos y referencias en tu idioma.',cat:'es',badge:'es',tag:'Español',highlight:true},
+  {name:'Aprende CSS (Google en ES)',url:'https://web.dev/learn/css?hl=es',desc:'El curso Learn CSS de Google traducido al español. 26 módulos con demos interactivas.',cat:'es',badge:'es',tag:'Google'},
+  {name:'Recursos Frontend',url:'https://recursosfrontend.com',desc:'Directorio de recursos para frontend en español: gradientes, fuentes, iconos, herramientas y mucho más.',cat:'es',badge:'es',tag:'Recursos'},
+  {name:'Desafío Latam – Blog CSS',url:'https://blog.desafiolatam.com',desc:'Artículos y guías de CSS en español para la comunidad latinoamericana de desarrollo web.',cat:'es',badge:'es',tag:'Blog'},
+  {name:'MiduDev – Canal YouTube',url:'https://www.youtube.com/@midudev',desc:'El mejor canal de programación en español. CSS, JavaScript, React y tecnología moderna explicados de forma clara.',cat:'es',badge:'es',tag:'YouTube'},
+  {name:'Caronte Web Studio Blog',url:'https://carontestudio.com/blog',desc:'Blog español con novedades de CSS, tendencias de diseño y tutoriales actualizados para 2024-2025.',cat:'es',badge:'es',tag:'Blog'},
+  {name:'Programación Web (Abrirllave)',url:'https://www.abrirllave.com/css',desc:'Tutoriales completos de CSS en español ordenados por nivel, desde básico hasta avanzado.',cat:'es',badge:'es',tag:'Tutorial'},
+
+  // ── CHEAT SHEETS ──
+  {name:'CSS Cheat Sheet (HTMLCheatSheet)',url:'https://htmlcheatsheet.com/css',desc:'Cheat sheet interactivo con generadores de gradient, sombras, border-radius y editor de código en vivo.',cat:'cheatsheet',badge:'en',tag:'Interactivo',highlight:true},
+  {name:'Devhints – CSS',url:'https://devhints.io/css',desc:'Referencia rápida y limpia de CSS. Formato compacto ideal para tener abierta mientras programas.',cat:'cheatsheet',badge:'en',tag:'Rápida'},
+  {name:'Grid Cheat Sheet (Malven)',url:'https://grid.malven.co',desc:'El cheat sheet visual de CSS Grid más popular. Muestra cada propiedad con un diagrama claro.',cat:'cheatsheet',badge:'en',tag:'Grid',highlight:true},
+  {name:'Flexbox Cheat Sheet (Malven)',url:'https://flexbox.malven.co',desc:'Igual que el anterior pero para Flexbox. Visual, claro e instantáneo. Un clásico imprescindible.',cat:'cheatsheet',badge:'en',tag:'Flexbox',highlight:true},
+  {name:'CSS Reference (Codrops)',url:'https://tympanus.net/codrops/css_reference',desc:'Referencia visual completa de propiedades CSS con demos animadas para cada una.',cat:'cheatsheet',badge:'en',tag:'Visual'},
+  {name:'Speckyboy – CSS Cheatsheets',url:'https://speckyboy.com/css-cheatsheets-resources-guides',desc:'Colección de más de 50 cheat sheets y guías de referencia CSS para todos los niveles.',cat:'cheatsheet',badge:'en',tag:'Colección'},
+  {name:'Emmet Cheat Sheet',url:'https://docs.emmet.io/cheat-sheet',desc:'Atajos para escribir HTML y CSS más rápido. Soportado en VS Code, Sublime y WebStorm.',cat:'cheatsheet',badge:'en',tag:'Productividad'},
+
+  // ── HERRAMIENTAS ──
+  {name:'CSS Gradient Generator',url:'https://cssgradient.io',desc:'Generador visual de gradientes CSS. Lineal, radial y cónico con vista previa en tiempo real.',cat:'generator',badge:'tool',tag:'Gradientes',highlight:true},
+  {name:'Box Shadow Generator',url:'https://box-shadow.dev',desc:'Genera sombras CSS complejas con múltiples capas. Incluye 93 demos pre-construidas.',cat:'generator',badge:'tool',tag:'Sombras'},
+  {name:'Neumorphism.io',url:'https://neumorphism.io',desc:'Crea efectos de neumorfismo CSS con vista previa en vivo y código listo para copiar.',cat:'generator',badge:'tool',tag:'Efectos'},
+  {name:'Glassmorphism CSS',url:'https://ui.glass/generator',desc:'Generador de efecto glassmorphism con backdrop-filter. Ajusta blur, opacidad y bordes.',cat:'generator',badge:'tool',tag:'Glass'},
+  {name:'CSS Clip-Path Maker',url:'https://bennettfeely.com/clippy',desc:'Crea formas personalizadas con clip-path de forma visual. Arrastra puntos y obtén el CSS.',cat:'generator',badge:'tool',tag:'Formas',highlight:true},
+  {name:'Animista',url:'https://animista.net',desc:'Librería de animaciones CSS con más de 100 efectos. Personaliza y copia el código @keyframes.',cat:'generator',badge:'tool',tag:'Animaciones',highlight:true},
+  {name:'Cubic Bezier',url:'https://cubic-bezier.com',desc:'Editor visual para curvas cubic-bezier. Compara con las funciones de timing estándar.',cat:'tool',badge:'tool',tag:'Timing'},
+  {name:'CSS Grid Generator',url:'https://cssgrid-generator.netlify.app',desc:'Genera layouts de CSS Grid visualmente. Configura columnas, filas y áreas con clics.',cat:'generator',badge:'tool',tag:'Grid'},
+  {name:'Flexbox Froggy (Config)',url:'https://yoksel.github.io/flex-cheatsheet',desc:'Cheat sheet interactivo de Flexbox con demos en vivo de cada propiedad.',cat:'tool',badge:'tool',tag:'Flexbox'},
+  {name:'CSS Filter Generator',url:'https://www.cssfilters.co',desc:'Previsualiza y genera filtros CSS. Blur, brightness, contrast, hue-rotate y combinaciones.',cat:'generator',badge:'tool',tag:'Filtros'},
+  {name:'UI Colors',url:'https://uicolors.app',desc:'Genera paletas de colores compatibles con Tailwind CSS. Introduce un color y obtén toda la escala.',cat:'tool',badge:'tool',tag:'Colores'},
+  {name:'Coolors',url:'https://coolors.co',desc:'Generador de paletas de colores. Exporta en CSS custom properties, Sass variables o Tailwind.',cat:'tool',badge:'tool',tag:'Paletas'},
+  {name:'WebGradients',url:'https://webgradients.com',desc:'Colección de 180 gradientes lineales gratuitos listos para copiar como CSS.',cat:'generator',badge:'free',tag:'Gradientes'},
+  {name:'CSS Pattern Generator',url:'https://patternpad.com',desc:'Crea fondos con patrones geométricos usando solo CSS. Sin imágenes, puro código.',cat:'generator',badge:'tool',tag:'Patrones'},
+  {name:'Haikei',url:'https://haikei.app',desc:'Genera SVG y CSS para backgrounds con ondas, blobs, gradientes y más formas orgánicas.',cat:'generator',badge:'free',tag:'SVG/CSS'},
+  {name:'SVG Backgrounds',url:'https://www.svgbackgrounds.com',desc:'Más de 100 fondos SVG customizables con exportación directa a CSS background-image.',cat:'generator',badge:'free',tag:'Fondos'},
+
+  // ── PLAYGROUNDS ──
+  {name:'CodePen',url:'https://codepen.io',desc:'El playground más popular para HTML, CSS y JS. Millones de demos y componentes CSS para explorar.',cat:'playground',badge:'free',tag:'Editor',highlight:true},
+  {name:'CSS Play',url:'https://css-play.co.uk',desc:'Colección de demos de CSS puro. Efectos visuales, animaciones y técnicas avanzadas sin JavaScript.',cat:'playground',badge:'en',tag:'Demos'},
+  {name:'JSFiddle',url:'https://jsfiddle.net',desc:'Editor online para HTML, CSS y JS. Comparte snippets y colabora en tiempo real.',cat:'playground',badge:'free',tag:'Editor'},
+  {name:'StackBlitz',url:'https://stackblitz.com',desc:'Entorno de desarrollo completo en el navegador. Ideal para prototipar proyectos con cualquier framework.',cat:'playground',badge:'free',tag:'IDE'},
+  {name:'CSS Zen Garden',url:'https://csszengarden.com',desc:'El proyecto clásico que demuestra el poder del CSS. El mismo HTML, cientos de diseños diferentes.',cat:'playground',badge:'en',tag:'Inspiración'},
+  {name:'Codepen – CSS Grid',url:'https://codepen.io/topics/css-grid',desc:'La colección de demos de CSS Grid más grande de CodePen. Layouts creativos para inspirarte.',cat:'playground',badge:'free',tag:'Grid'},
+
+  // ── JUEGOS PARA APRENDER ──
+  {name:'Flexbox Froggy',url:'https://flexboxfroggy.com/#es',desc:'Aprende Flexbox ayudando a ranas a cruzar el estanque. El juego más efectivo para dominar Flexbox.',cat:'game',badge:'es',tag:'Flexbox',highlight:true},
+  {name:'CSS Grid Garden',url:'https://cssgridgarden.com/#es',desc:'Aprende CSS Grid cultivando un jardín de zanahorias. 28 niveles desde básico hasta avanzado.',cat:'game',badge:'es',tag:'Grid',highlight:true},
+  {name:'CSS Diner',url:'https://flukeout.github.io',desc:'32 niveles para aprender todos los selectores CSS. Desde etiquetas hasta :nth-child complejos.',cat:'game',badge:'en',tag:'Selectores'},
+  {name:'Selector Sushi',url:'https://toolness.github.io/css-selector-game',desc:'Juego de selectores CSS con sistema de puntos. Practica mientras compites contra el tiempo.',cat:'game',badge:'en',tag:'Selectores'},
+  {name:'Flexbox Defense',url:'http://www.flexboxdefense.com',desc:'Tower defense donde usas Flexbox para posicionar torretas. Aprender jugando, literalmente.',cat:'game',badge:'en',tag:'Flexbox'},
+  {name:'Knights of the Flexbox Table',url:'https://knightsoftheflexboxtable.com',desc:'Aventura de rol para aprender Flexbox y Tailwind CSS simultáneamente. Muy dinámico.',cat:'game',badge:'en',tag:'Flexbox'},
+  {name:'CSS Battle',url:'https://cssbattle.dev',desc:'Replica diseños usando la menor cantidad de código CSS posible. Compite en rankings globales.',cat:'game',badge:'en',tag:'Challenge',highlight:true},
+
+  // ── COMUNIDAD ──
+  {name:'Stack Overflow – CSS',url:'https://stackoverflow.com/questions/tagged/css',desc:'La comunidad más grande de preguntas y respuestas de CSS. Millones de soluciones a problemas reales.',cat:'community',badge:'en',tag:'Q&A',highlight:true},
+  {name:'CSS Weekly Newsletter',url:'https://css-weekly.com',desc:'Newsletter semanal con los mejores artículos, tutoriales y herramientas de CSS de la semana.',cat:'community',badge:'en',tag:'Newsletter'},
+  {name:'r/CSS (Reddit)',url:'https://reddit.com/r/css',desc:'Comunidad de Reddit para todo lo relacionado con CSS. Preguntas, proyectos y noticias.',cat:'community',badge:'en',tag:'Foro'},
+  {name:'Dev.to – CSS',url:'https://dev.to/t/css',desc:'Artículos y tutoriales de CSS escritos por la comunidad. Contenido fresco y variado.',cat:'community',badge:'en',tag:'Blog'},
+  {name:'Smashing Magazine – CSS',url:'https://www.smashingmagazine.com/category/css',desc:'Artículos profundos y de alta calidad sobre CSS. Ideal para diseñadores y desarrolladores avanzados.',cat:'community',badge:'en',tag:'Revista'},
+  {name:'State of CSS Survey',url:'https://stateofcss.com',desc:'La encuesta anual sobre el estado de CSS. Descubre qué propiedades usa la comunidad real.',cat:'community',badge:'en',tag:'Encuesta'},
+
+  // ── FRAMEWORKS ──
+  {name:'Tailwind CSS',url:'https://tailwindcss.com',desc:'El framework utility-first más popular. Genera CSS optimizado sin salir del HTML.',cat:'framework',badge:'free',tag:'Utility',highlight:true},
+  {name:'Bootstrap 5',url:'https://getbootstrap.com',desc:'El framework más usado del mundo. Grid, componentes y utilidades para proyectos rápidos.',cat:'framework',badge:'free',tag:'Componentes'},
+  {name:'Bulma',url:'https://bulma.io',desc:'Framework CSS moderno basado en Flexbox. Sin JavaScript, solo CSS puro y classes semánticas.',cat:'framework',badge:'free',tag:'Flexbox'},
+  {name:'Pico CSS',url:'https://picocss.com',desc:'Framework minimalista sin clases. Estiliza HTML semántico puro con una sola hoja de estilos.',cat:'framework',badge:'new',tag:'Minimal'},
+  {name:'Open Props',url:'https://open-props.style',desc:'Supercharges CSS variables. Más de 200 custom properties para colores, espaciado, tipografía y animaciones.',cat:'framework',badge:'new',tag:'Variables',highlight:true},
+  {name:'SASS / SCSS',url:'https://sass-lang.com',desc:'El preprocesador CSS más veterano. Variables, mixins, nesting y funciones para CSS escalable.',cat:'framework',badge:'free',tag:'Preprocesador'},
+  {name:'PostCSS',url:'https://postcss.org',desc:'Transforma CSS con plugins de JavaScript. Autoprefixer, nesting nativo, y mucho más.',cat:'framework',badge:'free',tag:'Tooling'},
+];
+
+// ── RENDER RESOURCES ─────────────────────
+const CAT_CONFIG = {
+  doc:        { label:'Documentación & Guías',  icon:'fa-book',           color:'linear-gradient(135deg,#6366f1,#a78bfa)' },
+  es:         { label:'En español',             icon:'fa-flag',           color:'linear-gradient(135deg,#ef4444,#f97316)' },
+  cheatsheet: { label:'Cheat Sheets',           icon:'fa-file-code',      color:'linear-gradient(135deg,#06b6d4,#3b82f6)' },
+  tool:       { label:'Herramientas & Utilidades',icon:'fa-wrench',       color:'linear-gradient(135deg,#f59e0b,#ef4444)' },
+  generator:  { label:'Generadores CSS',        icon:'fa-wand-sparkles',  color:'linear-gradient(135deg,#8b5cf6,#ec4899)' },
+  playground: { label:'Playgrounds & Editores', icon:'fa-play-circle',    color:'linear-gradient(135deg,#10b981,#06b6d4)' },
+  game:       { label:'Aprende jugando',        icon:'fa-gamepad',        color:'linear-gradient(135deg,#f43f5e,#fb923c)' },
+  community:  { label:'Comunidad & Blogs',      icon:'fa-users',          color:'linear-gradient(135deg,#0ea5e9,#6366f1)' },
+  framework:  { label:'Frameworks & Herramientas',icon:'fa-layer-group',  color:'linear-gradient(135deg,#14b8a6,#10b981)' },
+};
+
+const BADGE_LABEL = { es:'🇪🇸 Español', en:'EN', free:'Gratis', tool:'Herramienta', new:'Nuevo' };
+
+let currentResFilter = 'all';
+let openCats = new Set();
+
+function toggleResCat(cat) {
+  if (openCats.has(cat)) openCats.delete(cat);
+  else openCats.add(cat);
+  const block = document.querySelector(`.res-category-block[data-cat="${cat}"]`);
+  if (block) block.classList.toggle('open');
+}
+
+function renderResources(filter = 'all', query = '') {
+  const container = document.getElementById('res-content');
+  if (!container) return;
+
+  const q = query.toLowerCase().trim();
+  let items = RESOURCES.filter(r => {
+    const matchCat  = filter === 'all' || r.cat === filter;
+    const matchQ    = !q || r.name.toLowerCase().includes(q) || r.desc.toLowerCase().includes(q) || r.tag.toLowerCase().includes(q) || r.cat.includes(q);
+    return matchCat && matchQ;
+  });
+
+  if (!items.length) {
+    container.innerHTML = `<div class="res-no-results"><i class="fa fa-search-minus"></i>Sin resultados para "${query || filter}". Prueba otra búsqueda.</div>`;
+    return;
+  }
+
+  // Group by category preserving order
+  const order = ['doc','es','cheatsheet','tool','generator','playground','game','community','framework'];
+  const grouped = {};
+  order.forEach(c => { grouped[c] = []; });
+  items.forEach(r => { if (grouped[r.cat]) grouped[r.cat].push(r); });
+  // Auto-expand categories that match an active search query
+  if (q) { order.forEach(c => { if (grouped[c].length) openCats.add(c); }); }
+
+  let html = '';
+  order.forEach(cat => {
+    const group = grouped[cat];
+    if (!group.length) return;
+    const cfg = CAT_CONFIG[cat];
+    const isOpen = openCats.has(cat);
+    html += `
+      <div class="res-category-block${isOpen?' open':''}" data-cat="${cat}">
+        <div class="res-cat-header" onclick="toggleResCat('${cat}')">
+          <div class="res-cat-icon" style="background:${cfg.color};"><i class="fa ${cfg.icon}"></i></div>
+          <span class="res-cat-title">${cfg.label}</span>
+          <span class="res-cat-count">${group.length}</span>
+          <i class="fa fa-chevron-down res-cat-chevron"></i>
+        </div>
+        <div class="res-cat-body"><div class="res-cat-body-inner"><div class="res-grid">
+          ${group.map(r => `
+            <a href="${r.url}" target="_blank" rel="noopener noreferrer" class="res-card${r.highlight?' highlight':''}" aria-label="Ir a ${r.name}">
+              <div class="res-card-top">
+                <span class="res-card-name">${r.name}</span>
+                <span class="res-card-badge badge-${r.badge}">${BADGE_LABEL[r.badge]||r.badge}</span>
+              </div>
+              <div class="res-card-desc">${r.desc}</div>
+              <div class="res-card-footer">
+                <span class="res-card-tag"><i class="fa fa-tag" style="font-size:.6rem;"></i>${r.tag}</span>
+                <i class="fa fa-arrow-right res-card-arrow"></i>
+              </div>
+            </a>`).join('')}
+        </div></div></div>
+      </div>`;
+  });
+
+  container.innerHTML = html;
+}
+
+function filterRes(cat, btn) {
+  currentResFilter = cat;
+  document.querySelectorAll('.res-filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  const q = document.getElementById('res-search')?.value || '';
+  renderResources(cat, q);
+}
+
+// Resource search
+document.addEventListener('DOMContentLoaded', () => {
+  renderResources();
+  const rs = document.getElementById('res-search');
+  if (rs) {
+    let rt;
+    rs.addEventListener('input', () => {
+      clearTimeout(rt);
+      rt = setTimeout(() => renderResources(currentResFilter, rs.value), 250);
+    });
+  }
+  // Update total count badge
+  const tc = document.getElementById('res-total-count');
+  if (tc) tc.textContent = RESOURCES.length + '+';
+});
+
+
+// ── VARIABLES QUIZ DATA ──────────────────
+QUIZZES.variables = [
+  {q:'¿Cómo se declara una variable CSS?',opts:['$primary: #6366f1','var(--primary)','--primary: #6366f1',':root { primary: #6366f1 }'],ans:2,exp:'Las custom properties se declaran con dos guiones: --nombre: valor. Suelen ir en :root para ser globales.'},
+  {q:'¿Cómo se usa una variable CSS?',opts:['$primary','var(--primary)','@primary','#{primary}'],ans:1,exp:'Las variables se referencian con la función var(): background: var(--primary).'},
+  {q:'¿Qué hace var(--color, red)?',opts:['Siempre usa red','Usa --color si existe, si no, usa red (fallback)','Error de sintaxis','Solo funciona en :root'],ans:1,exp:'El segundo argumento de var() es el valor fallback usado si la variable no está definida.'},
+];
+
+// ── SELECTOR GAME ─────────────────────────
+const SEL_CHALLENGES = [
+  {board:`&lt;ul&gt;
+  &lt;<span class="hl" data-id="0">li</span>&gt;Primero&lt;/li&gt;
+  &lt;li&gt;Segundo&lt;/li&gt;
+  &lt;li&gt;Tercero&lt;/li&gt;
+&lt;/ul&gt;`,q:'¿Qué selector aplica SOLO al primer li?',opts:['li','li:first-child','li:nth-child(1)','ambas b y c'],ans:3,exp:'Tanto li:first-child como li:nth-child(1) seleccionan el primer hijo de tipo li.'},
+  {board:`&lt;div&gt;
+  &lt;p&gt;Párrafo 1&lt;/p&gt;
+  &lt;<span class="hl" data-id="1">span</span>&gt;Span&lt;/span&gt;
+  &lt;<span class="hl" data-id="2">p</span>&gt;Párrafo 2&lt;/p&gt;
+&lt;/div&gt;`,q:'¿Qué selector apunta al span Y al segundo párrafo?',opts:['div p','div *','div > *:not(:first-child)','div span, div p:last-child'],ans:2,exp:'div > *:not(:first-child) selecciona todos los hijos directos excepto el primero.'},
+  {board:`&lt;a <span class="hl" data-id="3">href="https://css.com"</span>&gt;CSS&lt;/a&gt;
+&lt;a href="#local"&gt;Local&lt;/a&gt;`,q:'¿Qué selector apunta al enlace externo (https)?',opts:['a[href]','a[href^="https"]','a:external','a[href*="http"]'],ans:1,exp:'El selector [href^="https"] selecciona atributos que EMPIEZAN con "https".'},
+  {board:`&lt;ul&gt;
+  &lt;li&gt;Uno&lt;/li&gt;
+  &lt;<span class="hl">li</span>&gt;Dos&lt;/li&gt;
+  &lt;li&gt;Tres&lt;/li&gt;
+  &lt;<span class="hl">li</span>&gt;Cuatro&lt;/li&gt;
+&lt;/ul&gt;`,q:'¿Qué selector apunta a los li pares (2 y 4)?',opts:['li:nth-child(2)','li:even','li:nth-child(2n)','li:nth-child(odd)'],ans:2,exp:'li:nth-child(2n) es equivalente a li:nth-child(even) y selecciona los hijos en posición par.'},
+  {board:`&lt;input <span class="hl">type="text"</span> /&gt;
+&lt;input type="email" /&gt;
+&lt;input type="password" /&gt;`,q:'¿Qué selector apunta SOLO al input de texto?',opts:['input','input[type]','input[type="text"]','input:first-child'],ans:2,exp:'El selector de atributo exacto input[type="text"] apunta solo a inputs cuyo type sea exactamente "text".'},
+];
+let selIdx = 0;
+function initSelGame(){
+  const b = document.getElementById('sel-board');
+  const a = document.getElementById('sel-answers');
+  const f = document.getElementById('sel-feedback');
+  if(!b) return;
+  const ch = SEL_CHALLENGES[selIdx % SEL_CHALLENGES.length];
+  b.innerHTML = ch.board;
+  f.textContent = '';
+  a.innerHTML = ch.opts.map((o,i)=>`<span class="sel-ans-chip" onclick="checkSel(${i},${ch.ans},'${ch.exp.replace(/'/g,"\'")}',this)">${o}</span>`).join('');
+}
+function checkSel(idx,ans,exp,el){
+  const chips = document.querySelectorAll('.sel-ans-chip');
+  chips.forEach(c=>c.style.pointerEvents='none');
+  const fb = document.getElementById('sel-feedback');
+  if(idx===ans){el.classList.add('ok');fb.innerHTML=`<span style="color:#10b981;"><i class="fa fa-check-circle"></i> ¡Correcto!</span> ${exp}`;}
+  else{el.classList.add('bad');chips[ans].classList.add('ok');fb.innerHTML=`<span style="color:#ef4444;"><i class="fa fa-times-circle"></i> Incorrecto.</span> ${exp}`;}
+}
+function nextSelChallenge(){ selIdx++; initSelGame(); }
+document.addEventListener('DOMContentLoaded', ()=>{ initSelGame(); calcSpec(); });
+
+// ── GRADIENT BUILDER ─────────────────────
+function updateGrad(){
+  const type = document.getElementById('grad-type')?.value || 'linear-gradient';
+  const angle = document.getElementById('grad-angle')?.value || 135;
+  const c1 = document.getElementById('grad-c1')?.value || '#6366f1';
+  const c2 = document.getElementById('grad-c2')?.value || '#06b6d4';
+  const c3 = document.getElementById('grad-c3')?.value || '#a78bfa';
+  document.getElementById('grad-angle-val').textContent = angle + '°';
+  let bg;
+  if(type === 'radial-gradient') bg = `radial-gradient(circle, ${c1}, ${c2}, ${c3})`;
+  else if(type === 'conic-gradient') bg = `conic-gradient(from ${angle}deg, ${c1}, ${c2}, ${c3})`;
+  else bg = `linear-gradient(${angle}deg, ${c1}, ${c2}, ${c3})`;
+  const prev = document.getElementById('grad-preview');
+  const code = document.getElementById('grad-code');
+  if(prev) prev.style.background = bg;
+  if(code) code.textContent = 'background: ' + bg + ';';
+}
+function copyGradCode(){
+  const t = document.getElementById('grad-code')?.textContent;
+  if(t) navigator.clipboard.writeText(t).then(()=>showToast('Gradiente copiado ✓','success'));
+}
+
+// ── COLOR CONVERTER ───────────────────────
+function convertColor(from, val){
+  try{
+    let r,g,b;
+    if(from==='hex'){
+      const h=val.trim().replace('#','');
+      if(h.length<6) return;
+      r=parseInt(h.slice(0,2),16);g=parseInt(h.slice(2,4),16);b=parseInt(h.slice(4,6),16);
+    } else if(from==='rgb'){
+      const m=val.match(/\d+/g);if(!m||m.length<3) return;
+      r=+m[0];g=+m[1];b=+m[2];
+    } else if(from==='hsl'){
+      const m=val.match(/[\d.]+/g);if(!m||m.length<3) return;
+      const [h,s,l]=[+m[0],+m[1]/100,+m[2]/100];
+      const c=(1-Math.abs(2*l-1))*s,x=c*(1-Math.abs((h/60)%2-1)),mm=l-c/2;
+      let rr=0,gg=0,bb=0;
+      if(h<60){rr=c;gg=x;}else if(h<120){rr=x;gg=c;}else if(h<180){gg=c;bb=x;}else if(h<240){gg=x;bb=c;}else if(h<300){rr=x;bb=c;}else{rr=c;bb=x;}
+      r=Math.round((rr+mm)*255);g=Math.round((gg+mm)*255);b=Math.round((bb+mm)*255);
+    }
+    const hex='#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('');
+    const [h,s,l]=rgbToHsl(r,g,b);
+    if(from!=='hex') document.getElementById('conv-hex').value=hex;
+    if(from!=='rgb') document.getElementById('conv-rgb').value=`${r}, ${g}, ${b}`;
+    if(from!=='hsl') document.getElementById('conv-hsl').value=`${h}, ${s}%, ${l}%`;
+    const p=document.getElementById('conv-preview');if(p) p.style.background=hex;
+  }catch(e){}
+}
+
+// ── TYPOGRAPHY TESTER ─────────────────────
+function updateTypeTester(){
+  const sz=document.getElementById('tt-size')?.value||32;
+  const wt=document.getElementById('tt-weight')?.value||700;
+  const sp=document.getElementById('tt-spacing')?.value||0;
+  const lh=document.getElementById('tt-lh')?.value||13;
+  const lhVal=(lh/10).toFixed(1);
+  document.getElementById('tt-size-val').textContent=sz+'px';
+  document.getElementById('tt-weight-val').textContent=wt;
+  document.getElementById('tt-spacing-val').textContent=sp+'px';
+  document.getElementById('tt-lh-val').textContent=lhVal;
+  const prev=document.getElementById('tt-preview');
+  if(prev){prev.style.fontSize=sz+'px';prev.style.fontWeight=wt;prev.style.letterSpacing=sp+'px';prev.style.lineHeight=lhVal;}
+  const code=document.getElementById('tt-code');
+  if(code) code.textContent=`font-size: ${sz}px; font-weight: ${wt}; letter-spacing: ${sp}px; line-height: ${lhVal};`;
+}
+function copyTypeTester(){
+  const t=document.getElementById('tt-code')?.textContent;
+  if(t) navigator.clipboard.writeText(t).then(()=>showToast('CSS copiado ✓','success'));
+}
+
+// ── TIMING BAR DEMO ──────────────────────
+function animBar(wrap, timing){
+  const bar=wrap.querySelector('div');
+  bar.style.transition='none';
+  bar.style.width='0%';
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+    bar.style.transition=`width 1.4s ${timing}`;
+    bar.style.width='100%';
+  }));
+}
+
+// ── SPECIFICITY CALCULATOR ────────────────
+function calcSpec(){
+  const input=document.getElementById('spec-input');
+  if(!input) return;
+  let sel=input.value.trim();
+  let A=0,B=0,C=0,D=0;
+  // Remove inline style indicator
+  if(sel==='inline'){ A=1; }
+  else {
+    // Count IDs
+    B=(sel.match(/#[a-zA-Z_-][a-zA-Z0-9_-]*/g)||[]).length;
+    // Strip IDs and :not() content for further counting
+    let stripped=sel.replace(/#[a-zA-Z_-][a-zA-Z0-9_-]*/g,'').replace(/:not\(([^)]*)\)/g,'$1');
+    // Count classes, pseudo-classes (not ::), attributes
+    const cls=(stripped.match(/\.[a-zA-Z_-][a-zA-Z0-9_-]*/g)||[]).length;
+    const attr=(stripped.match(/\[[^\]]+\]/g)||[]).length;
+    const pseudo=(stripped.match(/(?<!:):[a-zA-Z-]+(?!\()/g)||[]).length;
+    C=cls+attr+pseudo;
+    // Count elements and ::pseudo-elements
+    const els=(stripped.match(/(?:^|\s+|[>+~])([a-zA-Z][a-zA-Z0-9-]*)/g)||[]).length;
+    const pelems=(stripped.match(/::[a-zA-Z-]+/g)||[]).length;
+    D=els+pelems;
+  }
+  const setEl=(id,v)=>{const e=document.getElementById(id);if(e)e.textContent=v;};
+  setEl('spec-a',A);setEl('spec-b',B);setEl('spec-c',C);setEl('spec-d',D);
+  setEl('spec-total','('+A+','+B+','+C+','+D+')');
+  const total=A*1000+B*100+C*10+D;
+  const verdict=document.getElementById('spec-verdict');
+  if(verdict){
+    const msg=total>=1000?'⚠️ Muy alta — equivale a estilo inline':total>=100?'🔴 Alta — evitar en proyectos grandes':total>=10?'🟡 Media — usar con moderación':'🟢 Baja — buena práctica';
+    verdict.textContent=`Puntuación: ${total} → ${msg}`;
+  }
+}
+document.addEventListener('DOMContentLoaded',()=>{
+  const si=document.getElementById('spec-input');
+  if(si) si.addEventListener('input',calcSpec);
+  updateTypeTester();
+  updateGrad();
+  // Init conv-hex default
+  const ch=document.getElementById('conv-hex');
+  if(ch){ ch.value='#6366f1'; convertColor('hex','#6366f1'); }
+});
+
+
+// ── GRID QUIZ ────────────────────────────
+QUIZZES.grid = [
+  {q:'¿Qué valor crea columnas iguales que se ajustan solas?',opts:['repeat(3,1fr)','auto-fit','repeat(auto-fit,minmax(200px,1fr))','grid: auto'],ans:2,exp:'repeat(auto-fit, minmax(200px, 1fr)) crea columnas que se adaptan automáticamente al espacio disponible.'},
+  {q:'¿Qué propiedad nombra un área del grid?',opts:['grid-column','grid-area','grid-name','grid-zone'],ans:1,exp:'grid-area asigna un nombre al elemento para usarlo con grid-template-areas.'},
+  {q:'¿Cuántas dimensiones maneja CSS Grid?',opts:['Solo filas','Solo columnas','Dos: filas Y columnas','Depende del navegador'],ans:2,exp:'CSS Grid es bidimensional: maneja filas y columnas simultáneamente, a diferencia de Flexbox.'},
+];
+
+// ── DISPLAY TOGGLE DEMOS ─────────────────
+function toggleDisplayNone(){
+  const el=document.getElementById('toggle-demo-target');
+  if(!el) return;
+  el.style.display = el.style.display==='none' ? '' : 'none';
+}
+function toggleVisibility(){
+  const el=document.getElementById('toggle-demo-target');
+  if(!el) return;
+  el.style.visibility = el.style.visibility==='hidden' ? '' : 'hidden';
+}
+function toggleOpacity(){
+  const el=document.getElementById('toggle-demo-target');
+  if(!el) return;
+  el.style.opacity = el.style.opacity==='0' ? '1' : '0';
+  el.style.transition='opacity .4s';
+}
+
+// ── ANIMATION PAUSE ──────────────────────
+let animPaused = false;
+function toggleAnimPause(){
+  animPaused = !animPaused;
+  const btn = document.getElementById('anim-pause-btn');
+  if(animPaused){
+    document.querySelectorAll('.anim-box').forEach(b=>b.style.animationPlayState='paused');
+    if(btn){ btn.innerHTML='<i class="fa fa-play"></i> Reanudar animaciones'; btn.style.color='var(--accent)'; btn.style.borderColor='var(--accent)'; }
+  } else {
+    document.querySelectorAll('.anim-box').forEach(b=>b.style.animationPlayState='running');
+    if(btn){ btn.innerHTML='<i class="fa fa-pause"></i> Pausar todas las animaciones'; btn.style.color=''; btn.style.borderColor=''; }
+  }
+}
+
+// ── FILTER SLIDERS ───────────────────────
+function updateFilters(){
+  const blur   = document.getElementById('fs-blur')?.value || 0;
+  const bright = document.getElementById('fs-brightness')?.value || 10;
+  const cont   = document.getElementById('fs-contrast')?.value || 10;
+  const gray   = document.getElementById('fs-grayscale')?.value || 0;
+  const hue    = document.getElementById('fs-hue')?.value || 0;
+  const sat    = document.getElementById('fs-saturate')?.value || 10;
+  const bv=blur+'px', bri=(bright/10).toFixed(1), cv=(cont/10).toFixed(1), gv=gray+'%', hv=hue+'deg', sv=(sat/10).toFixed(1);
+  document.getElementById('fv-blur').textContent=bv;
+  document.getElementById('fv-brightness').textContent=bri;
+  document.getElementById('fv-contrast').textContent=cv;
+  document.getElementById('fv-grayscale').textContent=gv;
+  document.getElementById('fv-hue').textContent=hv;
+  document.getElementById('fv-saturate').textContent=sv;
+  const f=`blur(${bv}) brightness(${bri}) contrast(${cv}) grayscale(${gv}) hue-rotate(${hv}) saturate(${sv})`;
+  const subj=document.getElementById('filter-subject-demo');
+  if(subj) subj.style.filter=f;
+  const out=document.getElementById('filter-code-out');
+  if(out) out.textContent=`filter: blur(${bv}) brightness(${bri}) contrast(${cv}) grayscale(${gv}) hue-rotate(${hv}) saturate(${sv});`;
+}
+function copyFilterCode(){
+  const t=document.getElementById('filter-code-out')?.textContent;
+  if(t) navigator.clipboard.writeText(t).then(()=>showToast('Filtro CSS copiado ✓','success'));
+}
+
+// ── PROJECT CHECKLIST ────────────────────
+const CHECKLIST_ITEMS = [
+  'Variables CSS en :root para colores y espaciado',
+  'box-sizing: border-box en el reset',
+  'display:flex o grid para el layout',
+  'Tipografía con rem y clamp() para tamaños fluidos',
+  'Media queries con enfoque Mobile First',
+  'Transiciones con transform/opacity (no width/height)',
+  'Colores con contraste WCAG AA (ratio ≥ 4.5:1)',
+  ':focus-visible definido para accesibilidad de teclado',
+  '@media prefers-reduced-motion implementado',
+  'Imágenes con loading="lazy" y alt descriptivo',
+  'Fuentes con font-display: swap',
+  'Código organizado con comentarios de secciones',
+];
+function initChecklist(){
+  const container=document.getElementById('checklist-items');
+  if(!container) return;
+  const saved=JSON.parse(localStorage.getItem('cmg-checklist')||'[]');
+  CHECKLIST_ITEMS.forEach((item,i)=>{
+    const checked=saved.includes(i);
+    const div=document.createElement('div');
+    div.style.cssText='display:flex;align-items:flex-start;gap:.7rem;padding:.5rem .7rem;border-radius:var(--radius-sm);cursor:pointer;transition:background var(--transition);';
+    div.innerHTML=`<div style="width:18px;height:18px;border-radius:4px;border:2px solid ${checked?'#10b981':'var(--border)'};background:${checked?'#10b981':'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all .2s;"><i class="fa fa-check" style="font-size:.6rem;color:#fff;opacity:${checked?1:0};"></i></div><span style="font-size:.82rem;color:${checked?'var(--text-strong)':'var(--text-muted)'};text-decoration:${checked?'none':'none'};line-height:1.4;">${item}</span>`;
+    div.onclick=()=>toggleCheck(i,div);
+    div.onmouseenter=()=>div.style.background='rgba(99,102,241,.06)';
+    div.onmouseleave=()=>div.style.background='';
+    container.appendChild(div);
+  });
+  updateChecklistBar();
+}
+function toggleCheck(idx,div){
+  let saved=JSON.parse(localStorage.getItem('cmg-checklist')||'[]');
+  if(saved.includes(idx)){
+    saved=saved.filter(i=>i!==idx);
+    div.querySelector('div').style.cssText+='border-color:var(--border);background:transparent;';
+    div.querySelector('div i').style.opacity=0;
+    div.querySelector('span').style.color='var(--text-muted)';
+  } else {
+    saved.push(idx);
+    div.querySelector('div').style.cssText+='border-color:#10b981;background:#10b981;';
+    div.querySelector('div i').style.opacity=1;
+    div.querySelector('span').style.color='var(--text-strong)';
+  }
+  localStorage.setItem('cmg-checklist',JSON.stringify(saved));
+  updateChecklistBar();
+}
+function updateChecklistBar(){
+  const saved=JSON.parse(localStorage.getItem('cmg-checklist')||'[]');
+  const pct=Math.round(saved.length/CHECKLIST_ITEMS.length*100);
+  const bar=document.getElementById('checklist-bar');
+  const score=document.getElementById('checklist-score');
+  if(bar) bar.style.width=pct+'%';
+  if(score) score.textContent=saved.length+'/'+CHECKLIST_ITEMS.length;
+}
+
+// ── DOMContentLoaded additions ────────────
+document.addEventListener('DOMContentLoaded',()=>{
+  initChecklist();
+  updateFilters();
+  // init Grid quiz
+  if(QUIZZES.grid) renderQuiz('grid');
+});
