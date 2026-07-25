@@ -141,10 +141,10 @@
       <a href="#" class="btn-oh" id="pdf-btn"><i class="fa fa-download"></i> Descargar PDF</a>
     </div>
     <div class="hero-stats" data-aos="fade-up" data-aos-delay="320">
-      <div class="stat-item"><div class="stat-num" data-target="20">0<span>+</span></div><div class="stat-label">Temas</div></div>
-      <div class="stat-item"><div class="stat-num" data-target="120">0<span>+</span></div><div class="stat-label">Ejemplos</div></div>
-      <div class="stat-item"><div class="stat-num" data-target="18">0<span>+</span></div><div class="stat-label">Demos interactivos</div></div>
-      <div class="stat-item"><div class="stat-num" data-target="8">0<span>+</span></div><div class="stat-label">Quizzes</div></div>
+      <div class="stat-item"><div class="stat-num" data-target="40">0<span>+</span></div><div class="stat-label">Temas</div></div>
+      <div class="stat-item"><div class="stat-num" data-target="200">0<span>+</span></div><div class="stat-label">Ejemplos</div></div>
+      <div class="stat-item"><div class="stat-num" data-target="30">0<span>+</span></div><div class="stat-label">Demos interactivos</div></div>
+      <div class="stat-item"><div class="stat-num" data-target="12">0<span>+</span></div><div class="stat-label">Quizzes</div></div>
     </div>
   </div>
 </section>
@@ -1820,11 +1820,787 @@ shape-outside: url(mascara.png);  /* desde una imagen con alpha */</code></pre><
   </div>
 </section>
 
+<!-- ══════════ NUEVAS SECCIONES ══════════ -->
+
+<!-- S30: UNIDADES CSS -->
+<section id="unidades" class="content-section">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-icon"><i class="fa fa-ruler"></i></div>
+    <div style="flex:1"><div class="section-num">29 · Unidades CSS</div><h2 class="section-title">Unidades de Medida</h2><div class="section-meta"><span class="level-badge lb-basic">Básico</span><span class="read-time"><i class="fa fa-clock"></i> ~7 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('unidades',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>Elegir la unidad correcta es clave para layouts flexibles y tipografía accesible. CSS tiene unidades absolutas, relativas al padre, relativas al root y relativas al viewport.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ── Absolutas ── */
+px         /* píxeles fijos — bordes, sombras, iconos */
+
+/* ── Relativas al padre ── */
+em         /* font-size del elemento actual */
+rem        /* font-size del root (html) — RECOMENDADO */
+%          /* respecto al padre (ancho, padding, margin) */
+
+/* ── Relativas al viewport ── */
+vw / vh    /* 1% del ancho/alto del viewport */
+vmin/vmax  /* el menor/mayor entre vw y vh */
+svh / lvh / dvh  /* viewport small/large/dynamic (2023+) */
+
+/* ── Relativas al contenedor ── */
+cqi / cqb  /* container query inline/block size */
+cqw / cqh  /* container query width/height */
+
+/* ── Absolutas relativas ── */
+ch         /* ancho del carácter "0" del elemento */
+ex         /* altura de la "x" del elemento */
+
+/* ── Unidades de ángulo y tiempo ── */
+deg / rad / grad   /* ángulos */
+s / ms             /* tiempo */
+turn               /* vueltas completas (1turn = 360deg) */</code></pre></div>
+  <div class="h2">Interactividad: Visualiza cada unidad</div>
+  <div class="glass-card" data-aos="fade-up">
+    <div style="display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1rem;">
+      <div><label style="font-size:.76rem;color:var(--text-muted);" for="unit-root-size">Root font-size: <strong id="unit-root-val">16</strong>px</label><br><input type="range" id="unit-root-size" min="12" max="24" value="16" oninput="updateUnits()" style="width:140px;" aria-label="Root font-size"/></div>
+      <div><label style="font-size:.76rem;color:var(--text-muted);" for="unit-parent-size">Parent font-size: <strong id="unit-parent-val">16</strong>px</label><br><input type="range" id="unit-parent-size" min="12" max="32" value="16" oninput="updateUnits()" style="width:140px;" aria-label="Parent font-size"/></div>
+    </div>
+    <div id="unit-demos" style="display:flex;flex-direction:column;gap:.6rem;"></div>
+    <div id="unit-code-out" style="margin-top:.8rem;font-size:.73rem;font-family:var(--font-mono);color:var(--text-muted);background:var(--bg-2);border-radius:var(--radius-sm);padding:.5rem .8rem;cursor:pointer;" onclick="copyUnitCode()" title="Clic para copiar">Cambia los sliders para ver las unidades</div>
+  </div>
+  <div class="h2">Tabla de unidades: cuándo usar cada una</div>
+  <div style="overflow-x:auto;">
+    <table class="units-table">
+      <thead><tr><th>Unidad</th><th>Referencia</th><th>Ideal para</th><th>Recomendado</th></tr></thead>
+      <tbody>
+        <tr><td><code>px</code></td><td>Absoluta</td><td>Bordes, sombras, iconos fijos</td><td class="u-warn">Casos específicos</td></tr>
+        <tr><td><code>rem</code></td><td>Root (html)</td><td>Tipografía, paddings, margins</td><td class="u-good">Sí ✓</td></tr>
+        <tr><td><code>em</code></td><td>Elemento actual</td><td>Paddings proporcionales, iconos inline</td><td class="u-ok">Con cuidado</td></tr>
+        <tr><td><code>%</code></td><td>Padre</td><td>Layouts, widths</td><td class="u-good">Sí ✓</td></tr>
+        <tr><td><code>vw/vh</code></td><td>Viewport</td><td>Hero, tipografía fluida</td><td class="u-good">Sí ✓</td></tr>
+        <tr><td><code>svh/lvh/dvh</code></td><td>Viewport real (móvil)</td><td>100vh real en iOS/Android</td><td class="u-good">Sí ✓ (2023+)</td></tr>
+        <tr><td><code>vmin/vmax</code></td><td>Viewport menor/mayor</td><td>Elementos proporcionales al viewport</td><td class="u-ok">Casos específicos</td></tr>
+        <tr><td><code>ch</code></td><td>Ancho de "0"</td><td>Anchos de líneas de texto</td><td class="u-ok">Tipografía</td></tr>
+        <tr><td><code>fr</code></td><td>Espacio Grid</td><td>Columnas Grid</td><td class="u-good">Sí ✓ (solo Grid)</td></tr>
+        <tr><td><code>cqi/cqw</code></td><td>Container Query</td><td>Tipografía responsive por contenedor</td><td class="u-good">Sí ✓ (2023+)</td></tr>
+        <tr><td><code>deg/turn</code></td><td>Ángulo</td><td>rotate(), conic-gradient()</td><td class="u-good">Sí ✓</td></tr>
+        <tr><td><code>s/ms</code></td><td>Tiempo</td><td>transition, animation</td><td class="u-good">Sí ✓</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>100vh en iOS</strong> incluye la barra de direcciones y se siente más grande de lo esperado. Usa <code>100dvh</code> (dynamic viewport height) para la altura real visible.</span></div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> usar <code>em</code> para paddings en un contenedor cuyo font-size cambia. Los paddings se descontrolan. Usa <code>rem</code> para consistencia.</span></div>
+  <div class="quiz-box" data-quiz="unidades"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Unidades CSS</span><span class="quiz-score-badge" id="qscore-unidades">0/3</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-unidades"></div></div>
+</section>
+
+<!-- S31: PSEUDO-ELEMENTOS -->
+<section id="pseudoelementos" class="content-section">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-icon violet"><i class="fa fa-code"></i></div>
+    <div style="flex:1"><div class="section-num">30 · Pseudo-elementos</div><h2 class="section-title">Pseudo-elementos CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('pseudoelementos',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>Los pseudo-elementos crean elementos virtuales dentro del DOM sin tocar el HTML. Se usan doble punto <code>::</code>.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ::before y ::after — los más usados */
+.card::before {
+  content: "★ Nuevo";
+  position: absolute;
+  top: -8px; right: -8px;
+  background: #ef4444;
+  color: white;
+  padding: 2px 8px;
+  border-radius: 99px;
+  font-size: 0.6rem;
+}
+.card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid transparent;
+  border-radius: inherit;
+  transition: border-color 0.3s;
+}
+.card:hover::after { border-color: #6366f1; }
+
+/* ::marker — bullets de listas */
+li::marker { color: #6366f1; font-size: 1.2em; }
+
+/* ::placeholder — input placeholder */
+input::placeholder { color: #94a3b8; font-style: italic; }
+
+/* ::selection — texto seleccionado */
+::selection { background: #6366f1; color: white; }
+
+/* ::first-letter — primera letra */
+h1::first-letter { font-size: 2em; float: left; margin-right: 0.3rem; }
+
+/* ::first-line — primera línea del párrafo */
+p::first-line { font-weight: 700; font-variant: small-caps; }
+
+/* ::file-selector-button — botón de input file */
+input[type="file"]::file-selector-button {
+  background: #6366f1;
+  color: white;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+/* ::backdrop — fondo detrás de un dialog/modal */
+dialog::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); }</code></pre></div>
+  <div class="h2">Demo: pseudo-elementos en acción</div>
+  <div class="glass-card" data-aos="fade-up">
+    <div class="pseudo-builder">
+      <div class="pb-preview" id="pseudo-demo-el">
+        Este elemento usa ::before y ::after
+      </div>
+      <p style="font-size:.78rem;color:var(--text-muted);margin-top:.5rem;">El badge rojo es <code>::before</code> y el borde brillante al hover es <code>::after</code>.</p>
+    </div>
+    <div class="demo-box" style="margin-top:1rem;"><div class="demo-label">Demo: ::marker personalizado</div>
+      <ul class="pseudo-list">
+        <li>Primer ítem — marker violeta con ::marker</li>
+        <li>Segundo ítem — también con marker violeta</li>
+        <li>Tercer ítem — mismo estilo automático</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Regla:</strong> <code>::before</code> y <code>::after</code> solo funcionan en elementos que aceptan hijos (no en elementos vacíos como <code>input</code>, <code>img</code>, <code>br</code>).</span></div>
+  <div class="info-box"><i class="fa fa-circle-info"></i><span><strong>::file-selector-button</strong> es el pseudo-elemento más nuevo (2024). Permite estilizar el botón de "Examinar" del input type="file" sin recrearlo con JavaScript.</span></div>
+</section>
+
+<!-- S32: @FONT-FACE -->
+<section id="fontface" class="content-section">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-icon amber"><i class="fa fa-font"></i></div>
+    <div style="flex:1"><div class="section-num">31 · @font-face</div><h2 class="section-title">Fuentes Personalizadas</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('fontface',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>Las fuentes del sistema no siempre son suficientes. <code>@font-face</code> permite cargar fuentes personalizadas, y <code>font-display</code> controla qué pasa mientras carga.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ── Carga de fuente personalizada ── */
+@font-face {
+  font-family: 'MiFuente';
+  src: url('fonts/MiFuente-Regular.woff2') format('woff2'),
+       url('fonts/MiFuente-Regular.woff') format('woff');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap; /* FOUT: muestra texto con fuente del sistema */
+}
+
+/* ── font-display: opciones ── */
+font-display: auto;    /* comportamiento por defecto del navegador */
+font-display: block;   /* oculta texto hasta que cargue (hasta 3s) */
+font-display: swap;    /* muestra fallback inmediatamente ✓ RECOMENDADO */
+font-display: fallback; /* como swap pero timeout corto (100ms) */
+font-display: optional; /* no muestra fallback, usa fuente si llega rápido */
+
+/* ── Google Fonts (externa) ── */
+/* <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;700&display=swap" rel="stylesheet"> */
+
+/* ── Variables con fuentes ── */
+:root {
+  --font-body: 'Poppins', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+  --font-display: 'MiFuente', Georgia, serif;
+}
+body { font-family: var(--font-body); }</code></pre></div>
+  <div class="h2">Comparación: font-display</div>
+  <div style="overflow-x:auto;">
+    <table class="perf-table">
+      <thead><tr><th>Valor</th><th>Comportamiento</th><th>Cuándo usar</th><th>UX</th></tr></thead>
+      <tbody>
+        <tr><td><code>auto</code></td><td>Navegador decide</td><td>Nunca — impredecible</td><td class="perf-slow">❌</td></tr>
+        <tr><td><code>block</code></td><td>Invisible hasta 3s, luego fallback</td><td>Logos, headings decorativos</td><td class="perf-slow">❌ Flash invisible</td></tr>
+        <tr><td><code>swap</code></td><td>Texto visible con fallback, cambia cuando carga</td><td>Body text, contenido ✓</td><td class="perf-fast">✓ Óptimo</td></tr>
+        <tr><td><code>fallback</code></td><td>Timeout corto (100ms), luego fallback</td><td>Fuentes secundarias</td><td class="perf-ok">⚠ Rápido</td></tr>
+        <tr><td><code>optional</code></td><td>Usa fuente solo si carga muy rápido</td><td>Si la fuente es opcional</td><td class="perf-fast">✓ Sin flash</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Optimización:</strong> Usa <code>woff2</code> como formato principal (el 97%+ de navegadores lo soportan) y <code>woff</code> como fallback. Usa <code>font-display: swap</code> para evitar el FOIT (Flash of Invisible Text).</span></div>
+  <div class="success-box"><i class="fa fa-check-circle"></i><span><strong>Google Fonts ya usa font-display: swap</strong> por defecto. Si cargas fuentes desde Google Fonts, ya estás optimizando la carga.</span></div>
+</section>
+
+<!-- S33: OBJECT-FIT -->
+<section id="objectfit" class="content-section">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-icon cyan"><i class="fa fa-image"></i></div>
+    <div style="flex:1"><div class="section-num">32 · Object-fit</div><h2 class="section-title">object-fit &amp; object-position</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~4 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('objectfit',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p><code>object-fit</code> controla cómo una imagen o video se ajusta dentro de su contenedor, similar a <code>background-size</code> pero para elementos reales.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Imagen que cubre su contenedor sin deformarse */
+img {
+  width: 200px;
+  height: 200px;
+  object-fit: cover;        /* recorta para llenar */
+  object-position: center;  /* punto de recorte */
+}
+
+/* object-fit: contain — cabe dentro sin recortar */
+.video { aspect-ratio: 16/9; object-fit: contain; }
+
+/* object-fit: fill — estira (default, puede deformar) */
+.fill { object-fit: fill; }
+
+/* object-fit: none — tamaño original, sin ajuste */
+.original { object-fit: none; }
+
+/* object-fit: scale-down — como none pero reduce si es necesario */
+.scale-down { object-fit: scale-down; }</code></pre></div>
+  <div class="demo-box"><div class="demo-label">Demo interactiva: object-fit</div>
+    <div id="objectfit-demo" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start;"></div>
+    <div style="margin-top:.8rem;display:flex;gap:.4rem;flex-wrap:wrap;">
+      <button class="none-toggle-btn" onclick="setObjectFit('cover')">cover</button>
+      <button class="none-toggle-btn" onclick="setObjectFit('contain')">contain</button>
+      <button class="none-toggle-btn" onclick="setObjectFit('fill')">fill</button>
+      <button class="none-toggle-btn" onclick="setObjectFit('none')">none</button>
+      <button class="none-toggle-btn" onclick="setObjectFit('scale-down')">scale-down</button>
+    </div>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span>Combinación ganadora: <code>aspect-ratio</code> + <code>object-fit: cover</code> + <code>object-position: center</code> — perfecto para avatares, thumbnails y galerías que mantienen proporción.</span></div>
+</section>
+
+<!-- S34: SUBGRID -->
+<section id="subgrid" class="content-section">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-icon emerald"><i class="fa fa-border-all"></i></div>
+    <div style="flex:1"><div class="section-num">33 · Subgrid</div><h2 class="section-title">CSS Subgrid</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('subgrid',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>Subgrid permite que un elemento grid hijo herede las tracks del grid padre. Ideal para alinear contenido entre cards o formularios con tamaños variables.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ── Sin subgrid (problema) ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+}
+.card { display: flex; flex-direction: column; }
+.card h2 { min-height: 3rem; }  /* hardcodeado, no se alinea */
+
+/* ── Con subgrid (solución) ── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+  grid-template-rows: subgrid; /* NO — esto va en el hijo */
+}
+.card {
+  display: grid;
+  grid-row: span 3;            /* el card ocupa 3 filas */
+  grid-template-rows: subgrid; /* hereda las 3 filas del padre */
+}
+/* Ahora todos los h2, p y botones se alinean entre cards */
+
+/* ── Subgrid en un eje solo ── */
+.card {
+  grid-column: span 2;
+  grid-template-columns: subgrid; /* hereda columnas del padre */
+}
+
+/* ── Ejemplo real: formularios alineados ── */
+.form-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0.5rem 1rem;
+}
+.form-group {
+  display: grid;
+  grid-column: span 2;
+  grid-template-columns: subgrid;
+}</code></pre></div>
+  <div class="h2">Demo: alineación de cards</div>
+  <div class="glass-card" data-aos="fade-up">
+    <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.8rem;">Sin subgrid, los títulos de cada card tienen alturas diferentes. Con subgrid, se alinean automáticamente:</p>
+    <div class="subgrid-demo">
+      <div class="sg-card"><div class="sg-tag">Sin subgrid</div><div class="sg-title">Título corto</div><div class="sg-desc">Descripción más larga que se extiende en varias líneas para demostrar el problema de alineación.</div><div class="sg-btn">Botón</div></div>
+      <div class="sg-card"><div class="sg-tag">Sin subgrid</div><div class="sg-title">Un título muy largo que ocupa varias líneas</div><div class="sg-desc">Corta.</div><div class="sg-btn">Botón</div></div>
+      <div class="sg-card"><div class="sg-tag">Sin subgrid</div><div class="sg-title">Medio</div><div class="sg-desc">Otra descripción con longitud diferente.</div><div class="sg-btn">Botón</div></div>
+    </div>
+    <div style="margin:1.5rem 0;border-top:1px dashed var(--border);"></div>
+    <div class="subgrid-demo" id="subgrid-demo">
+      <div class="sg-card sg-sub"><div class="sg-tag" style="background:rgba(16,185,129,.15);color:#10b981;">Con subgrid</div><div class="sg-title">Título corto</div><div class="sg-desc">Descripción más larga que se extiende en varias líneas para demostrar el problema de alineación.</div><div class="sg-btn">Botón</div></div>
+      <div class="sg-card sg-sub"><div class="sg-tag" style="background:rgba(16,185,129,.15);color:#10b981;">Con subgrid</div><div class="sg-title">Un título muy largo que ocupa varias líneas</div><div class="sg-desc">Corta.</div><div class="sg-btn">Botón</div></div>
+      <div class="sg-card sg-sub"><div class="sg-tag" style="background:rgba(16,185,129,.15);color:#10b981;">Con subgrid</div><div class="sg-title">Medio</div><div class="sg-desc">Otra descripción con longitud diferente.</div><div class="sg-btn">Botón</div></div>
+    </div>
+  </div>
+  <div class="info-box"><i class="fa fa-circle-info"></i><span><strong>Soporte:</strong> Subgrid tiene soporte completo desde Chrome 117, Firefox 71, Safari 16 (2023). Ya es seguro usarlo en producción.</span></div>
+</section>
+
+<!-- S35: CSS NESTING -->
+<section id="nesting" class="content-section">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-icon rose"><i class="fa fa-layer-group"></i></div>
+    <div style="flex:1"><div class="section-num">34 · CSS Nesting</div><h2 class="section-title">Anidación Nativa de CSS</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('nesting',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>CSS nativo ahora soporta anidación de selectores, similar a Sass/SCSS. Sin preprocesadores, sin build tools.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ── Sin nesting (antes) ── */
+.card { background: white; border-radius: 12px; }
+.card .title { font-weight: 700; }
+.card .desc { color: #666; }
+.card:hover { transform: translateY(-4px); }
+.card:hover .title { color: #6366f1; }
+
+/* ── Con nesting nativo (ahora) ── */
+.card {
+  background: white;
+  border-radius: 12px;
+
+  .title { font-weight: 700; }
+  .desc  { color: #666; }
+
+  &:hover {
+    transform: translateY(-4px);
+
+    & .title { color: #6366f1; }
+  }
+}
+
+/* ── Nesting con &) — estilo Sass ── */
+.nav {
+  display: flex;
+  gap: 1rem;
+
+  & a {
+    color: inherit;
+    text-decoration: none;
+
+    &:hover { color: var(--accent); }
+    &.active { font-weight: 700; }
+  }
+}
+
+/* ── Nesting con @media dentro ── */
+.container {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1rem;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Nesting con @container ── */
+.card-wrapper {
+  container-type: inline-size;
+
+  .card {
+    display: flex;
+
+    @container (max-width: 400px) {
+      flex-direction: column;
+    }
+  }
+}</code></pre></div>
+  <div class="h2">Comparación: CSS Nesting vs Sass</div>
+  <div style="overflow-x:auto;">
+    <table class="perf-table">
+      <thead><tr><th>Feature</th><th>Sass</th><th>CSS Nativo</th><th>Soporte</th></tr></thead>
+      <tbody>
+        <tr><td>Selectores anidados</td><td class="perf-fast">✓ Sí</td><td class="perf-fast">✓ Sí</td><td>2023+</td></tr>
+        <tr><td><code>&</code> parent selector</td><td class="perf-fast">✓ Sí</td><td class="perf-fast">✓ Sí</td><td>2023+</td></tr>
+        <tr><td>Variables <code>$var</code></td><td class="perf-fast">✓ Sí</td><td class="perf-slow">✗ No (usa --var)</td><td>—</td></tr>
+        <tr><td>Mixins <code>@mixin</code></td><td class="perf-fast">✓ Sí</td><td class="perf-slow">✗ No (usa @layer)</td><td>—</td></tr>
+        <tr><td>Funciones custom</td><td class="perf-fast">✓ Sí</td><td class="perf-slow">✗ No</td><td>—</td></tr>
+        <tr><td>Anidación sin <code>&</code></td><td class="perf-fast">✓ Sí</td><td class="perf-fast">✓ Sí</td><td>2024+</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Recomendación:</strong> Para proyectos nuevos, usa CSS nesting nativo. Si ya usas Sass/SCSS, sigue con él — CSS nesting no reemplaza todas sus features, pero cubre el 80% de los casos de uso.</span></div>
+  <div class="success-box"><i class="fa fa-check-circle"></i><span>CSS nesting tiene soporte completo en todos los navegadores principales desde mediados de 2024.</span></div>
+  <div class="quiz-box" data-quiz="nesting"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · CSS Nesting</span><span class="quiz-score-badge" id="qscore-nesting">0/2</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-nesting"></div></div>
+</section>
+
+<!-- S36: @PROPERTY -->
+<section id="cssproperty" class="content-section">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-icon sky"><i class="fa fa-sliders"></i></div>
+    <div style="flex:1"><div class="section-num">35 · @property</div><h2 class="section-title">@property — CSS Houdini</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('cssproperty',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p><code>@property</code> registra custom properties con tipo, valor inicial y herencia. Permite animar variables CSS — algo imposible antes.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ── Registrar un color animable ── */
+@property --gradient-angle {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* ── Ahora puedes animar el ángulo del gradiente ── */
+.gradient-box {
+  background: conic-gradient(from var(--gradient-angle), #6366f1, #06b6d4);
+  transition: --gradient-angle 1s ease;
+}
+.gradient-box:hover {
+  --gradient-angle: 360deg;
+}
+
+/* ── Registrar un número ── */
+@property --hue {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+.animated-box {
+  --hue: 0;
+  background: hsl(var(--hue) 80% 60%);
+  transition: --hue 2s linear;
+}
+.animated-box:hover { --hue: 360; }
+
+/* ── Registrar un color ── */
+@property --glow-color {
+  syntax: '<color>';
+  inherits: false;
+  initial-value: #6366f1;
+}
+
+.glow {
+  box-shadow: 0 0 20px var(--glow-color);
+  transition: --glow-color 0.5s;
+}
+.glow:hover { --glow-color: #10b981; }</code></pre></div>
+  <div class="h2">Demo: animación de gradiente con @property</div>
+  <div class="glass-card" data-aos="zoom-in">
+    <div class="property-demo-box" id="prop-demo-box"></div>
+    <p style="font-size:.82rem;color:var(--text-muted);margin-top:.8rem;">Pasa el cursor sobre el cuadro — el ángulo del gradiente se anima de 0deg a 360deg gracias a <code>@property</code>.</p>
+  </div>
+  <div class="h2">Sin @property vs Con @property</div>
+  <div class="compare-strip" data-aos="fade-up">
+    <div class="compare-col left">
+      <h4>Sin @property (antes)</h4>
+      <ul>
+        <li>Las variables CSS no se pueden animar con <code>transition</code></li>
+        <li>No hay tipo de dato (string genérico)</li>
+        <li>No hay valor inicial por defecto</li>
+        <li>No hay control de herencia</li>
+        <li>Solo se puede "animar" con trucos de JavaScript</li>
+      </ul>
+    </div>
+    <div class="compare-col right">
+      <h4>Con @property (ahora)</h4>
+      <ul>
+        <li>Las variables se animan con <code>transition</code> y <code>@keyframes</code></li>
+        <li>Sintaxis tipada: <code>&lt;color&gt;</code>, <code>&lt;number&gt;</code>, <code>&lt;angle&gt;</code>, etc.</li>
+        <li>Valor inicial declarado</li>
+        <li>Control de herencia con <code>inherits</code></li>
+        <li>Animaciones puras de CSS, sin JavaScript</li>
+      </ul>
+    </div>
+  </div>
+  <div class="info-box"><i class="fa fa-circle-info"></i><span><strong>Soporte:</strong> @property tiene soporte en Chrome 85+, Edge 85+, Safari 15.4+, Firefox 128+ (2024). En Firefox se activó recientemente — ya es seguro usarlo.</span></div>
+</section>
+
+<!-- S37: SCROLL SNAP -->
+<section id="scrollsnap" class="content-section">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-icon teal"><i class="fa fa-hand-pointer"></i></div>
+    <div style="flex:1"><div class="section-num">36 · Scroll Snap</div><h2 class="section-title">Scroll Snap</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~4 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('scrollsnap',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>Scroll Snap permite crear carruseles y sliders nativos sin JavaScript — el scroll se "engancha" en puntos definidos.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ── Carrusel horizontal ── */
+.carousel {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;  /* engancha en el eje X */
+  gap: 1rem;
+  padding: 1rem;
+  scroll-behavior: smooth;       /* scroll suave */
+  -webkit-overflow-scrolling: touch; /* momentum en iOS */
+}
+.carousel-item {
+  flex: 0 0 300px;
+  scroll-snap-align: start;      /* engancha al inicio */
+  min-height: 200px;
+}
+
+/* ── Carrusel vertical (scroll snap vertical) ── */
+.section-snap {
+  height: 100vh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+}
+.section-snap > section {
+  height: 100vh;
+  scroll-snap-align: center;     /* centra el snap */
+}
+
+/* ── Opciones de snap ── */
+scroll-snap-type: x proximity;  /* engancha solo si está cerca */
+scroll-snap-align: start | center | end | none;
+scroll-snap-stop: always;       /* salta un snap a la vez */
+
+/* ── Padding para el snap ── */
+.scroll-container { scroll-padding: 20px; }</code></pre></div>
+  <div class="h2">Demo: Carrusel con Scroll Snap</div>
+  <div class="glass-card" data-aos="fade-up">
+    <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.6rem;">Arrastra horizontalmente — cada card se "engancha" automáticamente:</p>
+    <div class="snap-carousel" id="snap-carousel">
+      <div class="snap-item snap-c1"><i class="fa fa-bolt" style="font-size:2rem;"></i><div style="font-weight:700;font-size:1rem;">Rápido</div><div style="font-size:.78rem;opacity:.7;">Carga instantánea</div></div>
+      <div class="snap-item snap-c2"><i class="fa fa-shield-halved" style="font-size:2rem;"></i><div style="font-weight:700;font-size:1rem;">Seguro</div><div style="font-size:.78rem;opacity:.7;">Cifrado total</div></div>
+      <div class="snap-item snap-c3"><i class="fa fa-wand-magic-sparkles" style="font-size:2rem;"></i><div style="font-weight:700;font-size:1rem;">Moderno</div><div style="font-size:.78rem;opacity:.7;">CSS puro</div></div>
+      <div class="snap-item snap-c4"><i class="fa fa-mobile-screen" style="font-size:2rem;"></i><div style="font-weight:700;font-size:1rem;">Responsive</div><div style="font-size:.78rem;opacity:.7;">Todos los devices</div></div>
+      <div class="snap-item snap-c5"><i class="fa fa-code" style="font-size:2rem;"></i><div style="font-weight:700;font-size:1rem;">Limpio</div><div style="font-size:.78rem;opacity:.7;">Sin JavaScript</div></div>
+    </div>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Mobile:</strong> Usa <code>-webkit-overflow-scrolling: touch</code> para momentum natural en iOS. Usa <code>scroll-snap-stop: always</code> si no quieres que el usuario salte varios items de golpe.</span></div>
+  <div class="quiz-box" data-quiz="scrollsnap"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Scroll Snap</span><span class="quiz-score-badge" id="qscore-scrollsnap">0/2</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-scrollsnap"></div></div>
+</section>
+
+<!-- S38: TEXT-WRAP & ACCESIBILIDAD -->
+<section id="textwrap" class="content-section">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-icon amber"><i class="fa fa-paragraph"></i></div>
+    <div style="flex:1"><div class="section-num">37 · Text-wrap &amp; Accesibilidad</div><h2 class="section-title">text-wrap y Accesibilidad CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('textwrap',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p><code>text-wrap: balance</code> y <code>text-wrap: pretty</code> son las nuevas propiedades tipográficas de CSS que mejoran automáticamente la legibilidad.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ── text-wrap: balance — títulos equilibrados ── */
+h1, h2, h3 {
+  text-wrap: balance;  /* distribuye el texto en líneas iguales */
+}
+
+/* ── text-wrap: pretty — párrafos limpios ── */
+p {
+  text-wrap: pretty;   /* evita viudas y huérfanos */
+}
+
+/* ── Accesibilidad: prefers-reduced-motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ── prefers-contrast ── */
+@media (prefers-contrast: high) {
+  :root {
+    --text: #000;
+    --bg: #fff;
+    --border: #000;
+  }
+  .glass-card { backdrop-filter: none; background: white; }
+}
+
+/* ── :focus-visible — teclado solo ── */
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+:focus:not(:focus-visible) { outline: none; }
+
+/* ── prefers-color-scheme ── */
+@media (prefers-color-scheme: light) {
+  :root { --bg: #fff; --text: #111; }
+}
+
+/* ── Forced colors (Windows High Contrast) ── */
+@media (forced-colors: active) {
+  .btn { border: 2px solid ButtonText; }
+}
+
+/* ── Content visibility — performance ── */
+.off-screen {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 500px;
+}</code></pre></div>
+  <div class="h2">Demo: text-wrap: balance</h1>
+  <div class="glass-card" data-aos="fade-up">
+    <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.8rem;">Compara cómo se distribuye el texto con y sin balance:</p>
+    <div style="max-width:400px;">
+      <div style="margin-bottom:1rem;">
+        <div style="font-size:.7rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:.4rem;">Sin text-wrap (default)</div>
+        <h3 style="text-wrap:wrap;font-size:1.3rem;line-height:1.3;">Los frameworks CSS modernos hacen que el diseño sea más fácil</h3>
+      </div>
+      <div>
+        <div style="font-size:.7rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:.4rem;">Con text-wrap: balance</div>
+        <h3 style="text-wrap:balance;font-size:1.3rem;line-height:1.3;">Los frameworks CSS modernos hacen que el diseño sea más fácil</h3>
+      </div>
+    </div>
+  </div>
+  <div class="h2">Media queries de preferencias del usuario</div>
+  <div style="overflow-x:auto;">
+    <table class="perf-table">
+      <thead><tr><th>Media Query</th><th>Detecta</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td><code>prefers-color-scheme</code></td><td>Tema del sistema (dark/light)</td><td>Dark mode automático</td></tr>
+        <tr><td><code>prefers-reduced-motion</code></td><td>Usuario quiere menos movimiento</td><td>Deshabilitar animaciones</td></tr>
+        <tr><td><code>prefers-contrast</code></td><td>Alto contraste solicitado</td><td>Colores más nítidos</td></tr>
+        <tr><td><code>prefers-reduced-data</code></td><td>Conexión lenta (experimental)</td><td>Reducir imágenes</td></tr>
+        <tr><td><code>forced-colors</code></td><td>Windows High Contrast Mode</td><td>Adaptar bordes/colores</td></tr>
+        <tr><td><code>scripting</code></td><td>JavaScript habilitado/deshabilitado</td><td>Fallbacks sin JS</td></tr>
+        <tr><td><code>pointer: fine/coarse</code></td><td>Tipo de puntero (mouse/touch)</td><td>Tamaños de toque</td></tr>
+        <tr><td><code>hover: hover</code></td><td>Soporte de hover</td><td>Mostrar tooltips solo en desktop</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>text-wrap: pretty</strong> es ideal para párrafos largos — evita que la última línea quede con una sola palabra (viuda) o que un título termine en una línea huérfana.</span></div>
+</section>
+
+<!-- S39: OVERSCROLL & TOUCH-ACTION -->
+<section id="interaction" class="content-section">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-icon violet"><i class="fa fa-hand-pointer"></i></div>
+    <div style="flex:1"><div class="section-num">38 · Interacción &amp; Touch</div><h2 class="section-title">overscroll-behavior &amp; touch-action</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~4 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('interaction',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>Controla el comportamiento del scroll en contenedores anidados y la respuesta a gestos táctiles — esencial para modals, drawers y mapas.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ── overscroll-behavior: evitar scroll chaining ── */
+/* Cuando el modal llega al tope, NO scrollea la página detrás */
+.modal-body {
+  overflow-y: auto;
+  overscroll-behavior: contain; /* bloquea el scroll al padre */
+}
+
+/* También puedes禁止单个方向 */
+.modal-body {
+  overscroll-behavior-y: contain; /* solo Y */
+  overscroll-behavior-x: none;    /* sin bounce horizontal */
+}
+
+/* ── touch-action: control de gestos ── */
+/* Desactivar zoom pinch en un mapa (usa gesture pinch) */
+.map-container {
+  touch-action: pan-x pan-y; /* solo pan, no pinch zoom */
+}
+
+/* Desactivar todos los gestos del navegador */
+.no-gesture {
+  touch-action: none;
+}
+
+/* Solo permitir scroll vertical */
+.vertical-scroll {
+  touch-action: pan-y;
+}
+
+/* ── user-select: control de selección ── */
+.no-select {
+  user-select: none;           /* no se puede seleccionar */
+}
+.select-all {
+  user-select: all;            /* un clic selecciona todo */
+}
+
+/* ── overscroll-behavior en menús desplegables ── */
+.dropdown-menu {
+  max-height: 300px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+
+/* ── content-visibility: rendimiento ── */
+.lazy-section {
+  content-visibility: auto;
+  contain-intrinsic-size: 0 600px; /* altura estimada */
+}</code></pre></div>
+  <div class="h2">Demo: overscroll-behavior</div>
+  <div class="glass-card" data-aos="fade-up">
+    <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.6rem;">Scrollea dentro del recuadro — cuando llegas al final, <strong>NO</strong> scrollea la página detrás (overscroll-behavior: contain):</p>
+    <div class="overscroll-demo">
+      <div class="overscroll-box">
+        <p>Scroll aquí dentro. Cuando llegues al final o al inicio, la página detrás NO se mueve.</p>
+        <p>Esto es esencial para modals, drawers, dropdowns y cualquier contenedor con scroll interno.</p>
+        <p>overscroll-behavior: contain bloquea el "scroll chaining" — el fenómeno donde el scroll se propaga al padre.</p>
+        <p>En móviles, esto también desactiva el "bounce" effect del navegador.</p>
+        <p>Úsalo siempre en contenedores overflow:auto dentro de la página.</p>
+      </div>
+    </div>
+    <div style="margin-top:1rem;">
+      <div style="font-size:.7rem;color:var(--text-muted);margin-bottom:.3rem;font-weight:700;">Código CSS aplicado:</div>
+      <code style="font-size:.78rem;color:var(--accent);background:var(--bg-2);padding:.3rem .6rem;border-radius:4px;display:inline-block;">overscroll-behavior: contain;</code>
+    </div>
+  </div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>touch-action: none</strong> desactiva TODOS los gestos del navegador (zoom, scroll, back/forward swipe). Úsalo solo en elementos como mapas interactivos o canvases que manejan sus propios gestos.</span></div>
+  <div class="info-box"><i class="fa fa-circle-info"></i><span><strong>content-visibility: auto</strong> mejora el rendimiento de listas largas al omitir el renderizado de elementos fuera del viewport. Puede mejorar el First Contentful Paint un 20-40%.</span></div>
+</section>
+
+<!-- S40: @FONT-PALETTE & OPENTYPE -->
+<section id="opentype" class="content-section">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-icon emerald"><i class="fa fa-text-height"></i></div>
+    <div style="flex:1"><div class="section-num">39 · OpenType &amp; @font-palette</div><h2 class="section-title">Features Tipográficas Avanzadas</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~4 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('opentype',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>Las fuentes OpenType tienen features ocultas (ligaduras, fracciones, versalitas) que CSS puede activar. Las paletas de color permiten personalizar fuentes que las soportan.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ── font-variant: features OpenType ── */
+.text {
+  font-variant-ligatures: common-ligatures;  /* fi, fl → ligaduras */
+  font-variant-caps: small-caps;             /* versalitas */
+  font-variant-numeric: tabular-nums;        /* números alineados */
+  font-variant-numeric: oldstyle-nums;       /* números con variación */
+  font-variant-numeric: fractions;           /* 1/2 → fracción */
+  font-variant-ordinal: styled;              /* 1st, 2nd → ordinales */
+  font-variant-east-asian: ruby;             /* ruby characters */
+}
+
+/* ── font-feature-settings (bajo nivel) ── */
+.code {
+  font-feature-settings: "liga" 1, "calt" 1, "kern" 1;
+}
+
+/* ── @font-palette: paletas de color ── */
+@font-palette-values --mi-paleta {
+  font-family: "Colored Emoji";
+  base-palette: 0;
+  override-colors:
+    0 #6366f1,   /* color 1 */
+    1 #06b6d4,   /* color 2 */
+    2 #10b981;   /* color 3 */
+}
+.emoji-text {
+  font-palette: --mi-paleta;
+}
+
+/* ── font-variation-settings: fuentes variables ── */
+@font-face {
+  font-family: 'MiFuenteVariable';
+  src: url('font-var.woff2') format('woff2-variations');
+  font-weight: 100 900; /* rango completo */
+}
+.heading {
+  font-variation-settings: "wght" 800, "opsz" 32;
+  /* weight: 800, optical size: 32 */
+}
+
+/* ── text-spacing ── */
+.text-balance {
+  text-wrap: balance;
+  hanging-punctuation: first last;
+  text-box-trim: both;
+  text-box-edge: cap alphabetic;
+}</code></pre></div>
+  <div class="h2">Demo: font-variant-numeric</div>
+  <div class="glass-card" data-aos="fade-up">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
+      <div>
+        <div style="font-size:.7rem;color:var(--text-muted);font-weight:700;margin-bottom:.4rem;">SIN tabular-nums (default)</div>
+        <div style="font-family:serif;font-size:1.2rem;line-height:1.8;">
+          1111<br>2222<br>3333<br>4444
+        </div>
+      </div>
+      <div>
+        <div style="font-size:.7rem;color:var(--text-muted);font-weight:700;margin-bottom:.4rem;">CON tabular-nums</div>
+        <div style="font-family:serif;font-size:1.2rem;line-height:1.8;font-variant-numeric:tabular-nums;">
+          1111<br>2222<br>3333<br>4444
+        </div>
+      </div>
+    </div>
+    <p style="font-size:.82rem;color:var(--text-muted);margin-top:.8rem;">Los números tabulares tienen el mismo ancho — ideal para tablas financieras y contadores.</p>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><code>font-variant-numeric: slashed-zero</code> agrega una línea diagonal al cero para distinguirlo de la letra O — útil en códigos y monospace.</span></div>
+</section>
+
+<!-- ══════════ FIN NUEVAS SECCIONES ══════════ -->
+
 <!-- S20: PROYECTO FINAL -->
 <section id="proyecto" class="content-section">
   <div class="section-header" data-aos="fade-up">
     <div class="section-icon"><i class="fa fa-rocket"></i></div>
-    <div style="flex:1"><div class="section-num">29 · Proyecto Final</div><h2 class="section-title">Mini Landing Page</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~12 min</span></div></div>
+    <div style="flex:1"><div class="section-num">40 · Proyecto Final</div><h2 class="section-title">Mini Landing Page</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~12 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('proyecto',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p>Integra todo lo aprendido: <span class="chip">Variables CSS</span> <span class="chip">Flexbox</span> <span class="chip">Grid</span> <span class="chip">Animaciones</span> <span class="chip">Responsive</span> <span class="chip">Filtros</span> <span class="chip">clamp()</span></p>
@@ -1886,7 +2662,7 @@ footer { text-align:center; padding:2rem; color:rgba(255,255,255,.3); font-size:
 
 
 <!-- ══════════ RECURSOS WEB ══════════ -->
-<section id="recursos" class="content-section" style="max-width:1100px;">
+<section id="recursos" class="content-section">
   <div class="section-header" data-aos="fade-up">
     <div class="section-icon teal"><i class="fa fa-globe"></i></div>
     <div style="flex:1">

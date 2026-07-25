@@ -32,7 +32,18 @@ const SECTIONS = [
   {id:'scrollanim',num:'26',label:'Scroll Animations',level:'adv',icon:'fa-arrow-down-up-across-line',keywords:['animation-timeline','scroll()','view()','scroll-driven','parallax']},
   {id:'print',num:'27',label:'Print CSS',level:'mid',icon:'fa-print',keywords:['@media print','page-break','print-color-adjust','imprimir','pdf']},
   {id:'scrollbars',num:'28',label:'Custom Scrollbars',level:'mid',icon:'fa-arrows-up-down',keywords:['scrollbar','webkit-scrollbar','scrollbar-color','scrollbar-width']},
-  {id:'proyecto',num:'29',label:'Proyecto Final',level:'adv',icon:'fa-rocket',keywords:['landing page','proyecto','completo','práctica','final']},
+  {id:'unidades',num:'29',label:'Unidades CSS',level:'basic',icon:'fa-ruler',keywords:['px','rem','em','vw','vh','vmin','vmax','fr','ch','cqi','unidades','dvh','svh','lvh']},
+  {id:'pseudoelementos',num:'30',label:'Pseudo-elementos',level:'mid',icon:'fa-code',keywords:['::before','::after','::marker','::placeholder','::selection','::first-letter','::first-line','::file-selector-button','::backdrop','pseudo-elementos']},
+  {id:'fontface',num:'31',label:'@font-face',level:'mid',icon:'fa-font',keywords:['@font-face','font-display','swap','woff2','woff','fuente personalizada','google fonts','fuentes']},
+  {id:'objectfit',num:'32',label:'object-fit',level:'mid',icon:'fa-image',keywords:['object-fit','object-position','cover','contain','fill','none','scale-down','imagen','video']},
+  {id:'subgrid',num:'33',label:'Subgrid',level:'adv',icon:'fa-border-all',keywords:['subgrid','grid-template-rows','grid-template-columns','grid-row','alineación','cards']},
+  {id:'nesting',num:'34',label:'CSS Nesting',level:'adv',icon:'fa-layer-group',keywords:['nesting','anidación','sass','scss','&','selectores anidados','css nativo']},
+  {id:'cssproperty',num:'35',label:'@property',level:'adv',icon:'fa-sliders',keywords:['@property','houdini','syntax','inherits','initial-value','custom properties','animar variables','gradiente']},
+  {id:'scrollsnap',num:'36',label:'Scroll Snap',level:'mid',icon:'fa-hand-pointer',keywords:['scroll-snap','snap-type','snap-align','snap-stop','carrusel','slider','proximity','mandatory']},
+  {id:'textwrap',num:'37',label:'text-wrap & A11y',level:'mid',icon:'fa-paragraph',keywords:['text-wrap','balance','pretty','prefers-reduced-motion','prefers-contrast','forced-colors','accesibilidad','a11y','content-visibility']},
+  {id:'interaction',num:'38',label:'overscroll & touch',level:'adv',icon:'fa-hand-pointer',keywords:['overscroll-behavior','touch-action','user-select','scroll chaining','bounce','gestos','touch','mobile']},
+  {id:'opentype',num:'39',label:'OpenType & @font-palette',level:'adv',icon:'fa-text-height',keywords:['font-variant','ligatures','tabular-nums','small-caps','font-palette','font-feature-settings','font-variation','opentype']},
+  {id:'proyecto',num:'40',label:'Proyecto Final',level:'adv',icon:'fa-rocket',keywords:['landing page','proyecto','completo','práctica','final']},
 ];
 
 // ── QUIZ DATA ──────────────────────────────
@@ -1169,10 +1180,104 @@ function updateChecklistBar(){
   if(score) score.textContent=saved.length+'/'+CHECKLIST_ITEMS.length;
 }
 
+// ── UNITS DEMO ──────────────────────────
+function updateUnits(){
+  const rootSz=+document.getElementById('unit-root-size')?.value||16;
+  const parentSz=+document.getElementById('unit-parent-size')?.value||16;
+  document.getElementById('unit-root-val').textContent=rootSz;
+  document.getElementById('unit-parent-val').textContent=parentSz;
+  document.documentElement.style.setProperty('--unit-demo-root',rootSz+'px');
+  const demos=document.getElementById('unit-demos');
+  if(!demos) return;
+  const rootEm=rootSz/16;
+  const parentEm=parentSz/16;
+  const pxVal=16;
+  const emVal=parentSz;
+  const remVal=rootSz;
+  const percentVal=Math.round((parentSz/parentSz)*100);
+  const chVal=Math.round(rootSz*.5);
+  const items=[
+    {unit:'px',ref:'Absoluta (fija)',val:pxVal+'px',color:'var(--accent)'},
+    {unit:'em',ref:'Relativa al padre ('+parentSz+'px)',val:emVal+'px',color:'#06b6d4'},
+    {unit:'rem',ref:'Relativa al root ('+rootSz+'px)',val:remVal+'px',color:'#10b981'},
+    {unit:'%',ref:'Porcentaje del padre',val:percentVal+'%',color:'#f59e0b'},
+    {unit:'ch',ref:'Ancho de "0"',val:chVal+'px',color:'#f43f5e'},
+  ];
+  let codeLines=[];
+  demos.innerHTML=items.map(it=>{
+    const barW=Math.min(100,Math.max(8,it.val.replace(/[^0-9.]/g,'')/2.5));
+    codeLines.push(`${it.unit} → ${it.val}`);
+    return `<div style="display:flex;align-items:center;gap:.8rem;">
+      <div style="min-width:40px;font-family:var(--font-mono);font-size:.78rem;font-weight:700;color:${it.color};">${it.unit}</div>
+      <div style="flex:1;height:22px;background:var(--bg-card);border-radius:4px;overflow:hidden;position:relative;">
+        <div style="height:100%;width:${barW}%;background:${it.color};border-radius:4px;transition:width .3s;"></div>
+      </div>
+      <div style="min-width:60px;font-family:var(--font-mono);font-size:.72rem;color:var(--text-muted);text-align:right;">${it.val}</div>
+      <div style="min-width:140px;font-size:.68rem;color:var(--text-muted);">${it.ref}</div>
+    </div>`;
+  }).join('');
+  const codeOut=document.getElementById('unit-code-out');
+  if(codeOut) codeOut.textContent=codeLines.join(' · ');
+}
+function copyUnitCode(){
+  const t=document.getElementById('unit-code-out')?.textContent;
+  if(t) navigator.clipboard.writeText(t).then(()=>showToast('Unidades copiadas ✓','success'));
+}
+
+// ── OBJECT-FIT DEMO ──────────────────────
+let currentObjectFit='cover';
+function setObjectFit(val){
+  currentObjectFit=val;
+  document.querySelectorAll('#objectfit-demo .of-box').forEach(b=>{
+    b.style.objectFit=val;
+  });
+  document.querySelectorAll('#objectfit-demo .of-label').forEach(l=>{
+    l.textContent=val;
+    l.style.color=val===l.dataset.val?'var(--accent)':'var(--text-muted)';
+  });
+}
+function initObjectFitDemo(){
+  const container=document.getElementById('objectfit-demo');
+  if(!container) return;
+  const colors=['linear-gradient(135deg,#6366f1,#a78bfa)','linear-gradient(135deg,#06b6d4,#3b82f6)','linear-gradient(135deg,#10b981,#06b6d4)','linear-gradient(135deg,#f59e0b,#ef4444)'];
+  const ars=['1/1','4/3','16/9','3/4'];
+  container.innerHTML=ars.map((ar,i)=>{
+    const [w,h]=ar.split('/');
+    const wPct=Math.round(parseInt(w)/Math.max(parseInt(w),parseInt(h))*100);
+    return `<div style="text-align:center;flex:1;min-width:120px;">
+      <div style="position:relative;width:100%;aspect-ratio:${ar};border-radius:var(--radius-sm);overflow:hidden;border:1px solid var(--border);">
+        <div style="width:100%;height:100%;background:${colors[i]};object-fit:${currentObjectFit};" class="of-box"></div>
+      </div>
+      <div style="margin-top:.4rem;font-size:.72rem;color:var(--text-muted);">aspect-ratio: ${ar}</div>
+      <div class="of-label" data-val="${currentObjectFit}" style="font-size:.72rem;font-weight:700;color:var(--accent);">${currentObjectFit}</div>
+    </div>`;
+  }).join('');
+}
+
+// ── NEW SECTION QUIZ DATA ──────────────────
+QUIZZES.unidades = [
+  {q:'¿Qué unidad es relativa al font-size del root?',opts:['em','px','rem','%'],ans:2,exp:'rem = root em. Se calcula desde el font-size de <html>, no del elemento padre.'},
+  {q:'¿Qué unidad reemplaza a 100vh en iOS Safari?',opts:['vw','dvh','vmax','svh'],ans:1,exp:'dvh (dynamic viewport height) ajusta la altura real visible, incluyendo/excluyendo la barra de direcciones.'},
+  {q:'¿Qué unidad es exclusiva de CSS Grid?',opts:['fr','rem','vw','%'],ans:0,exp:'fr (fracción) representa una fracción del espacio disponible en Grid.'},
+];
+QUIZZES.scrollsnap = [
+  {q:'¿Qué propiedad crea un carrusel que se engancha?',opts:['scroll-snap-type','scroll-behavior','overflow-x','snap-align'],ans:0,exp:'scroll-snap-type: x mandatory habilita el snap en el eje horizontal.'},
+  {q:'¿Qué valor de snap permite enganchar solo si está cerca?',opts:['mandatory','proximity','auto','smooth'],ans:1,exp:'proximity engancha solo si el scroll está lo suficientemente cerca del snap point.'},
+];
+QUIZZES.nesting = [
+  {q:'¿Qué símbolo se usa para referenciar al padre en CSS nesting?',opts:['@','#','$','&'],ans:3,exp:'El ampersand & referencia al selector padre, igual que en Sass/SCSS.'},
+  {q:'¿Desde qué año CSS nesting tiene soporte completo?',opts:['2020','2022','2024','2026'],ans:2,exp:'CSS nesting nativo tiene soporte en todos los navegadores principales desde mediados de 2024.'},
+];
+
 // ── DOMContentLoaded additions ────────────
 document.addEventListener('DOMContentLoaded',()=>{
   initChecklist();
   updateFilters();
   // init Grid quiz
   if(QUIZZES.grid) renderQuiz('grid');
+  // init new section quizzes
+  ['unidades','scrollsnap','nesting'].forEach(id=>{ if(QUIZZES[id]) renderQuiz(id); });
+  // init interactive demos for new sections
+  updateUnits();
+  initObjectFitDemo();
 });

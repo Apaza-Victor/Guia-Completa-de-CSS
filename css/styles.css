@@ -357,7 +357,7 @@ li{font-size:.88rem;margin-bottom:.3rem}
 .error-content p{font-size:.82rem;margin:0;color:var(--text-muted)}
 /* ══ FOOTER ══ */
 #site-footer{background:var(--bg-2);border-top:1px solid var(--border);padding:3rem 2rem 2rem;margin-left:var(--sidebar-w)}
-.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem;max-width:1000px}
+.footer-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:2rem;max-width:100%;width:100%}
 .footer-brand{font-size:1.05rem;font-weight:800;color:var(--text-strong);margin-bottom:.5rem}
 .footer-brand span{color:var(--accent)}
 .footer-desc{font-size:.8rem;color:var(--text-muted)}
@@ -378,14 +378,29 @@ li{font-size:.88rem;margin-bottom:.3rem}
 /* ── PC / ESCRITORIO GRANDE ≥1280px ─────── */
 @media(min-width:1280px){
   #main-content{padding:2.5rem 3rem 6rem}
-  .content-section{max-width:940px}
+  .content-section{max-width:calc(100vw - var(--sidebar-w) - 6rem)}
+  #site-footer{padding:3rem 3rem 2rem}
   .le-body{grid-template-columns:1fr 1fr}
 }
 
 /* ── LAPTOP 1100–1279px ─────────────────── */
 @media(min-width:1100px) and (max-width:1279px){
   #main-content{padding:2rem 2rem 6rem}
-  .content-section{max-width:860px}
+  .content-section{max-width:calc(100vw - var(--sidebar-w) - 4rem)}
+}
+
+/* ── PANTALLA GRANDE ≥1440px ────────────── */
+@media(min-width:1440px){
+  #main-content{padding:2.5rem 4rem 6rem}
+  .content-section{max-width:calc(100vw - var(--sidebar-w) - 8rem)}
+  #site-footer{padding:3rem 4rem 2rem}
+}
+
+/* ── PANTALLA MUY GRANDA ≥1600px ────────── */
+@media(min-width:1600px){
+  #main-content{padding:2.5rem 5rem 6rem}
+  .content-section{max-width:calc(100vw - var(--sidebar-w) - 10rem)}
+  #site-footer{padding:3rem 5rem 2rem}
 }
 
 /* ── TABLET HORIZONTAL 769–1100px ───────── */
@@ -834,3 +849,48 @@ html{scroll-behavior:smooth}
 /* ── selection color ── */
 ::selection{background:var(--accent);color:#fff}
 ::-moz-selection{background:var(--accent);color:#fff}
+
+/* ══ NEW SECTION COMPONENT STYLES ══ */
+/* Subgrid demo */
+.subgrid-demo{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:1rem 0}
+.sg-card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;display:flex;flex-direction:column;gap:.5rem}
+.sg-tag{font-size:.6rem;font-weight:700;background:rgba(239,68,68,.15);color:#ef4444;border-radius:99px;padding:.1rem .5rem;display:inline-block;align-self:flex-start;text-transform:uppercase;letter-spacing:.5px}
+.sg-title{font-size:.88rem;font-weight:700;color:var(--text-strong);min-height:1.4em}
+.sg-desc{font-size:.78rem;color:var(--text-muted);line-height:1.5;flex:1}
+.sg-btn{display:inline-block;background:var(--accent);color:#fff;border-radius:99px;padding:.3rem .9rem;font-size:.72rem;font-weight:600;text-align:center;align-self:flex-start}
+.sg-sub{display:grid;grid-template-rows:subgrid;grid-row:span 4}
+
+/* Snap carousel */
+.snap-carousel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:1rem;padding:1rem .5rem;scroll-behavior:smooth;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.snap-carousel::-webkit-scrollbar{display:none}
+.snap-item{flex:0 0 220px;scroll-snap-align:start;min-height:180px;border-radius:var(--radius);padding:1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#fff;transition:transform .3s}
+.snap-item:hover{transform:scale(1.03)}
+.snap-c1{background:linear-gradient(135deg,#6366f1,#a78bfa)}
+.snap-c2{background:linear-gradient(135deg,#06b6d4,#3b82f6)}
+.snap-c3{background:linear-gradient(135deg,#10b981,#06b6d4)}
+.snap-c4{background:linear-gradient(135deg,#f59e0b,#ef4444)}
+.snap-c5{background:linear-gradient(135deg,#f43f5e,#a78bfa)}
+
+/* Property demo box */
+.property-demo-box{width:100%;height:120px;border-radius:var(--radius-sm);background:conic-gradient(from 0deg,#6366f1,#06b6d4,#10b981,#f59e0b,#ef4444,#a78bfa,#6366f1);transition:background .3s;cursor:pointer}
+.property-demo-box:hover{animation:propSpin 2s linear infinite}
+@keyframes propSpin{to{filter:hue-rotate(360deg)}}
+
+/* Overscroll demo */
+.overscroll-demo{display:flex;gap:1rem;margin:1rem 0;flex-wrap:wrap}
+.overscroll-box{width:260px;height:160px;overflow-y:auto;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:1rem;font-size:.8rem;color:var(--text-muted);line-height:1.6;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--accent) var(--bg-2)}
+.overscroll-box::-webkit-scrollbar{width:6px}
+.overscroll-box::-webkit-scrollbar-track{background:var(--bg-2);border-radius:99px}
+.overscroll-box::-webkit-scrollbar-thumb{background:var(--accent);border-radius:99px}
+.overscroll-box p{margin-bottom:.5rem}
+
+/* Object-fit demo */
+#objectfit-demo{display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start}
+@media(max-width:640px){
+  .subgrid-demo{grid-template-columns:1fr}
+  .snap-item{flex:0 0 180px;min-height:150px}
+  .overscroll-box{width:100%;min-width:200px}
+}
+@media(max-width:480px){
+  .snap-item{flex:0 0 160px;padding:1rem}
+}
