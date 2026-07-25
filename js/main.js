@@ -737,6 +737,10 @@ const RESOURCES = [
   {name:'CSS Pattern Generator',url:'https://patternpad.com',desc:'Crea fondos con patrones geométricos usando solo CSS. Sin imágenes, puro código.',cat:'generator',badge:'tool',tag:'Patrones'},
   {name:'Haikei',url:'https://haikei.app',desc:'Genera SVG y CSS para backgrounds con ondas, blobs, gradientes y más formas orgánicas.',cat:'generator',badge:'free',tag:'SVG/CSS'},
   {name:'SVG Backgrounds',url:'https://www.svgbackgrounds.com',desc:'Más de 100 fondos SVG customizables con exportación directa a CSS background-image.',cat:'generator',badge:'free',tag:'Fondos'},
+  {name:'Flexbox Labs',url:'https://flexboxlabs.netlify.app',desc:'Explorador interactivo de Flexbox y Grid. Visualiza propiedades en tiempo real con vista previa.',cat:'generator',badge:'free',tag:'Flexbox',highlight:true},
+  {name:'Layoutit Grid',url:'https://grid.layoutit.com',desc:'Constructor visual de CSS Grid. Arrastra para crear layouts y exporta el código CSS generado.',cat:'generator',badge:'free',tag:'Grid'},
+  {name:'Fancy Border Radius',url:'https://9elements.github.io/fancy-border-radius',desc:'Generador de border-radius personalizados. Crea formas orgánicas con hasta 8 valores independientes.',cat:'generator',badge:'free',tag:'Formas'},
+  {name:'CSS Arrow Please',url:'https://cssarrowplease.com',desc:'Generador de flechas CSS para tooltips y popovers. Elige dirección, tamaño y estilo.',cat:'generator',badge:'free',tag:'Flechas'},
 
   // ── PLAYGROUNDS ──
   {name:'CodePen',url:'https://codepen.io',desc:'El playground más popular para HTML, CSS y JS. Millones de demos y componentes CSS para explorar.',cat:'playground',badge:'free',tag:'Editor',highlight:true},
@@ -754,6 +758,7 @@ const RESOURCES = [
   {name:'Flexbox Defense',url:'http://www.flexboxdefense.com',desc:'Tower defense donde usas Flexbox para posicionar torretas. Aprender jugando, literalmente.',cat:'game',badge:'en',tag:'Flexbox'},
   {name:'Knights of the Flexbox Table',url:'https://knightsoftheflexboxtable.com',desc:'Aventura de rol para aprender Flexbox y Tailwind CSS simultáneamente. Muy dinámico.',cat:'game',badge:'en',tag:'Flexbox'},
   {name:'CSS Battle',url:'https://cssbattle.dev',desc:'Replica diseños usando la menor cantidad de código CSS posible. Compite en rankings globales.',cat:'game',badge:'en',tag:'Challenge',highlight:true},
+  {name:'Grid Critters',url:'https://cssgridcritters.com',desc:'Aprende CSS Grid completando niveles de puzzle. Clasifica insectos usando propiedades de grid.',cat:'game',badge:'en',tag:'Grid'},
 
   // ── COMUNIDAD ──
   {name:'Stack Overflow – CSS',url:'https://stackoverflow.com/questions/tagged/css',desc:'La comunidad más grande de preguntas y respuestas de CSS. Millones de soluciones a problemas reales.',cat:'community',badge:'en',tag:'Q&A',highlight:true},
@@ -762,6 +767,8 @@ const RESOURCES = [
   {name:'Dev.to – CSS',url:'https://dev.to/t/css',desc:'Artículos y tutoriales de CSS escritos por la comunidad. Contenido fresco y variado.',cat:'community',badge:'en',tag:'Blog'},
   {name:'Smashing Magazine – CSS',url:'https://www.smashingmagazine.com/category/css',desc:'Artículos profundos y de alta calidad sobre CSS. Ideal para diseñadores y desarrolladores avanzados.',cat:'community',badge:'en',tag:'Revista'},
   {name:'State of CSS Survey',url:'https://stateofcss.com',desc:'La encuesta anual sobre el estado de CSS. Descubre qué propiedades usa la comunidad real.',cat:'community',badge:'en',tag:'Encuesta'},
+  {name:'Kevin Powell (YouTube)',url:'https://www.youtube.com/@KevinPowell',desc:'El canal más recomendado para aprender CSS. Explicaciones claras, tips modernos y proyectos reales.',cat:'community',badge:'en',tag:'YouTube',highlight:true},
+  {name:'Ahmad Shadeed (Blog)',url:'https://ishadeed.com',desc:'Artículos visuales y detallados sobre CSS. Inspecciona, visualiza y comprende cada propiedad.',cat:'community',badge:'en',tag:'Blog'},
 
   // ── FRAMEWORKS ──
   {name:'Tailwind CSS',url:'https://tailwindcss.com',desc:'El framework utility-first más popular. Genera CSS optimizado sin salir del HTML.',cat:'framework',badge:'free',tag:'Utility',highlight:true},
