@@ -4,47 +4,69 @@
 
 // ── SEARCH INDEX ──────────────────────────
 const SECTIONS = [
-  {id:'intro',num:'01',label:'Introducción',level:'basic',icon:'fa-circle-info',keywords:['qué es css','historia','cascada','incluir','link','style','inline','versiones']},
-  {id:'sintaxis',num:'02',label:'Sintaxis',level:'basic',icon:'fa-code',keywords:['selector','propiedad','valor','regla','comentario','punto y coma','llave']},
-  {id:'selectores',num:'03',label:'Selectores',level:'basic',icon:'fa-crosshairs',keywords:['universal','etiqueta','clase','id','descendiente','hijo','atributo','hermano','agrupacion','not']},
-  {id:'colores',num:'04',label:'Colores',level:'basic',icon:'fa-palette',keywords:['rgb','rgba','hsl','hsla','hex','hexadecimal','oklch','opacity','color','transparente']},
-  {id:'tipografia',num:'05',label:'Tipografía',level:'basic',icon:'fa-font',keywords:['font-family','font-size','font-weight','line-height','letter-spacing','text-align','text-transform','google fonts','clamp']},
-  {id:'boxmodel',num:'06',label:'Box Model',level:'basic',icon:'fa-box',keywords:['margin','padding','border','content','box-sizing','border-box','outline','width','height']},
-  {id:'display',num:'07',label:'Display',level:'basic',icon:'fa-table-cells',keywords:['block','inline','inline-block','none','flex','grid','contents','display']},
-  {id:'position',num:'08',label:'Position',level:'mid',icon:'fa-location-dot',keywords:['static','relative','absolute','fixed','sticky','z-index','inset','top','left','right','bottom']},
-  {id:'flexbox',num:'09',label:'Flexbox',level:'mid',icon:'fa-arrows-left-right',keywords:['flex','flex-direction','justify-content','align-items','flex-wrap','gap','flex-grow','order','align-self','flex-basis']},
-  {id:'grid',num:'10',label:'CSS Grid',level:'mid',icon:'fa-border-all',keywords:['grid','grid-template-columns','grid-template-rows','grid-area','auto-fit','minmax','fr','gap','span','areas']},
-  {id:'transiciones',num:'11',label:'Transiciones',level:'mid',icon:'fa-film',keywords:['transition','ease','linear','cubic-bezier','duration','delay','timing function']},
-  {id:'transformaciones',num:'12',label:'Transformaciones',level:'mid',icon:'fa-rotate',keywords:['transform','translate','rotate','scale','skew','perspective','transform-origin','3d']},
-  {id:'animaciones',num:'13',label:'Animaciones',level:'mid',icon:'fa-wand-magic-sparkles',keywords:['animation','keyframes','iteration','fill-mode','play-state','alternate','forwards','infinite']},
-  {id:'variables',num:'14',label:'Variables CSS',level:'mid',icon:'fa-sliders',keywords:['custom properties','--variable','var()','root','setproperty','tema','dark mode','light mode']},
-  {id:'pseudoclases',num:'15',label:'Pseudo-clases',level:'mid',icon:'fa-colon',keywords:[':hover',':focus',':nth-child',':first-child',':last-child',':not',':checked','::before','::after','::selection','::placeholder','::first-letter','focus-visible']},
-  {id:'responsive',num:'16',label:'Responsive',level:'mid',icon:'fa-mobile-screen',keywords:['media query','breakpoint','mobile first','viewport','min-width','max-width','orientation','tablet','movil']},
-  {id:'filtros',num:'17',label:'Filtros CSS',level:'adv',icon:'fa-wand-sparkles',keywords:['filter','blur','brightness','contrast','grayscale','hue-rotate','saturate','backdrop-filter','clip-path','glassmorphism','drop-shadow']},
-  {id:'funciones',num:'18',label:'Funciones CSS',level:'adv',icon:'fa-calculator',keywords:['calc','min()','max()','clamp()','env()','is()','where()','has()','rem','vw','vh','fr','unidades']},
-  {id:'errores',num:'19',label:'Errores comunes',level:'mid',icon:'fa-bug',keywords:['!important','outline none','pixel','reflow','especificidad','contraste','accesibilidad','focus','inline','box-sizing']},
-  {id:'formularios',num:'20',label:'Formularios',level:'mid',icon:'fa-square-check',keywords:['form','input','checkbox','radio','select','appearance','accent-color','valid','invalid','required','placeholder-shown','disabled']},
-  {id:'counters',num:'21',label:'CSS Counters',level:'mid',icon:'fa-list-ol',keywords:['counter-reset','counter-increment','content','counter()','numeracion','lista','contador']},
-  {id:'aspectratio',num:'22',label:'Aspect Ratio',level:'mid',icon:'fa-expand',keywords:['aspect-ratio','video','imagen','responsive','proporcion','16/9','object-fit','object-position']},
-  {id:'logical',num:'23',label:'Logical Properties',level:'adv',icon:'fa-arrows-left-right-to-line',keywords:['margin-inline','padding-block','inset-inline','rtl','ltr','logical properties','multi-idioma','writing-mode']},
-  {id:'multicolumn',num:'24',label:'Multi-column',level:'mid',icon:'fa-table-columns',keywords:['columns','column-count','column-gap','column-rule','break-inside','periodico','revista']},
-  {id:'shapes',num:'25',label:'CSS Shapes',level:'adv',icon:'fa-shapes',keywords:['shape-outside','shape-margin','clip-path','float','texto','forma']},
-  {id:'scrollanim',num:'26',label:'Scroll Animations',level:'adv',icon:'fa-arrow-down-up-across-line',keywords:['animation-timeline','scroll()','view()','scroll-driven','parallax']},
-  {id:'print',num:'27',label:'Print CSS',level:'mid',icon:'fa-print',keywords:['@media print','page-break','print-color-adjust','imprimir','pdf']},
-  {id:'scrollbars',num:'28',label:'Custom Scrollbars',level:'mid',icon:'fa-arrows-up-down',keywords:['scrollbar','webkit-scrollbar','scrollbar-color','scrollbar-width']},
-  {id:'unidades',num:'29',label:'Unidades CSS',level:'basic',icon:'fa-ruler',keywords:['px','rem','em','vw','vh','vmin','vmax','fr','ch','cqi','unidades','dvh','svh','lvh']},
-  {id:'pseudoelementos',num:'30',label:'Pseudo-elementos',level:'mid',icon:'fa-code',keywords:['::before','::after','::marker','::placeholder','::selection','::first-letter','::first-line','::file-selector-button','::backdrop','pseudo-elementos']},
-  {id:'fontface',num:'31',label:'@font-face',level:'mid',icon:'fa-font',keywords:['@font-face','font-display','swap','woff2','woff','fuente personalizada','google fonts','fuentes']},
-  {id:'objectfit',num:'32',label:'object-fit',level:'mid',icon:'fa-image',keywords:['object-fit','object-position','cover','contain','fill','none','scale-down','imagen','video']},
-  {id:'subgrid',num:'33',label:'Subgrid',level:'adv',icon:'fa-border-all',keywords:['subgrid','grid-template-rows','grid-template-columns','grid-row','alineación','cards']},
-  {id:'nesting',num:'34',label:'CSS Nesting',level:'adv',icon:'fa-layer-group',keywords:['nesting','anidación','sass','scss','&','selectores anidados','css nativo']},
-  {id:'cssproperty',num:'35',label:'@property',level:'adv',icon:'fa-sliders',keywords:['@property','houdini','syntax','inherits','initial-value','custom properties','animar variables','gradiente']},
-  {id:'scrollsnap',num:'36',label:'Scroll Snap',level:'mid',icon:'fa-hand-pointer',keywords:['scroll-snap','snap-type','snap-align','snap-stop','carrusel','slider','proximity','mandatory']},
-  {id:'textwrap',num:'37',label:'text-wrap & A11y',level:'mid',icon:'fa-paragraph',keywords:['text-wrap','balance','pretty','prefers-reduced-motion','prefers-contrast','forced-colors','accesibilidad','a11y','content-visibility']},
-  {id:'interaction',num:'38',label:'overscroll & touch',level:'adv',icon:'fa-hand-pointer',keywords:['overscroll-behavior','touch-action','user-select','scroll chaining','bounce','gestos','touch','mobile']},
-  {id:'opentype',num:'39',label:'OpenType & @font-palette',level:'adv',icon:'fa-text-height',keywords:['font-variant','ligatures','tabular-nums','small-caps','font-palette','font-feature-settings','font-variation','opentype']},
-  {id:'proyecto',num:'40',label:'Proyecto Final',level:'adv',icon:'fa-rocket',keywords:['landing page','proyecto','completo','práctica','final']},
+{id:'intro',num:'01',label:'Introducción',level:'basic',icon:'fa-circle-info',page:'fundamentos',file:'introduccion.html',keywords:['qué es css','historia','cascada','incluir','link','style','inline','versiones']},
+{id:'sintaxis',num:'02',label:'Sintaxis',level:'basic',icon:'fa-code',page:'fundamentos',file:'sintaxis.html',keywords:['selector','propiedad','valor','regla','comentario','punto y coma','llave']},
+{id:'selectores',num:'03',label:'Selectores',level:'basic',icon:'fa-crosshairs',page:'fundamentos',file:'selectores.html',keywords:['universal','etiqueta','clase','id','descendiente','hijo','atributo','hermano','agrupacion','not']},
+{id:'colores',num:'04',label:'Colores',level:'basic',icon:'fa-palette',page:'fundamentos',file:'colores.html',keywords:['rgb','rgba','hsl','hsla','hex','hexadecimal','oklch','opacity','color','transparente']},
+{id:'tipografia',num:'05',label:'Tipografía',level:'basic',icon:'fa-font',page:'fundamentos',file:'tipografia.html',keywords:['font-family','font-size','font-weight','line-height','letter-spacing','text-align','text-transform','google fonts','clamp']},
+{id:'reset',num:'06',label:'Reset & Normalize',level:'basic',icon:'fa-broom',page:'fundamentos',file:'reset.html',keywords:["reset","normalize","meyer reset","box-sizing","normalizar","estilos por defecto","user agent"]},
+{id:'unidades',num:'07',label:'Unidades CSS',level:'basic',icon:'fa-ruler',page:'fundamentos',file:'unidades.html',keywords:['px','rem','em','vw','vh','vmin','vmax','fr','ch','cqi','unidades','dvh','svh','lvh']},
+{id:'fontface',num:'08',label:'@font-face',level:'mid',icon:'fa-font',page:'lecciones',file:'font-face.html',keywords:['@font-face','font-display','swap','woff2','woff','fuente personalizada','google fonts','fuentes']},
+{id:'variablefonts',num:'09',label:'Fuentes variables',level:'adv',icon:'fa-sliders',page:'lecciones',file:'variable-fonts.html',keywords:["variable fonts","font-variation-settings","wght","wdth","ital","opsz","fuentes variables","optical sizing"]},
+{id:'opentype',num:'10',label:'OpenType & @font-palette',level:'adv',icon:'fa-text-height',page:'lecciones',file:'opentype.html',keywords:['font-variant','ligatures','tabular-nums','small-caps','font-palette','font-feature-settings','font-variation','opentype']},
+{id:'textwrap',num:'11',label:'text-wrap & A11y',level:'mid',icon:'fa-paragraph',page:'lecciones',file:'text-wrap.html',keywords:['text-wrap','balance','pretty','prefers-reduced-motion','prefers-contrast','forced-colors','accesibilidad','a11y','content-visibility']},
+{id:'boxmodel',num:'12',label:'Box Model',level:'basic',icon:'fa-box',page:'layout',file:'box-model.html',keywords:['margin','padding','border','content','box-sizing','border-box','outline','width','height']},
+{id:'display',num:'13',label:'Display',level:'basic',icon:'fa-table-cells',page:'layout',file:'display.html',keywords:['block','inline','inline-block','none','flex','grid','contents','display']},
+{id:'position',num:'14',label:'Position',level:'mid',icon:'fa-location-dot',page:'layout',file:'position.html',keywords:['static','relative','absolute','fixed','sticky','z-index','inset','top','left','right','bottom']},
+{id:'flexbox',num:'15',label:'Flexbox',level:'mid',icon:'fa-arrows-left-right',page:'layout',file:'flexbox.html',keywords:['flex','flex-direction','justify-content','align-items','flex-wrap','gap','flex-grow','order','align-self','flex-basis']},
+{id:'grid',num:'16',label:'CSS Grid',level:'mid',icon:'fa-border-all',page:'layout',file:'grid.html',keywords:['grid','grid-template-columns','grid-template-rows','grid-area','auto-fit','minmax','fr','gap','span','areas']},
+{id:'subgrid',num:'17',label:'Subgrid',level:'adv',icon:'fa-border-all',page:'lecciones',file:'subgrid.html',keywords:['subgrid','grid-template-rows','grid-template-columns','grid-row','alineación','cards']},
+{id:'multicolumn',num:'18',label:'Multi-column',level:'mid',icon:'fa-table-columns',page:'lecciones',file:'multicolumn.html',keywords:['columns','column-count','column-gap','column-rule','break-inside','periodico','revista']},
+{id:'aspectratio',num:'19',label:'Aspect Ratio',level:'mid',icon:'fa-expand',page:'lecciones',file:'aspect-ratio.html',keywords:['aspect-ratio','video','imagen','responsive','proporcion','16/9','object-fit','object-position']},
+{id:'contain',num:'20',label:'Contain & Content-visibility',level:'adv',icon:'fa-boxes-stacked',page:'lecciones',file:'contain.html',keywords:["contain","containment","layout","paint","size","style","content-visibility","performance","renderizado"]},
+{id:'responsive',num:'21',label:'Responsive',level:'mid',icon:'fa-mobile-screen',page:'layout',file:'responsive.html',keywords:['media query','breakpoint','mobile first','viewport','min-width','max-width','orientation','tablet','movil']},
+{id:'containerqueries',num:'22',label:'Container Queries',level:'adv',icon:'fa-compress',page:'lecciones',file:'container-queries.html',keywords:["container-type","container-query","cqw","cqi","cqb","container-name","container","componente","responsive"]},
+{id:'print',num:'23',label:'Print CSS',level:'mid',icon:'fa-print',page:'lecciones',file:'print.html',keywords:['@media print','page-break','print-color-adjust','imprimir','pdf']},
+{id:'transiciones',num:'24',label:'Transiciones',level:'mid',icon:'fa-film',page:'ui',file:'transiciones.html',keywords:['transition','ease','linear','cubic-bezier','duration','delay','timing function']},
+{id:'transformaciones',num:'25',label:'Transformaciones',level:'mid',icon:'fa-rotate',page:'ui',file:'transformaciones.html',keywords:['transform','translate','rotate','scale','skew','perspective','transform-origin','3d']},
+{id:'animaciones',num:'26',label:'Animaciones',level:'mid',icon:'fa-wand-magic-sparkles',page:'ui',file:'animaciones.html',keywords:['animation','keyframes','iteration','fill-mode','play-state','alternate','forwards','infinite']},
+{id:'filtros',num:'27',label:'Filtros CSS',level:'adv',icon:'fa-wand-sparkles',page:'ui',file:'filtros.html',keywords:['filter','blur','brightness','contrast','grayscale','hue-rotate','saturate','backdrop-filter','clip-path','glassmorphism','drop-shadow']},
+{id:'masks',num:'28',label:'Máscaras y clip-path',level:'adv',icon:'fa-mask',page:'lecciones',file:'masks.html',keywords:["mask","mask-image","mask-repeat","mask-position","mask-size","webkit-mask","clip-path","transparente","shape"]},
+{id:'shapes',num:'29',label:'CSS Shapes',level:'adv',icon:'fa-shapes',page:'lecciones',file:'shapes.html',keywords:['shape-outside','shape-margin','clip-path','float','texto','forma']},
+{id:'scrollanim',num:'30',label:'Scroll Animations',level:'adv',icon:'fa-arrow-down-up-across-line',page:'lecciones',file:'scroll-animations.html',keywords:['animation-timeline','scroll()','view()','scroll-driven','parallax']},
+{id:'scrollsnap',num:'31',label:'Scroll Snap',level:'mid',icon:'fa-hand-pointer',page:'lecciones',file:'scroll-snap.html',keywords:['scroll-snap','snap-type','snap-align','snap-stop','carrusel','slider','proximity','mandatory']},
+{id:'variables',num:'32',label:'Variables CSS',level:'mid',icon:'fa-sliders',page:'ui',file:'variables.html',keywords:['custom properties','--variable','var()','root','setproperty','tema','dark mode','light mode']},
+{id:'pseudoclases',num:'33',label:'Pseudo-clases',level:'mid',icon:'fa-colon',page:'ui',file:'pseudo-clases.html',keywords:[':hover',':focus',':nth-child',':first-child',':last-child',':not',':checked','::before','::after','::selection','::placeholder','::first-letter','focus-visible']},
+{id:'pseudoelementos',num:'34',label:'Pseudo-elementos',level:'mid',icon:'fa-code',page:'ui',file:'pseudo-elementos.html',keywords:['::before','::after','::marker','::placeholder','::selection','::first-letter','::first-line','::file-selector-button','::backdrop','pseudo-elementos']},
+{id:'funciones',num:'35',label:'Funciones CSS',level:'adv',icon:'fa-calculator',page:'lecciones',file:'funciones.html',keywords:['calc','min()','max()','clamp()','env()','is()','where()','has()','rem','vw','vh','fr','unidades']},
+{id:'errores',num:'36',label:'Errores comunes',level:'mid',icon:'fa-bug',page:'lecciones',file:'errores.html',keywords:['!important','outline none','pixel','reflow','especificidad','contraste','accesibilidad','focus','inline','box-sizing']},
+{id:'layers',num:'37',label:'@layer (Cascade Layers)',level:'adv',icon:'fa-timeline',page:'lecciones',file:'cascade-layers.html',keywords:["@layer","cascade layers","capas en cascada","!important","layer","especificidad","orden de capas","@import"]},
+{id:'nesting',num:'38',label:'CSS Nesting',level:'adv',icon:'fa-layer-group',page:'lecciones',file:'nesting.html',keywords:['nesting','anidación','sass','scss','&','selectores anidados','css nativo']},
+{id:'cssproperty',num:'39',label:'@property',level:'adv',icon:'fa-sliders',page:'lecciones',file:'at-property.html',keywords:['@property','houdini','syntax','inherits','initial-value','custom properties','animar variables','gradiente']},
+{id:'logical',num:'40',label:'Logical Properties',level:'adv',icon:'fa-arrows-left-right-to-line',page:'lecciones',file:'logical-properties.html',keywords:['margin-inline','padding-block','inset-inline','rtl','ltr','logical properties','multi-idioma','writing-mode']},
+{id:'interaction',num:'41',label:'overscroll & touch',level:'adv',icon:'fa-hand-pointer',page:'lecciones',file:'interaccion-touch.html',keywords:['overscroll-behavior','touch-action','user-select','scroll chaining','bounce','gestos','touch','mobile']},
+{id:'formularios',num:'42',label:'Formularios',level:'mid',icon:'fa-square-check',page:'ui',file:'formularios.html',keywords:['form','input','checkbox','radio','select','appearance','accent-color','valid','invalid','required','placeholder-shown','disabled']},
+{id:'counters',num:'43',label:'CSS Counters',level:'mid',icon:'fa-list-ol',page:'lecciones',file:'counters.html',keywords:['counter-reset','counter-increment','content','counter()','numeracion','lista','contador']},
+{id:'scrollbars',num:'44',label:'Custom Scrollbars',level:'mid',icon:'fa-arrows-up-down',page:'lecciones',file:'scrollbars.html',keywords:['scrollbar','webkit-scrollbar','scrollbar-color','scrollbar-width']},
+{id:'objectfit',num:'45',label:'object-fit',level:'mid',icon:'fa-image',page:'lecciones',file:'object-fit.html',keywords:['object-fit','object-position','cover','contain','fill','none','scale-down','imagen','video']},
+{id:'proyecto',num:'46',label:'Proyecto Final',level:'adv',icon:'fa-rocket',page:'ui',file:'proyecto-final.html',keywords:['landing page','proyecto','completo','práctica','final']},
+{id:'glosario',num:'47',label:'Glosario CSS',level:'basic',icon:'fa-book-open',page:'',file:'glosario.html',keywords:["glosario","diccionario","términos","definiciones","conceptos","propiedades","selectores","funciones css"]},
+{id:'recursos',num:'48',label:'Webs útiles para CSS',level:'basic',icon:'fa-file',page:'',file:'recursos.html',keywords:[]}
+  
 ];
+
+// ── ROUTER ──────────────────────────────────
+// Cada sección vive en su propia página (pages/<módulo>/<lección>).
+// data-depth en <body> indica el prefijo hacia la raíz del sitio
+// ('' en index.html, '../../' dentro de pages/).
+function sectionHref(s) {
+  const base = (document.body && document.body.dataset.depth) || '';
+  return base + 'pages/' + (s.page ? s.page + '/' : '') + s.file;
+}
+function moduleHubHref(s) {
+  const base = (document.body && document.body.dataset.depth) || '';
+  return s.page ? base + 'pages/' + s.page + '/index.html' : base + 'pages/' + s.file;
+}
 
 // ── QUIZ DATA ──────────────────────────────
 const QUIZZES = {
@@ -73,6 +95,26 @@ const QUIZZES = {
     {q:'¿Para qué sirve calc()?',opts:['Calcular colores','Operar con unidades CSS mixtas','Solo sumar porcentajes','Calcular especificidad'],ans:1,exp:'calc() permite operaciones matemáticas con diferentes unidades: calc(100% - 2rem).'},
     {q:'¿Qué unidad es exclusiva de CSS Grid?',opts:['rem','vw','fr','%'],ans:2,exp:'fr (fracción) representa una fracción del espacio disponible, exclusiva de Grid.'},
   ],
+  reset:[
+    {q:'¿Por qué se usa un reset CSS?',opts:['Para que el sitio sea más rápido','Porque los navegadores aplican estilos por defecto que varían entre ellos','Para eliminar todo el CSS que no uses','Por obligación de W3C'],ans:1,exp:'Los navegadores tienen estilos de user agent distintos; el reset los iguala para partir de cero.'},
+    {q:'¿Cuál es la línea más importante de un reset moderno?',opts:['margin: 0','font: inherit','box-sizing: border-box','display: block'],ans:2,exp:'box-sizing: border-box hace que el padding y borde se incluyan en el width, evitando desbordes.'},
+  ],
+  contain:[
+    {q:'¿Qué hace content-visibility: auto?',opts:['Elimina el contenido fuera de pantalla','No renderiza el contenido fuera de la pantalla hasta que se vuelve visible','Aplica display:none al padre','Optimiza solo imágenes'],ans:1,exp:'El contenido off-screen no se renderiza hasta acercarse: lazy rendering nativa.'},
+    {q:'¿Qué contrapartida tiene content-visibility: auto?',opts:['No funciona en móviles','Rompe el box model','El scroll puede saltar si no se reserva tamaño con contain-intrinsic-size','Aumenta el peso del CSS'],ans:2,exp:'Sin contain-intrinsic-size el contenido no tiene altura reservada y el scroll o el find pueden fallar.'},
+  ],
+  variablefonts:[
+    {q:'Ventaja principal de una variable font:',opts:['Gratis','Un solo archivo con múltiples pesos y estilos','Más compatible','Colores en la fuente'],ans:1,exp:'Todos los ejes (peso, ancho, inclinación…) viven en un único archivo interpolable.'},
+    {q:'¿Qué propiedad controla los ejes extras como wdth?',opts:['font-weight','font-stretch','font-variation-settings','font-size'],ans:2,exp:'font-variation-settings: \'wght\' 720, \'wdth\' 90 controla los ejes variables.'},
+  ],
+  layers:[
+    {q:'¿Qué gana en @layer reset, base, components, utilities?',opts:['reset','base','components','utilities'],ans:3,exp:'La última capa gana sobre las anteriores; aquí utilities tiene la máxima prioridad.'},
+    {q:'¿Qué ocurre con el CSS declarado FUERA de cualquier @layer?',opts:['Siempre pierde','Gana a todas las capas','Se ignora','Genera un error'],ans:1,exp:'El CSS sin capa se procesa con la prioridad más alta, por encima de todas las capas.'},
+  ],
+  containerqueries:[
+    {q:'¿Qué propiedad convierte un elemento en contenedor para queries?',opts:['display: container','container-type: inline-size','contain: block','isolation: isolate'],ans:1,exp:'container-type: inline-size (o container: card / inline-size) activa el contenedor.'},
+    {q:'Unidad relativa al contenedor en su eje inline:',opts:['vw','cqb','cqi','%'],ans:2,exp:'cqi = 1% del tamaño inline del contenedor; cqb es el tamaño de block.'},
+  ],
 };
 
 // ── INIT ──────────────────────────────────
@@ -95,7 +137,8 @@ document.addEventListener('DOMContentLoaded', () => {
     runEditor('le-proj');
   }, 400);
   document.getElementById('footer-year').textContent = new Date().getFullYear();
-  document.getElementById('pp-year').textContent = new Date().getFullYear();
+  const ppYear = document.getElementById('pp-year');
+  if (ppYear) ppYear.textContent = new Date().getFullYear();
   Prism.highlightAll();
 });
 
@@ -128,7 +171,7 @@ window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e)
 function initParticles() {
   const c = document.getElementById('particles-container');
   if (!c) return;
-  const colors = ['#6366f1','#a78bfa','#06b6d4','#10b981','#f59e0b'];
+  const colors = ['#3b82f6','#60a5fa','#06b6d4','#10b981','#f59e0b'];
   for (let i = 0; i < 16; i++) {
     const p = document.createElement('div');
     p.className = 'particle';
@@ -165,13 +208,14 @@ function animateStats() {
 // ── TOC BUILDER ──────────────────────────
 function buildTOC() {
   const nav = document.getElementById('toc-nav');
+  if (!nav) return;
   const favs = JSON.parse(localStorage.getItem('cmg-favs') || '[]');
   const done = JSON.parse(localStorage.getItem('cmg-done') || '[]');
   const lvlMap = { basic: 'lvl-basic', mid: 'lvl-mid', adv: 'lvl-adv' };
   const lvlText = { basic: 'B', mid: 'M', adv: 'A' };
   SECTIONS.forEach(s => {
     const a = document.createElement('a');
-    a.href = `#${s.id}`;
+    a.href = sectionHref(s);
     a.className = 'toc-link' + (done.includes(s.id) ? ' done-section' : '');
     a.dataset.section = s.id;
     a.dataset.level = s.level;
@@ -197,17 +241,19 @@ function buildTOC() {
 
 function refreshFavsPanel() {
   const panel = document.getElementById('sidebar-favs');
+  if (!panel) return;
   const f = JSON.parse(localStorage.getItem('cmg-favs') || '[]');
   if (!f.length) { panel.className = 'sidebar-favs'; panel.innerHTML = ''; return; }
   panel.className = 'sidebar-favs has-favs';
   panel.innerHTML = f.map(id => {
     const s = SECTIONS.find(x => x.id === id);
-    return s ? `<a href="#${s.id}" class="fav-chip"><i class="fa ${s.icon}"></i> ${s.label}</a>` : '';
+    return s ? `<a href="${sectionHref(s)}" class="fav-chip"><i class="fa ${s.icon}"></i> ${s.label}</a>` : '';
   }).join('');
 }
 
 // ── LEVEL FILTER ─────────────────────────
 function filterLevel(level, btn) {
+  if (!btn) return;
   document.querySelectorAll('.sf-btn').forEach(b => { b.classList.remove('active'); b.setAttribute('aria-pressed', 'false'); });
   btn.classList.add('active'); btn.setAttribute('aria-pressed', 'true');
   document.querySelectorAll('.toc-link').forEach(a => {
@@ -217,6 +263,8 @@ function filterLevel(level, btn) {
 
 // ── MARK DONE ────────────────────────────
 function markDone(id, btn) {
+  const sec = SECTIONS.find(x => x.id === id);
+  const hubHref = sec ? moduleHubHref(sec) : null;
   let done = JSON.parse(localStorage.getItem('cmg-done') || '[]');
   if (done.includes(id)) {
     done = done.filter(x => x !== id);
@@ -234,7 +282,7 @@ function markDone(id, btn) {
     if (a.dataset.section === id) a.classList.toggle('done-section', done.includes(id));
   });
   document.querySelectorAll('.mobile-link').forEach(a => {
-    if (a.getAttribute('href') === '#' + id) a.classList.toggle('done', done.includes(id));
+    if (hubHref && a.getAttribute('href') === hubHref) a.classList.toggle('done', done.includes(id));
   });
 }
 
@@ -243,7 +291,11 @@ function restoreDoneState() {
   done.forEach(id => {
     const btn = document.querySelector(`[onclick="markDone('${id}',this)"]`);
     if (btn) { btn.classList.add('is-done'); btn.innerHTML = '<i class="fa fa-check-circle"></i> ¡Completado!'; }
-    document.querySelectorAll('.mobile-link').forEach(a => { if (a.getAttribute('href') === '#' + id) a.classList.add('done'); });
+    const sec = SECTIONS.find(x => x.id === id);
+    if (sec) {
+      const hubHref = moduleHubHref(sec);
+      document.querySelectorAll('.mobile-link').forEach(a => { if (a.getAttribute('href') === hubHref) a.classList.add('done'); });
+    }
   });
 }
 
@@ -259,6 +311,11 @@ window.addEventListener('scroll', () => {
 
 document.getElementById('back-top').addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
 
+const mainNav = document.getElementById('main-nav');
+const navScrollState = () => mainNav.classList.toggle('scrolled', window.scrollY > 8);
+window.addEventListener('scroll', navScrollState, { passive: true });
+navScrollState();
+
 // ── ACTIVE NAV ───────────────────────────
 function initActiveNav() {
   const obs = new IntersectionObserver(entries => {
@@ -266,7 +323,11 @@ function initActiveNav() {
       if (!e.isIntersecting) return;
       const id = e.target.id;
       document.querySelectorAll('.toc-link').forEach(l => l.classList.toggle('active', l.dataset.section === id));
-      document.querySelectorAll('#desktop-nav a').forEach(l => l.classList.toggle('active', l.getAttribute('href') === '#' + id));
+      const sec = SECTIONS.find(s => s.id === id);
+      if (!sec) return;
+      document.querySelectorAll('#desktop-nav a').forEach(l => {
+        l.classList.toggle('active', (l.getAttribute('href') || '').endsWith(sec.page ? `pages/${sec.page}/index.html` : `pages/${sec.file}`));
+      });
     });
   }, { rootMargin: '-15% 0px -75% 0px' });
   document.querySelectorAll('.content-section').forEach(s => obs.observe(s));
@@ -275,7 +336,6 @@ function initActiveNav() {
 // ── MOBILE MENU (single unified toggle) ──
 const navToggle = document.getElementById('nav-toggle');
 const mobileMenu = document.getElementById('mobile-menu');
-const sidebar = document.getElementById('sidebar');
 let lastFocusedElement = null;
 
 navToggle.addEventListener('click', () => {
@@ -285,9 +345,8 @@ navToggle.addEventListener('click', () => {
     lastFocusedElement = document.activeElement;
     mobileMenu.classList.add('open');
     mobileMenu.setAttribute('aria-hidden', 'false');
-    sidebar.classList.add('open');
     navToggle.setAttribute('aria-expanded', 'true');
-    const firstLink = sidebar.querySelector('a, button');
+    const firstLink = mobileMenu.querySelector('.mobile-drawer a, .mobile-drawer button');
     if (firstLink) firstLink.focus();
   }
 });
@@ -296,9 +355,9 @@ document.getElementById('menu-overlay').addEventListener('click', closeSidebar);
 document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', closeSidebar));
 
 // Focus trap for drawer
-sidebar.addEventListener('keydown', (e) => {
+mobileMenu.addEventListener('keydown', (e) => {
   if (e.key !== 'Tab') return;
-  const focusable = sidebar.querySelectorAll('a[href], button, [tabindex]:not([tabindex="-1"])');
+  const focusable = mobileMenu.querySelectorAll('.mobile-drawer a, .mobile-drawer button');
   if (!focusable.length) return;
   const first = focusable[0];
   const last = focusable[focusable.length - 1];
@@ -320,7 +379,6 @@ document.addEventListener('keydown', (e) => {
 function closeSidebar() {
   mobileMenu.classList.remove('open');
   mobileMenu.setAttribute('aria-hidden', 'true');
-  sidebar.classList.remove('open');
   navToggle.setAttribute('aria-expanded', 'false');
   if (lastFocusedElement) { lastFocusedElement.focus(); lastFocusedElement = null; }
 }
@@ -356,7 +414,7 @@ function initSearch() {
       const kw = s.keywords.filter(k => k.includes(q)).slice(0, 2).join(', ');
       const a = document.createElement('a');
       a.className = 'search-item';
-      a.href = '#' + s.id;
+      a.href = sectionHref(s);
       a.innerHTML = `<i class="fa ${s.icon}" style="margin-right:.5rem;color:var(--accent);font-size:.78rem;"></i><strong>${s.num} · ${s.label}</strong>${kw ? `<small>${kw}</small>` : ''}`;
       a.addEventListener('click', () => { results.style.display = 'none'; input.value = ''; input.setAttribute('aria-expanded', 'false'); activeIdx = -1; });
       results.appendChild(a);
@@ -436,7 +494,8 @@ function showToast(msg, type = 'info') {
 }
 
 // ── COLOR PICKER ─────────────────────────
-document.getElementById('color-picker').addEventListener('input', function () {
+const colorPicker = document.getElementById('color-picker');
+if (colorPicker) colorPicker.addEventListener('input', function () {
   const hex = this.value;
   const r = parseInt(hex.slice(1, 3), 16), g = parseInt(hex.slice(3, 5), 16), b = parseInt(hex.slice(5, 7), 16);
   const [h, s, l] = rgbToHsl(r, g, b);
@@ -521,8 +580,8 @@ function updateGrid() {
     '135deg,#06b6d4,#3b82f6',
     '135deg,#10b981,#06b6d4',
     '135deg,#f59e0b,#ef4444',
-    '135deg,#f43f5e,#a78bfa',
-    '135deg,#8b5cf6,#3b82f6'
+    '135deg,#f43f5e,#60a5fa',
+    '135deg,#60a5fa,#3b82f6'
   ];
   for (let i = 0; i < n; i++) {
     const d = document.createElement('div');
@@ -577,7 +636,8 @@ function setViewport(w, label) {
 }
 
 // ── PDF MODAL ────────────────────────────
-document.getElementById('pdf-btn').addEventListener('click', e => {
+const pdfBtn = document.getElementById('pdf-btn');
+if (pdfBtn) pdfBtn.addEventListener('click', e => {
   e.preventDefault();
   new bootstrap.Modal(document.getElementById('pdfModal')).show();
 });
@@ -699,6 +759,9 @@ const RESOURCES = [
   {name:'web.dev / Learn CSS',url:'https://web.dev/learn/css',desc:'Curso gratuito de Google con 26 módulos interactivos. Desde fundamentos hasta características avanzadas.',cat:'doc',badge:'en',tag:'Google',highlight:true},
   {name:'W3Schools CSS',url:'https://www.w3schools.com/css',desc:'Portal educativo con tutoriales, ejercicios y referencias. Ideal para principiantes con ejemplos en vivo.',cat:'doc',badge:'en',tag:'Tutorial'},
   {name:'CSS Specification (W3C)',url:'https://www.w3.org/Style/CSS/specs.en.html',desc:'Las especificaciones oficiales del W3C para todos los módulos de CSS. Referencia para entender el estándar.',cat:'doc',badge:'en',tag:'Estándar'},
+  {name:'W3C CSS Validator',url:'https://jigsaw.w3.org/css-validator',desc:'El validador oficial del W3C. Comprueba tu CSS contra el estándar y detecta errores de sintaxis.',cat:'doc',badge:'en',tag:'Validador',highlight:true},
+  {name:'CSS Snapshot (W3C)',url:'https://www.w3.org/TR/css-2026',desc:'El snapshot oficial que reúne todos los módulos de CSS en vigor publicado por el W3C.',cat:'doc',badge:'en',tag:'Estándar'},
+  {name:'CSS Working Group Drafts',url:'https://drafts.csswg.org',desc:'Los borradores vivos del CSS Working Group. Explora las propiedades que están en desarrollo.',cat:'doc',badge:'en',tag:'Borradores'},
   {name:'Can I Use',url:'https://caniuse.com',desc:'Comprueba la compatibilidad de propiedades CSS con todos los navegadores. Imprescindible antes de usar algo nuevo.',cat:'tool',badge:'en',tag:'Compatibilidad',highlight:true},
 
   // ── EN ESPAÑOL ──
@@ -708,7 +771,7 @@ const RESOURCES = [
   {name:'Recursos Frontend',url:'https://recursosfrontend.com',desc:'Directorio de recursos para frontend en español: gradientes, fuentes, iconos, herramientas y mucho más.',cat:'es',badge:'es',tag:'Recursos'},
   {name:'Desafío Latam – Blog CSS',url:'https://blog.desafiolatam.com',desc:'Artículos y guías de CSS en español para la comunidad latinoamericana de desarrollo web.',cat:'es',badge:'es',tag:'Blog'},
   {name:'MiduDev – Canal YouTube',url:'https://www.youtube.com/@midudev',desc:'El mejor canal de programación en español. CSS, JavaScript, React y tecnología moderna explicados de forma clara.',cat:'es',badge:'es',tag:'YouTube'},
-  {name:'Caronte Web Studio Blog',url:'https://carontestudio.com/blog',desc:'Blog español con novedades de CSS, tendencias de diseño y tutoriales actualizados para 2024-2025.',cat:'es',badge:'es',tag:'Blog'},
+  {name:'Caronte Web Studio Blog',url:'https://carontestudio.com/blog',desc:'Blog español con novedades de CSS, tendencias de diseño y tutoriales actualizados para 2024-2026.',cat:'es',badge:'es',tag:'Blog'},
   {name:'Programación Web (Abrirllave)',url:'https://www.abrirllave.com/css',desc:'Tutoriales completos de CSS en español ordenados por nivel, desde básico hasta avanzado.',cat:'es',badge:'es',tag:'Tutorial'},
 
   // ── CHEAT SHEETS ──
@@ -747,6 +810,7 @@ const RESOURCES = [
   {name:'CSS Play',url:'https://css-play.co.uk',desc:'Colección de demos de CSS puro. Efectos visuales, animaciones y técnicas avanzadas sin JavaScript.',cat:'playground',badge:'en',tag:'Demos'},
   {name:'JSFiddle',url:'https://jsfiddle.net',desc:'Editor online para HTML, CSS y JS. Comparte snippets y colabora en tiempo real.',cat:'playground',badge:'free',tag:'Editor'},
   {name:'StackBlitz',url:'https://stackblitz.com',desc:'Entorno de desarrollo completo en el navegador. Ideal para prototipar proyectos con cualquier framework.',cat:'playground',badge:'free',tag:'IDE'},
+  {name:'MDN Playground',url:'https://developer.mozilla.org/en-US/play',desc:'El playground gratuito de MDN para probar HTML, CSS y JS con toda la referencia a un clic.',cat:'playground',badge:'en',tag:'MDN'},
   {name:'CSS Zen Garden',url:'https://csszengarden.com',desc:'El proyecto clásico que demuestra el poder del CSS. El mismo HTML, cientos de diseños diferentes.',cat:'playground',badge:'en',tag:'Inspiración'},
   {name:'Codepen – CSS Grid',url:'https://codepen.io/topics/css-grid',desc:'La colección de demos de CSS Grid más grande de CodePen. Layouts creativos para inspirarte.',cat:'playground',badge:'free',tag:'Grid'},
 
@@ -778,19 +842,41 @@ const RESOURCES = [
   {name:'Open Props',url:'https://open-props.style',desc:'Supercharges CSS variables. Más de 200 custom properties para colores, espaciado, tipografía y animaciones.',cat:'framework',badge:'new',tag:'Variables',highlight:true},
   {name:'SASS / SCSS',url:'https://sass-lang.com',desc:'El preprocesador CSS más veterano. Variables, mixins, nesting y funciones para CSS escalable.',cat:'framework',badge:'free',tag:'Preprocesador'},
   {name:'PostCSS',url:'https://postcss.org',desc:'Transforma CSS con plugins de JavaScript. Autoprefixer, nesting nativo, y mucho más.',cat:'framework',badge:'free',tag:'Tooling'},
+
+  // ── RECURSOS GRATUITOS (ASSETS) ──
+  {name:'Google Fonts',url:'https://fonts.google.com',desc:'El catálogo gratuito de fuentes más usado. Pesos variables, descargas y código listo para embeber.',cat:'assets',badge:'free',tag:'Fuentes',highlight:true},
+  {name:'Font Awesome',url:'https://fontawesome.com',desc:'La librería de iconos más clásica. Miles de iconos gratuitos con soporte CSS y SVG.',cat:'assets',badge:'free',tag:'Iconos'},
+  {name:'Lucide',url:'https://lucide.dev',desc:'Set de iconos open source y minimalista. Casi 1.500 iconos limpios de línea fina.',cat:'assets',badge:'free',tag:'Iconos'},
+  {name:'Tabler Icons',url:'https://tabler.io/icons',desc:'Más de 5.000 iconos SVG gratuitos, consistentes y listos para copiar.',cat:'assets',badge:'free',tag:'Iconos'},
+  {name:'Phosphor Icons',url:'https://phosphoricons.com',desc:'Familia de iconos con 6 grosores: thin, light, regular, bold, fill y duotone.',cat:'assets',badge:'free',tag:'Iconos'},
+  {name:'Heroicons',url:'https://heroicons.com',desc:'Iconos diseñados por el equipo de Tailwind, en variantes outline y solid.',cat:'assets',badge:'free',tag:'Iconos'},
+  {name:'Simple Icons',url:'https://simpleicons.org',desc:'Más de 3.000 iconos SVG de marcas y logos populares, sin atribución.',cat:'assets',badge:'free',tag:'Marcas'},
+  {name:'Iconify',url:'https://iconify.design',desc:'Más de 200.000 iconos de 150+ colecciones en una sola API.',cat:'assets',badge:'free',tag:'Iconos'},
+  {name:'SVG Repo',url:'https://www.svgrepo.com',desc:'Más de 500.000 vectores e iconos SVG gratuitos organizados por estilo.',cat:'assets',badge:'free',tag:'Vectores'},
+  {name:'unDraw',url:'https://undraw.co',desc:'Ilustraciones open source recolorables con el estilo de tu marca, sin atribución.',cat:'assets',badge:'free',tag:'Ilustraciones'},
+  {name:'Storyset',url:'https://storyset.com',desc:'Ilustraciones personalizables y animadas de Freepik para tus interfaces.',cat:'assets',badge:'free',tag:'Ilustraciones'},
+  {name:'DrawKit',url:'https://www.drawkit.com',desc:'Packs de ilustraciones vectoriales gratuitas, modernas y consistentes.',cat:'assets',badge:'free',tag:'Ilustraciones'},
+  {name:'Unsplash',url:'https://unsplash.com',desc:'Fotos de alta resolución libres de derechos para tus proyectos.',cat:'assets',badge:'free',tag:'Fotos'},
+  {name:'Pexels',url:'https://www.pexels.com',desc:'Fotos y vídeos gratuitos con licencia generosa de uso comercial.',cat:'assets',badge:'free',tag:'Fotos & vídeo'},
+  {name:'Pixabay',url:'https://pixabay.com',desc:'Fotos, vectores, ilustraciones y vídeo bajo licencia libre de uso.',cat:'assets',badge:'free',tag:'Multimedia'},
+  {name:'BGJar',url:'https://bgjar.com',desc:'Generador gratuito de fondos SVG para héroes y secciones de tu web.',cat:'assets',badge:'free',tag:'Fondos'},
+  {name:'Get Waves',url:'https://getwaves.io',desc:'Genera ondas SVG para los fondos de tus secciones en un clic.',cat:'assets',badge:'free',tag:'Fondos'},
+  {name:'Shape Divider',url:'https://www.shapedivider.app',desc:'Divisores de sección en SVG: ondas, ángulos y curvas para separar bloques.',cat:'assets',badge:'free',tag:'Fondos'},
+  {name:'Fontjoy',url:'https://fontjoy.com',desc:'Genera combinaciones de tipografías que encajan entre sí con inteligencia artificial.',cat:'assets',badge:'free',tag:'Tipografía'},
 ];
 
 // ── RENDER RESOURCES ─────────────────────
 const CAT_CONFIG = {
-  doc:        { label:'Documentación & Guías',  icon:'fa-book',           color:'linear-gradient(135deg,#6366f1,#a78bfa)' },
+  doc:        { label:'Documentación & Guías',  icon:'fa-book',           color:'linear-gradient(135deg,#3b82f6,#60a5fa)' },
   es:         { label:'En español',             icon:'fa-flag',           color:'linear-gradient(135deg,#ef4444,#f97316)' },
   cheatsheet: { label:'Cheat Sheets',           icon:'fa-file-code',      color:'linear-gradient(135deg,#06b6d4,#3b82f6)' },
   tool:       { label:'Herramientas & Utilidades',icon:'fa-wrench',       color:'linear-gradient(135deg,#f59e0b,#ef4444)' },
-  generator:  { label:'Generadores CSS',        icon:'fa-wand-sparkles',  color:'linear-gradient(135deg,#8b5cf6,#ec4899)' },
+  generator:  { label:'Generadores CSS',        icon:'fa-wand-sparkles',  color:'linear-gradient(135deg,#60a5fa,#ec4899)' },
   playground: { label:'Playgrounds & Editores', icon:'fa-play-circle',    color:'linear-gradient(135deg,#10b981,#06b6d4)' },
   game:       { label:'Aprende jugando',        icon:'fa-gamepad',        color:'linear-gradient(135deg,#f43f5e,#fb923c)' },
-  community:  { label:'Comunidad & Blogs',      icon:'fa-users',          color:'linear-gradient(135deg,#0ea5e9,#6366f1)' },
+  community:  { label:'Comunidad & Blogs',      icon:'fa-users',          color:'linear-gradient(135deg,#0ea5e9,#3b82f6)' },
   framework:  { label:'Frameworks & Herramientas',icon:'fa-layer-group',  color:'linear-gradient(135deg,#14b8a6,#10b981)' },
+  assets:     { label:'Recursos gratuitos',     icon:'fa-gift',           color:'linear-gradient(135deg,#f43f5e,#f97316)' },
 };
 
 const BADGE_LABEL = { es:'🇪🇸 Español', en:'EN', free:'Gratis', tool:'Herramienta', new:'Nuevo' };
@@ -822,7 +908,7 @@ function renderResources(filter = 'all', query = '') {
   }
 
   // Group by category preserving order
-  const order = ['doc','es','cheatsheet','tool','generator','playground','game','community','framework'];
+  const order = ['doc','es','cheatsheet','tool','generator','assets','playground','game','community','framework'];
   const grouped = {};
   order.forEach(c => { grouped[c] = []; });
   items.forEach(r => { if (grouped[r.cat]) grouped[r.cat].push(r); });
@@ -888,9 +974,176 @@ document.addEventListener('DOMContentLoaded', () => {
 });
 
 
+// ── GLOSARIO CSS ──────────────────────────
+const GLOSSARY = [
+  // Básico
+  {t:'CSS',c:'Básico',d:'Cascading Style Sheets: lenguaje que define la presentación visual de documentos HTML.'},
+  {t:'Cascada',c:'Básico',d:'Algoritmo que resuelve qué regla gana cuando varias afectan al mismo elemento (origen, capas, especificidad, orden).'},
+  {t:'Regla CSS',c:'Básico',d:'Unidad básica formada por selector y bloque de declaraciones entre llaves.'},
+  {t:'Declaración',c:'Básico',d:'Pareja propiedad: valor dentro de una regla, terminada en punto y coma.'},
+  {t:'Propiedad',c:'Básico',d:'Aspecto modificable de un elemento (color, margin, display…).'},
+  {t:'Valor',c:'Básico',d:'Dato que se asigna a una propiedad (rojo, 16px, flex…).'},
+  {t:'At-rule',c:'Básico',d:'Instrucción que empieza con @ (como @media, @layer, @font-face).'},
+  {t:'Especificidad',c:'Básico',d:'Peso que determina qué regla gana: id > clase/atributo > etiqueta.'},
+  {t:'Heredación',c:'Básico',d:'Propiedades como color o font modifican a los descendientes si no las sobrescriben.'},
+  {t:'!important',c:'Básico',d:'Modificador que eleva una declaración por encima de la especificidad (úsalo con moderación).'},
+  {t:'Box Model',c:'Básico',d:'Modelo de caja: content, padding, border y margin definen el tamaño y espaciado de todo elemento.'},
+  {t:'User Agent',c:'Básico',d:'Hoja de estilos por defecto que aplica el navegador (a la que los resets igualan).'},
+  {t:'Reset',c:'Básico',d:'Hoja de estilos que elimina los defaults del navegador para partir de cero.'},
+  // Selectores
+  {t:'Selector',c:'Selectores',d:'Patrón que indica a qué elementos se aplica una regla.'},
+  {t:'Clase',c:'Selectores',d:'Selector .nombre que agrupa elementos reutilizables.'},
+  {t:'ID',c:'Selectores',d:'Selector #nombre único en la página; especificidad muy alta.'},
+  {t:'Universal',c:'Selectores',d:'Selector * que alcanza a todos los elementos.'},
+  {t:'Pseudo-clase',c:'Selectores',d:'Estado del elemento (:hover, :focus, :nth-child…).'},
+  {t:'Pseudo-elemento',c:'Selectores',d:'Parte del elemento (::before, ::after, ::selection…).'},
+  {t:'Combinador',c:'Selectores',d:'Conector entre selectores: descendente (espacio), hijo (>), hermano (+ o ~).'},
+  {t:'Atributo',c:'Selectores',d:'Selector [attr=valor] que apunta a elementos según sus atributos.'},
+  {t:'Ampersand (&)',c:'Selectores',d:'Símbolo que referencia al selector padre en nesting.'},
+  // Layout
+  {t:'Display',c:'Layout',d:'Propiedad que define cómo se genera la caja: block, inline, flex, grid, none…'},
+  {t:'Block',c:'Layout',d:'Caja apilada verticalmente que ocupa todo el ancho disponible.'},
+  {t:'Inline',c:'Layout',d:'Caja en línea dentro del texto; ignora width/height y margenes verticales.'},
+  {t:'Flexbox',c:'Layout',d:'Sistema de layout unidimensional con dirección de fila o columna.'},
+  {t:'Grid',c:'Layout',d:'Sistema de layout bidimensional con filas y columnas explícitas.'},
+  {t:'Gap',c:'Layout',d:'Espacio entre elementos hijo (soporta filas y columnas en grid/flex).'},
+  {t:'Position',c:'Layout',d:'Propiedad que controla el posicionamiento: static, relative, absolute, fixed, sticky.'},
+  {t:'Z-index',c:'Layout',d:'Orden de apilamiento de elementos que se superponen.'},
+  {t:'Subgrid',c:'Layout',d:'Grid anidado que hereda las pistas del grid padre (grid-template: subgrid).'},
+  {t:'Aspect-ratio',c:'Layout',d:'Propiedad que fija la proporción de un elemento sin depender del contenido.'},
+  {t:'Containment',c:'Layout',d:'Técnica que aísla el render de un subárbol (contain: layout paint style size).'},
+  {t:'Container',c:'Layout',d:'Elemento con container-type desde el que responden las container queries.'},
+  // Color
+  {t:'Hex',c:'Color',d:'Color en hexadecimal: #ff8800 (rojo, verde, azul).'},
+  {t:'RGB / RGBA',c:'Color',d:'Color por canales rojo-verde-azul; RGBA añade canal alpha de transparencia.'},
+  {t:'HSL / HSLA',c:'Color',d:'Color por tono-saturación-luminosidad, más intuitivo para variantes.'},
+  {t:'Opacidad',c:'Color',d:'Transparencia del elemento completo con opacity (0 a 1).'},
+  {t:'Gradiente',c:'Color',d:'Transición de colores con linear-gradient(), radial-gradient() o conic-gradient().'},
+  {t:'color-mix()',c:'Color',d:'Función que mezcla dos colores en un espacio de color específico.'},
+  {t:'currentColor',c:'Color',d:'Palabra clave que toma el valor de la propiedad color del elemento.'},
+  // Tipografía
+  {t:'Font-family',c:'Tipografía',d:'Pila de tipografías que decide la fuente a usar con fallbacks.'},
+  {t:'Font-weight',c:'Tipografía',d:'Grosor del texto: normal (400), bold (700) o valores 100–900.'},
+  {t:'Line-height',c:'Tipografía',d:'Altura de línea: sin unidad hereda proporción (1.5 ≈ 150%).'},
+  {t:'Letter-spacing',c:'Tipografía',d:'Espaciado entre letras (tracking) en unidades de longitud.'},
+  {t:'@font-face',c:'Tipografía',d:'At-rule que registra una fuente personalizada y su ruta.'},
+  {t:'Fuente variable',c:'Tipografía',d:'Fuente con ejes interpolables (peso, ancho, inclinación) en un solo archivo.'},
+  {t:'text-wrap',c:'Tipografía',d:'Control del salto de línea: balance equilibra los renglones, pretty optimiza párrafos.'},
+  // Unidades
+  {t:'px',c:'Unidades',d:'Píxel absoluto: mínimo controlable y predecible.'},
+  {t:'rem',c:'Unidades',d:'Relativa al font-size de la raíz (16px por defecto).'},
+  {t:'em',c:'Unidades',d:'Relativa al font-size del elemento (se compone en cascada).'},
+  {t:'%',c:'Unidades',d:'Relativa al contenedor padre o a la propiedad correspondiente.'},
+  {t:'vw / vh',c:'Unidades',d:'Porcentaje del viewport: 1vw = 1% del ancho, 1vh = 1% del alto.'},
+  {t:'fr',c:'Unidades',d:'Fracción del espacio restante en CSS Grid.'},
+  {t:'ch',c:'Unidades',d:'Ancho del carácter "0" de la fuente; ideal para medir texto.'},
+  {t:'cqi / cqb',c:'Unidades',d:'Unidades relativas al container query (inline o block del contenedor).'},
+  // Efectos
+  {t:'Transition',c:'Efectos',d:'Transición suave entre dos estados de una propiedad.'},
+  {t:'Animation',c:'Efectos',d:'Secuencia de fotogramas definida con @keyframes.'},
+  {t:'@keyframes',c:'Efectos',d:'At-rule que declara los pasos (from/to o porcentajes) de una animación.'},
+  {t:'Transform',c:'Efectos',d:'Función de transformación: translate, rotate, scale, skew, perspective.'},
+  {t:'Filter',c:'Efectos',d:'Efectos visuales: blur, brightness, contrast, grayscale, drop-shadow…'},
+  {t:'Backdrop-filter',c:'Efectos',d:'Filtro aplicado sobre lo que está detrás del elemento (glassmorphism).'},
+  {t:'Clip-path',c:'Efectos',d:'Recorte del elemento con formas (circle, polygon, path…).'},
+  {t:'Mask',c:'Efectos',d:'Transparencia del elemento mediante una imagen o gradiente.'},
+  {t:'Box-shadow',c:'Efectos',d:'Sombra exterior (o interior) de una caja.'},
+  {t:'cubic-bezier',c:'Efectos',d:'Curva que define la velocidad de una transición o animación.'},
+  // Moderno
+  {t:'Variable CSS',c:'Moderno',d:'Custom property --nombre que se reutiliza con var() (global en :root).'},
+  {t:'var()',c:'Moderno',d:'Función que lee una custom property con fallback opcional.'},
+  {t:'@property',c:'Moderno',d:'Registro de custom properties tipadas para poder animarlas.'},
+  {t:'Nesting',c:'Moderno',d:'Anidación nativa de selectores sin preprocesadores.'},
+  {t:'@layer',c:'Moderno',d:'Capas de cascada que ordenan la prioridad del CSS por nivel.'},
+  {t:'Logical Properties',c:'Moderno',d:'Propiedades físicas/abstractas (margin-inline, padding-block) que respetan el modo de escritura.'},
+  {t:'calc()',c:'Moderno',d:'Operaciones aritméticas entre unidades distintas.'},
+  {t:'clamp()',c:'Moderno',d:'Valor fluido acotado: clamp(min, preferido, max).'},
+  {t:'min() / max()',c:'Moderno',d:'Eligen el menor o mayor de varios valores declarados.'},
+  {t:'Content-visibility',c:'Moderno',d:'Optimización que difiere el render del contenido fuera de pantalla.'},
+  // Responsive
+  {t:'Media Query',c:'Responsive',d:'Consulta @media que aplica estilos según viewport, orientación, preferencias…'},
+  {t:'Breakpoint',c:'Responsive',d:'Punto donde cambia el layout según el ancho de pantalla.'},
+  {t:'Mobile First',c:'Responsive',d:'Estrategia que diseña para móvil y escala con min-width.'},
+  {t:'Container Query',c:'Responsive',d:'Consulta @container que responde al tamaño del contenedor, no de la pantalla.'},
+  {t:'Viewport',c:'Responsive',d:'Área visible del navegador; el meta viewport la configura en móviles.'},
+  {t:'Print CSS',c:'Responsive',d:'Estilos @media print para que la página se imprima bien.'},
+  {t:'Accesibilidad',c:'Responsive',d:'Práctica que garantiza el uso por todas las personas: contraste, focus, aria y prefers-*. '},
+];
+
+const GLOSS_CATS = {
+  'Básico':'#3b82f6','Selectores':'#06b6d4','Layout':'#0ea5e9','Color':'#ec4899',
+  'Tipografía':'#f59e0b','Unidades':'#10b981','Efectos':'#f43f5e','Moderno':'#60a5fa','Responsive':'#14b8a6',
+};
+
+function renderGlossary(filter = 'all', query = '') {
+  const container = document.getElementById('gloss-groups');
+  const alpha = document.getElementById('gloss-alpha');
+  const noRes = document.getElementById('gloss-no-results');
+  const total = document.getElementById('gloss-total');
+  if (!container) return;
+  if (total) total.textContent = GLOSSARY.length;
+
+  const q = query.toLowerCase().trim();
+  let items = GLOSSARY.filter(g =>
+    (filter === 'all' || g.t[0].toUpperCase() === filter) &&
+    (!q || g.t.toLowerCase().includes(q) || g.d.toLowerCase().includes(q))
+  );
+
+  if (noRes) noRes.hidden = items.length > 0;
+  if (alpha) {
+    const letters = [...new Set(GLOSSARY.map(g => g.t[0].toUpperCase()))].sort();
+    alpha.innerHTML = letters.map(l =>
+      `<button class="gloss-letter${filter === l ? ' active' : ''}" onclick="filterGloss('${l}',this)" aria-pressed="${filter === l}">${l}</button>`
+    ).join('');
+  }
+
+  const byLetter = {};
+  items.forEach(g => {
+    const l = g.t[0].toUpperCase();
+    (byLetter[l] = byLetter[l] || []).push(g);
+  });
+
+  container.innerHTML = Object.keys(byLetter).sort().map(l => `
+    <div class="gloss-group" id="gloss-${l}">
+      <div class="gloss-letter-head"><span>${l}</span></div>
+      <div class="gloss-grid">
+        ${byLetter[l].map(g => `
+          <div class="gloss-card">
+            <div class="gloss-card-top">
+              <span class="gloss-term">${g.t}</span>
+              <span class="gloss-cat" style="background:${GLOSS_CATS[g.c] || '#3b82f6'};">${g.c}</span>
+            </div>
+            <div class="gloss-def">${g.d}</div>
+          </div>`).join('')}
+      </div>
+    </div>`).join('') || '';
+}
+
+function filterGloss(letter, btn) {
+  document.querySelectorAll('.gloss-letter').forEach(b => {
+    b.classList.remove('active');
+    b.setAttribute('aria-pressed', 'false');
+  });
+  if (btn) btn.classList.add('active');
+  renderGlossary(letter, document.getElementById('gloss-search')?.value || '');
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  renderGlossary();
+  const gs = document.getElementById('gloss-search');
+  if (gs) {
+    let gt;
+    gs.addEventListener('input', () => {
+      clearTimeout(gt);
+      gt = setTimeout(() => renderGlossary('all', gs.value), 120);
+    });
+  }
+});
+
+
 // ── VARIABLES QUIZ DATA ──────────────────
 QUIZZES.variables = [
-  {q:'¿Cómo se declara una variable CSS?',opts:['$primary: #6366f1','var(--primary)','--primary: #6366f1',':root { primary: #6366f1 }'],ans:2,exp:'Las custom properties se declaran con dos guiones: --nombre: valor. Suelen ir en :root para ser globales.'},
+  {q:'¿Cómo se declara una variable CSS?',opts:['$primary: #3b82f6','var(--primary)','--primary: #3b82f6',':root { primary: #3b82f6 }'],ans:2,exp:'Las custom properties se declaran con dos guiones: --nombre: valor. Suelen ir en :root para ser globales.'},
   {q:'¿Cómo se usa una variable CSS?',opts:['$primary','var(--primary)','@primary','#{primary}'],ans:1,exp:'Las variables se referencian con la función var(): background: var(--primary).'},
   {q:'¿Qué hace var(--color, red)?',opts:['Siempre usa red','Usa --color si existe, si no, usa red (fallback)','Error de sintaxis','Solo funciona en :root'],ans:1,exp:'El segundo argumento de var() es el valor fallback usado si la variable no está definida.'},
 ];
@@ -944,9 +1197,9 @@ document.addEventListener('DOMContentLoaded', ()=>{ initSelGame(); calcSpec(); }
 function updateGrad(){
   const type = document.getElementById('grad-type')?.value || 'linear-gradient';
   const angle = document.getElementById('grad-angle')?.value || 135;
-  const c1 = document.getElementById('grad-c1')?.value || '#6366f1';
+  const c1 = document.getElementById('grad-c1')?.value || '#3b82f6';
   const c2 = document.getElementById('grad-c2')?.value || '#06b6d4';
-  const c3 = document.getElementById('grad-c3')?.value || '#a78bfa';
+  const c3 = document.getElementById('grad-c3')?.value || '#60a5fa';
   document.getElementById('grad-angle-val').textContent = angle + '°';
   let bg;
   if(type === 'radial-gradient') bg = `radial-gradient(circle, ${c1}, ${c2}, ${c3})`;
@@ -1062,7 +1315,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   updateGrad();
   // Init conv-hex default
   const ch=document.getElementById('conv-hex');
-  if(ch){ ch.value='#6366f1'; convertColor('hex','#6366f1'); }
+  if(ch){ ch.value='#3b82f6'; convertColor('hex','#3b82f6'); }
 });
 
 
@@ -1107,6 +1360,8 @@ function toggleAnimPause(){
 
 // ── FILTER SLIDERS ───────────────────────
 function updateFilters(){
+  const demo = document.getElementById('filter-subject-demo');
+  if (!demo) return;
   const blur   = document.getElementById('fs-blur')?.value || 0;
   const bright = document.getElementById('fs-brightness')?.value || 10;
   const cont   = document.getElementById('fs-contrast')?.value || 10;
@@ -1156,7 +1411,7 @@ function initChecklist(){
     div.style.cssText='display:flex;align-items:flex-start;gap:.7rem;padding:.5rem .7rem;border-radius:var(--radius-sm);cursor:pointer;transition:background var(--transition);';
     div.innerHTML=`<div style="width:18px;height:18px;border-radius:4px;border:2px solid ${checked?'#10b981':'var(--border)'};background:${checked?'#10b981':'transparent'};display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:1px;transition:all .2s;"><i class="fa fa-check" style="font-size:.6rem;color:#fff;opacity:${checked?1:0};"></i></div><span style="font-size:.82rem;color:${checked?'var(--text-strong)':'var(--text-muted)'};text-decoration:${checked?'none':'none'};line-height:1.4;">${item}</span>`;
     div.onclick=()=>toggleCheck(i,div);
-    div.onmouseenter=()=>div.style.background='rgba(99,102,241,.06)';
+    div.onmouseenter=()=>div.style.background='rgba(59,130,246,.06)';
     div.onmouseleave=()=>div.style.background='';
     container.appendChild(div);
   });
@@ -1189,13 +1444,13 @@ function updateChecklistBar(){
 
 // ── UNITS DEMO ──────────────────────────
 function updateUnits(){
+  const demos = document.getElementById('unit-demos');
+  if (!demos) return;
   const rootSz=+document.getElementById('unit-root-size')?.value||16;
   const parentSz=+document.getElementById('unit-parent-size')?.value||16;
   document.getElementById('unit-root-val').textContent=rootSz;
   document.getElementById('unit-parent-val').textContent=parentSz;
   document.documentElement.style.setProperty('--unit-demo-root',rootSz+'px');
-  const demos=document.getElementById('unit-demos');
-  if(!demos) return;
   const rootEm=rootSz/16;
   const parentEm=parentSz/16;
   const pxVal=16;
@@ -1246,7 +1501,7 @@ function setObjectFit(val){
 function initObjectFitDemo(){
   const container=document.getElementById('objectfit-demo');
   if(!container) return;
-  const colors=['linear-gradient(135deg,#6366f1,#a78bfa)','linear-gradient(135deg,#06b6d4,#3b82f6)','linear-gradient(135deg,#10b981,#06b6d4)','linear-gradient(135deg,#f59e0b,#ef4444)'];
+  const colors=['linear-gradient(135deg,#3b82f6,#60a5fa)','linear-gradient(135deg,#06b6d4,#3b82f6)','linear-gradient(135deg,#10b981,#06b6d4)','linear-gradient(135deg,#f59e0b,#ef4444)'];
   const ars=['1/1','4/3','16/9','3/4'];
   container.innerHTML=ars.map((ar,i)=>{
     const [w,h]=ar.split('/');

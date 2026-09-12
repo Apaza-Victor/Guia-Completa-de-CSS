@@ -1,67 +1,46 @@
-# CSS Master Guide - Guia Completa de CSS3
+# CSS Master Guide — Guía Completa de CSS3
 
-> Guia educativa interactiva de CSS3 desde nivel basico hasta experto.
+Guía educativa e interactiva de CSS3, de nivel básico a experto: teoría, demos en vivo, quizzes, glosario, recursos y un proyecto final.
 
-[**Ver la guia en linea**](https://tu-usuario.github.io/css-master-guide/)
+> **Acceso directo:** [▶ Ver la guía en línea](https://apaza-victor.github.io/Guia-Completa-de-CSS/)
 
-## Caracteristicas
+---
 
-- **29 secciones tematicas** que cubren CSS desde basico hasta avanzado
-- **26 demos interactivos** en vivo
-- **7 quizzes** de autoevaluacion con feedback inmediato
-- **63 recursos web** organizados en 9 categorias con buscador
-- **Modo oscuro/claro** con persistencia en localStorage
-- **6 colores de acento** intercambiables en tiempo real
-- **Sidebar TOC** con favoritos, filtro por nivel y progreso
-- **Buscador interno** que indexa propiedades CSS y palabras clave
-- **100% responsive** - funciona en pantallas de 320px a 4K
+## Características
+
+- 5 módulos principales (Fundamentos, Layout, UI, Glosario, Recursos) con 48 lecciones
+- 52 páginas HTML independientes conectadas mediante rutas relativas
+- 26+ demos interactivos en vivo
+- 15 quizzes de autoevaluación con feedback inmediato
+- 93 recursos web organizados en 10 categorías con buscador (docs oficiales, herramientas, juegos y recursos gratuitos)
+- Glosario CSS con más de 70 términos buscables y filtro alfabético
+- Modo oscuro/claro con persistencia en `localStorage`
+- 6 colores de acento intercambiables en tiempo real
+- Sidebar con favoritos, filtro por nivel y progreso de lectura
+- Buscador interno que indexa propiedades CSS y palabras clave
+- 100% responsive: de 320px (móvil pequeño) a 4K
 
 ## Contenido
 
-| Seccion | Tema | Nivel |
-|---------|------|-------|
-| 01 | Que es CSS? (Historia, herencia) | Basico |
-| 02 | Sintaxis CSS (Shorthand, at-rules) | Basico |
-| 03 | Selectores CSS (Especificidad, juego interactivo) | Basico |
-| 04 | Colores (Picker, gradient builder, conversor) | Basico |
-| 05 | Tipografia (Tester en vivo, Google Fonts) | Basico |
-| 06 | Modelo de Caja (Slider interactivo) | Basico |
-| 07 | Propiedad Display (Demo toggle) | Basico |
-| 08 | Posicionamiento (Z-index, overflow) | Medio |
-| 09 | CSS Flexbox (Simulador en vivo) | Medio |
-| 10 | CSS Grid Layout (Template-areas visual) | Medio |
-| 11 | Transiciones (Timing functions animadas) | Medio |
-| 12 | Transform CSS (Flip card 3D) | Medio |
-| 13 | Animaciones (Live editor, pausa) | Medio |
-| 14 | Custom Properties (Theme switcher) | Medio |
-| 15 | Pseudo-clases (:is, :where, :has) | Medio |
-| 16 | Diseno Responsive (Simulador viewport) | Medio |
-| 17 | Filtros y Efectos (Lab con sliders) | Avanzado |
-| 18 | calc/min/max/clamp (Demo fluida) | Avanzado |
-| 19 | 10 Errores Comunes (Calculadora especificidad) | Medio |
-| 20 | Formularios (accent-color, validacion) | Medio |
-| 21 | CSS Counters (Anidados) | Medio |
-| 22 | aspect-ratio (5 proporciones) | Medio |
-| 23 | Logical Properties (Demo LTR/RTL) | Avanzado |
-| 24 | Multi-column | Medio |
-| 25 | CSS Shapes (Texto fluyente) | Avanzado |
-| 26 | Scroll Animations | Avanzado |
-| 27 | Print CSS (Vista previa factura) | Medio |
-| 28 | Custom Scrollbars | Medio |
-| 29 | Proyecto Final (Landing page completa) | Avanzado |
-| -- | Recursos Web (63 enlaces, 9 categorias) | -- |
+| Módulo | Lecciones | Nivel |
+|--------|-----------|-------|
+| I · Fundamentos de CSS | Introducción, Sintaxis, Selectores, Colores, Tipografía, Reset & Normalize, Unidades, @font-face, Fuentes Variables, OpenType & @font-palette, text-wrap & A11y | Básico–Avanzado |
+| II · Layout y Posicionamiento | Box Model, Display, Posicionamiento, Flexbox, Grid, Subgrid, Multi-column, Aspect Ratio, Contención, Diseño Responsive, Container Queries, Print CSS | Básico–Avanzado |
+| III · UI: Interfaz, Efectos y CSS Moderno | Transiciones, Transformaciones, Animaciones, Filtros, Máscaras & clip-path, Shapes, Scroll Animations, Scroll Snap, Variables, Pseudo-clases, Pseudo-elementos, Funciones, Errores, @layer, Nesting, @property, Logical Properties, overscroll & touch, Formularios, CSS Counters, Scrollbars, object-fit, **Proyecto Final** | Medio–Avanzado |
+| IV · Glosario | Diccionario A-Z con más de 70 términos | Todos |
+| V · Recursos Web | 93 enlaces, 10 categorías (documentación, herramientas, juegos, recursos gratis) | — |
 
-## Como usar
+Cada módulo (Fundamentos, Layout, UI) tiene su hub `index.html` con las **lecciones esenciales** como archivos `.html` independientes. El resto de lecciones vive en la carpeta `lecciones/`, y la página **Todas las lecciones** (`pages/lecciones/`) lista las 48 agrupadas por módulo.
 
-### Opcion 1: Archivo directo
-Descarga `index.html` y abrenalo directamente en tu navegador.
+## Cómo usar
 
-### Opcion 2: GitHub Pages
-La guia se publica automaticamente via GitHub Pages.
+**Opción 1 — Archivo directo:** descarga el proyecto y abre `index.html` en tu navegador.
+
+**Opción 2 — GitHub Pages:** la guía se publica automáticamente en [apaza-victor.github.io/Guia-Completa-de-CSS](https://apaza-victor.github.io/Guia-Completa-de-CSS/) (las rutas relativas funcionan desde la raíz).
 
 ## Dependencias (CDN)
 
-| Libreria | Uso |
+| Librería | Uso |
 |----------|-----|
 | Bootstrap 5.3.3 | Grid y utilidades |
 | Font Awesome 6.x | Iconos |
@@ -73,32 +52,63 @@ La guia se publica automaticamente via GitHub Pages.
 
 ```
 css-master-guide/
-├── index.html              # Pagina principal
-├── css/
-│   └── styles.css          # Estilos CSS (~815 lineas)
-├── js/
-│   └── main.js             # JavaScript (~1100 lineas)
+├── index.html              # Hub principal (portada + módulos)
+├── pages/                  # 52 páginas (solo carpetas del header)
+│   ├── fundamentos/        # Módulo I (index.html + 7 lecciones esenciales)
+│   ├── layout/             # Módulo II (index.html + 6 lecciones esenciales)
+│   ├── ui/                 # Módulo III (index.html + 9 lecciones esenciales, incl. Proyecto Final)
+│   ├── lecciones/          # 24 lecciones adicionales + índice de las 48
+│   ├── glosario.html       # Módulo IV (página suelta)
+│   └── recursos.html       # Módulo V (página suelta)
+├── assets/
+│   ├── css/styles.css      # Estilos globales
+│   ├── js/main.js          # Lógica global (quizzes, buscador, router, glosario, recursos)
+│   └── img/                # Imágenes estáticas (logo SVG)
+├── src/
+│   └── index.source.html   # Fuente canónica de las secciones (entrada del generador, en git)
+├── scripts/
+│   ├── build-pages.mjs     # Genera pages/ e index.html desde la fuente (src/)
+│   ├── verify-content.mjs  # Verifica la integridad del contenido
+│   └── validate-links.mjs  # Verifica enlaces relativos
 ├── docs/
-│   └── ARCHITECTURE.md     # Documentacion tecnica
+│   └── ARCHITECTURE.md     # Documentación técnica
 ├── README.md
 └── .gitignore
 ```
 
 ## Desarrollo
 
-### Como extender
+### Regenerar las páginas
 
-1. Agrega una nueva `<section>` en `index.html`
-2. Registra la seccion en el array `SECTIONS` en `js/main.js`
-3. Agrega el link en el navbar y drawer movil
+Las páginas se generan con un script desde la fuente canónica (`src/index.source.html`):
+
+```bash
+node scripts/build-pages.mjs --refresh   # recachea la fuente desde index.html y genera
+node scripts/build-pages.mjs             # genera pages/ + index.html
+```
+
+Para editar contenido: modifica `src/index.source.html` y ejecuta `node scripts/build-pages.mjs`. Si `index.html` aún tiene las secciones fuente, el generador sincroniza la fuente automáticamente.
+
+### Cómo extender
+
+1. Agrega una nueva `<section>` en la fuente (`src/index.source.html`)
+2. Registra la lección en el array `GROUPS` de `scripts/build-pages.mjs` (id, label, file; icon/level/kw para las nuevas)
+3. Si la lección nueva tiene quiz, añade su data en `QUIZZES` de `assets/js/main.js`
+4. Ejecuta `node scripts/build-pages.mjs`
+
+El array `SECTIONS` de `assets/js/main.js` (con numeración secuencial y rutas `page`/`file`) se regenera automáticamente, y con él se actualizan sidebar, favoritos y buscador.
 
 ### Archivos clave
 
-- `index.html` — Estructura HTML (secciones, nav, sidebar, footer)
-- `css/styles.css` — Todos los estilos (tokens, layout, responsive, componentes)
-- `js/main.js` — Toda la logica interactiva (quizzes, demos, buscador, temas)
+- `index.html` — Hub principal (hero + tarjetas de módulos)
+- `pages/*/index.html` — Hub de cada módulo (lecciones esenciales)
+- `pages/*/<leccion>.html` — Lecciones esenciales (breadcrumb y paginación)
+- `pages/lecciones/<leccion>.html` — Lecciones adicionales del curso
+- `pages/lecciones/index.html` — Índice completo (48 lecciones agrupadas por módulo)
+- `assets/css/styles.css` — Todos los estilos (tokens, layout, responsive, componentes)
+- `assets/js/main.js` — Lógica global (quizzes, demos, buscador, temas, router)
 
-Consulta `docs/ARCHITECTURE.md` para documentacion completa de la arquitectura.
+Consulta `docs/ARCHITECTURE.md` para la documentación completa de la arquitectura.
 
 ## Licencia
 

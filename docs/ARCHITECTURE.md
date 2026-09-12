@@ -1,6 +1,6 @@
 # CSS Master Guide — Documentación Completa
 
-> Versión actual · Archivo único `css-master-guide.html` · 300 KB · 3916 líneas  
+> Versión actual · Sitio multi-página generado por `scripts/build-pages.mjs` desde la fuente canónica `src/index.source.html` · 52 páginas HTML  
 > Última actualización: julio 2026
 
 ---
@@ -26,68 +26,61 @@
 
 ## 1. Descripción general
 
-**CSS Master Guide** es una guía educativa de CSS3 contenida en un único archivo HTML autocontenido. No requiere servidor, build tools ni instalación. Se abre directamente en cualquier navegador moderno.
+**CSS Master Guide** es una guía educativa de CSS3 servida como sitio multi-página estático: un `index.html` hub con la portada y los módulos, y cada módulo con su índice y sus lecciones independientes. Las páginas se generan con un script Node (`scripts/build-pages.mjs`) a partir de la fuente canónica `src/index.source.html`. No requiere servidor, build ni instalación: se abre directamente en cualquier navegador moderno.
 
 ### Características principales
 
-- **31 secciones temáticas** que cubren CSS desde nivel básico hasta avanzado
-- **26 demos interactivos** en vivo, todos funcionan dentro del archivo
-- **7 quizzes** de autoevaluación con feedback inmediato
-- **63 recursos web** organizados en 9 categorías colapsables con buscador
+- **48 secciones temáticas** que cubren CSS desde nivel básico hasta avanzado
+- **26 demos interactivos** en vivo, todos funcionan en el navegador
+- **15 quizzes** de autoevaluación con feedback inmediato
+- **93 recursos web** organizados en 10 categorías colapsables con buscador
+- **Glosario CSS** con más de 70 términos, buscador y filtro alfabético
 - **Modo oscuro/claro** con persistencia en localStorage
 - **6 colores de acento** intercambiables en tiempo real
-- **Sidebar TOC** con favoritos, filtro por nivel y progreso
+- **Tarjetas de lección con icono, nivel y concepto corto** en hubs, índice e inicio
 - **Buscador interno** que indexa propiedades CSS y palabras clave por sección
 - **100% responsive** — funciona en pantallas de 320px a 4K
-- **Sin dependencias de servidor** — archivo único, funciona offline tras la carga inicial
+- **Sin dependencias de servidor** — funciona offline tras la carga inicial
 
 ---
 
-## 2. Arquitectura del archivo
+## 2. Arquitectura del sitio
 
-El archivo sigue esta estructura en un único `.html`:
+`scripts/build-pages.mjs` extrae cada `<section id="…" class="content-section">` desde la fuente y genera una página por lección, más las landings de módulo y el hub principal:
 
 ```
-css-master-guide.html
+css-master-guide/
 │
-├── <head>
-│   ├── Meta tags (charset, viewport, description, OG)
-│   ├── Google Fonts (Poppins + JetBrains Mono)
-│   ├── Font Awesome 6 (iconos)
-│   ├── Bootstrap 5.3.3 CSS (grid utilities)
-│   ├── AOS 2.3.4 CSS (scroll animations)
-│   ├── Prism.js Tomorrow theme (syntax highlighting)
-│   └── <style> — ~730 reglas CSS propias (~200KB comprimido)
+├── index.html                    # Hub principal (héroe + módulos)
+├── pages/
+│   ├── fundamentos/              # Hub Módulo I + 7 lecciones esenciales
+│   ├── layout/                   # Hub Módulo II + 6 lecciones esenciales
+│   ├── ui/                       # Hub Módulo III + 9 lecciones esenciales
+│   ├── lecciones/                # 24 lecciones adicionales + índice de las 48
+│   ├── glosario.html             # Módulo IV (página suelta, sin carpeta)
+│   └── recursos.html             # Módulo V (página suelta, sin carpeta)
 │
-├── <body>
-│   ├── #progress-bar (barra de lectura, top fixed)
-│   ├── <nav> (navbar fija)
-│   ├── #mobile-menu (drawer lateral móvil)
-│   ├── #menu-overlay (fondo oscuro del drawer)
-│   ├── .page-wrapper (flex: sidebar + main)
-│   │   ├── #sidebar (TOC + favoritos + filtro nivel)
-│   │   └── #main-content
-│   │       ├── #hero (portada con partículas)
-│   │       ├── 30 <section class="content-section"> (S01–S30)
-│   │       └── #recursos (sección de recursos web)
-│   ├── #site-footer
-│   ├── #theme-toggle (botón tema en navbar)
-│   ├── #back-top (botón volver arriba, fixed)
-│   ├── #toast-wrap (notificaciones)
-│   └── #pdfModal (modal Bootstrap)
-│
-├── Scripts externos (Bootstrap JS, AOS, Prism)
-└── <script> — ~55 funciones JS propias (~18KB)
+├── assets/
+│   ├── css/styles.css              # Estilos globales (~730 reglas propias)
+│   ├── js/main.js                  # Lógica global (SECTIONS, quizzes, buscador, router, glosario…)
+│   └── img/                        # Imágenes estáticas (logo CSS SVG)
+├── src/index.source.html           # Fuente canónica de las secciones (entrada del generador, trackeada en git)
+├── scripts/
+│   ├── build-pages.mjs             # Generador (páginas + index.html + SECTIONS), lee src/ + assets/
+│   ├── verify-content.mjs          # Verifica integridad 1:1 con la fuente
+│   └── validate-links.mjs          # Verifica enlaces relativos
+└── docs/ARCHITECTURE.md            # Esta documentación
 ```
+
+**Reparto de lecciones:** cada lección tiene un "home" (carpeta del módulo o `pages/lecciones/`). `LECCIONES_EXTRA` en `build-pages.mjs` decide qué lecciones adicionales viven en `lecciones/`. Los hubs solo listan las esenciales; la paginación anterior/siguiente cruza ambas carpetas con rutas relativas calculadas.
 
 ### Clases contenedor principales
 
 | Selector | Descripción |
 |---|---|
-| `.page-wrapper` | Flex container: sidebar izquierdo + main content |
-| `#sidebar` | TOC lateral fijo, 260px de ancho |
-| `#main-content` | Zona de contenido principal, con margin-left para sidebar |
-| `.content-section` | Cada sección temática, `max-width: 940px` centrado |
+| `.page-wrapper` | Flex container: contenido principal (sin sidebar) |
+| `#main-content` | Zona principal, centrada con `max-width: 1240px` |
+| `.content-section` | Cada sección temática, `max-width: 900px` centrado |
 | `.glass-card` | Card con efecto glassmorphism (backdrop-filter) |
 | `.demo-box` | Contenedor de demos visuales con borde y label |
 | `.code-wrap` | Bloque de código con header (lenguaje + botón copiar) |
@@ -122,9 +115,9 @@ Definidas en `:root` para el tema oscuro (default) y en `[data-theme="light"]` p
 
 | Variable | Valor oscuro | Valor claro | Uso |
 |---|---|---|---|
-| `--accent` | `#6366f1` | `#6366f1` | Color principal (índigo) |
-| `--accent-alt` | `#a78bfa` | `#7c3aed` | Color secundario de acento |
-| `--accent-2` | `#06b6d4` | `#0891b2` | Cyan para degradados |
+| `--accent` | `#3b82f6` | `#3b82f6` | Color principal (azul) |
+| `--accent-alt` | `#60a5fa` | `#60a5fa` | Color secundario de acento |
+| `--accent-2` | `#06b6d4` | `#06b6d4` | Cyan para degradados |
 | `--bg` | `#0f1117` | `#f8fafc` | Fondo principal |
 | `--bg-2` | `#1a1d2e` | `#f1f5f9` | Fondo secundario |
 | `--bg-card` | `rgba(255,255,255,.04)` | `rgba(0,0,0,.03)` | Fondo de cards |
@@ -140,8 +133,7 @@ Definidas en `:root` para el tema oscuro (default) y en `[data-theme="light"]` p
 | `--font` | `'Poppins', sans-serif` | Fuente principal |
 | `--font-mono` | `'JetBrains Mono', monospace` | Código |
 | `--nav-h` | `64px` | Altura del navbar |
-| `--sidebar-w` | `260px` | Ancho del sidebar |
-| `--radius` | `12px` | Border radius grande |
+| `--radius` | `14px` | Border radius grande |
 | `--radius-sm` | `8px` | Border radius pequeño |
 | `--transition` | `0.25s ease` | Duración de transiciones |
 | `--shadow` | box-shadow grande | Sombras de cards flotantes |
@@ -153,18 +145,18 @@ El usuario puede cambiar el acento desde la sección **Variables CSS** usando la
 
 | Color | `--accent` | `--accent-alt` |
 |---|---|---|
-| Índigo (default) | `#6366f1` | `#a78bfa` |
-| Cyan | `#06b6d4` | `#3b82f6` |
-| Esmeralda | `#10b981` | `#34d399` |
-| Rosa | `#ec4899` | `#f43f5e` |
-| Ámbar | `#f59e0b` | `#fbbf24` |
-| Lima | `#84cc16` | `#a3e635` |
+| Azul (default) | `#3b82f6` | `#60a5fa` |
+| Cyan | `#06b6d4` | `#67e8f9` |
+| Esmeralda | `#10b981` | `#6ee7b7` |
+| Ámbar | `#f59e0b` | `#fcd34d` |
+| Rosa | `#ec4899` | `#f9a8d4` |
+| Violeta | `#60a5fa` | `#c4b5fd` |
 
 ---
 
 ## 5. Secciones de contenido
 
-La guía tiene **31 secciones** en total (incluyendo hero y recursos). Cada sección `content-section` incluye:
+La guía tiene **48 secciones** en total (incluyendo hero y recursos). Cada sección `content-section` incluye:
 - Header con número, ícono, título, badge de nivel, tiempo estimado de lectura
 - Botón "Completado" que persiste en localStorage
 - Contenido: teoría + código + demos + tips
@@ -173,44 +165,61 @@ La guía tiene **31 secciones** en total (incluyendo hero y recursos). Cada secc
 ### Tabla completa de secciones
 
 | ID | Num | Título | Nivel | Contenido destacado |
-|---|---|---|---|---|
 | `hero` | — | Portada | — | Partículas animadas, estadísticas, CTAs |
-| `intro` | 01 | ¿Qué es CSS? | Básico | Historia (timeline 1994–2025), tabla de herencia, quiz |
+| `intro` | 01 | ¿Qué es CSS? | Básico | Historia (timeline 1994–2026), tabla de herencia, quiz |
 | `sintaxis` | 02 | Sintaxis CSS | Básico | Reglas, shorthand table, at-rules, live editor, prop ref |
 | `selectores` | 03 | Selectores CSS | Básico | Tipos, especificidad, mini-juego interactivo, quiz |
 | `colores` | 04 | Colores en CSS | Básico | Picker, color-mix(), conversor HEX/RGB/HSL, gradient builder |
 | `tipografia` | 05 | Tipografía CSS | Básico | Tester en vivo, escala modular 1.25, Google Fonts |
-| `boxmodel` | 06 | Modelo de Caja | Básico | Slider padding/border/margin, estilos de borde, outline |
-| `display` | 07 | Propiedad Display | Básico | Tabla none/visibility/opacity, demo toggle, content-visibility |
-| `position` | 08 | Posicionamiento | Medio | Z-index stacking, overflow demo, scroll snap |
-| `flexbox` | 09 | CSS Flexbox | Medio | Simulador en vivo, Flex vs Grid comparison, quiz |
-| `grid` | 10 | CSS Grid Layout | Medio | Simulador, template-areas visual, quiz |
-| `transiciones` | 11 | Transiciones | Medio | Timing functions comparison (6 bars animadas) |
-| `transformaciones` | 12 | Transform CSS | Medio | Flip card 3D, tabla rendimiento GPU vs CPU |
-| `animaciones` | 13 | Animaciones | Medio | Live editor, tabla sub-propiedades, pause button |
-| `variables` | 14 | Custom Properties | Medio | 4 patrones avanzados, theme switcher, quiz |
-| `pseudoclases` | 15 | Pseudo-clases | Medio | :is() :where() :has(), pseudo-elementos |
-| `responsive` | 16 | Diseño Responsive | Medio | Media queries, Container Queries, simulador viewport, quiz |
-| `filtros` | 17 | Filtros & Efectos | Avanzado | Lab con 6 sliders, backdrop-filter, clip-path shapes |
-| `funciones` | 18 | calc/min/max/clamp | Avanzado | Demo clamp() fluido, tabla unidades, CSS moderno 2023–2025, quiz |
-| `errores` | 19 | 10 Errores Comunes | Medio | Acordeones, calculadora especificidad |
-| `formularios` | 20 | Formularios | Medio | accent-color, :valid/:invalid, demo en vivo |
-| `counters` | 21 | CSS Counters | Medio | counter-reset, anidado 1.1/1.2 |
-| `aspectratio` | 22 | aspect-ratio | Medio | 5 proporciones demo, object-fit |
-| `logical` | 23 | Logical Properties | Avanzado | Demo LTR/RTL, tabla física→lógica |
-| `multicolumn` | 24 | Multi-column | Medio | Demo 3 columnas, column-rule |
-| `shapes` | 25 | CSS Shapes | Avanzado | shape-outside con texto fluyendo |
-| `scrollanim` | 26 | Scroll Animations | Avanzado | animation-timeline, demo funcional |
-| `print` | 27 | Print CSS | Medio | @media print, vista previa factura |
-| `scrollbars` | 28 | Custom Scrollbars | Medio | Sintaxis estándar + WebKit, comparación visual |
-| `proyecto` | 29 | Proyecto Final | Avanzado | Landing page completa, live editor, checklist 12 ítems |
-| `recursos` | — | Webs útiles | — | 63 recursos, 9 categorías colapsables, buscador |
+| `reset` | 06 | Reset & Normalize | Básico | Diferencia reset/normalize, estilos iniciales, quiz |
+| `unidades` | 07 | Unidades de Medida | Básico | ABS/REL, conversion table, comparación visual |
+| `boxmodel` | 12 | Modelo de Caja | Básico | Slider padding/border/margin, estilos de borde, outline |
+| `display` | 13 | Propiedad Display | Básico | Tabla none/visibility/opacity, demo toggle, content-visibility |
+| `position` | 14 | Posicionamiento | Medio | Z-index stacking, overflow demo, scroll snap |
+| `flexbox` | 15 | CSS Flexbox | Medio | Simulador en vivo, Flex vs Grid comparison, quiz |
+| `grid` | 16 | CSS Grid Layout | Medio | Simulador, template-areas visual, quiz |
+| `subgrid` | 17 | Subgrid | Avanzado | Anidar grids hijos, demo práctica |
+| `multicolumn` | 18 | Multi-column | Medio | Demo 3 columnas, column-rule |
+| `aspectratio` | 19 | aspect-ratio | Medio | 5 proporciones demo, object-fit |
+| `contain` | 20 | Contain & content-visibility | Avanzado | containment tipos, rendimiento, quiz |
+| `fontface` | 08 | @font-face | Medio | Formatos woff2, subsetting, font-display |
+| `variablefonts` | 09 | Fuentes variables | Avanzado | Ejes wght/wdth/opsz, variaciones animadas, quiz |
+| `opentype` | 10 | OpenType & @font-palette | Avanzado | Feature settings, alternate glyphs |
+| `textwrap` | 11 | text-wrap & A11y | Medio | balance/pretty, accesibilidad tipográfica |
+| `transiciones` | 24 | Transiciones | Medio | Timing functions comparison (6 bars animadas), quiz |
+| `transformaciones` | 25 | Transform CSS | Medio | Flip card 3D, tabla rendimiento GPU vs CPU |
+| `animaciones` | 26 | Animaciones | Medio | Live editor, tabla sub-propiedades, pause button |
+| `filtros` | 27 | Filtros & Efectos | Avanzado | Lab con 6 sliders, backdrop-filter, clip-path shapes |
+| `masks` | 28 | Máscaras & clip-path | Avanzado | mask-image linear/url, clip-path formas, quiz |
+| `shapes` | 29 | CSS Shapes | Avanzado | shape-outside con texto fluyendo |
+| `scrollanim` | 30 | Scroll Animations | Avanzado | animation-timeline, demo funcional |
+| `scrollsnap` | 31 | Scroll Snap | Medio | container snap, proximidad obligatoria |
+| `variables` | 32 | Custom Properties | Medio | 4 patrones avanzados, theme switcher, quiz |
+| `pseudoclases` | 33 | Pseudo-clases | Medio | :is() :where() :has(), pseudo-elementos |
+| `pseudoelementos` | 34 | Pseudo-elementos | Medio | ::before content, contadores |
+| `funciones` | 35 | calc/min/max/clamp | Avanzado | Demo clamp() fluido, tabla unidades, CSS moderno 2023–2026, quiz |
+| `errores` | 36 | 10 Errores Comunes | Medio | Acordeones, calculadora especificidad |
+| `layers` | 37 | @layer Cascade Layers | Avanzado | Orden de capas, !important vs capas, quiz |
+| `nesting` | 38 | CSS Nesting | Avanzado | Anidar selectores, & parent |
+| `cssproperty` | 39 | @property | Avanzado | Registro de propiedades, interpolación |
+| `logical` | 40 | Logical Properties | Avanzado | Demo LTR/RTL, tabla física→lógica |
+| `interaction` | 41 | overscroll & touch | Avanzado | overscroll-behavior, gesture events |
+| `responsive` | 21 | Diseño Responsive | Medio | Media queries, Container Queries, simulador viewport, quiz |
+| `containerqueries` | 22 | Container Queries | Avanzado | container-type/inline-size, size queries, quiz |
+| `print` | 23 | Print CSS | Medio | @media print, vista previa factura |
+| `formularios` | 42 | Formularios | Medio | accent-color, :valid/:invalid, demo en vivo |
+| `counters` | 43 | CSS Counters | Medio | counter-reset, anidado 1.1/1.2 |
+| `scrollbars` | 44 | Custom Scrollbars | Medio | Sintaxis estándar + WebKit, comparación visual |
+| `objectfit` | 45 | object-fit | Medio | 5 valores, galería demo |
+| `glosario` | 47 | Glosario de términos | Todos | Más de 70 términos A-Z, buscador, filtro alfabético |
+| `recursos` | 48 | Webs útiles | — | 93 recursos, 10 categorías colapsables, buscador |
+| `proyecto` | 46 | Proyecto Final | Avanzado | Landing page completa, live editor, checklist 12 ítems |
 
 ### Badges de nivel
 
-- `lb-basic` — Básico (verde) — Secciones 01–07
-- `lb-mid` — Medio (ámbar) — Secciones 08–21, 24, 27, 28
-- `lb-adv` — Avanzado (rojo) — Secciones 17, 23, 25, 26, 29
+- `lb-basic` — Básico (verde) — Secciones 1–7, 12–13
+- `lb-mid` — Medio (ámbar) — Secciones 8, 11, 14–16, 18–19, 21, 23–26, 31–34, 36, 42–45
+- `lb-adv` — Avanzado (rojo) — Secciones 9–10, 17, 20, 22, 27–30, 35, 37–41, 46
 
 ---
 
@@ -360,7 +369,7 @@ Cada recurso tiene esta estructura:
 | `community` | Comunidad & Blogs | 6 (Stack Overflow, CSS Weekly, Smashing...) |
 | `framework` | Frameworks | 7 (Tailwind, Bootstrap, SASS, Open Props...) |
 
-**Total: 63 recursos externos.**
+**Total: 93 recursos externos.**
 
 ### Funciones de la sección
 
@@ -380,27 +389,26 @@ Cada recurso tiene esta estructura:
 ### Navbar (fija, top)
 
 Contiene de izquierda a derecha:
-- `.logo-icon` — cuadrado "CSS" con gradiente (enlace a #hero)
+- `.logo-icon` — cuadrado "CSS" con gradiente (enlace a `index.html`)
 - `.nav-brand` — texto "Master Guide" (oculto en ≤380px)
-- `#desktop-nav` — links de secciones (oculto en ≤1100px)
+- `#desktop-nav` — 7 enlaces compactos: Inicio, Fundamentos, Lecciones (index completo), Layout, UI, Glosario, Recursos (oculto en ≤1100px)
 - `.search-wrap` — buscador con resultados desplegables (oculto en ≤380px)
 - `#theme-toggle` — botón modo oscuro/claro
 - `.nav-toggle` — hamburguesa (visible en ≤1100px)
 
-### Sidebar (TOC lateral)
+### Sin sidebar (desde 2026)
 
-Visible en ≥1100px. En pantallas menores se convierte en drawer que abre con el hamburguesa.
+La web ya no tiene tabla de contenidos lateral. La navegación se apoya en:
+- **Navbar fijo** (7 enlaces) + **menú móvil** (drawer)
+- **Índice "Todas las lecciones"** (`pages/lecciones/`) que lista las 48 lecciones agrupadas por módulo
+- **Breadcrumbs** y paginación anterior/siguiente dentro de cada lección
+- Tarjetas con **icono + concepto corto** en hubs e índice (`.module-lesson-card`)
 
-Funcionalidades del sidebar:
-- **Links a las 29 secciones** con número y badge de nivel (B/M/A)
-- **Filtro por nivel** — botones Todos / Básico / Medio / Avanzado (`filterLevel()`)
-- **Favoritos** — estrella en cada sección, persiste en `cmg-favs` (`cmg-favs` en localStorage)
-- **Secciones completadas** — class `done-section` + marca de check
-- **Panel de favoritos** — chips clicables al tope del sidebar
+El renderizado del antigua TOC (`buildTOC()`, `filterLevel()`, panel de favoritos) quedó neutralizado: las funciones son inofensivas si no existen `#toc-nav`/`.sf-btn` en el DOM.
 
 ### Menú móvil (drawer)
 
-Aparece desde la izquierda al tocar el hamburguesa. Contiene links a las 29 secciones con iconos y check de completado. Se cierra con el botón ✕, tocando el overlay, o navegando a una sección.
+Aparece desde la izquierda al tocar el hamburguesa. Contiene los 7 enlaces principales (Inicio, Fundamentos, Todas las lecciones, Layout, UI, Glosario, Recursos) con iconos. Se cierra con el botón ✕, tocando el overlay, o navegando a una sección. Sin focus-trap propio fuera del drawer.
 
 ### Buscador interno
 
@@ -411,10 +419,12 @@ Indexa por: `label`, `id`, `keywords` (lista de propiedades CSS y conceptos). Re
 ```js
 {
   id: 'flexbox',
-  num: '09',
+  num: '15',
   label: 'Flexbox',
   level: 'mid',          // basic | mid | adv
   icon: 'fa-arrows-left-right',
+  page: 'layout',        // carpeta del módulo: pages/<page>/<file>
+  file: 'flexbox.html',
   keywords: ['flex','justify-content','align-items',...]
 }
 ```
@@ -470,11 +480,11 @@ La guía usa 4 claves en `localStorage` para persistir el estado entre sesiones:
 
 **Tablet vertical (641–768px):** section-header hace wrap (botón "Completado" pasa a línea completa), live editors apilados verticalmente, project preview a 2 columnas, compare-strip a 1 columna.
 
-**Tablet horizontal (769–1100px):** sidebar oculto (drawer), main usa `padding: 2rem 2.5rem`, contenido a ancho completo.
+**Tablet horizontal (769–1100px):** sin sidebar, navbar con hamburguesa (drawer), main usa `padding: 2rem 2.5rem`, contenido a ancho completo.
 
-**Laptop (1100–1279px):** sidebar visible, contenido hasta 860px de ancho.
+**Laptop (1100–1279px):** navbar de 7 enlaces visible, contenido centrado hasta 900px.
 
-**PC / escritorio (≥1280px):** sidebar visible, contenido centrado a 940px, live editors en 2 columnas.
+**PC / escritorio (≥1280px):** contenido centrado con `#main-content` hasta 1240px, live editors en 2 columnas.
 
 ---
 
@@ -486,9 +496,9 @@ La guía usa 4 claves en `localStorage` para persistir el estado entre sesiones:
 |---|---|
 | `AOS.init()` | Inicia animaciones de scroll (librería externa) |
 | `initTheme()` | Lee `cmg-theme` de localStorage, aplica el tema |
-| `buildTOC()` | Construye los links del sidebar desde el array SECTIONS |
+| `buildTOC()` | No-op si no existe `#toc-nav` (sidebar eliminado) |
 | `initSearch()` | Añade listeners al buscador, conecta al array SECTIONS |
-| `initActiveNav()` | IntersectionObserver que marca la sección activa en el TOC |
+| `initActiveNav()` | IntersectionObserver que marca el enlace del navbar activo |
 | `initParticles()` | Genera 16 partículas animadas en el hero |
 | `animateStats()` | IntersectionObserver en `.hero-stats` para contar hasta el número |
 | `updateFlex()` | Renderiza el simulador de Flexbox |
@@ -514,8 +524,8 @@ La guía usa 4 claves en `localStorage` para persistir el estado entre sesiones:
 | `copyCode(btn)` | botón dentro de `.code-wrap` | Copia el `<code>` del bloque al clipboard |
 | `switchTab(btn, panelId)` | botón tab, id del panel | Cambia tabs en secciones que los usan |
 | `markDone(id, btn)` | id sección, botón | Marca/desmarca sección como completada |
-| `filterLevel(level, btn)` | `'all'|'basic'|'mid'|'adv'` | Filtra links del TOC por nivel |
-| `closeSidebar()` | — | Cierra el drawer móvil |
+| `filterLevel(level, btn)` | `'all'|'basic'|'mid'|'adv'` | No-op (filtro del antiguo TOC) |
+| `closeSidebar()` | — | Cierra el menú móvil (drawer) |
 | `setViewport(w, label)` | width px o string, label | Cambia el ancho del simulador de viewport |
 | `setThemeColor(primary, alt)` | colores hex | Cambia `--accent` y `--accent-alt` en `:root` |
 
@@ -567,17 +577,23 @@ La guía usa 4 claves en `localStorage` para persistir el estado entre sesiones:
 
 ### Añadir una nueva sección
 
-1. **HTML:** agrega un `<section id="mi-seccion" class="content-section">` antes del cierre de `</main>`, siguiendo la estructura de secciones existentes.
+1. **Fuente:** agrega un `<section id="mi-seccion" class="content-section">` en `src/index.source.html`, siguiendo la estructura de secciones existentes.
 
-2. **SECTIONS array (JS):** añade una entrada en el array `SECTIONS`:
+2. **GROUPS (build-pages.mjs):** registra la lección en el modulo correspondiente del array `GROUPS` (id, file; icon/level/kw para las nuevas). Si no es esencial, agrégala a `LECCIONES_EXTRA` para que viva en `pages/lecciones/`. El generador:
+   - crea `pages/<home>/<file>.html`
+   - actualiza el índice "Todas las lecciones" (`pages/lecciones/`)
+   - actualiza el hub del módulo
+   - regenera el array `SECTIONS` de `assets/js/main.js` (numeración secuencial, `page:'<home>'`, `file`)
+   - reescribe `index.html`
+
+Ejemplo de entrada generada en `SECTIONS`:
 ```js
 {id:'mi-seccion', num:'30', label:'Mi Sección', level:'mid',
- icon:'fa-star', keywords:['palabra1','palabra2']}
+ icon:'fa-star', page:'layout', file:'mi-seccion.html',
+ keywords:['palabra1','palabra2']}
 ```
 
-3. **Navbar y móvil:** añade un `<li><a href="#mi-seccion">...</a></li>` en el navbar desktop y un `.mobile-link` en el drawer.
-
-4. **Sidebar TOC:** se construye automáticamente desde el array SECTIONS — solo necesitas el paso 2.
+3. **Navbar y móvil:** se generan automáticamente con `desktopNav()` (7 enlaces fijos de las secciones principales). No hay sidebar TOC: la navegación secundaria son las tarjetas de los hubs, el índice "Todas las lecciones" y el breadcrumb — solo necesitas los pasos 1 y 2, y después `node scripts/build-pages.mjs`.
 
 ### Añadir un nuevo quiz
 
