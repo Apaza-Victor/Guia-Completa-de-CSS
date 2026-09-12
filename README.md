@@ -110,6 +110,12 @@ El array `SECTIONS` de `assets/js/main.js` (con numeración secuencial y rutas `
 
 Consulta `docs/ARCHITECTURE.md` para la documentación completa de la arquitectura.
 
+## Derechos de autor
+
+© 2026 Apaza-Victor · CSS Master Guide. **Todos los derechos reservados.**
+
+La Guía Completa de CSS3 es un proyecto educativo abierto: puedes estudiarlo, usarlo y modificarlo libremente para aprender o enseñar. No se permite su reventa ni su distribución como producto propio sin atribución.
+
 ## Licencia
 
 Proyecto abierto. Puedes usarlo y modificarlo libremente.
