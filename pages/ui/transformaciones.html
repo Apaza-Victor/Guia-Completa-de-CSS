@@ -93,18 +93,26 @@
 <section id="transformaciones" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon rose"><i class="fa fa-rotate"></i></div>
-    <div style="flex:1"><div class="section-num">25 · Transformaciones</div><h2 class="section-title">Transform CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <div style="flex:1"><div class="section-num">29 · Transformaciones</div><h2 class="section-title">Transform CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('transformaciones',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
-  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">transform: translate(50px, 20px);
-transform: rotate(45deg);
-transform: scale(1.5);
-transform: skewX(20deg);
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">transform: translate(50px, 20px);        /* mueve 50px derecha y 20px abajo */
+transform: rotate(45deg);                /* rota 45° a la derecha */
+transform: scale(1.5);                   /* escala 1.5 veces su tamaño */
+transform: skewX(20deg);                 /* inclina 20° sobre el eje X */
 /* Combinar (se aplican derecha a izquierda) */
-transform: rotate(15deg) scale(1.2) translateY(-8px);
-transform-origin: top left;
+transform: rotate(15deg) scale(1.2) translateY(-8px);  /* combina rotación, escala y desplazamiento */
+transform-origin: top left;              /* punto de origen de la transformación */
 /* 3D */
-transform: perspective(500px) rotateY(30deg);</code></pre></div>
+transform: perspective(500px) rotateY(30deg);   /* añade profundidad y rota en el eje Y */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Mueve, gira, escala e inclina los elementos sin alterar el flujo del documento.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>translate</code>, <code>rotate</code>, <code>scale</code>, skewX, <code>transform-origin</code> y la variante 3D con <code>perspective</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Crear animaciones y efectos visuales que se renderizan en la GPU.</dd>
+    </dl>
+  </div>
   <div class="demo-box"><div class="demo-label">Hover para ver cada transformación</div>
     <div class="transform-demo">
       <div><div class="tf-box tf-translate">translate</div><div class="anim-label">translate</div></div>
@@ -117,19 +125,27 @@ transform: perspective(500px) rotateY(30deg);</code></pre></div>
   
   <div class="h2">Transformaciones 3D</div>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Perspectiva: define la distancia del observador */
-.parent { perspective: 800px; }
+.parent { perspective: 800px; }        /* crea profundidad en el contenedor */
 
 /* Rotaciones 3D */
-transform: rotateX(45deg);
-transform: rotateY(45deg);
+transform: rotateX(45deg);             /* rota sobre el eje horizontal X */
+transform: rotateY(45deg);             /* rota sobre el eje vertical Y */
 transform: rotateZ(45deg);        /* igual que rotate() */
-transform: rotate3d(1, 1, 0, 45deg);
+transform: rotate3d(1, 1, 0, 45deg);   /* rota con un vector 3D personalizado */
 
 /* Efecto flip card */
-.card { transform-style: preserve-3d; transition: transform .6s; }
-.card:hover { transform: rotateY(180deg); }
-.card-front, .card-back { backface-visibility: hidden; }
-.card-back { transform: rotateY(180deg); }</code></pre></div>
+.card { transform-style: preserve-3d; transition: transform .6s; }   /* conserva las caras 3D y transición */
+.card:hover { transform: rotateY(180deg); }   /* gira la tarjeta al pasar el mouse */
+.card-front, .card-back { backface-visibility: hidden; }   /* oculta la cara trasera */
+.card-back { transform: rotateY(180deg); }   /* deja el dorso preparado para el giro */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Rota elementos en los tres ejes sobre un contenedor con perspectiva.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>perspective</code>, rotateX/Y/Z, <code>rotate3d</code>, <code>transform-style</code> y <code>backface-visibility</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Construir efectos como tarjetas flip y profundidad 3D.</dd>
+    </dl>
+  </div>
   <div class="demo-box"><div class="demo-label">Flip Card 3D — Hover para girar</div>
     <div style="perspective:600px;width:120px;height:80px;cursor:pointer;" class="flip-card-outer">
       <div style="width:120px;height:80px;transform-style:preserve-3d;transition:transform .6s;position:relative;" id="flip-card-inner" onmouseenter="this.style.transform='rotateY(180deg)'" onmouseleave="this.style.transform='rotateY(0deg)'">

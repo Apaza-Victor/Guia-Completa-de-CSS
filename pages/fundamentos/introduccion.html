@@ -96,7 +96,48 @@
     <div style="flex:1"><div class="section-num">01 · Introducción</div><h2 class="section-title">¿Qué es CSS?</h2><div class="section-meta"><span class="level-badge lb-basic">Básico</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('intro',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
+  <div class="module-intro" data-aos="fade-up">
+  <div class="module-intro-head"><i class="fa fa-graduation-cap"></i> La clave de toda regla CSS: Selector · Propiedad · Valor</div>
+  <p>Cualquier línea de CSS se construye igual: un <strong>selector</strong> elige <em>a quién</em> se aplica el estilo (un elemento, una clase, un id…), una <strong>propiedad</strong> decide <em>qué</em> se cambia y un <strong>valor</strong> define <em>cómo</em> se ve el resultado. Todo el módulo de <strong>Fundamentos de CSS</strong> usa exactamente esta misma anatomía.</p>
+  <div class="module-intro-grid">
+    <div class="module-intro-part"><span class="module-intro-name">1 · Selector</span><code class="module-intro-sel">p { }</code><small>Elige <em>a quién</em>: elemento, .clase, #id…</small></div>
+    <div class="module-intro-part"><span class="module-intro-name">2 · Propiedad</span><code class="module-intro-prop">color:</code><small>Decide <em>qué</em> se cambia: color, tamaño, posición…</small></div>
+    <div class="module-intro-part"><span class="module-intro-name">3 · Valor</span><code class="module-intro-val">#3b82f6</code><small>Define <em>cómo</em> se ve el resultado.</small></div>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span></div><pre><code class="language-css">p { color: #3b82f6; }  /* selector { propiedad: valor; } */</code></pre></div>
+</div>
   <p><strong>CSS</strong> (Cascading Style Sheets) controla la presentación visual de documentos HTML: colores, tipografías, layouts, animaciones y mucho más.</p>
+
+  <div class="demo-box" data-aos="fade-up">
+    <div class="demo-label">Referencia visual: estructura (HTML) y estilo (CSS) son capas independientes</div>
+    <svg viewBox="0 0 760 214" role="img" aria-label="Diagrama: el documento HTML aporta estructura, la hoja CSS aporta estilo y el navegador combina ambos para renderizar la página" style="width:100%;height:auto;">
+      <style>
+        text{font-family:var(--font-mono)}
+        .dv-box{fill:var(--bg-card);stroke:var(--border);stroke-width:1.5}
+        .dv-flow{stroke:var(--accent);stroke-width:2;fill:none}
+        .dv-t{fill:var(--text);font-size:15px}
+        .dv-t2{fill:var(--text-muted);font-size:11.5px}
+        .dv-acc{fill:var(--accent)}
+      </style>
+      <defs>
+        <marker id="dvArrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+          <path d="M0 0L10 5L0 10z" class="dv-acc"/>
+        </marker>
+      </defs>
+      <rect class="dv-box" x="30" y="36" width="210" height="92" rx="14"/>
+      <text class="dv-t" x="135" y="66" text-anchor="middle" font-weight="700">index.html</text>
+      <text class="dv-t2" x="135" y="88" text-anchor="middle">Estructura y contenido</text>
+      <text class="dv-t2" x="135" y="106" text-anchor="middle">&lt;h1&gt; &lt;p&gt; &lt;nav&gt;…</text>
+      <rect class="dv-box" x="520" y="36" width="210" height="92" rx="14"/>
+      <text class="dv-t" x="625" y="66" text-anchor="middle" font-weight="700">style.css</text>
+      <text class="dv-t2" x="625" y="88" text-anchor="middle">Presentación visual</text>
+      <text class="dv-t2" x="625" y="106" text-anchor="middle">h1 { color: #3b82f6; }</text>
+      <rect class="dv-box" x="255" y="150" width="250" height="48" rx="10"/>
+      <text class="dv-t" x="380" y="178" text-anchor="middle" font-weight="700">Navegador</text>
+      <path class="dv-flow" d="M150 134 C 205 148, 250 140, 318 152" marker-end="url(#dvArrow)"/>
+      <path class="dv-flow" d="M610 134 C 555 148, 505 140, 442 152" marker-end="url(#dvArrow)"/>
+    </svg>
+  </div>
   <div class="card-grid cols-3" data-aos="fade-up">
     <div class="glass-card"><i class="fa fa-history" style="color:var(--accent);font-size:1.2rem;margin-bottom:.5rem;display:block;"></i><strong>CSS1 (1996)</strong><p style="font-size:.8rem;color:var(--text-muted);margin-top:.3rem;">Colores, fuentes, márgenes básicos.</p></div>
     <div class="glass-card"><i class="fa fa-layer-group" style="color:var(--accent-alt);font-size:1.2rem;margin-bottom:.5rem;display:block;"></i><strong>CSS2 (1998)</strong><p style="font-size:.8rem;color:var(--text-muted);margin-top:.3rem;">Posicionamiento, z-index, media types.</p></div>
@@ -109,9 +150,33 @@
     <button class="tab-btn" role="tab" onclick="switchTab(this,'intro-t3')">Inline</button>
   </div>
   <div id="intro-t1" class="tab-panel active"><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">HTML</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-html">&lt;!-- RECOMENDADO: archivo externo --&gt;
-&lt;link rel="stylesheet" href="estilos.css" /&gt;</code></pre></div></div>
-  <div id="intro-t2" class="tab-panel"><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">HTML</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-html">&lt;style&gt;body { background: #f0f4ff; }&lt;/style&gt;</code></pre></div></div>
-  <div id="intro-t3" class="tab-panel"><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">HTML</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-html">&lt;p style="color:red;"&gt;Solo casos puntuales&lt;/p&gt;</code></pre></div></div>
+&lt;link rel="stylesheet" href="estilos.css" /&gt;  &lt;!-- enlaza el CSS externo --&gt;</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Conecta el HTML con una hoja de estilos externa.</dd>
+      <dt>¿Qué se usa?</dt><dd>La etiqueta link con rel y href.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Separa contenido de presentación y facilita el mantenimiento.</dd>
+    </dl>
+  </div></div>
+  <div id="intro-t2" class="tab-panel"><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">HTML</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-html">&lt;style&gt;body { background: #f0f4ff; }&lt;/style&gt;  &lt;!-- CSS incrustado en el mismo HTML --&gt;</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Define estilos dentro del HTML con la etiqueta style.</dd>
+      <dt>¿Qué se usa?</dt><dd>La etiqueta style con reglas CSS en su interior.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Útil en páginas pequeñas o prototipos rápidos.</dd>
+    </dl>
+  </div></div>
+  <div id="intro-t3" class="tab-panel"><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">HTML</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-html">&lt;p style="color:red;"&gt;Solo casos puntuales&lt;/p&gt;  &lt;!-- estilos directos en el elemento --&gt;</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Aplica CSS directamente con el atributo style.</dd>
+      <dt>¿Qué se usa?</dt><dd>El atributo style más una propiedad y valor.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Solo para casos puntuales; tiene especificidad muy alta.</dd>
+    </dl>
+  </div></div>
   <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> CSS "en cascada" significa que en conflicto gana la regla más específica; en empate, la última definida.</span></div>
   <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> Abusar de estilos inline. Dificultan el mantenimiento y tienen especificidad muy alta.</span></div>
   

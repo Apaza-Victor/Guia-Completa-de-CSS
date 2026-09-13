@@ -93,25 +93,43 @@
 <section id="boxmodel" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon rose"><i class="fa fa-box"></i></div>
-    <div style="flex:1"><div class="section-num">12 · Box Model</div><h2 class="section-title">Modelo de Caja</h2><div class="section-meta"><span class="level-badge lb-basic">Básico</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
+    <div style="flex:1"><div class="section-num">14 · Box Model</div><h2 class="section-title">Modelo de Caja</h2><div class="section-meta"><span class="level-badge lb-basic">Básico</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('boxmodel',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
+  <div class="module-intro" data-aos="fade-up">
+  <div class="module-intro-head"><i class="fa fa-graduation-cap"></i> La clave de toda regla CSS: Selector · Propiedad · Valor</div>
+  <p>Cualquier línea de CSS se construye igual: un <strong>selector</strong> elige <em>a quién</em> se aplica el estilo (un elemento, una clase, un id…), una <strong>propiedad</strong> decide <em>qué</em> se cambia y un <strong>valor</strong> define <em>cómo</em> se ve el resultado. En <strong>Layout y Posicionamiento</strong> cada propiedad que veas —<code>display</code>, <code>position</code>, <code>grid-template-columns</code>…— usa esta misma anatomía: elige el contenedor con el selector y define el valor que lo gobierna.</p>
+  <div class="module-intro-grid">
+    <div class="module-intro-part"><span class="module-intro-name">1 · Selector</span><code class="module-intro-sel">p { }</code><small>Elige <em>a quién</em>: elemento, .clase, #id…</small></div>
+    <div class="module-intro-part"><span class="module-intro-name">2 · Propiedad</span><code class="module-intro-prop">color:</code><small>Decide <em>qué</em> se cambia: color, tamaño, posición…</small></div>
+    <div class="module-intro-part"><span class="module-intro-name">3 · Valor</span><code class="module-intro-val">#3b82f6</code><small>Define <em>cómo</em> se ve el resultado.</small></div>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span></div><pre><code class="language-css">p { color: #3b82f6; }  /* selector { propiedad: valor; } */</code></pre></div>
+</div>
   <p>Todo elemento HTML es una caja con cuatro capas: <strong>Content → Padding → Border → Margin</strong>.</p>
   <div style="display:flex;justify-content:center;margin:2rem 0;" data-aos="zoom-in">
     <div class="bm-margin"><div class="bm-label">MARGIN</div><div class="bm-border"><div class="bm-label">BORDER</div><div class="bm-padding"><div class="bm-label">PADDING</div><div class="bm-content"><div class="bm-label">CONTENT</div><div style="font-size:.72rem;color:var(--accent-alt);">width × height</div></div></div></div></div>
   </div>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ¡SIEMPRE en el reset! */
-*, *::before, *::after { box-sizing: border-box; }
+*, *::before, *::after { box-sizing: border-box; }  /* el padding y border cuentan en el ancho */
 
 .caja {
-  width: 300px; height: 150px;
-  padding: 20px;
+  width: 300px; height: 150px;  /* dimensión base de la caja */
+  padding: 20px;                /* espacio interno en los 4 lados */
   padding: 10px 20px;           /* vertical horizontal */
   padding: 5px 10px 15px 20px; /* top right bottom left */
-  border: 2px solid #3b82f6;
-  border-radius: 12px;
+  border: 2px solid #3b82f6;    /* borde azul de 2px */
+  border-radius: 12px;          /* esquinas redondeadas */
   margin: 0 auto;               /* centrar */
 }</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Define el ancho total de la caja sumando <code>padding</code> y borde, y la centra con margen automático.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>box-sizing</code>: <code>border-box</code> junto a <code>width</code>, <code>height</code>, <code>padding</code>, <code>border</code>, <code>border-radius</code> y <code>margin</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Evita que <code>padding</code> y borde rompan el layout al aumentar el tamaño de la caja.</dd>
+    </dl>
+  </div>
   <div class="h2">Ajusta el Box Model</div>
   <div class="glass-card" data-aos="fade-up">
     <div style="display:flex;flex-wrap:wrap;gap:1.5rem;margin-bottom:1rem;">
@@ -138,16 +156,24 @@
   </div>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Borde con gradiente */
 .gradient-border {
-  border: 3px solid transparent;
-  background:
-    linear-gradient(var(--bg), var(--bg)) padding-box,
-    linear-gradient(135deg, #3b82f6, #06b6d4) border-box;
+  border: 3px solid transparent; /* borde transparente: base del truco */
+  background:                   /* dos fondos apilados */
+    linear-gradient(var(--bg), var(--bg)) padding-box,     /* relleno interior de la caja */
+    linear-gradient(135deg, #3b82f6, #06b6d4) border-box;  /* degradado azul como borde */
 }
 /* Outline vs Border */
 /* Border: ocupa espacio en el Box Model */
 /* Outline: NO ocupa espacio, se dibuja encima */
-outline: 2px solid red;
+outline: 2px solid red;      /* contorno que no ocupa espacio */
 outline-offset: 4px;  /* separación del borde */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Simula un borde con degradado apilando dos fondos sobre un borde transparente.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>border</code> transparente y <code>background</code> con <code>linear-gradient</code> en padding-box y <code>border-box</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Lograr bordes coloridos que la propiedad <code>border</code> por sí sola no permite.</dd>
+    </dl>
+  </div>
 </section>
 
 <div class="section-pagination"><span></span><a class="pag-link next" href="display.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Display</strong></span><i class="fa fa-arrow-right"></i></a></div>

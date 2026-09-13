@@ -93,21 +93,29 @@
 <section id="responsive" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon emerald"><i class="fa fa-mobile-screen"></i></div>
-    <div style="flex:1"><div class="section-num">21 · Responsive</div><h2 class="section-title">Diseño Responsive</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~7 min</span></div></div>
+    <div style="flex:1"><div class="section-num">24 · Responsive</div><h2 class="section-title">Diseño Responsive</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~7 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('responsive',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Mobile First (recomendado) */
-.grid { display: block; }
+.grid { display: block; }   /* base móvil: una sola columna */
 @media (min-width: 768px) {
-  .grid { display: grid; grid-template-columns: repeat(2,1fr); }
-}
+  .grid { display: grid; grid-template-columns: repeat(2,1fr); }   /* dos columnas en tablets */
+}                              /* cierra la media query */
 @media (min-width: 1024px) {
-  .grid { grid-template-columns: repeat(3,1fr); }
-}
-@media (prefers-color-scheme: dark) { ... }
+  .grid { grid-template-columns: repeat(3,1fr); }   /* tres columnas en escritorio */
+}                              /* cierra la media query */
+@media (prefers-color-scheme: dark) { ... }   /* detecta la preferencia de tema oscuro */
 @media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; }
-}</code></pre></div>
+  * { animation: none !important; }   /* desactiva animaciones si el usuario lo pide */
+}                              /* cierra la media query */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Adapta el layout por tamaño de pantalla y preferencias del usuario.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>@media</code> con min-width y las consultas <code>color-scheme</code> y reduced-motion.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Priorizar el móvil y ampliar columnas según el ancho del viewport.</dd>
+    </dl>
+  </div>
   <div style="overflow-x:auto;" data-aos="fade-up">
     <table class="bp-table">
       <thead><tr><th>Nombre</th><th>Breakpoint</th><th>Dispositivo</th><th>Bootstrap 5</th></tr></thead>
@@ -145,26 +153,34 @@
   <p style="font-size:.88rem;">A diferencia de las media queries (basadas en el <em>viewport</em>), las container queries responden al <em>tamaño del contenedor padre</em>. Ideal para componentes reutilizables.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* 1. Declarar el contenedor */
 .card-wrapper {
-  container-type: inline-size;
+  container-type: inline-size;   /* el contenedor responde a su ancho */
   container-name: card;  /* opcional */
-}
+}                              /* cierra la regla .card-wrapper */
 
 /* 2. Consultar su tamaño */
 @container (min-width: 400px) {
-  .card { display: flex; gap: 1rem; }
-  .card img { width: 120px; }
-}
+  .card { display: flex; gap: 1rem; }   /* a 400px los hijos van en fila */
+  .card img { width: 120px; }   /* limita el ancho de la imagen */
+}                              /* cierra la consulta */
 
 /* Sintaxis con nombre */
 @container card (min-width: 600px) {
-  .card-title { font-size: 1.5rem; }
-}
+  .card-title { font-size: 1.5rem; }   /* título mayor en contenedores anchos */
+}                              /* cierra la consulta */
 
 /* Container Query Units */
 .elemento {
   font-size: 4cqi;   /* 4% del inline-size del contenedor */
   width: 50cqb;      /* 50% del block-size */
-}</code></pre></div>
+}                              /* cierra la regla .elemento */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Adapta el contenido al ancho de su contenedor padre real.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>container-type</code>, <code>container-name</code>, <code>@container</code> y las unidades cqi y cqb.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Hacer componentes reutilizables independientes del viewport.</dd>
+    </dl>
+  </div>
   <div class="demo-box"><div class="demo-label">Arrastra el borde derecho para ver Container Query en acción:</div>
     <div class="cq-demo">
       <div class="cq-inner" id="cq-inner">
@@ -176,7 +192,7 @@
 <div class="quiz-box" data-quiz="responsive"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Responsive</span><span class="quiz-score-badge" id="qscore-responsive">0/3</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-responsive"></div></div>
 </section>
 
-<div class="section-pagination"><a class="pag-link prev" href="../lecciones/contain.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Contain & Content-visibility</strong></span></a><a class="pag-link next" href="../lecciones/container-queries.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Container Queries</strong></span><i class="fa fa-arrow-right"></i></a></div>
+<div class="section-pagination"><a class="pag-link prev" href="../lecciones/contain.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Contain & Content-visibility</strong></span></a><a class="pag-link next" href="../lecciones/imagenes-responsive.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Imágenes responsive</strong></span><i class="fa fa-arrow-right"></i></a></div>
 
 </main>
 </div><!-- /page-wrapper -->

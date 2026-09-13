@@ -93,14 +93,32 @@
 <section id="transiciones" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon amber"><i class="fa fa-film"></i></div>
-    <div style="flex:1"><div class="section-num">24 · Transiciones</div><h2 class="section-title">Transiciones CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <div style="flex:1"><div class="section-num">28 · Transiciones</div><h2 class="section-title">Transiciones CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('transiciones',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
-  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">transition: propiedad duración timing-function delay;
-transition: all 0.3s ease;
-transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-transition: color 0.2s ease, background 0.3s ease-in-out;
+  <div class="module-intro" data-aos="fade-up">
+  <div class="module-intro-head"><i class="fa fa-graduation-cap"></i> La clave de toda regla CSS: Selector · Propiedad · Valor</div>
+  <p>Cualquier línea de CSS se construye igual: un <strong>selector</strong> elige <em>a quién</em> se aplica el estilo (un elemento, una clase, un id…), una <strong>propiedad</strong> decide <em>qué</em> se cambia y un <strong>valor</strong> define <em>cómo</em> se ve el resultado. En <strong>UI: Interfaz, Efectos y CSS Moderno</strong> todo funciona así también: animas una propiedad (o varias) sobre un selector, y el navegador interpola los valores entre el estado inicial y el final.</p>
+  <div class="module-intro-grid">
+    <div class="module-intro-part"><span class="module-intro-name">1 · Selector</span><code class="module-intro-sel">p { }</code><small>Elige <em>a quién</em>: elemento, .clase, #id…</small></div>
+    <div class="module-intro-part"><span class="module-intro-name">2 · Propiedad</span><code class="module-intro-prop">color:</code><small>Decide <em>qué</em> se cambia: color, tamaño, posición…</small></div>
+    <div class="module-intro-part"><span class="module-intro-name">3 · Valor</span><code class="module-intro-val">#3b82f6</code><small>Define <em>cómo</em> se ve el resultado.</small></div>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span></div><pre><code class="language-css">p { color: #3b82f6; }  /* selector { propiedad: valor; } */</code></pre></div>
+</div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">transition: propiedad duración timing-function delay;  /* orden de los 4 valores */
+transition: all 0.3s ease;    /* transición completa y suave */
+transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);  /* con rebote elástico */
+transition: color 0.2s ease, background 0.3s ease-in-out;  /* dos propiedades a la vez */
 /* Timings: ease | linear | ease-in | ease-out | ease-in-out */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Anima el cambio de valor de una propiedad entre dos estados de un elemento.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>transition</code> con propiedad, duración, timing-function y delay, como en all 0.3s ease.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Suavizar cambios de estado como hover, foco o visibilidad.</dd>
+    </dl>
+  </div>
   <div class="demo-box"><div class="demo-label">Hover sobre cada botón</div>
     <button class="trans-btn tb1">Scale</button><button class="trans-btn tb2">Radius</button><button class="trans-btn tb3">Shadow</button><button class="trans-btn tb4">Spacing</button><button class="trans-btn tb5">Opacity</button>
   </div>
@@ -135,6 +153,28 @@ transition: color 0.2s ease, background 0.3s ease-in-out;
         <div style="flex:1;height:12px;background:rgba(59,130,246,.15);border-radius:99px;overflow:hidden;cursor:pointer;" onmouseenter="animBar(this,'cubic-bezier(0.34,1.56,0.64,1)')"><div style="height:100%;width:0%;background:#60a5fa;border-radius:99px;transition:none;"></div></div>
       </div>
     </div>
+  <div class="h2">Transiciones con display y @starting-style</div>
+  <p>Históricamente <code>display</code> no se animaba: el elemento aparecía o desaparecía de golpe. Con <code>transition-behavior: allow-discrete</code> y <code>@starting-style</code> puedes animar la aparición de menús, modales y popovers.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.menu {                       /* panel que se muestra y oculta */
+  transition: opacity .3s, transform .3s, display .3s allow-discrete;  /* permite animar display */
+  opacity: 0;                 /* arranca invisible */
+  transform: translateY(-8px); /* arranca un poco más arriba */
+}
+@starting-style {             /* estado previo de la aparición */
+  .menu { opacity: 0; transform: translateY(-8px); }  /* evita el parpadeo inicial */
+}
+.menu.open { display: block; opacity: 1; transform: none; }  /* estado final visible */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Anima la transición hacia y desde <code>display</code>:<code>none</code> en lugar de recortarla de golpe.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>transition-behavior</code>: <code>allow-discrete</code> (o "<code>allow-discrete</code>" como valor de <code>transition</code>) y la at-rule <code>@starting-style</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Despliegues suaves de menús, modales y popover sin librerías de animación.</dd>
+    </dl>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> esta técnica se combina muy bien con el popover nativo y <code>:top-layer</code> para tooltips y menús contextuales modernos.</span></div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> olvidar <code>transition-behavior: allow-discrete</code> hace que display siga saltando; y en navegadores sin soporte la propiedad se ignora y el despliegue vuelve a ser instantáneo (fallback correcto).</span></div>
   </div>
 </section>
 

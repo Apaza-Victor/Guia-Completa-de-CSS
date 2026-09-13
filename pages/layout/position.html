@@ -93,7 +93,7 @@
 <section id="position" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon cyan"><i class="fa fa-location-dot"></i></div>
-    <div style="flex:1"><div class="section-num">14 · Position</div><h2 class="section-title">Posicionamiento CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
+    <div style="flex:1"><div class="section-num">16 · Position</div><h2 class="section-title">Posicionamiento CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('position',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">position: static;    /* flujo normal (default) */
@@ -103,7 +103,15 @@ position: fixed;     /* fijo en el viewport */
 position: sticky;    /* normal hasta umbral, luego fixed */
 
 /* inset = top + right + bottom + left */
-.modal { position: fixed; z-index: 1000; inset: 0; }</code></pre></div>
+.modal { position: fixed; z-index: 1000; inset: 0; }  /* cubre toda la pantalla con z alto */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Coloca un elemento respecto al flujo, a su contenedor posicionado o al viewport.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>position</code> con <code>static</code>, <code>relative</code>, <code>absolute</code>, <code>fixed</code> o <code>sticky</code>, e <code>inset</code> para los cuatro lados.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Diseñar capas, modales y elementos que acompañan el scroll.</dd>
+    </dl>
+  </div>
   <div class="demo-box"><div class="demo-label">Demo interactivo de position</div>
     <div class="pos-container">
       <div class="pos-box pos-static">static</div>
@@ -116,20 +124,28 @@ position: sticky;    /* normal hasta umbral, luego fixed */
   <div class="h2">Z-index &amp; Stacking Context</div>
   <p style="font-size:.88rem;">El <strong>stacking context</strong> es un grupo de capas renderizadas juntas. Cada contexto tiene su propio z-index interno.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Z-index solo funciona en elementos positioned */
-.elemento { position: relative; z-index: 10; }
+.elemento { position: relative; z-index: 10; }  /* sube el elemento 10 niveles */
 
 /* Qué crea un nuevo Stacking Context */
 .context {
-  position: absolute/relative/fixed/sticky + z-index != auto;
+  position: absolute/relative/fixed/sticky + z-index != auto;  /* posición + z-index distinto de auto */
   opacity: < 1;          /* ¡sorpresa! */
-  transform: cualquier valor;
-  filter: cualquier valor;
+  transform: cualquier valor;    /* crea contexto de apilado */
+  filter: cualquier valor;       /* también crea su propio contexto */
   isolation: isolate;    /* la forma limpia de crearlo */
-  will-change: transform;
-}
+  will-change: transform;        /* optimiza animaciones futuras */
+}                        /* cierra .context */
 
 /* Aislar un componente (buena práctica) */
-.modal-wrapper { isolation: isolate; }</code></pre></div>
+.modal-wrapper { isolation: isolate; }  /* aísla el componente del resto */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Apila elementos posicionados y crea contextos de capas que se ordenan entre sí.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>z-index</code> sobre elementos positioned e <code>isolation</code>: <code>isolate</code> para aislar componentes.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Decidir qué capa queda encima sin depender del orden del DOM.</dd>
+    </dl>
+  </div>
   <div class="demo-box"><div class="demo-label">Drag mental: z-index en acción</div>
     <div class="zindex-arena" style="position:relative;height:140px;">
       <div class="z-box" style="background:linear-gradient(135deg,#3b82f6,#60a5fa);left:10px;top:20px;z-index:3;">z-index: 3</div>
@@ -147,10 +163,18 @@ overflow: scroll;   /* scrollbar siempre visible */
 overflow: auto;     /* scrollbar solo si necesario ✓ */
 overflow-x: hidden; overflow-y: auto; /* ejes por separado */
 /* Scroll suave */
-scroll-behavior: smooth;
+scroll-behavior: smooth;               /* desplazamiento suave */
 /* Scroll snap */
-.container { scroll-snap-type: x mandatory; overflow-x: scroll; }
-.item      { scroll-snap-align: start; }</code></pre></div>
+.container { scroll-snap-type: x mandatory; overflow-x: scroll; }  /* snap horizontal obligatorio */
+.item      { scroll-snap-align: start; }                           /* cada ítem encaja al inicio */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Controla qué ocurre si el contenido supera el tamaño de su contenedor.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>overflow</code> con <code>visible</code>, <code>hidden</code>, scroll y <code>auto</code>, más <code>scroll-behavior</code> y scroll-snap.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Evitar desbordes y crear áreas desplazables con scroll suave o de encaje.</dd>
+    </dl>
+  </div>
   <div class="demo-box"><div class="demo-label">Overflow: comparación visual</div>
     <div class="overflow-demo-wrap">
       <div class="overflow-box" style="overflow:visible;"><div class="ov-label">visible</div><p>Este texto es muy largo y desborda el contenedor porque overflow es visible por defecto en CSS.</p></div>
@@ -162,7 +186,7 @@ scroll-behavior: smooth;
   <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><code>overflow:hidden</code> en un padre crea un nuevo stacking context y puede ocultar tooltips o dropdowns posicionados con absolute. Usa <code>overflow:clip</code> si solo quieres recortar sin crear el contexto.</span></div>
 </section>
 
-<div class="section-pagination"><a class="pag-link prev" href="display.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Display</strong></span></a><a class="pag-link next" href="flexbox.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Flexbox</strong></span><i class="fa fa-arrow-right"></i></a></div>
+<div class="section-pagination"><a class="pag-link prev" href="display.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Display</strong></span></a><a class="pag-link next" href="../lecciones/floats.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Floats & Clear</strong></span><i class="fa fa-arrow-right"></i></a></div>
 
 </main>
 </div><!-- /page-wrapper -->

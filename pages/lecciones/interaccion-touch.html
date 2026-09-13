@@ -93,14 +93,14 @@
 <section id="interaction" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon violet"><i class="fa fa-hand-pointer"></i></div>
-    <div style="flex:1"><div class="section-num">41 · Interacción &amp; Touch</div><h2 class="section-title">overscroll-behavior &amp; touch-action</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~4 min</span></div></div>
+    <div style="flex:1"><div class="section-num">51 · Interacción &amp; Touch</div><h2 class="section-title">overscroll-behavior &amp; touch-action</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~4 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('interaction',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p>Controla el comportamiento del scroll en contenedores anidados y la respuesta a gestos táctiles — esencial para modals, drawers y mapas.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ── overscroll-behavior: evitar scroll chaining ── */
 /* Cuando el modal llega al tope, NO scrollea la página detrás */
 .modal-body {
-  overflow-y: auto;
+  overflow-y: auto;                /* scroll vertical interno */
   overscroll-behavior: contain; /* bloquea el scroll al padre */
 }
 
@@ -118,12 +118,12 @@
 
 /* Desactivar todos los gestos del navegador */
 .no-gesture {
-  touch-action: none;
+  touch-action: none;              /* desactiva todo gesto */
 }
 
 /* Solo permitir scroll vertical */
 .vertical-scroll {
-  touch-action: pan-y;
+  touch-action: pan-y;             /* permite solo el eje Y */
 }
 
 /* ── user-select: control de selección ── */
@@ -136,16 +136,24 @@
 
 /* ── overscroll-behavior en menús desplegables ── */
 .dropdown-menu {
-  max-height: 300px;
-  overflow-y: auto;
-  overscroll-behavior: contain;
+  max-height: 300px;               /* altura máxima limitada */
+  overflow-y: auto;                /* scroll cuando desborda */
+  overscroll-behavior: contain;    /* no propaga al padre */
 }
 
 /* ── content-visibility: rendimiento ── */
 .lazy-section {
-  content-visibility: auto;
+  content-visibility: auto;        /* renderiza solo en pantalla */
   contain-intrinsic-size: 0 600px; /* altura estimada */
 }</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Evita que el scroll se propague del contenedor interno a la página.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>overscroll-behavior</code> y <code>overscroll-behavior-y/x</code>, junto a <code>touch-action</code> y <code>user-select</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Modales, menús y mapas con scroll propio sin chaining ni gestos no deseados.</dd>
+    </dl>
+  </div>
   <div class="h2">Demo: overscroll-behavior</div>
   <div class="glass-card" data-aos="fade-up">
     <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.6rem;">Scrollea dentro del recuadro — cuando llegas al final, <strong>NO</strong> scrollea la página detrás (overscroll-behavior: contain):</p>
@@ -167,7 +175,7 @@
   <div class="info-box"><i class="fa fa-circle-info"></i><span><strong>content-visibility: auto</strong> mejora el rendimiento de listas largas al omitir el renderizado de elementos fuera del viewport. Puede mejorar el First Contentful Paint un 20-40%.</span></div>
 </section>
 
-<div class="section-pagination"><a class="pag-link prev" href="logical-properties.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Logical Properties</strong></span></a><a class="pag-link next" href="../ui/formularios.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Formularios</strong></span><i class="fa fa-arrow-right"></i></a></div>
+<div class="section-pagination"><a class="pag-link prev" href="logical-properties.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Logical Properties</strong></span></a><a class="pag-link next" href="accesibilidad.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Accesibilidad CSS</strong></span><i class="fa fa-arrow-right"></i></a></div>
 
 </main>
 </div><!-- /page-wrapper -->

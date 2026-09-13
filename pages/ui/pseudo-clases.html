@@ -93,7 +93,7 @@
 <section id="pseudoclases" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon violet"><i class="fa fa-colon"></i></div>
-    <div style="flex:1"><div class="section-num">33 · Pseudo-clases &amp; Pseudo-elementos</div><h2 class="section-title">Pseudo-clases</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~7 min</span></div></div>
+    <div style="flex:1"><div class="section-num">41 · Pseudo-clases &amp; Pseudo-elementos</div><h2 class="section-title">Pseudo-clases</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~7 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('pseudoclases',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <div class="tab-nav" role="tablist">
@@ -101,16 +101,24 @@
     <button class="tab-btn" role="tab" onclick="switchTab(this,'pc-t2')">::pseudo-elementos</button>
   </div>
   <div id="pc-t1" class="tab-panel active">
-    <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">a:hover   { color: #3b82f6; }
-a:focus   { outline: 2px solid #3b82f6; }
-a:visited { color: #60a5fa; }
-li:first-child  { font-weight: 700; }
-li:last-child   { border-bottom: none; }
-li:nth-child(2n){ background: rgba(59,130,246,.06); }
-li:not(.excluido){ display: block; }
-input:checked   { accent-color: #3b82f6; }
-input:valid     { border-color: #10b981; }
-input:focus-visible { outline: 2px solid #3b82f6; }</code></pre></div>
+    <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">a:hover   { color: #3b82f6; }   /* cambia el color al pasar el cursor */
+a:focus   { outline: 2px solid #3b82f6; }   /* resalta al enfocar con teclado */
+a:visited { color: #60a5fa; }   /* estilo de los enlaces ya visitados */
+li:first-child  { font-weight: 700; }   /* engorda el primer hijo */
+li:last-child   { border-bottom: none; }   /* quita el borde al último hijo */
+li:nth-child(2n){ background: rgba(59,130,246,.06); }   /* fondo sutil en los hijos pares */
+li:not(.excluido){ display: block; }   /* aplica a todos menos la clase excluida */
+input:checked   { accent-color: #3b82f6; }   /* color del checkbox marcado */
+input:valid     { border-color: #10b981; }   /* borde verde si el valor es válido */
+input:focus-visible { outline: 2px solid #3b82f6; }   /* solo visible al navegar con teclado */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Estiliza elementos según su estado, posición o interacción.</dd>
+        <dt>¿Qué se usa?</dt><dd><code>:hover</code>, <code>:focus</code>, <code>:visited</code>, <code>:nth-child</code>, <code>:not</code>, <code>:checked</code>, <code>:valid</code>.</dd>
+        <dt>¿Para qué sirve?</dt><dd>Dar feedback visual y estilos contextuales sin añadir clases.</dd>
+      </dl>
+    </div>
     <div class="demo-box"><div class="demo-label">Demo :nth-child, :first-child, :last-child, :hover</div>
       <ul class="pseudo-list">
         <li>Primer hijo (:first-child) — borde azul</li>
@@ -122,14 +130,22 @@ input:focus-visible { outline: 2px solid #3b82f6; }</code></pre></div>
     </div>
   </div>
   <div id="pc-t2" class="tab-panel">
-    <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.btn::before { content: "→ "; color: var(--accent); }
-.btn::after  { content: ""; position: absolute; inset: 0; }
-::placeholder { color: #94a3b8; font-style: italic; }
-::selection   { background: #3b82f6; color: white; }
+    <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.btn::before { content: "→ "; color: var(--accent); }   /* inserta una flecha antes del botón */
+.btn::after  { content: ""; position: absolute; inset: 0; }   /* capa absoluta tras el botón */
+::placeholder { color: #94a3b8; font-style: italic; }   /* estiliza el texto de marcador */
+::selection   { background: #3b82f6; color: white; }   /* colorea el texto seleccionado */
 p::first-letter {
-  font-size: 3rem; float: left; line-height: 1;
-  margin-right: .2rem; color: var(--accent); font-weight: 900;
-}</code></pre></div>
+  font-size: 3rem; float: left; line-height: 1;   /* letra capital grande y flotante */
+  margin-right: .2rem; color: var(--accent); font-weight: 900;   /* separación, color y grosor */
+}                              /* cierra la regla de la letra capital */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Inserta y estiliza contenido extra o partes concretas del elemento.</dd>
+        <dt>¿Qué se usa?</dt><dd><code>::before</code>, <code>::after</code>, <code>::placeholder</code>, <code>::selection</code> y <code>::first-letter</code>.</dd>
+        <dt>¿Para qué sirve?</dt><dd>Decoración y estilos tipográficos sin añadir markup HTML.</dd>
+      </dl>
+    </div>
     <div class="demo-box"><div class="demo-label">Demo ::before (cita) y ::first-letter</div>
       <div class="quote-demo">"El diseño no es cómo se ve, es cómo funciona." — Steve Jobs</div>
       <p style="margin-top:1.2rem;font-size:.88rem;"><span style="font-size:2.5rem;float:left;line-height:1;margin-right:.2rem;color:var(--accent);font-weight:900;font-family:Georgia,serif;">S</span>elecciona cualquier texto de esta página y verás el efecto <code>::selection</code> con el color de acento.</p>
@@ -138,28 +154,36 @@ p::first-letter {
   
   <div class="h2">Selectores modernos (CSS 2023–2026)</div>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* :is() — agrupa selectores, hereda la mayor especificidad */
-:is(h1, h2, h3, h4) { color: var(--accent); }
-:is(.card, .panel):hover { transform: translateY(-4px); }
+:is(h1, h2, h3, h4) { color: var(--accent); }   /* estiliza varios encabezados a la vez */
+:is(.card, .panel):hover { transform: translateY(-4px); }   /* hover compartido en ambos */
 
 /* :where() — igual que :is() pero con especificidad 0 */
-:where(p, li, dd) { line-height: 1.7; }
+:where(p, li, dd) { line-height: 1.7; }   /* ajuste de lectura sin especificidad */
 /* Útil en resets: no interfiere con estilos posteriores */
 
 /* :has() — selector de padre (revolucionario) */
-.card:has(img) { padding: 0; }        /* card que contiene imagen */
-.form:has(:invalid) { border: red; }  /* form con inputs inválidos */
-li:has(+ li) { border-bottom: 1px solid; } /* li seguido de otro */
-nav:has(> ul > li:nth-child(5)) { }  /* nav con al menos 5 items */
+.card:has(img) { padding: 0; }        /* card que contiene imagen pierde padding */
+.form:has(:invalid) { border: red; }  /* alerta si hay campos inválidos */
+li:has(+ li) { border-bottom: 1px solid; } /* li seguido por otro recibe borde */
+nav:has(> ul > li:nth-child(5)) { }  /* nav con al menos cinco items */
 
 /* :not() con múltiples argumentos */
-a:not(.btn, .nav-link) { color: var(--accent); }
+a:not(.btn, .nav-link) { color: var(--accent); }   /* excluye clases especiales */
 
 /* :nth-child() con selector (CSS 2023) */
-li:nth-child(2n of .highlighted) { background: yellow; }</code></pre></div>
+li:nth-child(2n of .highlighted) { background: yellow; }   /* pares solo entre resaltados */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Selecciona por combinación, negación o relación padre-hijo.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>:is()</code>, <code>:where()</code>, <code>:has()</code>, <code>:not()</code> y nth-child con filtro.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Simplificar selectores largos y aplicar lógica a componentes.</dd>
+    </dl>
+  </div>
   <div class="success-box"><i class="fa fa-check-circle"></i><span><strong>:has() es el selector más solicitado de la historia de CSS.</strong> Permite seleccionar un elemento padre basándose en su contenido. Soporte en todos los navegadores modernos desde 2023.</span></div>
 </section>
 
-<div class="section-pagination"><a class="pag-link prev" href="variables.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Variables CSS</strong></span></a><a class="pag-link next" href="pseudo-elementos.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Pseudo-elementos</strong></span><i class="fa fa-arrow-right"></i></a></div>
+<div class="section-pagination"><a class="pag-link prev" href="../lecciones/modo-oscuro.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Modo oscuro</strong></span></a><a class="pag-link next" href="pseudo-elementos.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Pseudo-elementos</strong></span><i class="fa fa-arrow-right"></i></a></div>
 
 </main>
 </div><!-- /page-wrapper -->

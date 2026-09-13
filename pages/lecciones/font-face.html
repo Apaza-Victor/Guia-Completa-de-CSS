@@ -99,11 +99,11 @@
   <p>Las fuentes del sistema no siempre son suficientes. <code>@font-face</code> permite cargar fuentes personalizadas, y <code>font-display</code> controla qué pasa mientras carga.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ── Carga de fuente personalizada ── */
 @font-face {
-  font-family: 'MiFuente';
-  src: url('fonts/MiFuente-Regular.woff2') format('woff2'),
-       url('fonts/MiFuente-Regular.woff') format('woff');
-  font-weight: 400;
-  font-style: normal;
+  font-family: 'MiFuente'; /* nombre para usar en font-family */
+  src: url('fonts/MiFuente-Regular.woff2') format('woff2'), /* woff2 primero: más ligero */
+       url('fonts/MiFuente-Regular.woff') format('woff'); /* woff como respaldo */
+  font-weight: 400; /* peso al que corresponde este archivo */
+  font-style: normal; /* estilo de la variante cargada */
   font-display: swap; /* FOUT: muestra texto con fuente del sistema */
 }
 
@@ -119,11 +119,19 @@ font-display: optional; /* no muestra fallback, usa fuente si llega rápido */
 
 /* ── Variables con fuentes ── */
 :root {
-  --font-body: 'Poppins', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
-  --font-display: 'MiFuente', Georgia, serif;
+  --font-body: 'Poppins', sans-serif; /* familia principal con respaldo */
+  --font-mono: 'JetBrains Mono', monospace; /* monoespaciada para el código */
+  --font-display: 'MiFuente', Georgia, serif; /* familia especial con serif de respaldo */
 }
-body { font-family: var(--font-body); }</code></pre></div>
+body { font-family: var(--font-body); } /* aplica la variable al cuerpo */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Carga fuentes personalizadas y controla qué pasa mientras se descargan.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>@font-face</code> con src y format, <code>font-display</code>: <code>swap</code> y variables CSS para las familias.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para tener tipografía propia evitando el texto invisible durante la carga.</dd>
+    </dl>
+  </div>
   <div class="h2">Comparación: font-display</div>
   <div style="overflow-x:auto;">
     <table class="perf-table">

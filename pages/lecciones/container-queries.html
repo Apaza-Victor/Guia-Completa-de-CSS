@@ -93,31 +93,47 @@
 <section id="containerqueries" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon rose"><i class="fa fa-compress"></i></div>
-    <div style="flex:1"><div class="section-num">22 · Container Queries</div><h2 class="section-title">Container Queries: componentes que se adaptan a su contenedor</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
+    <div style="flex:1"><div class="section-num">26 · Container Queries</div><h2 class="section-title">Container Queries: componentes que se adaptan a su contenedor</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('containerqueries',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p>Las <strong>media queries</strong> responden al tamaño de la pantalla; las <strong>container queries</strong> responden al tamaño del contenedor más cercano. Un mismo componente (una tarjeta, un widget) puede verse distinto según la columna donde se renderice.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* El padre se convierte en tu "viewport" */
 .card-wrap {
-  container-type: inline-size;
-  container-name: card;
+  container-type: inline-size;      /* permite consultar el ancho */
+  container-name: card;             /* nombre para la consulta */
 }
 
-.card { display: grid; grid-template-columns: 1fr; }
+.card { display: grid; grid-template-columns: 1fr; }   /* una columna por defecto */
 
 /* Dentro de un contenedor de 600px+ */
 @container card (min-width: 600px) {
-  .card { grid-template-columns: 2fr 1fr; }
+  .card { grid-template-columns: 2fr 1fr; }   /* dos columnas al crecer */
 }
 </code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>El componente reacciona al tamaño de su contenedor, no al viewport.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>container-type</code>, <code>container-name</code> y <code>@container</code> con <code>min-width</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Componentes que se adaptan a la columna donde viven.</dd>
+    </dl>
+  </div>
   <p>Las unidades relativas al contenedor incluyen <code>cqw</code>, <code>cqh</code>, <code>cqi</code> (tamaño <em>inline</em>) y <code>cqb</code> (tamaño de <em>block</em>). Son el equivalente a <code>vw</code>/<code>vh</code> pero dentro del contenedor, perfectas para tipografía fluida por componente.</p>
-  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.card h2 { font-size: clamp(1rem, 6cqi, 2.5rem); }
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.card h2 { font-size: clamp(1rem, 6cqi, 2.5rem); }   /* escala con el contenedor */
 </code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Escala el título entre <code>1rem</code> y <code>2.5rem</code> según el ancho del contenedor.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>clamp()</code> y la unidad <code>cqi</code> (tamaño <code>inline</code> del contenedor).</dd>
+      <dt>¿Para qué sirve?</dt><dd>Tipografía fluida por componente, sin media queries.</dd>
+    </dl>
+  </div>
   <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Importante:</strong> para que un contenedor "responda", necesita <code>container-type</code>. Si no lo has declarado, la <code>@container</code> reaccionará al viewport. Además, <code>contain: inline-size</code> daña el tamaño del hijo: aplica <code>container-type</code> sobre un wrapper, no sobre el elemento que quieres medir.</span></div>
   <div class="quiz-box" data-quiz="containerqueries"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Container Queries</span><span class="quiz-score-badge" id="qscore-containerqueries">0/2</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-containerqueries"></div></div>
 </section>
 
-<div class="section-pagination"><a class="pag-link prev" href="../layout/responsive.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Diseño Responsive</strong></span></a><a class="pag-link next" href="print.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Print CSS</strong></span><i class="fa fa-arrow-right"></i></a></div>
+<div class="section-pagination"><a class="pag-link prev" href="imagenes-responsive.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Imágenes responsive</strong></span></a><a class="pag-link next" href="print.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Print CSS</strong></span><i class="fa fa-arrow-right"></i></a></div>
 
 </main>
 </div><!-- /page-wrapper -->

@@ -93,44 +93,52 @@
 <section id="scrollsnap" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon teal"><i class="fa fa-hand-pointer"></i></div>
-    <div style="flex:1"><div class="section-num">31 · Scroll Snap</div><h2 class="section-title">Scroll Snap</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~4 min</span></div></div>
+    <div style="flex:1"><div class="section-num">38 · Scroll Snap</div><h2 class="section-title">Scroll Snap</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~4 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('scrollsnap',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p>Scroll Snap permite crear carruseles y sliders nativos sin JavaScript — el scroll se "engancha" en puntos definidos.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ── Carrusel horizontal ── */
 .carousel {
-  display: flex;
-  overflow-x: auto;
+  display: flex;                   /* los items van en fila */
+  overflow-x: auto;                /* desplazamiento horizontal */
   scroll-snap-type: x mandatory;  /* engancha en el eje X */
-  gap: 1rem;
-  padding: 1rem;
+  gap: 1rem;                       /* espacio entre las tarjetas */
+  padding: 1rem;                   /* separación interior */
   scroll-behavior: smooth;       /* scroll suave */
   -webkit-overflow-scrolling: touch; /* momentum en iOS */
 }
 .carousel-item {
-  flex: 0 0 300px;
+  flex: 0 0 300px;                 /* ancho fijo de la tarjeta */
   scroll-snap-align: start;      /* engancha al inicio */
-  min-height: 200px;
+  min-height: 200px;               /* altura mínima de cada item */
 }
 
 /* ── Carrusel vertical (scroll snap vertical) ── */
 .section-snap {
-  height: 100vh;
-  overflow-y: auto;
-  scroll-snap-type: y mandatory;
+  height: 100vh;                   /* ocupa todo el alto */
+  overflow-y: auto;                /* scroll vertical propio */
+  scroll-snap-type: y mandatory;   /* snap obligatorio en Y */
 }
 .section-snap > section {
-  height: 100vh;
+  height: 100vh;                   /* cada sección es una pantalla */
   scroll-snap-align: center;     /* centra el snap */
 }
 
 /* ── Opciones de snap ── */
 scroll-snap-type: x proximity;  /* engancha solo si está cerca */
-scroll-snap-align: start | center | end | none;
+scroll-snap-align: start | center | end | none;   /* posiciones permitidas */
 scroll-snap-stop: always;       /* salta un snap a la vez */
 
 /* ── Padding para el snap ── */
-.scroll-container { scroll-padding: 20px; }</code></pre></div>
+.scroll-container { scroll-padding: 20px; }   /* margen para el snap */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Engancha los items del carrusel a posiciones concretas del scroll.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>scroll-snap-type</code> en el contenedor y <code>scroll-snap-align</code> en cada item.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Sliders y galerías con scroll nativo, sin JavaScript.</dd>
+    </dl>
+  </div>
   <div class="h2">Demo: Carrusel con Scroll Snap</div>
   <div class="glass-card" data-aos="fade-up">
     <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.6rem;">Arrastra horizontalmente — cada card se "engancha" automáticamente:</p>

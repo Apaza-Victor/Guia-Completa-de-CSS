@@ -93,22 +93,30 @@
 <section id="grid" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon emerald"><i class="fa fa-border-all"></i></div>
-    <div style="flex:1"><div class="section-num">16 · CSS Grid</div><h2 class="section-title">CSS Grid Layout</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~9 min</span></div></div>
+    <div style="flex:1"><div class="section-num">19 · CSS Grid</div><h2 class="section-title">CSS Grid Layout</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~9 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('grid',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.grid {
-  display: grid;
-  grid-template-columns: 1fr 2fr 1fr;
-  grid-template-columns: repeat(3, 1fr);
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 1rem;
-  grid-template-areas:
-    "header header header"
-    "sidebar main   main"
-    "footer  footer footer";
+  display: grid;                     /* activa grid en el contenedor */
+  grid-template-columns: 1fr 2fr 1fr;  /* tres columnas con pesos distintos */
+  grid-template-columns: repeat(3, 1fr);  /* tres columnas de ancho igual */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));  /* columnas responsivas */
+  gap: 1rem;                         /* espacio entre celdas */
+  grid-template-areas:               /* nombra las zonas del layout */
+    "header header header"           /* fila superior para el header */
+    "sidebar main   main"            /* sidebar a la izquierda */
+    "footer  footer footer";          /* fila inferior para el footer */
 }
-.header { grid-area: header; }
-.item-span { grid-column: span 2; grid-row: span 2; }</code></pre></div>
+.header { grid-area: header; }       /* asigna la celda header */
+.item-span { grid-column: span 2; grid-row: span 2; }  /* ocupa 2 columnas y 2 filas */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Define una cuadrícula de filas y columnas donde se colocan los elementos.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>display</code>: <code>grid</code>, <code>grid-template-columns</code> con repeat y minmax, <code>gap</code> y <code>grid-area</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Crear layouts de página completos y galerías que se adaptan solas.</dd>
+    </dl>
+  </div>
   <div class="h2">Simulador Grid</div>
   <div class="glass-card" data-aos="zoom-in">
     <div class="row g-2 mb-3">
@@ -131,19 +139,56 @@
       <div class="ga-footer">Footer</div>
     </div>
     <div class="code-wrap" style="margin:0;"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.layout {
-  display: grid;
-  grid-template-columns: 100px 1fr 1fr;
+  display: grid;                    /* activa grid como layout de página */
+  grid-template-columns: 100px 1fr 1fr;  /* columna fija + dos flexibles */
   grid-template-areas:
-    "header  header  header"
-    "sidebar main    main"
-    "footer  footer  footer";
-  gap: 6px;
+    "header  header  header"        /* zona superior del header */
+    "sidebar main    main"          /* sidebar y main en el centro */
+    "footer  footer  footer";       /* pie de página abajo */
+  gap: 6px;                         /* separación mínima entre zonas */
 }
-.header  { grid-area: header; }
-.sidebar { grid-area: sidebar; }
-.main    { grid-area: main; }
-.footer  { grid-area: footer; }</code></pre></div>
+.header  { grid-area: header; }     /* coloca el header en su zona */
+.sidebar { grid-area: sidebar; }    /* coloca el sidebar en su zona */
+.main    { grid-area: main; }       /* coloca el main en su zona */
+.footer  { grid-area: footer; }     /* coloca el footer en su zona */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Mapea un layout de página completo nombrando cada zona del <code>grid</code>.</dd>
+        <dt>¿Qué se usa?</dt><dd><code>display</code>: <code>grid</code>, <code>grid-template-columns</code>, <code>grid-template-areas</code> y <code>grid-area</code>.</dd>
+        <dt>¿Para qué sirve?</dt><dd>Diseñar la estructura de página con texto fácil de leer y mantener.</dd>
+      </dl>
+    </div>
   </div>
+  <div class="h2">Rejillas fluidas con auto-fit y minmax</div>
+  <p>En vez de fijar columnas por breakpoint, deja que el grid calcule cuántas caben por fila.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.galeria {                     /* contenedor de tarjetas */
+  display: grid;                /* activa grid */
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));  /* tantas columnas de 160px como quepan */
+  gap: 1rem;                    /* separación uniforme entre celdas */
+}
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Crea columnas que caben por ancho, cada una entre <code>160px</code> y una fracción del espacio.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>repeat(auto-fit, minmax(160px, 1fr))</code> dentro de <code>grid-template-columns</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Rejillas de tarjetas o productos que saltan solas de 5 a 2 columnas sin media queries.</dd>
+    </dl>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">repeat(auto-fill, minmax(160px, 1fr))   /* crea columnas extras y deja huecos al final */
+repeat(auto-fit, minmax(160px, 1fr))    /* borra las sobrantes y estira las usadas */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Compara <code>auto-fill</code> y <code>auto-fit</code> cuando hay menos items que columnas posibles.</dd>
+      <dt>¿Qué se usa?</dt><dd>La palabra clave <code>auto-fill</code> o <code>auto-fit</code> en el segundo argumento de <code>repeat()</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Elegir si la fila se queda con huecos (<code>auto-fill</code>) o se llena distribuyendo espacio (<code>auto-fit</code>).</dd>
+    </dl>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> combina <code>minmax()</code> con <code>auto-fit</code> para tarjetas que aceptan cualquier ancho de pantalla sin una sola media query.</span></div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> usar <code>auto-fit</code> esperando columnas de 1fr y olvidar un <code>minmax(..., 1fr)</code>: sin mínimo la columna puede estrecharse hasta desaparecer contenido.</span></div>
   <div class="h2">Quiz · CSS Grid</div>
   <div class="quiz-box" data-quiz="grid">
     <div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · CSS Grid</span><span class="quiz-score-badge" id="qscore-grid">0/3</span><i class="fa fa-chevron-down quiz-chevron"></i></div>

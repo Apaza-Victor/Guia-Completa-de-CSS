@@ -93,23 +93,31 @@
 <section id="shapes" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon rose"><i class="fa fa-shapes"></i></div>
-    <div style="flex:1"><div class="section-num">29 · CSS Shapes</div><h2 class="section-title">Formas y shape-outside</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <div style="flex:1"><div class="section-num">36 · CSS Shapes</div><h2 class="section-title">Formas y shape-outside</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('shapes',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p><code>shape-outside</code> hace que el texto fluya alrededor de formas no rectangulares — círculos, elipses, polígonos — algo imposible con un simple <code>float</code>.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.imagen-circular {
-  float: left;
-  width: 200px;
+  float: left; /* el texto rodea la imagen por la izquierda */
+  width: 200px; /* tamaño fijo de la imagen */
   shape-outside: circle(50%);   /* el texto rodea el círculo */
   shape-margin: 1.5rem;          /* espacio extra alrededor */
   clip-path: circle(50%);        /* recorta visualmente igual */
 }
 
 /* Otras formas disponibles */
-shape-outside: ellipse(40% 50%);
-shape-outside: polygon(0 0, 100% 0, 50% 100%);
-shape-outside: inset(10px 20px);
+shape-outside: ellipse(40% 50%); /* forma elíptica */
+shape-outside: polygon(0 0, 100% 0, 50% 100%); /* forma triangular personalizada */
+shape-outside: inset(10px 20px); /* rectángulo interior con márgenes */
 shape-outside: url(mascara.png);  /* desde una imagen con alpha */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Hace que el texto fluya alrededor de la forma real de la imagen (círculo, polígono) y no de su caja rectangular.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>shape-outside</code> con <code>circle()</code>, <code>ellipse()</code>, <code>polygon()</code>, <code>inset()</code> o <code>url()</code>, junto a <code>float</code> y <code>clip-path</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para composiciones editoriales donde el texto envuelve imágenes con formas orgánicas.</dd>
+    </dl>
+  </div>
   <div class="demo-box"><div class="demo-label">Demo: texto fluyendo alrededor de un círculo</div>
     <div class="shape-demo-wrap">
       <div class="shape-circle"></div>

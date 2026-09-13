@@ -93,13 +93,13 @@
 <section id="funciones" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon sky"><i class="fa fa-calculator"></i></div>
-    <div style="flex:1"><div class="section-num">35 · Funciones CSS</div><h2 class="section-title">calc(), min(), max(), clamp()</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~7 min</span></div></div>
+    <div style="flex:1"><div class="section-num">43 · Funciones CSS</div><h2 class="section-title">calc(), min(), max(), clamp()</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~7 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('funciones',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* calc(): opera con unidades mixtas */
-width: calc(100% - 2rem);
-width: calc(50vw - 260px);
-padding: calc(1rem + 2vw);
+width: calc(100% - 2rem);   /* resta rem a un porcentaje */
+width: calc(50vw - 260px);   /* mezcla viewport y píxeles */
+padding: calc(1rem + 2vw);   /* suma rem y viewport */
 
 /* min(): elige el valor MENOR */
 width: min(600px, 90%);      /* nunca supera 600px */
@@ -108,17 +108,25 @@ width: min(600px, 90%);      /* nunca supera 600px */
 width: max(320px, 50%);      /* nunca baja de 320px */
 
 /* clamp(mínimo, preferido, máximo) */
-font-size: clamp(1rem, 2.5vw, 2rem);
-padding:   clamp(.5rem, 3vw, 2rem);
-width:     clamp(280px, 80%, 900px);
+font-size: clamp(1rem, 2.5vw, 2rem);   /* tamaño fluido con límites */
+padding:   clamp(.5rem, 3vw, 2rem);   /* padding fluido con límites */
+width:     clamp(280px, 80%, 900px);   /* ancho fluido entre 280 y 900px */
 
 /* env(): variables de entorno (safe-area iOS) */
-padding-bottom: env(safe-area-inset-bottom);
+padding-bottom: env(safe-area-inset-bottom);   /* respeta el espacio seguro iOS */
 
 /* Selectores modernos */
-:is(h1, h2, h3) { color: var(--accent); }
+:is(h1, h2, h3) { color: var(--accent); }   /* colorea varios encabezados */
 :where(p, li)   { line-height: 1.7; } /* especificidad 0 */
 .card:has(img)  { padding: 0; }       /* padre con hijo img */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Calcula valores con unidades mezcladas y define rangos fluidos.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>calc()</code>, <code>min()</code>, <code>max()</code>, <code>clamp()</code> y <code>env()</code> sobre propiedades de tamaño.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Tipografía y layouts adaptables sin media queries.</dd>
+    </dl>
+  </div>
   <div class="h2">Demo clamp() interactivo</div>
   <div class="glass-card" data-aos="fade-up">
     <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.8rem;">Redimensiona la ventana y observa cómo el texto crece fluidamente entre 14px y 28px:</p>

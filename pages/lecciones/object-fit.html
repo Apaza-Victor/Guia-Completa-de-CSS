@@ -93,29 +93,37 @@
 <section id="objectfit" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon cyan"><i class="fa fa-image"></i></div>
-    <div style="flex:1"><div class="section-num">45 · Object-fit</div><h2 class="section-title">object-fit &amp; object-position</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~4 min</span></div></div>
+    <div style="flex:1"><div class="section-num">56 · Object-fit</div><h2 class="section-title">object-fit &amp; object-position</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~4 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('objectfit',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p><code>object-fit</code> controla cómo una imagen o video se ajusta dentro de su contenedor, similar a <code>background-size</code> pero para elementos reales.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Imagen que cubre su contenedor sin deformarse */
 img {
-  width: 200px;
-  height: 200px;
+  width: 200px; /* ancho fijo del marco */
+  height: 200px; /* alto fijo del marco */
   object-fit: cover;        /* recorta para llenar */
   object-position: center;  /* punto de recorte */
 }
 
 /* object-fit: contain — cabe dentro sin recortar */
-.video { aspect-ratio: 16/9; object-fit: contain; }
+.video { aspect-ratio: 16/9; object-fit: contain; } /* la imagen completa cabe entera */
 
 /* object-fit: fill — estira (default, puede deformar) */
-.fill { object-fit: fill; }
+.fill { object-fit: fill; } /* estira y puede deformar la imagen */
 
 /* object-fit: none — tamaño original, sin ajuste */
-.original { object-fit: none; }
+.original { object-fit: none; } /* respeta el tamaño real de la imagen */
 
 /* object-fit: scale-down — como none pero reduce si es necesario */
-.scale-down { object-fit: scale-down; }</code></pre></div>
+.scale-down { object-fit: scale-down; } /* reduce solo si sobra espacio */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Ajusta cómo la imagen o el video llenan su contenedor manteniendo su proporción real.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>object-fit</code> con <code>cover</code>, <code>contain</code>, <code>fill</code>, <code>none</code> y <code>scale-down</code>, más <code>object-position</code> para el recorte.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para que las imágenes cubran su caja sin deformarse en avatares y galerías.</dd>
+    </dl>
+  </div>
   <div class="demo-box"><div class="demo-label">Demo interactiva: object-fit</div>
     <div id="objectfit-demo" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start;"></div>
     <div style="margin-top:.8rem;display:flex;gap:.4rem;flex-wrap:wrap;">
@@ -129,7 +137,7 @@ img {
   <div class="tip-box"><i class="fa fa-lightbulb"></i><span>Combinación ganadora: <code>aspect-ratio</code> + <code>object-fit: cover</code> + <code>object-position: center</code> — perfecto para avatares, thumbnails y galerías que mantienen proporción.</span></div>
 </section>
 
-<div class="section-pagination"><a class="pag-link prev" href="scrollbars.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Custom Scrollbars</strong></span></a><a class="pag-link next" href="../ui/proyecto-final.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Proyecto Final (Landing Page)</strong></span><i class="fa fa-arrow-right"></i></a></div>
+<div class="section-pagination"><a class="pag-link prev" href="scrollbars.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Custom Scrollbars</strong></span></a><a class="pag-link next" href="view-transitions.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>View Transitions</strong></span><i class="fa fa-arrow-right"></i></a></div>
 
 </main>
 </div><!-- /page-wrapper -->

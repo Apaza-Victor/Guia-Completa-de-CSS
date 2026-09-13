@@ -38,6 +38,10 @@ const GROUPS = [
         kw: ['variable fonts','font-variation-settings','wght','wdth','ital','opsz','fuentes variables','optical sizing'] },
       { id: 'opentype',      file: 'opentype.html',         label: 'OpenType & @font-palette' },
       { id: 'textwrap',      file: 'text-wrap.html',        label: 'text-wrap & A11y' },
+      { id: 'listas',        file: 'listas.html',           label: 'Listas', level: 'basic', icon: 'fa-list-ul',
+        kw: ['list-style','list-style-type','::marker','marker','listas','ul','ol','viñetas','markers personalizados'] },
+      { id: 'tablas',        file: 'tablas.html',           label: 'Tablas', level: 'basic', icon: 'fa-table',
+        kw: ['table','border-collapse','thead','tbody','th','td','zebra','striped','tablas','caption'] },
     ],
   },
   {
@@ -48,6 +52,8 @@ const GROUPS = [
       { id: 'boxmodel',      file: 'box-model.html',        label: 'Box Model' },
       { id: 'display',       file: 'display.html',          label: 'Display' },
       { id: 'position',      file: 'position.html',         label: 'Posicionamiento' },
+      { id: 'floats',        file: 'floats.html',           label: 'Floats & Clear', level: 'mid', icon: 'fa-arrow-right-long',
+        kw: ['float','clear','clearfix','floats','legacy','texto alrededor','layout antiguo'] },
       { id: 'flexbox',       file: 'flexbox.html',          label: 'Flexbox' },
       { id: 'grid',          file: 'grid.html',             label: 'CSS Grid' },
       { id: 'subgrid',       file: 'subgrid.html',          label: 'Subgrid' },
@@ -56,6 +62,8 @@ const GROUPS = [
       { id: 'contain',       file: 'contain.html',          label: 'Contain & Content-visibility', level: 'adv', icon: 'fa-boxes-stacked',
         kw: ['contain','containment','layout','paint','size','style','content-visibility','performance','renderizado'] },
       { id: 'responsive',    file: 'responsive.html',       label: 'Diseño Responsive' },
+      { id: 'imagenes',      file: 'imagenes-responsive.html', label: 'Imágenes responsive', level: 'mid', icon: 'fa-images',
+        kw: ['srcset','sizes','picture','img responsive','art direction','webp','lazy','imágenes responsive'] },
       { id: 'containerqueries', file: 'container-queries.html', label: 'Container Queries', level: 'adv', icon: 'fa-compress',
         kw: ['container-type','container-query','cqw','cqi','cqb','container-name','container','componente','responsive'] },
       { id: 'print',         file: 'print.html',            label: 'Print CSS' },
@@ -69,6 +77,12 @@ const GROUPS = [
       { id: 'transiciones',  file: 'transiciones.html',     label: 'Transiciones' },
       { id: 'transformaciones', file: 'transformaciones.html', label: 'Transformaciones' },
       { id: 'animaciones',   file: 'animaciones.html',      label: 'Animaciones' },
+      { id: 'sombras',       file: 'sombras.html',          label: 'Sombras', level: 'mid', icon: 'fa-moon',
+        kw: ['box-shadow','text-shadow','drop-shadow','sombra','glow','neumorphism','inset','elevación'] },
+      { id: 'gradientes',    file: 'gradientes.html',       label: 'Gradientes', level: 'mid', icon: 'fa-fill-drip',
+        kw: ['linear-gradient','radial-gradient','conic-gradient','gradientes','repeating','color-stop','patrones'] },
+      { id: 'background',    file: 'background.html',       label: 'Background avanzado', level: 'mid', icon: 'fa-palette',
+        kw: ['background','múltiples fondos','background-size','background-blend-mode','background-clip','overlay','parallax','texto con gradiente'] },
       { id: 'filtros',       file: 'filtros.html',          label: 'Filtros CSS' },
       { id: 'masks',         file: 'masks.html',            label: 'Máscaras y clip-path', level: 'adv', icon: 'fa-mask',
         kw: ['mask','mask-image','mask-repeat','mask-position','mask-size','webkit-mask','clip-path','transparente','shape'] },
@@ -76,6 +90,8 @@ const GROUPS = [
       { id: 'scrollanim',    file: 'scroll-animations.html',label: 'Scroll Animations' },
       { id: 'scrollsnap',    file: 'scroll-snap.html',      label: 'Scroll Snap' },
       { id: 'variables',     file: 'variables.html',        label: 'Variables CSS' },
+      { id: 'darkmode',      file: 'modo-oscuro.html',      label: 'Modo oscuro', level: 'mid', icon: 'fa-circle-half-stroke',
+        kw: ['dark mode','modo oscuro','prefers-color-scheme','color-scheme','light-dark','tema','tema oscuro','data-theme'] },
       { id: 'pseudoclases',  file: 'pseudo-clases.html',    label: 'Pseudo-clases' },
       { id: 'pseudoelementos', file: 'pseudo-elementos.html', label: 'Pseudo-elementos' },
       { id: 'funciones',     file: 'funciones.html',        label: 'Funciones CSS' },
@@ -83,15 +99,33 @@ const GROUPS = [
       { id: 'layers',        file: 'cascade-layers.html',   label: '@layer (Cascade Layers)', level: 'adv', icon: 'fa-timeline',
         kw: ['@layer','cascade layers','capas en cascada','!important','layer','especificidad','orden de capas','@import'] },
       { id: 'nesting',       file: 'nesting.html',          label: 'CSS Nesting' },
+      { id: 'scope',         file: 'scope.html',           label: '@scope', level: 'adv', icon: 'fa-diagram-project',
+        kw: ['@scope','scoping','scope','css scoping',':scope','donut scope','componentes aislados','nuevo css'] },
+      { id: 'arquitectura',  file: 'arquitectura.html',    label: 'Arquitectura CSS', level: 'adv', icon: 'fa-sitemap',
+        kw: ['BEM','ITCSS','SMACSS','OOCSS','arquitectura css','metodología','block element modifier','organización','capas'] },
       { id: 'cssproperty',   file: 'at-property.html',      label: '@property (Houdini)' },
       { id: 'logical',       file: 'logical-properties.html', label: 'Logical Properties' },
       { id: 'interaction',   file: 'interaccion-touch.html',label: 'overscroll & touch' },
+      { id: 'accesibilidad', file: 'accesibilidad.html',   label: 'Accesibilidad CSS', level: 'mid', icon: 'fa-universal-access',
+        kw: ['accesibilidad','a11y','focus-visible','outline','contraste','WCAG','prefers-reduced-motion','sr-only','lector de pantalla','teclado'] },
       { id: 'formularios',   file: 'formularios.html',      label: 'Formularios' },
       { id: 'counters',      file: 'counters.html',         label: 'CSS Counters' },
       { id: 'scrollbars',    file: 'scrollbars.html',       label: 'Custom Scrollbars' },
       { id: 'objectfit',     file: 'object-fit.html',       label: 'object-fit' },
+      { id: 'viewtransitions', file: 'view-transitions.html', label: 'View Transitions', level: 'adv', icon: 'fa-clapperboard',
+        kw: ['view-transition','startViewTransition','view transition','transiciones de página','cross-fade','snapshot','animation'] },
+      { id: 'anchor',       file: 'anchor-positioning.html', label: 'Anchor Positioning', level: 'adv', icon: 'fa-anchor',
+        kw: ['anchor positioning','position-anchor','anchor-name','inset-area','anchor()','popover','tooltip','top layer'] },
       { id: 'proyecto',      file: 'proyecto-final.html',   label: 'Proyecto Final (Landing Page)', level: 'adv', icon: 'fa-rocket',
         kw: ['landing page','proyecto','completo','práctica','final'] },
+      { id: 'coloresmodernos', file: 'colores-modernos.html', label: 'Colores CSS modernos', level: 'adv', icon: 'fa-palette',
+        kw: ['color-mix','oklch','lch','lab','hwb','colores relativos','from','color()','espacios de color','css color 5','mezcla de colores','interpolación'] },
+      { id: 'modosfusion',    file: 'modos-fusion.html',     label: 'Modos de Fusión', level: 'mid', icon: 'fa-blender',
+        kw: ['mix-blend-mode','background-blend-mode','modos de fusión','blend','multiply','screen','overlay','isolation','blend modes','psd'] },
+      { id: 'compatibilidad', file: 'compatibilidad.html',   label: 'Compatibilidad y @supports', level: 'mid', icon: 'fa-globe',
+        kw: ['@supports','feature queries','prefijos css','soporte navegadores','caniuse','@media (hover)','font-tech','selector()','degradación elegante','progressive enhancement'] },
+      { id: 'matematicas',    file: 'matematicas-css.html',  label: 'Matemáticas CSS avanzadas', level: 'adv', icon: 'fa-calculator',
+        kw: ['round()','mod()','rem()','trigonometría','sin','cos','tan','atan2','exp','log','pow','sqrt','hypot','matemáticas css','calc','round'] },
     ],
   },
   {
@@ -124,9 +158,12 @@ const VISIBLE_GROUPS = GROUPS.filter(g => !g.hidden);
 // enlazadas desde su módulo y desde el índice global.
 const LECCIONES_EXTRA = new Set([
   'fontface','variablefonts','opentype','textwrap',
-  'subgrid','multicolumn','aspectratio','contain','containerqueries','print',
+  'listas','tablas',
+  'subgrid','multicolumn','aspectratio','contain','containerqueries','print','floats','imagenes',
   'masks','shapes','scrollanim','scrollsnap','funciones','errores','layers',
-  'nesting','cssproperty','logical','interaction','counters','scrollbars','objectfit',
+  'nesting','scope','arquitectura','cssproperty','logical','interaction','accesibilidad','counters','scrollbars','objectfit',
+  'sombras','gradientes','background','darkmode','viewtransitions','anchor',
+  'coloresmodernos','modosfusion','compatibilidad','matematicas',
 ]);
 
 // Carpeta donde vive una lección. '' (raíz de pages/) solo ocurre para
@@ -205,6 +242,10 @@ const CURATED_DESC = {
   pseudoclases: ':hover, :focus y :not seleccionan elementos según su estado o posición, sin tocar el HTML.',
   responsive: 'Media queries adaptan layout, tipografía y colores al ancho del viewport para móvil, tablet y escritorio.',
   recursos: 'Directorio curado de webs, herramientas y documentación esenciales para seguir aprendiendo CSS.',
+  coloresmodernos: 'color-mix(), oklch(), hwb() y los colores relativos mezclan y transforman tonos con precisión, en el espacio de color que elijas.',
+  modosfusion: 'mix-blend-mode y background-blend-mode combinan capas entre sí como en un editor de imágenes: multiplicar, aclarar, superponer…',
+  compatibilidad: '@supports y las feature queries aplican estilos solo si el navegador los soporta: la base de una degradación elegante.',
+  matematicas: 'round(), mod(), rem() y las funciones trigonométricas convierten CSS en una calculadora para layouts fluidos y patrones.',
 };
 
 // Concepto corto: primer párrafo con cierta sustancia de la sección,
@@ -564,6 +605,25 @@ function lessonCard(href, num, label, level, icon, desc = '', extraClass = '') {
 </a>`;
 }
 
+// Conceptos básicos de selector, propiedad y valor: se muestran en la
+// portada de cada módulo para que quien entra por primera vez entienda
+// la anatomía de cualquier regla CSS antes de sumergirse en las lecciones.
+function introBlock(group) {
+  const contextual = group && group.label
+    ? ` En <strong>${group.label}</strong> cada ejemplo usa exactamente esta misma anatomía: primero eliges a qué apunta el estilo (selector), después qué se cambia (propiedad) y finalmente cómo se ve (valor).`
+    : '';
+  return `<div class="module-intro" data-aos="fade-up">
+  <div class="module-intro-head"><i class="fa fa-graduation-cap"></i> La clave de toda regla CSS: Selector · Propiedad · Valor</div>
+  <p>Cualquier línea de CSS se construye igual: un <strong>selector</strong> elige <em>a quién</em> se aplica el estilo (un elemento, una clase, un id…), una <strong>propiedad</strong> decide <em>qué</em> se cambia y un <strong>valor</strong> define <em>cómo</em> se ve el resultado.${contextual}</p>
+  <div class="module-intro-grid">
+    <div class="module-intro-part"><span class="module-intro-name">1 · Selector</span><code class="module-intro-sel">p { }</code><small>Elige <em>a quién</em>: elemento, .clase, #id…</small></div>
+    <div class="module-intro-part"><span class="module-intro-name">2 · Propiedad</span><code class="module-intro-prop">color:</code><small>Decide <em>qué</em> se cambia: color, tamaño, posición…</small></div>
+    <div class="module-intro-part"><span class="module-intro-name">3 · Valor</span><code class="module-intro-val">#3b82f6</code><small>Define <em>cómo</em> se ve el resultado.</small></div>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span></div><pre><code class="language-css">p { color: #3b82f6; }  /* selector { propiedad: valor; } */</code></pre></div>
+</div>`;
+}
+
 function moduleHub(group, sections) {
   const num = group.num.replace('Módulo ', '');
   const first = group.lessons[0];
@@ -599,6 +659,7 @@ ${pagination(group, 0, homeOf(group, first))}`;
     <a href="../../index.html" class="mark-done-btn" style="text-decoration:none;"><i class="fa fa-home"></i> Inicio</a>
   </div>
   <p>${group.desc}</p>
+  ${introBlock(group)}
   <div class="card-grid cols-2 module-card-grid" data-aos="fade-up">
     ${cards}
   </div>
@@ -621,34 +682,49 @@ ${pagination(group, idx, fromDir)}`;
   return buildPage({ title, desc, depth: '../../', mainInner });
 }
 
-// ── LECTURA Y EXTRACCIÓN DE index.html ─────────────────────
-// El generador SOBRESCRIBE index.html al final, así que la fuente
-// canónica vive en src/index.source.html (trackeada en git).
-// Si index.html aún contiene las secciones (edición manual directa),
-// se recachea automáticamente a src antes de generar.
+// ── LECTURA DE SECCIONES ───────────────────────────────────
+// La fuente canónica de cada lección es su propia página en pages/
+// (web multi-página: index.html es el hub que enlaza a pages/).
+// El generador extrae cada <section> de su página para reconstruir
+// landings, paginación e índice. Como respaldo, si la página aún no
+// existe, busca la sección en una fuente única: index.html cuando era
+// página única, o src/index.source.html con --refresh.
 const SOURCE = resolve(ROOT, 'src', 'index.source.html');
-let source;
 const needRefresh = process.argv.includes('--refresh');
-if (needRefresh) {
-  source = readFileSync(SRC, 'utf8');
-  if (!source.includes('<section id="intro" class="content-section">')) {
-    throw new Error('--refresh requiere que index.html tenga las secciones fuente.');
+
+function pagePathFor(id) {
+  for (const g of GROUPS) {
+    for (const l of g.lessons) {
+      if (l.id !== id) continue;
+      const home = homeOf(g, l);
+      return home === '' ? resolve(PAGES_DIR, l.file) : resolve(PAGES_DIR, home, l.file);
+    }
   }
-  mkdirSync(dirname(SOURCE), { recursive: true });
-  writeFileSync(SOURCE, source, 'utf8');
-  console.log('✔ Fuente actualizada en src/ desde index.html');
-} else {
-  source = readFileSync(SRC, 'utf8');
-  if (source.includes('<section id="intro" class="content-section">')) {
-    mkdirSync(dirname(SOURCE), { recursive: true });
-    writeFileSync(SOURCE, source, 'utf8');
-    console.log('✔ Detectadas secciones en index.html → fuente sincronizada');
-  } else if (existsSync(SOURCE)) {
-    source = readFileSync(SOURCE, 'utf8');
-    console.log('✔ Fuente leída de src/index.source.html');
-  } else {
-    throw new Error('Sin fuente: index.html no tiene secciones y no existe src/index.source.html.');
+  return null;
+}
+function readMonolithic() {
+  if (needRefresh) {
+    if (existsSync(SOURCE)) {
+      console.log('✔ Fuente leída de src/index.source.html (--refresh)');
+      return readFileSync(SOURCE, 'utf8');
+    }
+    throw new Error('--refresh requiere que exista src/index.source.html.');
   }
+  if (existsSync(SRC)) {
+    const t = readFileSync(SRC, 'utf8');
+    if (t.includes('<section id="intro" class="content-section">')) return t;
+  }
+  return null;
+}
+function loadSection(id) {
+  const p = pagePathFor(id);
+  if (p && existsSync(p)) {
+    const page = readFileSync(p, 'utf8');
+    if (page.includes(`<section id="${id}"`)) return extractSection(page, id);
+  }
+  const mono = readMonolithic();
+  if (mono && mono.includes(`<section id="${id}"`)) return extractSection(mono, id);
+  throw new Error(`No se encontró la sección #${id}`);
 }
 
 // Recolecta TODAS las secciones una vez (también hero)
@@ -656,10 +732,18 @@ const sections = {};
 for (const g of GROUPS) {
   for (const l of g.lessons) {
     if (sections[l.id]) continue;
-    sections[l.id] = extractSection(source, l.id);
+    sections[l.id] = loadSection(l.id);
   }
 }
-const hero = extractSection(source, 'hero');
+let hero = null;
+if (existsSync(SRC)) {
+  try { hero = extractSection(readFileSync(SRC, 'utf8'), 'hero'); } catch { /* sin hero en index.html */ }
+}
+if (!hero) {
+  const mono = readMonolithic();
+  if (mono) { try { hero = extractSection(mono, 'hero'); } catch { /* sin hero */ } }
+}
+if (!hero) throw new Error('No se encontró la sección #hero');
 
 // ── ESCRIBE PÁGINAS DE LECCIONES + HUBS DE MÓDULOS ─────────
 let writtenPages = 0;
@@ -711,6 +795,7 @@ const cards = g.lessons.map(l => {
     <a href="../../index.html" class="mark-done-btn" style="text-decoration:none;"><i class="fa fa-home"></i> Inicio</a>
   </div>
   <p>Todas las lecciones de la guía agrupadas por módulo, en el orden recomendado del programa de estudios. Usa el buscador del menú para saltar directo a cualquier tema.</p>
+  ${introBlock()}
 ${mods}
 </section>`;
   return buildPage({
@@ -802,7 +887,13 @@ const indexPage = buildPage({
   mainClass: 'home',
 });
 
-writeFileSync(resolve(ROOT, 'index.html'), indexPage, 'utf8');
+// El hub multi-página SOLO se reescribe con --hub. Por defecto index.html es
+// la web de página única (todas las secciones), así que no se toca: escribir
+// aquí el hub lo reemplazaría y se perdería todo el contenido.
+if (process.argv.includes('--hub')) {
+  writeFileSync(resolve(ROOT, 'index.html'), indexPage, 'utf8');
+  console.log('✔ index.html hub sobrescrito (--hub)');
+}
 
 // ── ACTUALIZA assets/js/main.js (array SECTIONS): GROUPS-driven ─
 // La numeración es secuencial según el orden de GROUPS. Las

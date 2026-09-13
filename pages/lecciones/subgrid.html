@@ -93,28 +93,28 @@
 <section id="subgrid" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon emerald"><i class="fa fa-border-all"></i></div>
-    <div style="flex:1"><div class="section-num">17 · Subgrid</div><h2 class="section-title">CSS Subgrid</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <div style="flex:1"><div class="section-num">20 · Subgrid</div><h2 class="section-title">CSS Subgrid</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('subgrid',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p>Subgrid permite que un elemento grid hijo herede las tracks del grid padre. Ideal para alinear contenido entre cards o formularios con tamaños variables.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ── Sin subgrid (problema) ── */
 .grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
+  display: grid; /* activa el layout grid */
+  grid-template-columns: repeat(3, 1fr); /* tres columnas iguales */
+  gap: 1rem; /* separación entre celdas */
 }
-.card { display: flex; flex-direction: column; }
+.card { display: flex; flex-direction: column; } /* cards apiladas en columna */
 .card h2 { min-height: 3rem; }  /* hardcodeado, no se alinea */
 
 /* ── Con subgrid (solución) ── */
 .grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
+  display: grid; /* mismo grid de tres columnas */
+  grid-template-columns: repeat(3, 1fr); /* ancho repartido en tercios */
+  gap: 1rem; /* mismos huecos entre celdas */
   grid-template-rows: subgrid; /* NO — esto va en el hijo */
 }
 .card {
-  display: grid;
+  display: grid; /* el card también es grid */
   grid-row: span 3;            /* el card ocupa 3 filas */
   grid-template-rows: subgrid; /* hereda las 3 filas del padre */
 }
@@ -122,21 +122,29 @@
 
 /* ── Subgrid en un eje solo ── */
 .card {
-  grid-column: span 2;
+  grid-column: span 2; /* ocupa dos columnas del padre */
   grid-template-columns: subgrid; /* hereda columnas del padre */
 }
 
 /* ── Ejemplo real: formularios alineados ── */
 .form-grid {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 0.5rem 1rem;
+  display: grid; /* formulario en grid de dos columnas */
+  grid-template-columns: auto 1fr; /* etiqueta + campo flexible */
+  gap: 0.5rem 1rem; /* separación vertical y horizontal */
 }
 .form-group {
-  display: grid;
-  grid-column: span 2;
-  grid-template-columns: subgrid;
+  display: grid; /* cada grupo es su propio grid */
+  grid-column: span 2; /* el grupo ocupa todo el ancho */
+  grid-template-columns: subgrid; /* hereda las columnas del padre */
 }</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Compara el problema de no usar <code>subgrid</code> y su solución: el hijo hereda las tracks del <code>grid</code> padre.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>grid-template-rows</code>: <code>subgrid</code> y <code>grid-template-columns</code>: <code>subgrid</code>, con <code>grid-row</code> y <code>grid-column</code>: span.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para alinear títulos y botones de cards o campos de formularios entre sí.</dd>
+    </dl>
+  </div>
   <div class="h2">Demo: alineación de cards</div>
   <div class="glass-card" data-aos="fade-up">
     <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.8rem;">Sin subgrid, los títulos de cada card tienen alturas diferentes. Con subgrid, se alinean automáticamente:</p>

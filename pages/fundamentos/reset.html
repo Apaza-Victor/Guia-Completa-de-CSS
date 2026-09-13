@@ -99,21 +99,29 @@
   <p>Cada navegador aplica una hoja de estilos por defecto (user agent): los <code>&lt;h1&gt;</code> son grandes, los <code>&lt;ul&gt;</code> tienen viñetas y los <code>&lt;body&gt;</code> tienen un <code>margin</code> de 8px. Esos estilos varían entre navegadores, así que la mayoría de proyectos empiezan "poniendo a cero" esas diferencias.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Reset mínimo moderno */
 *, *::before, *::after {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+  box-sizing: border-box;            /* el ancho incluye padding y borde */
+  margin: 0;                         /* sin márgenes por defecto */
+  padding: 0;                        /* sin rellenos por defecto */
 }
 
 img, picture, video, canvas, svg {
-  display: block;
-  max-width: 100%;
+  display: block;                    /* media en bloque, sin hueco */
+  max-width: 100%;                   /* nunca desborda su padre */
 }
 
 input, button, textarea, select {
-  font: inherit;
-  color: inherit;
+  font: inherit;                     /* misma fuente que el entorno */
+  color: inherit;                    /* mismo color del entorno */
 }
 </code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Pone a cero las diferencias de estilos por defecto entre navegadores.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>box-sizing: border-box</code>, <code>margin</code>/<code>padding</code> a 0, media en bloque y herencia tipográfica.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Base predecible para construir cualquier diseño.</dd>
+    </dl>
+  </div>
   <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> No hace falta borrar TODO: resetear estilos útiles (como las viñetas de <code>&lt;ul&gt;</code> cuando solo son navegación) también puede hacerse de forma específica y semántica.</span></div>
   <p>Hay tres filosofías: <strong>Reset</strong> (elimina todos los estilos, como el clásico <em>Meyer Reset</em>), <strong>Normalize</strong> (uniforma los defaults entre navegadores conservando lo útil) y <strong>Preflight</strong> (el enfoque moderno de Tailwind). El reset mínimo de arriba ya cubre el 90% de los casos.</p>
   <div class="info-box"><i class="fa fa-circle-info"></i><span><strong>box-sizing: border-box</strong> es probablemente la línea más importante: hace que <code>width</code> incluya el padding y el borde, evitando el clásico desbordamiento con <code>padding</code>. Es el único cambio que casi todos los resets modernos aplican sí o sí.</span></div>

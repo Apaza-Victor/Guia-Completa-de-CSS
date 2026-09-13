@@ -93,28 +93,36 @@
 <section id="masks" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon rose"><i class="fa fa-mask"></i></div>
-    <div style="flex:1"><div class="section-num">28 · Máscaras</div><h2 class="section-title">Máscaras y clip-path: recorta cualquier elemento</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
+    <div style="flex:1"><div class="section-num">35 · Máscaras</div><h2 class="section-title">Máscaras y clip-path: recorta cualquier elemento</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('masks',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p><code>clip-path</code> recorta el elemento con una forma (mejor rendimiento, no lo dibuja fuera). <code>mask-image</code> define la transparencia del elemento usando otra imagen o un gradiente, permitiendo desvanecidos suaves y recortes con bordes difuminados.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Recorte geométrico */
-.avatar { clip-path: circle(50%); }
-.card   { clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%); }
+.avatar { clip-path: circle(50%); }            /* avatar recortado en círculo */
+.card   { clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%); }   /* tarjeta con borde en diagonal */
 
 /* Desvanecido con gradiente */
 .fade-out {
-  mask-image: linear-gradient(to bottom, black 60%, transparent);
+  mask-image: linear-gradient(to bottom, black 60%, transparent);   /* degradado como máscara */
 }
 
 /* Máscara con imagen y alpha */
 .logo-mask {
-  -webkit-mask-image: url(hat.svg);
-          mask-image: url(hat.svg);
-  mask-repeat: no-repeat;
-  mask-position: center;
-  mask-size: contain;
+  -webkit-mask-image: url(hat.svg);            /* prefijo para WebKit */
+          mask-image: url(hat.svg);            /* máscara desde imagen */
+  mask-repeat: no-repeat;                      /* sin repeticiones */
+  mask-position: center;                       /* máscara centrada */
+  mask-size: contain;                          /* ajustada a la caja */
 }
 </code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Recorta el elemento con una forma geométrica o una máscara de transparencia.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>clip-path</code> con <code>circle</code>/<code>polygon</code> y <code>mask-image</code> con imágenes o gradientes.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Avatares circulares, tarjetas con formas y desvanecidos sin imágenes.</dd>
+    </dl>
+  </div>
   <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> Los gradientes cuentan como "imágenes" para <code>mask-image</code>: usa <code>black</code> para las zonas opacas y <code>transparent</code> para lo invisible. Funciona en cualquier elemento, no solo en imágenes.</span></div>
   <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Compatibilidad:</strong> <code>mask-*</code> necesita el prefijo <code>-webkit-</code> en algunos navegadores. Escribe siempre ambas versiones y comprueba en <em>caniuse</em> las propiedades que vayas a usar.</span></div>
 </section>

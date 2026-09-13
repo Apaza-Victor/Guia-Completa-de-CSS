@@ -96,18 +96,26 @@
     <div style="flex:1"><div class="section-num">05 · Tipografía</div><h2 class="section-title">Tipografía CSS</h2><div class="section-meta"><span class="level-badge lb-basic">Básico</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('tipografia',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
-  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">font-family: 'Poppins', Arial, sans-serif;
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">font-family: 'Poppins', Arial, sans-serif;   /* lista de fuentes con respaldo */
 font-size: 1.2rem;           /* rem recomendado */
 font-weight: 700;            /* 100-900 */
 line-height: 1.7;            /* sin unidad = relativo */
-letter-spacing: 0.05em;
+letter-spacing: 0.05em;      /* espacio entre letras */
 text-transform: uppercase;   /* uppercase | lowercase | capitalize */
-text-align: center;
-text-decoration: underline;
+text-align: center;          /* centra el texto */
+text-decoration: underline;  /* subraya el texto */
 text-overflow: ellipsis;     /* truncar con "..." */
-white-space: nowrap;
+white-space: nowrap;         /* evita el salto de línea */
 /* Tipografía fluida */
-font-size: clamp(1rem, 2.5vw, 2rem);</code></pre></div>
+font-size: clamp(1rem, 2.5vw, 2rem);   /* tamaño fluido responsive */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Controla el aspecto del texto: tipografía, tamaño y espaciado.</dd>
+      <dt>¿Qué se usa?</dt><dd>Propiedades <code>font</code>, <code>text</code> y <code>white-space</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Consigue textos legibles y con estilo consistente.</dd>
+    </dl>
+  </div>
   <div class="demo-box"><div class="demo-label">Demo tipográfico</div>
     <p style="font-family:Georgia,serif;font-size:1.5rem;font-weight:700;letter-spacing:-1px;margin-bottom:.4rem;">Serif: Titulares impactantes</p>
     <p style="font-family:'Poppins',sans-serif;font-size:.95rem;line-height:1.8;color:var(--text-muted);margin-bottom:.4rem;">Sans-serif: Cuerpo de texto legible con line-height generoso para una mejor legibilidad.</p>
@@ -151,6 +159,37 @@ font-size: clamp(1rem, 2.5vw, 2rem);</code></pre></div>
       <div style="display:flex;align-items:baseline;gap:1rem;"><code style="font-size:.68rem;color:var(--text-muted);min-width:60px;">base</code><span style="font-size:1rem;color:var(--text);">1rem — Texto base</span></div>
       <div style="display:flex;align-items:baseline;gap:1rem;"><code style="font-size:.68rem;color:var(--text-muted);min-width:60px;">sm</code><span style="font-size:.8rem;color:var(--text-muted);">.8rem — Texto pequeño</span></div>
       <div style="display:flex;align-items:baseline;gap:1rem;"><code style="font-size:.68rem;color:var(--text-muted);min-width:60px;">xs</code><span style="font-size:.64rem;color:var(--text-muted);">.64rem — Etiquetas</span></div>
+    <div class="h2">Cortar palabras, guiones y truncar líneas</div>
+  <p>Las URLs y palabras largas desbordan en pantallas angostas. Con tres propiedades controlas dónde se corta el texto sin romper el layout.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">p { overflow-wrap: break-word; }   /* corta palabras que sobresalen si no caben */
+code { word-break: break-word; }   /* también desarma cadenas largas con guiones */
+h1 { hyphens: auto; }              /* guiones automáticos si el idioma está declarado */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Ajusta el comportamiento de corte de palabras largas y añade guiones automáticos.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>overflow-wrap</code>: <code>break-word</code>, <code>word-break</code>: <code>break-word</code> y <code>hyphens</code>: <code>auto</code> (con lang en el HTML).</dd>
+      <dt>¿Para qué sirve?</dt><dd>Evitar desbordes horizontales con URLs, hashes o nombres técnicos muy largos.</dd>
+    </dl>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.resumen {                             /* tarjeta con descripción acotada */
+  display: -webkit-box;                 /* contenedor que puede truncarse */
+  -webkit-line-clamp: 3;                /* máximo 3 líneas */
+  -webkit-box-orient: vertical;         /* apila el contenido verticalmente */
+  overflow: hidden;                     /* recorta lo que se sale */
+}                                       /* los puntos suspensivos van al final */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Trunca el texto en un número fijo de líneas y añade puntos suspensivos al final.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>display</code>: -webkit-box, -webkit-line-clamp, -webkit-box-orient y <code>overflow</code>: <code>hidden</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Resúmenes uniformes en tarjetas y listados, sin cortar cadenas con JavaScript.</dd>
+    </dl>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> <code>hyphens: auto</code> necesita el idioma declarado (<code>lang="es"</code>) para cargar el diccionario; y <code>text-wrap: balance</code> en los títulos reparte el texto entre líneas de forma equilibrada.</span></div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> aplicar <code>word-break: break-all</code> corta también palabras normales a mitad de frase; reserva <code>word-break: break-word</code> solo para desbordes.</span></div>
     </div>
   </div>
 </section>

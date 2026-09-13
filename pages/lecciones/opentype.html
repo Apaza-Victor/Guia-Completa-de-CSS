@@ -110,40 +110,48 @@
 
 /* ── font-feature-settings (bajo nivel) ── */
 .code {
-  font-feature-settings: "liga" 1, "calt" 1, "kern" 1;
+  font-feature-settings: "liga" 1, "calt" 1, "kern" 1;   /* ligaduras, alternas y kerning */
 }
 
 /* ── @font-palette: paletas de color ── */
 @font-palette-values --mi-paleta {
-  font-family: "Colored Emoji";
-  base-palette: 0;
-  override-colors:
+  font-family: "Colored Emoji";            /* fuente que la soporta */
+  base-palette: 0;                         /* parte de la paleta original */
+  override-colors:                         /* anuncia los colores a cambiar */
     0 #3b82f6,   /* color 1 */
     1 #06b6d4,   /* color 2 */
     2 #10b981;   /* color 3 */
 }
 .emoji-text {
-  font-palette: --mi-paleta;
+  font-palette: --mi-paleta;               /* aplica la paleta creada */
 }
 
 /* ── font-variation-settings: fuentes variables ── */
 @font-face {
-  font-family: 'MiFuenteVariable';
-  src: url('font-var.woff2') format('woff2-variations');
+  font-family: 'MiFuenteVariable';         /* nombre con el que se usa */
+  src: url('font-var.woff2') format('woff2-variations');   /* formato de variaciones */
   font-weight: 100 900; /* rango completo */
 }
 .heading {
-  font-variation-settings: "wght" 800, "opsz" 32;
+  font-variation-settings: "wght" 800, "opsz" 32;   /* peso y tamaño óptico */
   /* weight: 800, optical size: 32 */
 }
 
 /* ── text-spacing ── */
 .text-balance {
-  text-wrap: balance;
-  hanging-punctuation: first last;
-  text-box-trim: both;
-  text-box-edge: cap alphabetic;
+  text-wrap: balance;                    /* rellena las líneas */
+  hanging-punctuation: first last;       /* puntuación fuera del margen */
+  text-box-trim: both;                   /* recorta la caja de texto */
+  text-box-edge: cap alphabetic;         /* bordes por mayúsculas */
 }</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Activa ligaduras, versalitas, números tabulares y paletas de color OpenType.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>font-variant-*</code>, <code>font-feature-settings</code>, <code>@font-palette-values</code> y <code>font-variation-settings</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Tipografía más expresiva y numeración limpia en tablas.</dd>
+    </dl>
+  </div>
   <div class="h2">Demo: font-variant-numeric</div>
   <div class="glass-card" data-aos="fade-up">
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">

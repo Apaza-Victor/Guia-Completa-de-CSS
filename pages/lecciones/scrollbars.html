@@ -93,7 +93,7 @@
 <section id="scrollbars" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon emerald"><i class="fa fa-arrows-up-down"></i></div>
-    <div style="flex:1"><div class="section-num">44 · Custom Scrollbars</div><h2 class="section-title">Scrollbars Personalizados</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~4 min</span></div></div>
+    <div style="flex:1"><div class="section-num">55 · Custom Scrollbars</div><h2 class="section-title">Scrollbars Personalizados</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~4 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('scrollbars',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p>Esta misma web usa scrollbars personalizados — aquí aprendes a hacerlo, con la sintaxis estándar moderna y el fallback para WebKit (Chrome/Safari/Edge).</p>
@@ -104,18 +104,26 @@
 }
 
 /* Sintaxis WebKit (Chrome, Safari, Edge) */
-.contenedor::-webkit-scrollbar { width: 8px; height: 8px; }
+.contenedor::-webkit-scrollbar { width: 8px; height: 8px; } /* define el tamaño de la barra */
 .contenedor::-webkit-scrollbar-track {
-  background: #1e2030;
-  border-radius: 99px;
+  background: #1e2030; /* fondo del carril de la barra */
+  border-radius: 99px; /* esquinas totalmente redondeadas */
 }
 .contenedor::-webkit-scrollbar-thumb {
-  background: linear-gradient(#3b82f6, #60a5fa);
-  border-radius: 99px;
+  background: linear-gradient(#3b82f6, #60a5fa); /* pulgar con degradado azul */
+  border-radius: 99px; /* pulgar de forma redondeada */
 }
 .contenedor::-webkit-scrollbar-thumb:hover {
-  background: #60a5fa;
+  background: #60a5fa; /* color más claro al pasar el ratón */
 }</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Personaliza el aspecto de la barra de scroll con la sintaxis estándar y la variante WebKit.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>scrollbar-width</code>, <code>scrollbar-color</code> y los pseudo-elementos <code>::-webkit-scrollbar</code>, track y thumb.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para que el scroll combine con la identidad visual del sitio.</dd>
+    </dl>
+  </div>
   <div class="demo-box"><div class="demo-label">Comparación: scrollbar nativo vs personalizado</div>
     <div class="scrollbar-compare-grid" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;">
       <div><div style="font-size:.7rem;color:var(--text-muted);margin-bottom:.4rem;font-weight:700;">Nativo del navegador</div>

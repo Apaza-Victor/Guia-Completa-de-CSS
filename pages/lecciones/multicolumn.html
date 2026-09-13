@@ -93,7 +93,7 @@
 <section id="multicolumn" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon teal"><i class="fa fa-table-columns"></i></div>
-    <div style="flex:1"><div class="section-num">18 · Multi-column</div><h2 class="section-title">Layout Multi-columna</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <div style="flex:1"><div class="section-num">21 · Multi-column</div><h2 class="section-title">Layout Multi-columna</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('multicolumn',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p>El módulo Multi-column distribuye texto en columnas tipo periódico, fluyendo automáticamente de una a otra.</p>
@@ -105,10 +105,18 @@
 }
 
 /* Evitar que un elemento se parta entre columnas */
-.no-romper { break-inside: avoid; }
+.no-romper { break-inside: avoid; } /* evita cortar el elemento a mitad */
 
 /* Título que ocupa todas las columnas */
-h2 { column-span: all; }</code></pre></div>
+h2 { column-span: all; } /* el título cruza todas las columnas */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Distribuye el texto en varias columnas tipo periódico que fluyen de forma automática.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>column-count</code>, <code>column-width</code>, <code>column-gap</code> y <code>column-rule</code>, más <code>break-inside</code> y <code>column-span</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para artículos largos con mejor legibilidad y control de cortes entre columnas.</dd>
+    </dl>
+  </div>
   <div class="demo-box"><div class="demo-label">Demo: texto en 3 columnas (1 en móvil)</div>
     <div class="mc-demo">
       <p>CSS Multi-column es ideal para artículos largos, periódicos digitales o cualquier contenido de lectura extensa donde columnas mejoran la legibilidad.</p>

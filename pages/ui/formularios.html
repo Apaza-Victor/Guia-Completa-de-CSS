@@ -93,39 +93,47 @@
 <section id="formularios" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon emerald"><i class="fa fa-square-check"></i></div>
-    <div style="flex:1"><div class="section-num">42 · Formularios</div><h2 class="section-title">Estilizado de Formularios</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~8 min</span></div></div>
+    <div style="flex:1"><div class="section-num">53 · Formularios</div><h2 class="section-title">Estilizado de Formularios</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~8 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('formularios',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p>Los formularios son elementos nativos del navegador con estilos por defecto difíciles de personalizar. CSS moderno facilita mucho esta tarea.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Quitar estilos nativos del navegador */
-input, select, textarea, button {
+input, select, textarea, button {   /* agrupa los controles de formulario */
   appearance: none;        /* elimina el estilo del SO */
-  -webkit-appearance: none;
-}
+  -webkit-appearance: none;   /* prefijo para Safari y navegadores antiguos */
+}   /* cierra la regla de controles */
 
 /* Color de acento nativo (checkbox, radio, range) */
-input[type="checkbox"],
-input[type="radio"] { accent-color: #3b82f6; }
+input[type="checkbox"],   /* apunta a las casillas de verificación */
+input[type="radio"] { accent-color: #3b82f6; }   /* tiñe el control nativo con un color */
 
 /* Estados de validación */
-input:focus     { outline: 2px solid #3b82f6; outline-offset: 2px; }
-input:valid     { border-color: #10b981; }
-input:invalid   { border-color: #ef4444; }
-input:required  { border-left: 3px solid #f59e0b; }
-input:disabled  { opacity: .5; cursor: not-allowed; }
-input:read-only { background: #f1f5f9; }
-input:placeholder-shown { font-style: italic; }
-input:in-range  { border-color: #10b981; }
-input:out-of-range { border-color: #ef4444; }
+input:focus     { outline: 2px solid #3b82f6; outline-offset: 2px; }   /* foco visible para teclado */
+input:valid     { border-color: #10b981; }   /* verde cuando el valor es correcto */
+input:invalid   { border-color: #ef4444; }   /* rojo si el formato no es válido */
+input:required  { border-left: 3px solid #f59e0b; }   /* marca el campo como obligatorio */
+input:disabled  { opacity: .5; cursor: not-allowed; }   /* muestra el control inactivo */
+input:read-only { background: #f1f5f9; }   /* fondo gris si solo se lee */
+input:placeholder-shown { font-style: italic; }   /* cursiva mientras se ve el placeholder */
+input:in-range  { border-color: #10b981; }   /* valor dentro del rango permitido */
+input:out-of-range { border-color: #ef4444; }   /* avisa si el valor se sale del rango */
 
 /* Select personalizado con flecha custom */
-select {
-  appearance: none;
-  background-image: url("data:image/svg+xml,...");
-  background-position: right .7rem center;
-  background-repeat: no-repeat;
-  padding-right: 2rem;
-}</code></pre></div>
+select {   /* abre la regla del desplegable */
+  appearance: none;   /* quita la flecha nativa del select */
+  background-image: url("data:image/svg+xml,...");   /* usa una flecha propia de fondo */
+  background-position: right .7rem center;   /* coloca la flecha a la derecha */
+  background-repeat: no-repeat;   /* evita que la flecha se repita */
+  padding-right: 2rem;   /* reserva espacio para la flecha */
+}   /* cierra la regla del select */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Quita el aspecto nativo de los controles y los personaliza.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>appearance</code>: <code>none</code>, <code>accent-color</code> y pseudo-clases de estado como <code>:valid</code> o <code>:disabled</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Consigue formularios a juego con tu diseño sin sacrificar los estados de validación.</dd>
+    </dl>
+  </div>
 
   <div class="h2">Demo: validación en vivo</div>
   <div class="form-demo-grid" data-aos="fade-up">
@@ -151,10 +159,38 @@ select {
       <input class="styled-input" type="text" id="demo-disabled" value="No editable" disabled/>
     </div>
   </div>
+  <div class="h2">Estados de validación con :user-valid</div>
+  <p><code>:valid</code> e <code>:invalid</code> se evalúan desde el primer render — un campo vacío con <code>required</code> ya nace "inválido". <code>:user-valid</code> y <code>:user-invalid</code> solo se activan después de interactuar con el control, evitando errores prematuros.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">input:user-invalid { border-color: #ef4444; }      /* error solo tras escribir mal */
+input:user-valid  { border-color: #10b981; }       /* acierto tras escribir bien */
+input:user-invalid + .msg { display: block; }       /* muestra el mensaje al fallar */
+input:placeholder-shown { border-color: var(--border); }  /* vacío y sin tocar: neutro */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Conecta el estado de validación del formulario con estilos visuales en el momento justo.</dd>
+      <dt>¿Qué se usa?</dt><dd>Las pseudo-clases <code>:user-valid</code> / <code>:user-invalid</code>, <code>:placeholder-shown</code> y un mensaje de ayuda hermano.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Feedback de error y acierto sin JavaScript, sin marcar campes vacíos recién cargados.</dd>
+    </dl>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">input[type="checkbox"] { appearance: none; width: 20px; height: 20px; border: 2px solid #94a3b8; border-radius: 5px; }  /* control a medida */
+input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }  /* relleno al marcar */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Dibuja un checkbox propio partiendo de <code>appearance</code>: <code>none</code> y estilos en <code>:checked</code>.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>appearance</code>: <code>none</code>, dimensiones, borde y <code>border-radius</code> sobre el input; el estado <code>:checked</code> lo rellena.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Integrar el control con la identidad visual manteniendo su semántica y accesibilidad nativas.</dd>
+    </dl>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> combina <code>accent-color</code> con <code>appearance: auto</code> para teñir range, checkbox y radio nativos con un solo color sin reconstruirlos.</span></div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> comunicar un error solo con el color del borde: contrasta con lectores de pantalla añadiendo un icono, texto de ayuda o <code>aria-invalid</code>.</span></div>
   <div class="tip-box"><i class="fa fa-lightbulb"></i><span><code>accent-color</code> tiñe checkboxes, radios y range nativos con un solo color, sin necesidad de recrear el control desde cero.</span></div>
 </section>
 
-<div class="section-pagination"><a class="pag-link prev" href="../lecciones/interaccion-touch.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>overscroll & touch</strong></span></a><a class="pag-link next" href="../lecciones/counters.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>CSS Counters</strong></span><i class="fa fa-arrow-right"></i></a></div>
+<div class="section-pagination"><a class="pag-link prev" href="../lecciones/accesibilidad.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Accesibilidad CSS</strong></span></a><a class="pag-link next" href="../lecciones/counters.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>CSS Counters</strong></span><i class="fa fa-arrow-right"></i></a></div>
 
 </main>
 </div><!-- /page-wrapper -->

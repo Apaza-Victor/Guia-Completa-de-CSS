@@ -15,43 +15,60 @@ const SECTIONS = [
 {id:'variablefonts',num:'09',label:'Fuentes variables',level:'adv',icon:'fa-sliders',page:'lecciones',file:'variable-fonts.html',keywords:["variable fonts","font-variation-settings","wght","wdth","ital","opsz","fuentes variables","optical sizing"]},
 {id:'opentype',num:'10',label:'OpenType & @font-palette',level:'adv',icon:'fa-text-height',page:'lecciones',file:'opentype.html',keywords:['font-variant','ligatures','tabular-nums','small-caps','font-palette','font-feature-settings','font-variation','opentype']},
 {id:'textwrap',num:'11',label:'text-wrap & A11y',level:'mid',icon:'fa-paragraph',page:'lecciones',file:'text-wrap.html',keywords:['text-wrap','balance','pretty','prefers-reduced-motion','prefers-contrast','forced-colors','accesibilidad','a11y','content-visibility']},
-{id:'boxmodel',num:'12',label:'Box Model',level:'basic',icon:'fa-box',page:'layout',file:'box-model.html',keywords:['margin','padding','border','content','box-sizing','border-box','outline','width','height']},
-{id:'display',num:'13',label:'Display',level:'basic',icon:'fa-table-cells',page:'layout',file:'display.html',keywords:['block','inline','inline-block','none','flex','grid','contents','display']},
-{id:'position',num:'14',label:'Position',level:'mid',icon:'fa-location-dot',page:'layout',file:'position.html',keywords:['static','relative','absolute','fixed','sticky','z-index','inset','top','left','right','bottom']},
-{id:'flexbox',num:'15',label:'Flexbox',level:'mid',icon:'fa-arrows-left-right',page:'layout',file:'flexbox.html',keywords:['flex','flex-direction','justify-content','align-items','flex-wrap','gap','flex-grow','order','align-self','flex-basis']},
-{id:'grid',num:'16',label:'CSS Grid',level:'mid',icon:'fa-border-all',page:'layout',file:'grid.html',keywords:['grid','grid-template-columns','grid-template-rows','grid-area','auto-fit','minmax','fr','gap','span','areas']},
-{id:'subgrid',num:'17',label:'Subgrid',level:'adv',icon:'fa-border-all',page:'lecciones',file:'subgrid.html',keywords:['subgrid','grid-template-rows','grid-template-columns','grid-row','alineación','cards']},
-{id:'multicolumn',num:'18',label:'Multi-column',level:'mid',icon:'fa-table-columns',page:'lecciones',file:'multicolumn.html',keywords:['columns','column-count','column-gap','column-rule','break-inside','periodico','revista']},
-{id:'aspectratio',num:'19',label:'Aspect Ratio',level:'mid',icon:'fa-expand',page:'lecciones',file:'aspect-ratio.html',keywords:['aspect-ratio','video','imagen','responsive','proporcion','16/9','object-fit','object-position']},
-{id:'contain',num:'20',label:'Contain & Content-visibility',level:'adv',icon:'fa-boxes-stacked',page:'lecciones',file:'contain.html',keywords:["contain","containment","layout","paint","size","style","content-visibility","performance","renderizado"]},
-{id:'responsive',num:'21',label:'Responsive',level:'mid',icon:'fa-mobile-screen',page:'layout',file:'responsive.html',keywords:['media query','breakpoint','mobile first','viewport','min-width','max-width','orientation','tablet','movil']},
-{id:'containerqueries',num:'22',label:'Container Queries',level:'adv',icon:'fa-compress',page:'lecciones',file:'container-queries.html',keywords:["container-type","container-query","cqw","cqi","cqb","container-name","container","componente","responsive"]},
-{id:'print',num:'23',label:'Print CSS',level:'mid',icon:'fa-print',page:'lecciones',file:'print.html',keywords:['@media print','page-break','print-color-adjust','imprimir','pdf']},
-{id:'transiciones',num:'24',label:'Transiciones',level:'mid',icon:'fa-film',page:'ui',file:'transiciones.html',keywords:['transition','ease','linear','cubic-bezier','duration','delay','timing function']},
-{id:'transformaciones',num:'25',label:'Transformaciones',level:'mid',icon:'fa-rotate',page:'ui',file:'transformaciones.html',keywords:['transform','translate','rotate','scale','skew','perspective','transform-origin','3d']},
-{id:'animaciones',num:'26',label:'Animaciones',level:'mid',icon:'fa-wand-magic-sparkles',page:'ui',file:'animaciones.html',keywords:['animation','keyframes','iteration','fill-mode','play-state','alternate','forwards','infinite']},
-{id:'filtros',num:'27',label:'Filtros CSS',level:'adv',icon:'fa-wand-sparkles',page:'ui',file:'filtros.html',keywords:['filter','blur','brightness','contrast','grayscale','hue-rotate','saturate','backdrop-filter','clip-path','glassmorphism','drop-shadow']},
-{id:'masks',num:'28',label:'Máscaras y clip-path',level:'adv',icon:'fa-mask',page:'lecciones',file:'masks.html',keywords:["mask","mask-image","mask-repeat","mask-position","mask-size","webkit-mask","clip-path","transparente","shape"]},
-{id:'shapes',num:'29',label:'CSS Shapes',level:'adv',icon:'fa-shapes',page:'lecciones',file:'shapes.html',keywords:['shape-outside','shape-margin','clip-path','float','texto','forma']},
-{id:'scrollanim',num:'30',label:'Scroll Animations',level:'adv',icon:'fa-arrow-down-up-across-line',page:'lecciones',file:'scroll-animations.html',keywords:['animation-timeline','scroll()','view()','scroll-driven','parallax']},
-{id:'scrollsnap',num:'31',label:'Scroll Snap',level:'mid',icon:'fa-hand-pointer',page:'lecciones',file:'scroll-snap.html',keywords:['scroll-snap','snap-type','snap-align','snap-stop','carrusel','slider','proximity','mandatory']},
-{id:'variables',num:'32',label:'Variables CSS',level:'mid',icon:'fa-sliders',page:'ui',file:'variables.html',keywords:['custom properties','--variable','var()','root','setproperty','tema','dark mode','light mode']},
-{id:'pseudoclases',num:'33',label:'Pseudo-clases',level:'mid',icon:'fa-colon',page:'ui',file:'pseudo-clases.html',keywords:[':hover',':focus',':nth-child',':first-child',':last-child',':not',':checked','::before','::after','::selection','::placeholder','::first-letter','focus-visible']},
-{id:'pseudoelementos',num:'34',label:'Pseudo-elementos',level:'mid',icon:'fa-code',page:'ui',file:'pseudo-elementos.html',keywords:['::before','::after','::marker','::placeholder','::selection','::first-letter','::first-line','::file-selector-button','::backdrop','pseudo-elementos']},
-{id:'funciones',num:'35',label:'Funciones CSS',level:'adv',icon:'fa-calculator',page:'lecciones',file:'funciones.html',keywords:['calc','min()','max()','clamp()','env()','is()','where()','has()','rem','vw','vh','fr','unidades']},
-{id:'errores',num:'36',label:'Errores comunes',level:'mid',icon:'fa-bug',page:'lecciones',file:'errores.html',keywords:['!important','outline none','pixel','reflow','especificidad','contraste','accesibilidad','focus','inline','box-sizing']},
-{id:'layers',num:'37',label:'@layer (Cascade Layers)',level:'adv',icon:'fa-timeline',page:'lecciones',file:'cascade-layers.html',keywords:["@layer","cascade layers","capas en cascada","!important","layer","especificidad","orden de capas","@import"]},
-{id:'nesting',num:'38',label:'CSS Nesting',level:'adv',icon:'fa-layer-group',page:'lecciones',file:'nesting.html',keywords:['nesting','anidación','sass','scss','&','selectores anidados','css nativo']},
-{id:'cssproperty',num:'39',label:'@property',level:'adv',icon:'fa-sliders',page:'lecciones',file:'at-property.html',keywords:['@property','houdini','syntax','inherits','initial-value','custom properties','animar variables','gradiente']},
-{id:'logical',num:'40',label:'Logical Properties',level:'adv',icon:'fa-arrows-left-right-to-line',page:'lecciones',file:'logical-properties.html',keywords:['margin-inline','padding-block','inset-inline','rtl','ltr','logical properties','multi-idioma','writing-mode']},
-{id:'interaction',num:'41',label:'overscroll & touch',level:'adv',icon:'fa-hand-pointer',page:'lecciones',file:'interaccion-touch.html',keywords:['overscroll-behavior','touch-action','user-select','scroll chaining','bounce','gestos','touch','mobile']},
-{id:'formularios',num:'42',label:'Formularios',level:'mid',icon:'fa-square-check',page:'ui',file:'formularios.html',keywords:['form','input','checkbox','radio','select','appearance','accent-color','valid','invalid','required','placeholder-shown','disabled']},
-{id:'counters',num:'43',label:'CSS Counters',level:'mid',icon:'fa-list-ol',page:'lecciones',file:'counters.html',keywords:['counter-reset','counter-increment','content','counter()','numeracion','lista','contador']},
-{id:'scrollbars',num:'44',label:'Custom Scrollbars',level:'mid',icon:'fa-arrows-up-down',page:'lecciones',file:'scrollbars.html',keywords:['scrollbar','webkit-scrollbar','scrollbar-color','scrollbar-width']},
-{id:'objectfit',num:'45',label:'object-fit',level:'mid',icon:'fa-image',page:'lecciones',file:'object-fit.html',keywords:['object-fit','object-position','cover','contain','fill','none','scale-down','imagen','video']},
-{id:'proyecto',num:'46',label:'Proyecto Final',level:'adv',icon:'fa-rocket',page:'ui',file:'proyecto-final.html',keywords:['landing page','proyecto','completo','práctica','final']},
-{id:'glosario',num:'47',label:'Glosario CSS',level:'basic',icon:'fa-book-open',page:'',file:'glosario.html',keywords:["glosario","diccionario","términos","definiciones","conceptos","propiedades","selectores","funciones css"]},
-{id:'recursos',num:'48',label:'Webs útiles para CSS',level:'basic',icon:'fa-file',page:'',file:'recursos.html',keywords:[]}
+{id:'listas',num:'12',label:'Listas',level:'basic',icon:'fa-list-ul',page:'lecciones',file:'listas.html',keywords:["list-style","list-style-type","::marker","marker","listas","ul","ol","viñetas","markers personalizados"]},
+{id:'tablas',num:'13',label:'Tablas',level:'basic',icon:'fa-table',page:'lecciones',file:'tablas.html',keywords:["table","border-collapse","thead","tbody","th","td","zebra","striped","tablas","caption"]},
+{id:'boxmodel',num:'14',label:'Box Model',level:'basic',icon:'fa-box',page:'layout',file:'box-model.html',keywords:['margin','padding','border','content','box-sizing','border-box','outline','width','height']},
+{id:'display',num:'15',label:'Display',level:'basic',icon:'fa-table-cells',page:'layout',file:'display.html',keywords:['block','inline','inline-block','none','flex','grid','contents','display']},
+{id:'position',num:'16',label:'Position',level:'mid',icon:'fa-location-dot',page:'layout',file:'position.html',keywords:['static','relative','absolute','fixed','sticky','z-index','inset','top','left','right','bottom']},
+{id:'floats',num:'17',label:'Floats & Clear',level:'mid',icon:'fa-arrow-right-long',page:'lecciones',file:'floats.html',keywords:["float","clear","clearfix","floats","legacy","texto alrededor","layout antiguo"]},
+{id:'flexbox',num:'18',label:'Flexbox',level:'mid',icon:'fa-arrows-left-right',page:'layout',file:'flexbox.html',keywords:['flex','flex-direction','justify-content','align-items','flex-wrap','gap','flex-grow','order','align-self','flex-basis']},
+{id:'grid',num:'19',label:'CSS Grid',level:'mid',icon:'fa-border-all',page:'layout',file:'grid.html',keywords:['grid','grid-template-columns','grid-template-rows','grid-area','auto-fit','minmax','fr','gap','span','areas']},
+{id:'subgrid',num:'20',label:'Subgrid',level:'adv',icon:'fa-border-all',page:'lecciones',file:'subgrid.html',keywords:['subgrid','grid-template-rows','grid-template-columns','grid-row','alineación','cards']},
+{id:'multicolumn',num:'21',label:'Multi-column',level:'mid',icon:'fa-table-columns',page:'lecciones',file:'multicolumn.html',keywords:['columns','column-count','column-gap','column-rule','break-inside','periodico','revista']},
+{id:'aspectratio',num:'22',label:'Aspect Ratio',level:'mid',icon:'fa-expand',page:'lecciones',file:'aspect-ratio.html',keywords:['aspect-ratio','video','imagen','responsive','proporcion','16/9','object-fit','object-position']},
+{id:'contain',num:'23',label:'Contain & Content-visibility',level:'adv',icon:'fa-boxes-stacked',page:'lecciones',file:'contain.html',keywords:["contain","containment","layout","paint","size","style","content-visibility","performance","renderizado"]},
+{id:'responsive',num:'24',label:'Responsive',level:'mid',icon:'fa-mobile-screen',page:'layout',file:'responsive.html',keywords:['media query','breakpoint','mobile first','viewport','min-width','max-width','orientation','tablet','movil']},
+{id:'imagenes',num:'25',label:'Imágenes responsive',level:'mid',icon:'fa-images',page:'lecciones',file:'imagenes-responsive.html',keywords:["srcset","sizes","picture","img responsive","art direction","webp","lazy","imágenes responsive"]},
+{id:'containerqueries',num:'26',label:'Container Queries',level:'adv',icon:'fa-compress',page:'lecciones',file:'container-queries.html',keywords:["container-type","container-query","cqw","cqi","cqb","container-name","container","componente","responsive"]},
+{id:'print',num:'27',label:'Print CSS',level:'mid',icon:'fa-print',page:'lecciones',file:'print.html',keywords:['@media print','page-break','print-color-adjust','imprimir','pdf']},
+{id:'transiciones',num:'28',label:'Transiciones',level:'mid',icon:'fa-film',page:'ui',file:'transiciones.html',keywords:['transition','ease','linear','cubic-bezier','duration','delay','timing function']},
+{id:'transformaciones',num:'29',label:'Transformaciones',level:'mid',icon:'fa-rotate',page:'ui',file:'transformaciones.html',keywords:['transform','translate','rotate','scale','skew','perspective','transform-origin','3d']},
+{id:'animaciones',num:'30',label:'Animaciones',level:'mid',icon:'fa-wand-magic-sparkles',page:'ui',file:'animaciones.html',keywords:['animation','keyframes','iteration','fill-mode','play-state','alternate','forwards','infinite']},
+{id:'sombras',num:'31',label:'Sombras',level:'mid',icon:'fa-moon',page:'lecciones',file:'sombras.html',keywords:["box-shadow","text-shadow","drop-shadow","sombra","glow","neumorphism","inset","elevación"]},
+{id:'gradientes',num:'32',label:'Gradientes',level:'mid',icon:'fa-fill-drip',page:'lecciones',file:'gradientes.html',keywords:["linear-gradient","radial-gradient","conic-gradient","gradientes","repeating","color-stop","patrones"]},
+{id:'background',num:'33',label:'Background avanzado',level:'mid',icon:'fa-palette',page:'lecciones',file:'background.html',keywords:["background","múltiples fondos","background-size","background-blend-mode","background-clip","overlay","parallax","texto con gradiente"]},
+{id:'filtros',num:'34',label:'Filtros CSS',level:'adv',icon:'fa-wand-sparkles',page:'ui',file:'filtros.html',keywords:['filter','blur','brightness','contrast','grayscale','hue-rotate','saturate','backdrop-filter','clip-path','glassmorphism','drop-shadow']},
+{id:'masks',num:'35',label:'Máscaras y clip-path',level:'adv',icon:'fa-mask',page:'lecciones',file:'masks.html',keywords:["mask","mask-image","mask-repeat","mask-position","mask-size","webkit-mask","clip-path","transparente","shape"]},
+{id:'shapes',num:'36',label:'CSS Shapes',level:'adv',icon:'fa-shapes',page:'lecciones',file:'shapes.html',keywords:['shape-outside','shape-margin','clip-path','float','texto','forma']},
+{id:'scrollanim',num:'37',label:'Scroll Animations',level:'adv',icon:'fa-arrow-down-up-across-line',page:'lecciones',file:'scroll-animations.html',keywords:['animation-timeline','scroll()','view()','scroll-driven','parallax']},
+{id:'scrollsnap',num:'38',label:'Scroll Snap',level:'mid',icon:'fa-hand-pointer',page:'lecciones',file:'scroll-snap.html',keywords:['scroll-snap','snap-type','snap-align','snap-stop','carrusel','slider','proximity','mandatory']},
+{id:'variables',num:'39',label:'Variables CSS',level:'mid',icon:'fa-sliders',page:'ui',file:'variables.html',keywords:['custom properties','--variable','var()','root','setproperty','tema','dark mode','light mode']},
+{id:'darkmode',num:'40',label:'Modo oscuro',level:'mid',icon:'fa-circle-half-stroke',page:'lecciones',file:'modo-oscuro.html',keywords:["dark mode","modo oscuro","prefers-color-scheme","color-scheme","light-dark","tema","tema oscuro","data-theme"]},
+{id:'pseudoclases',num:'41',label:'Pseudo-clases',level:'mid',icon:'fa-colon',page:'ui',file:'pseudo-clases.html',keywords:[':hover',':focus',':nth-child',':first-child',':last-child',':not',':checked','::before','::after','::selection','::placeholder','::first-letter','focus-visible']},
+{id:'pseudoelementos',num:'42',label:'Pseudo-elementos',level:'mid',icon:'fa-code',page:'ui',file:'pseudo-elementos.html',keywords:['::before','::after','::marker','::placeholder','::selection','::first-letter','::first-line','::file-selector-button','::backdrop','pseudo-elementos']},
+{id:'funciones',num:'43',label:'Funciones CSS',level:'adv',icon:'fa-calculator',page:'lecciones',file:'funciones.html',keywords:['calc','min()','max()','clamp()','env()','is()','where()','has()','rem','vw','vh','fr','unidades']},
+{id:'errores',num:'44',label:'Errores comunes',level:'mid',icon:'fa-bug',page:'lecciones',file:'errores.html',keywords:['!important','outline none','pixel','reflow','especificidad','contraste','accesibilidad','focus','inline','box-sizing']},
+{id:'layers',num:'45',label:'@layer (Cascade Layers)',level:'adv',icon:'fa-timeline',page:'lecciones',file:'cascade-layers.html',keywords:["@layer","cascade layers","capas en cascada","!important","layer","especificidad","orden de capas","@import"]},
+{id:'nesting',num:'46',label:'CSS Nesting',level:'adv',icon:'fa-layer-group',page:'lecciones',file:'nesting.html',keywords:['nesting','anidación','sass','scss','&','selectores anidados','css nativo']},
+{id:'scope',num:'47',label:'@scope',level:'adv',icon:'fa-diagram-project',page:'lecciones',file:'scope.html',keywords:["@scope","scoping","scope","css scoping",":scope","donut scope","componentes aislados","nuevo css"]},
+{id:'arquitectura',num:'48',label:'Arquitectura CSS',level:'adv',icon:'fa-sitemap',page:'lecciones',file:'arquitectura.html',keywords:["BEM","ITCSS","SMACSS","OOCSS","arquitectura css","metodología","block element modifier","organización","capas"]},
+{id:'cssproperty',num:'49',label:'@property',level:'adv',icon:'fa-sliders',page:'lecciones',file:'at-property.html',keywords:['@property','houdini','syntax','inherits','initial-value','custom properties','animar variables','gradiente']},
+{id:'logical',num:'50',label:'Logical Properties',level:'adv',icon:'fa-arrows-left-right-to-line',page:'lecciones',file:'logical-properties.html',keywords:['margin-inline','padding-block','inset-inline','rtl','ltr','logical properties','multi-idioma','writing-mode']},
+{id:'interaction',num:'51',label:'overscroll & touch',level:'adv',icon:'fa-hand-pointer',page:'lecciones',file:'interaccion-touch.html',keywords:['overscroll-behavior','touch-action','user-select','scroll chaining','bounce','gestos','touch','mobile']},
+{id:'accesibilidad',num:'52',label:'Accesibilidad CSS',level:'mid',icon:'fa-universal-access',page:'lecciones',file:'accesibilidad.html',keywords:["accesibilidad","a11y","focus-visible","outline","contraste","WCAG","prefers-reduced-motion","sr-only","lector de pantalla","teclado"]},
+{id:'formularios',num:'53',label:'Formularios',level:'mid',icon:'fa-square-check',page:'ui',file:'formularios.html',keywords:['form','input','checkbox','radio','select','appearance','accent-color','valid','invalid','required','placeholder-shown','disabled']},
+{id:'counters',num:'54',label:'CSS Counters',level:'mid',icon:'fa-list-ol',page:'lecciones',file:'counters.html',keywords:['counter-reset','counter-increment','content','counter()','numeracion','lista','contador']},
+{id:'scrollbars',num:'55',label:'Custom Scrollbars',level:'mid',icon:'fa-arrows-up-down',page:'lecciones',file:'scrollbars.html',keywords:['scrollbar','webkit-scrollbar','scrollbar-color','scrollbar-width']},
+{id:'objectfit',num:'56',label:'object-fit',level:'mid',icon:'fa-image',page:'lecciones',file:'object-fit.html',keywords:['object-fit','object-position','cover','contain','fill','none','scale-down','imagen','video']},
+{id:'viewtransitions',num:'57',label:'View Transitions',level:'adv',icon:'fa-clapperboard',page:'lecciones',file:'view-transitions.html',keywords:["view-transition","startViewTransition","view transition","transiciones de página","cross-fade","snapshot","animation"]},
+{id:'anchor',num:'58',label:'Anchor Positioning',level:'adv',icon:'fa-anchor',page:'lecciones',file:'anchor-positioning.html',keywords:["anchor positioning","position-anchor","anchor-name","inset-area","anchor()","popover","tooltip","top layer"]},
+{id:'proyecto',num:'59',label:'Proyecto Final',level:'adv',icon:'fa-rocket',page:'ui',file:'proyecto-final.html',keywords:['landing page','proyecto','completo','práctica','final']},
+{id:'coloresmodernos',num:'60',label:'Colores CSS modernos',level:'adv',icon:'fa-palette',page:'lecciones',file:'colores-modernos.html',keywords:["color-mix","oklch","lch","lab","hwb","colores relativos","from","color()","espacios de color","css color 5","mezcla de colores","interpolación"]},
+{id:'modosfusion',num:'61',label:'Modos de Fusión',level:'mid',icon:'fa-blender',page:'lecciones',file:'modos-fusion.html',keywords:["mix-blend-mode","background-blend-mode","modos de fusión","blend","multiply","screen","overlay","isolation","blend modes","psd"]},
+{id:'compatibilidad',num:'62',label:'Compatibilidad y @supports',level:'mid',icon:'fa-globe',page:'lecciones',file:'compatibilidad.html',keywords:["@supports","feature queries","prefijos css","soporte navegadores","caniuse","@media (hover)","font-tech","selector()","degradación elegante","progressive enhancement"]},
+{id:'matematicas',num:'63',label:'Matemáticas CSS avanzadas',level:'adv',icon:'fa-calculator',page:'lecciones',file:'matematicas-css.html',keywords:["round()","mod()","rem()","trigonometría","sin","cos","tan","atan2","exp","log","pow","sqrt","hypot","matemáticas css","calc","round"]},
+{id:'glosario',num:'64',label:'Glosario CSS',level:'basic',icon:'fa-book-open',page:'',file:'glosario.html',keywords:["glosario","diccionario","términos","definiciones","conceptos","propiedades","selectores","funciones css"]},
+{id:'recursos',num:'65',label:'Webs útiles para CSS',level:'basic',icon:'fa-file',page:'',file:'recursos.html',keywords:[]}
   
 ];
 
@@ -115,11 +132,53 @@ const QUIZZES = {
     {q:'¿Qué propiedad convierte un elemento en contenedor para queries?',opts:['display: container','container-type: inline-size','contain: block','isolation: isolate'],ans:1,exp:'container-type: inline-size (o container: card / inline-size) activa el contenedor.'},
     {q:'Unidad relativa al contenedor en su eje inline:',opts:['vw','cqb','cqi','%'],ans:2,exp:'cqi = 1% del tamaño inline del contenedor; cqb es el tamaño de block.'},
   ],
+  listas:[
+    {q:'¿Qué propiedad define el estilo del marcador (viñeta/punto) de una lista?',opts:['marker-style','list-style-type','bullet-type','list-marker'],ans:1,exp:'list-style-type controla disc, circle, square, decimal, lower-roman, lower-alpha…'},
+    {q:'¿Qué pseudo-elemento permite personalizar el marcador de cada item?',opts:['::bullet','::marker','::item','::prefix'],ans:1,exp:'::marker estiliza el marcador con color, font, y content.'},
+  ],
+  tablas:[
+    {q:'¿Qué propiedad une los bordes de celdas adyacentes para evitar doble borde?',opts:['border-merge','border-collapse','border-combine','collapse-border'],ans:1,exp:'border-collapse: collapse une los bordes de la tabla, th y td en uno solo.'},
+    {q:'¿Cómo se pintan las filas zebra?',opts:['table:nth-row(2)','tr:even','tbody tr:nth-child(even)','tr{zebra}'],ans:2,exp:'tbody tr:nth-child(even) selecciona las filas pares del cuerpo de la tabla.'},
+  ],
+  floats:[
+    {q:'¿Cuál era el uso histórico principal de float?',opts:['Crear tablas','Hacer que el texto fluya alrededor de una imagen','Centrar elementos','Crear animaciones'],ans:1,exp:'float nació para que el texto rodee imágenes, como en las revistas digitales.'},
+    {q:'¿Qué hace clear: both?',opts:['Limpiar el caché del navegador','Bajar el elemento por debajo de los floats anteriores','Eliminar la animación','Fijar el elemento a la esquina'],ans:1,exp:'clear: both empuja el elemento a una nueva línea, debajo de los elementos flotados previos.'},
+  ],
+  imagenes:[
+    {q:'¿Para qué sirve el atributo srcset?',opts:['Elegir la fuente tipográfica','Ofrecer varias versiones de la misma imagen','Fijar la imagen en px','Cargar imágenes en 3D'],ans:1,exp:'srcset ofrece versiones por densidad (1x/2x) o por ancho en píxeles (480w, 800w…).'},
+    {q:'Diferencia clave de picture frente a img:',opts:['picture no lleva img dentro','picture permite art direction y formatos con source','picture pesa menos','Son exactamente iguales'],ans:1,exp:'picture combina source con media/type y un img de respaldo, obligatorio siempre.'},
+  ],
+  sombras:[
+    {q:'Orden de valores de box-shadow:',opts:['blur, x, y, color','x, y, blur, color','color, x, blur, y','x, color, y, blur'],ans:1,exp:'box-shadow: offset-x, offset-y, blur, color; después puede ir spread e inset.'},
+    {q:'¿Qué palabra clave mete la sombra hacia dentro de la caja?',opts:['inside','inner','inset','inward'],ans:2,exp:'inset, al inicio de la lista de valores, invierte la sombra hacia el interior de la caja.'},
+    {q:'¿Cuál sigue la forma real de una imagen con zonas transparentes?',opts:['box-shadow','filter: drop-shadow()','shadow()','text-shadow'],ans:1,exp:'drop-shadow() se adapta al recorte de la imagen; box-shadow sigue la caja rectangular.'},
+  ],
+  gradientes:[
+    {q:'¿Qué función de gradiente avanza en línea recta según un ángulo?',opts:['radial-gradient','conic-gradient','linear-gradient','repeating-gradient'],ans:2,exp:'linear-gradient(90deg, a, b) cambia de color en línea recta, por el ángulo indicado.'},
+    {q:'Un gradiente que se expande concéntricamente desde un punto, ¿qué función usa?',opts:['linear-gradient','radial-gradient','circle-gradient','conic-gradient'],ans:1,exp:'radial-gradient(circle at x y, …) se expande desde un punto central.'},
+    {q:'¿Cómo se crea un patrón a rayas con CSS?',opts:['conic-gradient','repeating-linear-gradient con color-stops','linear-gradient con 2 colores','background-stripes'],ans:1,exp:'repeating-linear-gradient repite sus color-stops para construir rayas continuas.'},
+  ],
+  darkmode:[
+    {q:'¿Qué media query detecta la preferencia de tema del usuario?',opts:['@media (theme: dark)','@media (prefers-color-scheme: dark)','@media (dark-mode)','@media (color: dark)'],ans:1,exp:'prefers-color-scheme refleja el tema del sistema operativo (light o dark).'},
+    {q:'¿Qué función elige un color según el esquema de color activo?',opts:['theme()','light-dark()','dark()','contrast()'],ans:1,exp:'light-dark(claro, oscuro) devuelve el primer color en esquema claro y el segundo en oscuro.'},
+  ],
+  scope:[
+    {q:'¿Qué limita @scope?',opts:['El tamaño de la fuente','El alcance de una regla a un subárbol del DOM','La cantidad de colores','La velocidad de las animaciones'],ans:1,exp:'@scope (.card) { … } aplica sus reglas solo dentro del subárbol .card.'},
+    {q:'La sintaxis @scope (.card) to (.inner):',opts:['Aplica solo dentro de .inner','Aplica en .card excepto el subárbol .inner','Requiere un solo selector','No permite límites'],ans:1,exp:'El "donut scope" excluye el subárbol indicado después de "to".'},
+  ],
+  arquitectura:[
+    {q:'En BEM, ¿qué significa el doble guion bajo __?',opts:['Modificador','Elemento del bloque','Bloque','Utilidad'],ans:1,exp:'bloque__elemento: __ separa el elemento de su bloque (p. ej. .boton__icono).'},
+    {q:'¿Qué metodología organiza el CSS en capas de Settings a Utilities?',opts:['SMACSS','OOCSS','BEM','ITCSS'],ans:3,exp:'ITCSS ordena en Settings, Tools, Generic, Elements, Objects, Components y Utilities.'},
+  ],
+  accesibilidad:[
+    {q:'¿Qué pseudo-clase muestra el anillo de foco solo para navegación por teclado?',opts:[':hover',':focus',':focus-visible',':active'],ans:2,exp:':focus-visible aplica el estilo solo cuando el foco llega por teclado, no por clic.'},
+    {q:'¿Por qué está mal outline: none sin alternativa?',opts:['No se puede quitar en CSS','Rompe la navegación por teclado (WCAG 2.4.7)','Cambia los colores de la web','No lo soporta Safari'],ans:1,exp:'Quitar el indicador de foco hace invisible dónde estás al navegar con la tecla Tab.'},
+  ],
 };
 
 // ── INIT ──────────────────────────────────
 document.addEventListener('DOMContentLoaded', () => {
-  AOS.init({duration:550, once:true, offset:50});
+  if (window.AOS) AOS.init({duration:550, once:true, offset:50});
   initTheme();
   buildTOC();
   initSearch();
@@ -139,8 +198,47 @@ document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('footer-year').textContent = new Date().getFullYear();
   const ppYear = document.getElementById('pp-year');
   if (ppYear) ppYear.textContent = new Date().getFullYear();
-  Prism.highlightAll();
+  lazyHighlightCode();
 });
+
+function lazyHighlightCode() {
+  if (!window.Prism) return;
+  const blocks = Array.from(document.querySelectorAll('pre code[class*="language-"]'));
+  if (blocks.length === 0) return;
+  if (blocks.length <= 100 || !('IntersectionObserver' in window)) {
+    try { Prism.highlightAll(); } catch (e) { /* CDN caído: se usa el color base */ }
+    return;
+  }
+  const pending = new Set(blocks);
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      pending.delete(en.target);
+      try { Prism.highlightElement(en.target); } catch (e) { /* silencio */ }
+    });
+  }, { rootMargin: '600px 0px' });
+  blocks.forEach(b => io.observe(b));
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(chunkRemaining, { timeout: 6000 });
+  } else {
+    setTimeout(chunkRemaining, 2500);
+  }
+  function chunkRemaining() {
+    if (pending.size === 0) return;
+    let budget = 12;
+    pending.forEach(b => {
+      if (budget <= 0) return;
+      budget--;
+      pending.delete(b);
+      try { Prism.highlightElement(b); } catch (e) { /* silencio */ }
+    });
+    if (pending.size > 0) {
+      if ('requestIdleCallback' in window) requestIdleCallback(chunkRemaining, { timeout: 3000 });
+      else setTimeout(chunkRemaining, 120);
+    }
+  }
+}
 
 // ── THEME ────────────────────────────────
 function getSystemTheme() {
@@ -1530,6 +1628,26 @@ QUIZZES.nesting = [
   {q:'¿Qué símbolo se usa para referenciar al padre en CSS nesting?',opts:['@','#','$','&'],ans:3,exp:'El ampersand & referencia al selector padre, igual que en Sass/SCSS.'},
   {q:'¿Desde qué año CSS nesting tiene soporte completo?',opts:['2020','2022','2024','2026'],ans:2,exp:'CSS nesting nativo tiene soporte en todos los navegadores principales desde mediados de 2024.'},
 ];
+QUIZZES.coloresmodernos = [
+  {q:'¿Qué función mezcla dos colores directamente en CSS?',opts:['color-mix()','mix-blend-mode','blend()','merge()'],ans:0,exp:'color-mix(in espacio, colorA %, colorB %) mezcla valores de color con un peso por color.'},
+  {q:'¿Qué espacio de color es perceptualmente uniforme?',opts:['hsl()','oklch()','hex','rgb()'],ans:1,exp:'oklch()/oklab() distribuyen el cambio visual uniformemente; hsl distorsiona la luminosidad percibida.'},
+  {q:'¿Cómo se escribe un color relativo a una variable?',opts:['oklch(from var(--x) l c h)','var(--x, #fff)','rgb(var(--x))','color(from calc)'],ans:0,exp:'Con from se leen los canales del color de origen (l, c, h, r, g, b…) y se pueden operar con calc().'},
+];
+QUIZZES.modosfusion = [
+  {q:'¿Qué modo de fusión aclara la imagen (como la luz de un proyector)?',opts:['multiply','screen','difference','darken'],ans:1,exp:'screen aclara: el resultado es más claro cuanto más claro es el píxel de arriba.'},
+  {q:'¿Qué propiedad mezcla capas del MISMO fondo de un elemento?',opts:['mix-blend-mode','background-blend-mode','overlay','filter'],ans:1,exp:'background-blend-mode combina entre sí los background-image de un elemento (foto + gradiente = duotono).'},
+  {q:'¿Qué propiedad limita la mezcla de los hijos a su contenedor?',opts:['overflow: hidden','isolation: isolate','position: relative','z-index: 0'],ans:1,exp:'isolation: isolate crea un grupo de apilamiento para que los blend de los hijos no se fuguen fuera.'},
+];
+QUIZZES.compatibilidad = [
+  {q:'¿Qué regla aplica estilos solo si el navegador soporta una propiedad?',opts:['@media','@supports','@import','@layer'],ans:1,exp:'@supports (display: grid) {...} es el if de CSS: aplica el bloque solo cuando la declaración es válida.'},
+  {q:'¿Cuál es el orden correcto con prefijos de vendedor?',opts:['Prefijo primero, estándar último','Solo el estándar','Prefijo al final','Usar !important'],ans:0,exp:'El navegador usa la última declaración que entiende, así que el estándar debe ir siempre al final.'},
+  {q:'¿Qué media feature detecta si el dispositivo admite hover?',opts:['(pointer: fine)','(hover: hover)','(color: 8)','(any-hover: some)'],ans:1,exp:'(hover: hover) activa estilos :hover solo donde el puntero sí hace hover; en táctiles se pueden omitir.'},
+];
+QUIZZES.matematicas = [
+  {q:'¿Qué función redondea un valor a un múltiplo exacto?',opts:['floor()','round()','ceil()','abs()'],ans:1,exp:'round(valor, paso) con estrategia nearest/up/down aproxima al múltiplo deseado (p.ej. round(74%, 16px)).'},
+  {q:'¿Qué par de funciones posiciona un punto sobre un círculo?',opts:['sin() y cos()','min() y max()','pow() y sqrt()','mod() y rem()'],ans:0,exp:'x = cos(θ)·r e y = sin(θ)·r trazan un punto en la circunferencia.'},
+  {q:'¿Qué función calcula la raíz de la suma de cuadrados de dos catetos?',opts:['sqrt(a+b)','hypot(a,b)','dist(a,b)','avg(a,b)'],ans:1,exp:'hypot(a,b) = sqrt(a²+b²), perfecta para calcular distancias reales en CSS.'},
+];
 
 // ── DOMContentLoaded additions ────────────
 document.addEventListener('DOMContentLoaded',()=>{
@@ -1538,7 +1656,7 @@ document.addEventListener('DOMContentLoaded',()=>{
   // init Grid quiz
   if(QUIZZES.grid) renderQuiz('grid');
   // init new section quizzes
-  ['unidades','scrollsnap','nesting'].forEach(id=>{ if(QUIZZES[id]) renderQuiz(id); });
+  ['unidades','scrollsnap','nesting','coloresmodernos','modosfusion','compatibilidad','matematicas'].forEach(id=>{ if(QUIZZES[id]) renderQuiz(id); });
   // init interactive demos for new sections
   updateUnits();
   initObjectFitDemo();

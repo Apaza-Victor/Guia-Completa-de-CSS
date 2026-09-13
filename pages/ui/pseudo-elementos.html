@@ -93,58 +93,66 @@
 <section id="pseudoelementos" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon violet"><i class="fa fa-code"></i></div>
-    <div style="flex:1"><div class="section-num">34 · Pseudo-elementos</div><h2 class="section-title">Pseudo-elementos CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
+    <div style="flex:1"><div class="section-num">42 · Pseudo-elementos</div><h2 class="section-title">Pseudo-elementos CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('pseudoelementos',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p>Los pseudo-elementos crean elementos virtuales dentro del DOM sin tocar el HTML. Se usan doble punto <code>::</code>.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ::before y ::after — los más usados */
 .card::before {
-  content: "★ Nuevo";
-  position: absolute;
-  top: -8px; right: -8px;
-  background: #ef4444;
-  color: white;
-  padding: 2px 8px;
-  border-radius: 99px;
-  font-size: 0.6rem;
+  content: "★ Nuevo"; /* texto virtual del pseudo-elemento */
+  position: absolute; /* lo saca del flujo normal */
+  top: -8px; right: -8px; /* se pega a la esquina superior derecha */
+  background: #ef4444; /* fondo rojo tipo badge */
+  color: white; /* texto en blanco */
+  padding: 2px 8px; /* relleno compacto del badge */
+  border-radius: 99px; /* forma de píldora */
+  font-size: 0.6rem; /* letra pequeña */
 }
 .card::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border: 2px solid transparent;
-  border-radius: inherit;
-  transition: border-color 0.3s;
+  content: ""; /* vacío: solo decorativo */
+  position: absolute; /* cubre la caja del card */
+  inset: 0; /* se estira a todos los bordes */
+  border: 2px solid transparent; /* borde invisible por defecto */
+  border-radius: inherit; /* hereda las esquinas del card */
+  transition: border-color 0.3s; /* anima el cambio de color */
 }
-.card:hover::after { border-color: #3b82f6; }
+.card:hover::after { border-color: #3b82f6; } /* borde azul al pasar el ratón */
 
 /* ::marker — bullets de listas */
-li::marker { color: #3b82f6; font-size: 1.2em; }
+li::marker { color: #3b82f6; font-size: 1.2em; } /* personaliza el bullet de la lista */
 
 /* ::placeholder — input placeholder */
-input::placeholder { color: #94a3b8; font-style: italic; }
+input::placeholder { color: #94a3b8; font-style: italic; } /* estiliza el texto de ayuda */
 
 /* ::selection — texto seleccionado */
-::selection { background: #3b82f6; color: white; }
+::selection { background: #3b82f6; color: white; } /* cambia colores al seleccionar */
 
 /* ::first-letter — primera letra */
-h1::first-letter { font-size: 2em; float: left; margin-right: 0.3rem; }
+h1::first-letter { font-size: 2em; float: left; margin-right: 0.3rem; } /* letra capital de libro */
 
 /* ::first-line — primera línea del párrafo */
-p::first-line { font-weight: 700; font-variant: small-caps; }
+p::first-line { font-weight: 700; font-variant: small-caps; } /* marca la primera línea */
 
 /* ::file-selector-button — botón de input file */
 input[type="file"]::file-selector-button {
-  background: #3b82f6;
-  color: white;
-  border: none;
-  padding: 0.5rem 1rem;
-  border-radius: 6px;
-  cursor: pointer;
+  background: #3b82f6; /* fondo del botón Examinar */
+  color: white; /* texto del botón en blanco */
+  border: none; /* sin borde por defecto */
+  padding: 0.5rem 1rem; /* área de clic cómoda */
+  border-radius: 6px; /* esquinas suaves */
+  cursor: pointer; /* mano al pasar el ratón */
 }
 
 /* ::backdrop — fondo detrás de un dialog/modal */
-dialog::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); }</code></pre></div>
+dialog::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); } /* oscurece y desenfoca el fondo del modal */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Crea elementos virtuales sin tocar el HTML: badges, bordes al hover y estilos de partes del propio elemento.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>content</code> y <code>position</code>: <code>absolute</code> con <code>::before</code>/<code>::after</code>, más pseudo-elementos como <code>::marker</code> o <code>::selection</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para añadir capas decorativas o contenido sin contaminar el markup.</dd>
+    </dl>
+  </div>
   <div class="h2">Demo: pseudo-elementos en acción</div>
   <div class="glass-card" data-aos="fade-up">
     <div class="pseudo-builder">

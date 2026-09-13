@@ -93,26 +93,58 @@
 <section id="contain" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon emerald"><i class="fa fa-boxes-stacked"></i></div>
-    <div style="flex:1"><div class="section-num">20 · Contención</div><h2 class="section-title">CSS Containment y content-visibility</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
+    <div style="flex:1"><div class="section-num">23 · Contención</div><h2 class="section-title">CSS Containment y content-visibility</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('contain',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p>El <strong>containment</strong> le dice al navegador que un subárbol es independiente: sus cambios de layout o estilo no afectan al resto de la página. Eso permite optimizar el renderizado de componentes pesados (widgets, dropdowns, feeds) sin otros hacks de rendimiento.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Contiene layout + paint + style del widget */
 .widget {
-  contain: layout style paint;
+  contain: layout style paint;      /* aísla el widget del exterior */
 }
 
 /* Mayor rendimiento: contenido con tamaño propio */
-.gallery { contain: layout paint size; }
+.gallery { contain: layout paint size; }   /* además reserva su tamaño */
 </code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Aísla layout, pintado y estilo de un subárbol del resto de la página.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>contain</code> con los valores <code>layout</code>, <code>style</code>, <code>paint</code> y <code>size</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Optimiza el renderizado de widgets o componentes independientes.</dd>
+    </dl>
+  </div>
   <div class="info-box"><i class="fa fa-circle-info"></i><span><strong>contain</strong> recibe valores como <code>layout</code> (el interior no modifica el layout exterior), <code>paint</code> (lo que sale de los bordes no se pinta), <code>style</code> (contadores y quotes anidados se aíslan) y <code>size</code> (el elemento ignora su contenido para calcular su tamaño). Usa el atajo <code>contain: strict</code> = <code>layout paint style size</code>.</span></div>
   <p>La combinación más usada en producción es <code>content-visibility: auto</code>: el contenido fuera de la pantalla no se renderiza hasta que se hace visible. Es como una <em>lazy rendering</em> nativa para listas y artículos largos.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.post {
-  content-visibility: auto;
+  content-visibility: auto;          /* renderiza al acercarse */
   contain-intrinsic-size: 0 600px; /* reserva 600px antes de pintar */
 }
 </code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Salta el renderizado de las entradas que aún no están en pantalla.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>content-visibility: auto</code> con <code>contain-intrinsic-size</code> para reservar altura.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Acelera listas y feeds largos ahorrando trabajo al navegador.</dd>
+    </dl>
+  </div>
   <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Cuidado:</strong> <code>content-visibility: auto</code> puede romper el <em>scroll</em> del documento si el contenido no tiene altura reservada. Acompaña siempre con <code>contain-intrinsic-size</code> para evitar saltos al hacer <code>find</code> o anclar con <code>#hash</code>.</span></div>
+  <div class="h2">will-change y el coste de rendimiento</div>
+  <p><code>will-change</code> promueve el elemento a una capa propia antes de que empiece la animación, evitando repintados. Úsalo con moderación: cada capa cuesta memoria y el navegador la mantiene mientras el valor esté presente.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.card-animada { will-change: transform, opacity; }  /* avisa de la animación entrante */
+.card-animada:hover { will-change: auto; }          /* libera la capa al terminar */
+.sticky-filtro { position: sticky; top: 0; will-change: transform; }  /* mantiene el filtro en su propia capa */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Reserva al elemento una capa de aceleración por hardware para animaciones más fluidas.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>will-change</code> con las propiedades que se van a animar (<code>transform</code>, <code>opacity</code>) y <code>will-change</code>: <code>auto</code> para liberar.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Evitar el parpadeo y cronometrar sin dependencias para animar <code>transform</code> y <code>opacity</code>, que no causan reflow.</dd>
+    </dl>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> anima solo <code>transform</code> y <code>opacity</code> (compositor), combínalo con <code>content-visibility: auto</code> y <code>contain-intrinsic-size</code> para listas largas y deja el resto del layout estable.</span></div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> aplicar will-change a centenares de elementos "por si acaso" multiplica las capas y degrada el rendimiento; aplícalo poco antes de animar y revuélvelo con <code>auto</code> al terminar.</span></div>
   <div class="quiz-box" data-quiz="contain"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Containment</span><span class="quiz-score-badge" id="qscore-contain">0/2</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-contain"></div></div>
 </section>
 

@@ -93,25 +93,33 @@
 <section id="variables" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon cyan"><i class="fa fa-sliders"></i></div>
-    <div style="flex:1"><div class="section-num">32 · Variables CSS</div><h2 class="section-title">Custom Properties</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
+    <div style="flex:1"><div class="section-num">39 · Variables CSS</div><h2 class="section-title">Custom Properties</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('variables',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">:root {
-  --primary:   #3b82f6;
-  --secondary: #06b6d4;
-  --radius:    12px;
-  --font:      'Poppins', sans-serif;
-}
+  --primary:   #3b82f6;   /* color principal del sitio */
+  --secondary: #06b6d4;   /* color secundario */
+  --radius:    12px;   /* esquinas redondeadas estándar */
+  --font:      'Poppins', sans-serif;   /* fuente base del documento */
+}                              /* cierra la definición de variables */
 .boton {
-  background: var(--primary);
-  border-radius: var(--radius);
+  background: var(--primary);   /* usa el color de la variable */
+  border-radius: var(--radius);   /* aplica el radio desde la variable */
   color: var(--fallback, red); /* fallback */
-}
+}                              /* cierra la regla .boton */
 /* Tema oscuro / claro */
-[data-theme="dark"]  { --bg: #0f1117; --text: #e2e8f0; }
-[data-theme="light"] { --bg: #f0f4ff; --text: #1e293b; }
+[data-theme="dark"]  { --bg: #0f1117; --text: #e2e8f0; }   /* variables para tema oscuro */
+[data-theme="light"] { --bg: #f0f4ff; --text: #1e293b; }   /* variables para tema claro */
 /* Modificar desde JS */
-document.documentElement.style.setProperty('--primary', '#ff0000');</code></pre></div>
+document.documentElement.style.setProperty('--primary', '#ff0000');   /* cambia el acento en vivo */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Define valores reutilizables con <code>--nombre</code> y los aplica con <code>var()</code>.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>:root</code>, <code>var()</code>, setProperty y selectores por atributo <code>data-theme</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Mantener paletas y medidas centralizadas y cambiarlas en caliente.</dd>
+    </dl>
+  </div>
   <div class="h2">Cambiar acento del sitio</div>
   <div class="glass-card" data-aos="zoom-in">
     <div class="vars-palette">
@@ -133,36 +141,44 @@ document.documentElement.style.setProperty('--primary', '#ff0000');</code></pre>
   --space-4: 1rem;      /* 16px */
   --space-8: 2rem;      /* 32px */
   --space-16: 4rem;     /* 64px */
-}
+}                              /* cierra el sistema de spacing */
 
 /* ── Patrón 2: Tokens semánticos ── */
 :root {
   /* Primitivos */
-  --blue-500: #3b82f6;
-  --blue-300: #60a5fa;
+  --blue-500: #3b82f6;   /* color base sin significado */
+  --blue-300: #60a5fa;   /* variante clara del color */
   /* Semánticos */
-  --color-primary: var(--blue-500);
-  --color-primary-hover: var(--blue-300);
-}
+  --color-primary: var(--blue-500);   /* nombre semántico de uso general */
+  --color-primary-hover: var(--blue-300);   /* tono para el estado hover */
+}                              /* cierra la regla :root */
 
 /* ── Patrón 3: Variables en cálculos ── */
-:root { --columns: 3; }
+:root { --columns: 3; }   /* establece el número de columnas */
 .grid-item {
-  width: calc(100% / var(--columns) - 1rem);
-}
+  width: calc(100% / var(--columns) - 1rem);   /* calcula el ancho con la variable */
+}                              /* cierra la regla .grid-item */
 
 /* ── Patrón 4: Variables en animaciones ── */
-:root { --anim-speed: 0.3s; }
-.btn { transition: all var(--anim-speed) ease; }
+:root { --anim-speed: 0.3s; }   /* velocidad base de animación */
+.btn { transition: all var(--anim-speed) ease; }   /* usa la variable en la transición */
 /* Slow mode para depurar */
-.debug { --anim-speed: 3s; }</code></pre></div>
+.debug { --anim-speed: 3s; }   /* sobreescribe la velocidad en modo debug */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Usa variables para organizar espaciados, colores y cálculos.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>--space-*</code>, tokens semánticos, <code>var()</code> con <code>calc()</code> y <code>--anim-speed</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Crear sistemas de diseño coherentes y fáciles de modificar.</dd>
+    </dl>
+  </div>
   <div class="quiz-box" data-quiz="variables">
     <div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Variables CSS</span><span class="quiz-score-badge" id="qscore-variables">0/3</span><i class="fa fa-chevron-down quiz-chevron"></i></div>
     <div class="quiz-body" id="qbody-variables"></div>
   </div>
 </section>
 
-<div class="section-pagination"><a class="pag-link prev" href="../lecciones/scroll-snap.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Scroll Snap</strong></span></a><a class="pag-link next" href="pseudo-clases.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Pseudo-clases</strong></span><i class="fa fa-arrow-right"></i></a></div>
+<div class="section-pagination"><a class="pag-link prev" href="../lecciones/scroll-snap.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Scroll Snap</strong></span></a><a class="pag-link next" href="../lecciones/modo-oscuro.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Modo oscuro</strong></span><i class="fa fa-arrow-right"></i></a></div>
 
 </main>
 </div><!-- /page-wrapper -->

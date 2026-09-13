@@ -93,52 +93,60 @@
 <section id="cssproperty" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon sky"><i class="fa fa-sliders"></i></div>
-    <div style="flex:1"><div class="section-num">39 · @property</div><h2 class="section-title">@property — CSS Houdini</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <div style="flex:1"><div class="section-num">49 · @property</div><h2 class="section-title">@property — CSS Houdini</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('cssproperty',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p><code>@property</code> registra custom properties con tipo, valor inicial y herencia. Permite animar variables CSS — algo imposible antes.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ── Registrar un color animable ── */
 @property --gradient-angle {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
+  syntax: '<angle>';               /* la variable es un ángulo */
+  inherits: false;                 /* no se hereda a los hijos */
+  initial-value: 0deg;             /* valor inicial de partida */
 }
 
 /* ── Ahora puedes animar el ángulo del gradiente ── */
 .gradient-box {
-  background: conic-gradient(from var(--gradient-angle), #3b82f6, #06b6d4);
-  transition: --gradient-angle 1s ease;
+  background: conic-gradient(from var(--gradient-angle), #3b82f6, #06b6d4);   /* usa la variable como ángulo */
+  transition: --gradient-angle 1s ease;   /* anima la variable tipada */
 }
 .gradient-box:hover {
-  --gradient-angle: 360deg;
+  --gradient-angle: 360deg;        /* vuelta completa al hover */
 }
 
 /* ── Registrar un número ── */
 @property --hue {
-  syntax: '<number>';
-  inherits: true;
-  initial-value: 0;
+  syntax: '<number>';              /* la variable es un número */
+  inherits: true;                  /* se propaga a los hijos */
+  initial-value: 0;                /* arranca en cero */
 }
 
 .animated-box {
-  --hue: 0;
-  background: hsl(var(--hue) 80% 60%);
-  transition: --hue 2s linear;
+  --hue: 0;                        /* valor propio y animable */
+  background: hsl(var(--hue) 80% 60%);   /* el matiz usa el número */
+  transition: --hue 2s linear;     /* transición lenta y lineal */
 }
-.animated-box:hover { --hue: 360; }
+.animated-box:hover { --hue: 360; }   /* giro completo del matiz */
 
 /* ── Registrar un color ── */
 @property --glow-color {
-  syntax: '<color>';
-  inherits: false;
-  initial-value: #3b82f6;
+  syntax: '<color>';               /* la variable es un color */
+  inherits: false;                 /* no se hereda */
+  initial-value: #3b82f6;          /* azul como valor inicial */
 }
 
 .glow {
-  box-shadow: 0 0 20px var(--glow-color);
-  transition: --glow-color 0.5s;
+  box-shadow: 0 0 20px var(--glow-color);   /* sombra con la variable */
+  transition: --glow-color 0.5s;   /* anima el color de la sombra */
 }
-.glow:hover { --glow-color: #10b981; }</code></pre></div>
+.glow:hover { --glow-color: #10b981; }   /* esmeralda al pasar el cursor */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Registra variables CSS con tipo y valor inicial para poder animarlas.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>@property</code> con <code>syntax</code>, <code>inherits</code> e <code>initial-value</code>, más <code>transition</code> sobre la variable.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Permite animar custom properties de ángulos, números y colores.</dd>
+    </dl>
+  </div>
   <div class="h2">Demo: animación de gradiente con @property</div>
   <div class="glass-card" data-aos="zoom-in">
     <div class="property-demo-box" id="prop-demo-box"></div>
@@ -170,7 +178,7 @@
   <div class="info-box"><i class="fa fa-circle-info"></i><span><strong>Soporte:</strong> @property tiene soporte en Chrome 85+, Edge 85+, Safari 15.4+, Firefox 128+ (2024). En Firefox se activó recientemente — ya es seguro usarlo.</span></div>
 </section>
 
-<div class="section-pagination"><a class="pag-link prev" href="nesting.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>CSS Nesting</strong></span></a><a class="pag-link next" href="logical-properties.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Logical Properties</strong></span><i class="fa fa-arrow-right"></i></a></div>
+<div class="section-pagination"><a class="pag-link prev" href="arquitectura.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Arquitectura CSS</strong></span></a><a class="pag-link next" href="logical-properties.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Logical Properties</strong></span><i class="fa fa-arrow-right"></i></a></div>
 
 </main>
 </div><!-- /page-wrapper -->

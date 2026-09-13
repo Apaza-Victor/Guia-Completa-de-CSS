@@ -93,12 +93,12 @@
 <section id="layers" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon emerald"><i class="fa fa-timeline"></i></div>
-    <div style="flex:1"><div class="section-num">37 · @layer</div><h2 class="section-title">@layer: capas en la cascada</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
+    <div style="flex:1"><div class="section-num">45 · @layer</div><h2 class="section-title">@layer: capas en la cascada</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('layers',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p>Las <strong>capas en cascada</strong> (<code>@layer</code>) organizan el CSS por prioridad explícita, sin depender de la especificidad. Es la solución definitiva a luchar contra librerías de terceros con <code>!important</code> repetido.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Orden de prioridad: reset &lt; base &lt; componentes &lt; utilidades */
-@layer reset, base, components, utilities;
+@layer reset, base, components, utilities;   /* de menor a mayor prioridad */
 
 /* Especificidad elevada PERO dentro de la capa 'components' */
 @layer components {
@@ -109,6 +109,14 @@
   .text-center { text-align: center; } /* gana a components */
 }
 </code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Organiza el CSS en capas con prioridad explícita por orden.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>@layer</code> con el orden reset, base, components y utilities.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Sabes qué gana sin depender de la especificidad ni de <code>!important</code>.</dd>
+    </dl>
+  </div>
   <p>Reglas de orden: las capas declaradas <strong>antes</strong> pierden contra las de después (aquí <code>utilities</code> gana a <code>components</code>), y el estilo <strong>sin capa</strong> siempre gana a cualquier capa. Todo el CSS se procesa como si viviera en una capa implícita colocada al final.</p>
   <div class="info-box"><i class="fa fa-circle-info"></i><span><strong>Atención con !important:</strong> dentro de capas, <code>!important</code> invierte el orden: gana la capa declarada primero. Es coherente con la lógica de reversa que ya tenía en el nivel de origen.</span></div>
   <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> Para importar una librería dentro del orden correcto usa <code>@import url("bootstrap.css") layer(vendor);</code> — y cambia el orden de prioridad sin tocar sus estilos.</span></div>

@@ -104,6 +104,14 @@ color: rgba(99, 102, 241, 0.5);    /* RGBA con opacidad */
 color: hsl(239, 84%, 67%);         /* HSL */
 color: hsla(239, 84%, 67%, 0.8);   /* HSLA */
 color: oklch(60% 0.2 264);         /* OKLCh (moderno) */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Define el color de un texto en varios formatos.</dd>
+      <dt>¿Qué se usa?</dt><dd>Nombres, HEX, RGB, HSL y OKLCh.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Elige el formato que mejor se adapte a tu caso.</dd>
+    </dl>
+  </div>
   <div class="h2">Color Picker interactivo</div>
   <div class="glass-card" data-aos="zoom-in">
     <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start;">
@@ -151,20 +159,28 @@ color: oklch(60% 0.2 264);         /* OKLCh (moderno) */</code></pre></div>
 
   <div class="h2">Funciones de color modernas</div>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* color-mix(): mezcla dos colores */
-color: color-mix(in srgb, #3b82f6 70%, #06b6d4);
-color: color-mix(in hsl, red 50%, blue);
+color: color-mix(in srgb, #3b82f6 70%, #06b6d4);   /* 70% del primer color */
+color: color-mix(in hsl, red 50%, blue);           /* mezcla a partes iguales */
 
 /* light-dark(): automático según preferencia del usuario */
-color: light-dark(#1e293b, #e2e8f0);
+color: light-dark(#1e293b, #e2e8f0);               /* claro y oscuro automáticos */
 
 /* relative color syntax (CSS 2024) */
-:root { --brand: #3b82f6; }
-.lighter { color: hsl(from var(--brand) h s calc(l + 20%)); }
-.darker  { color: hsl(from var(--brand) h s calc(l - 20%)); }
+:root { --brand: #3b82f6; }                        /* variable de color base */
+.lighter { color: hsl(from var(--brand) h s calc(l + 20%)); }  /* aclara el color */
+.darker  { color: hsl(from var(--brand) h s calc(l - 20%)); }  /* oscurece el color */
 
 /* Transparencia moderna */
 color: #3b82f6cc;   /* HEX con alpha (los últimos 2 dígitos) */
 color: rgb(99 102 241 / 0.5);  /* sintaxis moderna sin comas */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Aplica las nuevas funciones de color de CSS.</dd>
+      <dt>¿Qué se usa?</dt><dd>color-mix, <code>light-dark</code> y variables relativas.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Crean paletas dinámicas sin JavaScript.</dd>
+    </dl>
+  </div>
   <div class="info-box"><i class="fa fa-circle-info"></i><span><code>color-mix()</code> tiene soporte en todos los navegadores modernos desde 2023. Es la forma nativa de crear variantes de un color sin JavaScript.</span></div>
 </section>
 

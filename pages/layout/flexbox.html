@@ -93,17 +93,17 @@
 <section id="flexbox" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon violet"><i class="fa fa-arrows-left-right"></i></div>
-    <div style="flex:1"><div class="section-num">15 · Flexbox</div><h2 class="section-title">CSS Flexbox</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~8 min</span></div></div>
+    <div style="flex:1"><div class="section-num">18 · Flexbox</div><h2 class="section-title">CSS Flexbox</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~8 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('flexbox',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.container {
-  display: flex;
-  flex-direction: row | column | row-reverse | column-reverse;
+  display: flex;                     /* activa flexbox en el contenedor */
+  flex-direction: row | column | row-reverse | column-reverse;  /* dirección principal */
   justify-content: flex-start | center | flex-end
-                 | space-between | space-around | space-evenly;
-  align-items: stretch | flex-start | center | flex-end | baseline;
-  flex-wrap: nowrap | wrap | wrap-reverse;
-  gap: 1rem;
+                 | space-between | space-around | space-evenly;  /* distribución en el eje principal */
+  align-items: stretch | flex-start | center | flex-end | baseline;  /* alineación en el eje cruzado */
+  flex-wrap: nowrap | wrap | wrap-reverse;  /* permite que los ítems salten de línea */
+  gap: 1rem;                         /* espacio entre los ítems */
 }
 .item {
   flex: 1;              /* flex-grow shrink basis */
@@ -111,6 +111,14 @@
   order: -1;            /* orden visual */
   align-self: center;   /* alineación individual */
 }</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Activa flexbox en el contenedor y distribuye los ítems en el eje principal y el cruzado.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>display</code>: <code>flex</code>, <code>justify-content</code>, <code>align-items</code>, <code>flex-direction</code>, <code>flex-wrap</code> y <code>gap</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Construir filas y columnas flexibles que se adaptan al espacio disponible.</dd>
+    </dl>
+  </div>
   <div class="h2">Simulador Flexbox</div>
   <div class="glass-card" data-aos="zoom-in">
     <div class="row g-2 mb-3">
@@ -149,10 +157,43 @@
     </div>
   </div>
   <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Regla simple:</strong> si solo piensas en filas <em>o</em> columnas → Flexbox. Si piensas en filas <em>y</em> columnas al mismo tiempo → Grid. Y pueden usarse juntos: Grid para el layout general, Flex para los componentes internos.</span></div>
-<div class="quiz-box" data-quiz="flexbox"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Flexbox</span><span class="quiz-score-badge" id="qscore-flexbox">0/3</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-flexbox"></div></div>
+<div class="h2">Patrones clásicos: centrado y footer pegajoso</div>
+  <p>Con un par de líneas de Flexbox resuelves los centrados y los footers que antes requerían tablas o márgenes negativos.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">body {                        /* contenedor altura completa */
+  display: flex;               /* activa el modo flex */
+  flex-direction: column;      /* apila hijos en vertical */
+  min-height: 100dvh;          /* siempre cubre el viewport */
+}
+main { flex: 1; }               /* main crece y empuja el footer hacia abajo */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Pega el footer al fondo aunque el contenido sea corto, y centra contenido en su área.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>display</code>: <code>flex</code>, <code>flex-direction</code>: <code>column</code>, <code>min-height</code>: <code>100dvh</code> y <code>flex</code>: 1 sobre el main.</dd>
+      <dt>¿Para qué sirve?</dt><dd>El "<code>sticky</code> footer" y los centros absolutos con solo dos o tres propiedades.</dd>
+    </dl>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.centrado {                   /* contenedor de 400x300 */
+  display: grid;               /* grid en un solo eje es igual de simple */
+  place-items: center;         /* centra en ambos ejes a la vez */
+}
+.flex { display: flex; align-items: center; justify-content: center; }  /* variante flex */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Centra un elemento hijo perfectamente en su contenedor, en horizontal y vertical.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>place-items</code>: <code>center</code> (<code>grid</code>) o la pareja <code>align-items</code> + <code>justify-content</code> (<code>flex</code>).</dd>
+      <dt>¿Para qué sirve?</dt><dd>Reemplaza los antiguos hacks de <code>margin</code>: <code>auto</code> y <code>line-height</code> para centrar cajas.</dd>
+    </dl>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> para mover un único item en flexbox aplica <code>margin-left: auto</code> (o <code>margin-inline-start: auto</code>) y empuja al resto hacia el otro extremo.</span></div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> centrar con <code>justify-content</code> falla si los items ocupan todo el ancho (con flex-direction: row); en esos casos usa <code>margin: auto</code> o <code>text-align</code>.</span></div>
+  <div class="quiz-box" data-quiz="flexbox"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Flexbox</span><span class="quiz-score-badge" id="qscore-flexbox">0/3</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-flexbox"></div></div>
 </section>
 
-<div class="section-pagination"><a class="pag-link prev" href="position.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Posicionamiento</strong></span></a><a class="pag-link next" href="grid.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>CSS Grid</strong></span><i class="fa fa-arrow-right"></i></a></div>
+<div class="section-pagination"><a class="pag-link prev" href="../lecciones/floats.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Floats & Clear</strong></span></a><a class="pag-link next" href="grid.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>CSS Grid</strong></span><i class="fa fa-arrow-right"></i></a></div>
 
 </main>
 </div><!-- /page-wrapper -->

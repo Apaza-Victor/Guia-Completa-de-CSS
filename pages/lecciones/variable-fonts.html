@@ -99,11 +99,11 @@
   <p>Una <strong>variable font</strong> guarda todos los pesos, anchos y estilos en un único archivo. En vez de cargar cuatro ficheros para regular/bold/italic, el navegador <em>interpola</em> los ejes de variación que la fuente expone.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* El rango de pesos va dentro de @font-face */
 @font-face {
-  font-family: 'Inter Variable';
-  src: url('Inter.woff2') format('woff2-variations');
-  font-weight: 100 900;
-  font-stretch: 75% 100%;
-  font-style: normal;
+  font-family: 'Inter Variable';     /* nombre con el que se usa */
+  src: url('Inter.woff2') format('woff2-variations');   /* archivo variable de Inter */
+  font-weight: 100 900;              /* rango completo de pesos */
+  font-stretch: 75% 100%;            /* rango de anchos disponibles */
+  font-style: normal;                /* estilo vertical por defecto */
 }
 
 /* Después se usan pesos y anchos "imposibles" antes */
@@ -111,8 +111,16 @@ h1 { font-weight: 620; }        /* interpolado, no redondeado */
 .logo { font-stretch: 80%; }    /* versión condensada */
 
 /* Control fino de los ejes */
-.title { font-variation-settings: 'wght' 720, 'wdth' 90; }
+.title { font-variation-settings: 'wght' 720, 'wdth' 90; }   /* peso 720 y ancho 90 */
 </code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Un único archivo de fuente expone un rango continuo de pesos y anchos.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>@font-face</code> con <code>font-weight: 100 900</code> y <code>font-variation-settings</code> con ejes como <code>wght</code> y <code>wdth</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Menos archivos y pesos intermedios exactos, sin redondeos.</dd>
+    </dl>
+  </div>
   <div class="info-box"><i class="fa fa-circle-info"></i><span><strong>Ejes más comunes:</strong> <code>wght</code> (peso, 100–900), <code>wdth</code> (ancho), <code>ital</code> (inclinación), <code>opsz</code> (tamaño óptico: detalles que se ajustan al tamaño). El eje de peso se usa con <code>font-weight</code> nativo; los demás con <code>font-variation-settings</code>.</span></div>
   <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> Google Fonts ofrece versiones variables de muchas fuentes añadiendo al enlace la consulta <code>family=Inter:opsz,wght@14..32,100..900</code>. Al copiarlas con la opción <em>variable</em> activada, ya vienen declaradas con su rango.</span></div>
   <p>Las fuentes variables también permiten <strong>animar</strong> el peso de forma fluida (sin saltos entre estados), lo que antes exigía cargar todos los pesos intermedios.</p>

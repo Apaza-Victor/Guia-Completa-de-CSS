@@ -93,7 +93,7 @@
 <section id="errores" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon rose"><i class="fa fa-bug"></i></div>
-    <div style="flex:1"><div class="section-num">36 · Errores Comunes</div><h2 class="section-title">10 errores CSS frecuentes</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~8 min</span></div></div>
+    <div style="flex:1"><div class="section-num">44 · Errores Comunes</div><h2 class="section-title">10 errores CSS frecuentes</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~8 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('errores',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p>Estos errores cuestan horas a developers de todos los niveles. Aprende a reconocerlos para no caer en ellos.</p>
@@ -101,83 +101,173 @@
   <div class="accordion-custom">
     <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">01</span> Olvidar box-sizing: border-box</span><i class="fa fa-chevron-down acc-chevron"></i></div>
     <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>Sin box-sizing</strong><p>Un div con <code>width:200px; padding:20px</code> mide realmente 240px, rompiendo el layout.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* ✅ Siempre en el reset */
-*, *::before, *::after { box-sizing: border-box; }</code></pre></div></div>
+*, *::before, *::after { box-sizing: border-box; }   /* incluye padding y borde en el ancho */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Fija <code>border-box</code> en todos los elementos y pseudo-elementos.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>box-sizing</code>: <code>border-box</code> aplicado con el selector universal.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Una caja de <code>200px</code> conserva su ancho aunque tenga <code>padding</code>; el layout no se rompe.</dd>
+    </dl>
+  </div>
+  </div>
   </div>
 
   <div class="accordion-custom">
     <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">02</span> Abusar de !important</span><i class="fa fa-chevron-down acc-chevron"></i></div>
     <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>!important en exceso</strong><p>Rompe la cascada. Si lo usas mucho, el problema real es la especificidad mal diseñada.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* ❌ Evitar */
-.btn { color: red !important; }
+.btn { color: red !important; }   /* fuerza el color y rompe la cascada */
 /* ✅ Solucionar la especificidad */
-.card .btn { color: red; }</code></pre></div></div>
+.card .btn { color: red; }   /* especificidad clara sin recurrir a !important */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Fuerza el color con !important y gana a cualquier otra regla.</dd>
+      <dt>¿Qué se usa?</dt><dd>!important, que eleva la prioridad al máximo aunque no conviene.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Prefiere subir la especificidad con una clase concreta para que la cascada siga siendo mantenible.</dd>
+    </dl>
+  </div>
+  </div>
   </div>
 
   <div class="accordion-custom">
     <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">03</span> width/height en elementos inline</span><i class="fa fa-chevron-down acc-chevron"></i></div>
     <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>span con width</strong><p>Los elementos inline (<code>span</code>, <code>a</code>, <code>em</code>) ignoran <code>width</code> y <code>height</code>.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* ❌ No funciona */
-span { width: 200px; height: 50px; }
+span { width: 200px; height: 50px; }   /* los inline ignoran ancho y alto */
 /* ✅ Cambiar display */
-span { display: inline-block; width: 200px; }</code></pre></div></div>
+span { display: inline-block; width: 200px; }   /* inline-block sí acepta medidas */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Intenta dar ancho y alto a un elemento <code>inline</code>, que lo ignora.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>width</code> y <code>height</code> sobre un span, sin resultado <code>visible</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Con <code>display</code>: <code>inline-block</code> el span acepta dimensiones y sigue fluyendo en la línea.</dd>
+    </dl>
+  </div>
+  </div>
   </div>
 
   <div class="accordion-custom">
     <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">04</span> Usar px para tipografía</span><i class="fa fa-chevron-down acc-chevron"></i></div>
     <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>px fijos en fuentes</strong><p>Bloquea el zoom del navegador y las preferencias de accesibilidad del usuario.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* ❌ Evitar */
-p { font-size: 16px; }
+p { font-size: 16px; }   /* tamaño fijo que no respeta el zoom */
 /* ✅ Usar rem */
-p { font-size: 1rem; }</code></pre></div></div>
+p { font-size: 1rem; }   /* rem escala con el tamaño raíz del usuario */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Fija el tamaño de fuente en píxeles absolutos.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>font-size</code> en px dentro de la regla p.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Usa rem para que el texto escale con la configuración del usuario y el zoom del navegador.</dd>
+    </dl>
+  </div>
+  </div>
   </div>
 
   <div class="accordion-custom">
     <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">05</span> position:absolute sin padre relative</span><i class="fa fa-chevron-down acc-chevron"></i></div>
-    <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>Absolute sin contexto</strong><p>Sin un padre con <code>position relative</code>, el elemento se posiciona respecto al viewport.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">.padre { position: relative; }
-.hijo  { position: absolute; top: 0; right: 0; }</code></pre></div></div>
+    <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>Absolute sin contexto</strong><p>Sin un padre con <code>position relative</code>, el elemento se posiciona respecto al viewport.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">.padre { position: relative; }   /* fija el contexto de posición */
+.hijo  { position: absolute; top: 0; right: 0; }   /* se ancla al padre, no al viewport */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Coloca el hijo en <code>absolute</code> para anclarlo a su elemento padre.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>position</code>: <code>relative</code> en el padre y <code>absolute</code> con top y right en el hijo.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Sin el padre <code>relative</code>, el hijo se posicionaría respecto al viewport y se movería al hacer scroll.</dd>
+    </dl>
+  </div>
+  </div>
   </div>
 
   <div class="accordion-custom">
     <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">06</span> Animar propiedades costosas</span><i class="fa fa-chevron-down acc-chevron"></i></div>
     <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>Animar width, height, margin, top</strong><p>Provocan reflow. Usa siempre <code>transform</code> y <code>opacity</code>.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* ❌ Lento */
-.btn:hover { margin-top: -4px; }
+.btn:hover { margin-top: -4px; }   /* margin provoca reflow en cada frame */
 /* ✅ GPU-accelerated */
-.btn:hover { transform: translateY(-4px); }</code></pre></div></div>
+.btn:hover { transform: translateY(-4px); }   /* transform se procesa en la GPU */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Anima margin-top al pasar el cursor, provocando reflow en cada frame.</dd>
+      <dt>¿Qué se usa?</dt><dd>margin-top en el hover, una propiedad costosa para el renderizado.</dd>
+      <dt>¿Para qué sirve?</dt><dd><code>transform</code>: translateY mueve el elemento en GPU sin recalcular el layout.</dd>
+    </dl>
+  </div>
+  </div>
   </div>
 
   <div class="accordion-custom">
     <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">07</span> Selectores demasiado específicos</span><i class="fa fa-chevron-down acc-chevron"></i></div>
     <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>Cadenas de selectores largas</strong><p>Dificultan el override y el mantenimiento del código.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* ❌ Demasiado específico */
-body main .wrapper section article .card h2 { color: red; }
+body main .wrapper section article .card h2 { color: red; }   /* cadena frágil y difícil de mantener */
 /* ✅ Clase simple */
-.card-title { color: red; }</code></pre></div></div>
+.card-title { color: red; }   /* una clase simple con la misma fuerza */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Selecciona el encabezado con una cadena larga de ancestros.</dd>
+      <dt>¿Qué se usa?</dt><dd>Un selector compuesto por muchos elementos descendientes.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Una clase .card-title simplifica el estilo y facilita sobrescribirlo después.</dd>
+    </dl>
+  </div>
+  </div>
   </div>
 
   <div class="accordion-custom">
     <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">08</span> No usar prefers-reduced-motion</span><i class="fa fa-chevron-down acc-chevron"></i></div>
-    <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>Animaciones sin respeto al usuario</strong><p>Usuarios con epilepsia, vértigo o migraña pueden verse afectados por animaciones intensas.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
-    animation-duration: .01ms !important;
-    transition-duration: .01ms !important;
-  }
-}</code></pre></div></div>
+    <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>Animaciones sin respeto al usuario</strong><p>Usuarios con epilepsia, vértigo o migraña pueden verse afectados por animaciones intensas.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">@media (prefers-reduced-motion: reduce) {   /* se activa si el usuario pide menos movimiento */
+  *, *::before, *::after {   /* apunta a todos los elementos y pseudo-elementos */
+    animation-duration: .01ms !important;   /* convierte la animación en casi instantánea */
+    transition-duration: .01ms !important;   /* casi elimina las transiciones */
+  }   /* cierra el selector universal */
+}   /* cierra la media query */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Detecta que el usuario prefiere menos movimiento y acorta las animaciones.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>prefers-reduced-motion</code> dentro de una media query.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Protege a quienes sufren con el movimiento y cumple los requisitos de accesibilidad.</dd>
+    </dl>
+  </div>
+  </div>
   </div>
 
   <div class="accordion-custom">
     <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">09</span> Contraste insuficiente</span><i class="fa fa-chevron-down acc-chevron"></i></div>
     <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>Texto poco legible</strong><p>WCAG AA exige ratio mínimo 4.5:1 para texto normal y 3:1 para texto grande.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* ❌ Ratio bajo ~2:1 */
-p { color: #aaa; background: #fff; }
+p { color: #aaa; background: #fff; }   /* contraste muy bajo, incumple WCAG */
 /* ✅ Ratio ~5.5:1 */
-p { color: #475569; background: #fff; }</code></pre></div></div>
+p { color: #475569; background: #fff; }   /* gris oscuro que sí cumple el 4.5:1 */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Pinta texto gris claro sobre fondo blanco, casi ilegible.</dd>
+      <dt>¿Qué se usa?</dt><dd>color <code>#aaa</code> con <code>background</code> <code>#fff</code>, con muy poco contraste.</dd>
+      <dt>¿Para qué sirve?</dt><dd>WCAG AA pide mínimo 4.5:1; usa un gris oscuro como <code>#475569</code>.</dd>
+    </dl>
+  </div>
+  </div>
   </div>
 
   <div class="accordion-custom">
     <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">10</span> Quitar outline sin alternativa</span><i class="fa fa-chevron-down acc-chevron"></i></div>
     <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>* { outline: none }</strong><p>Los usuarios de teclado no pueden ver qué elemento está enfocado. Rompe la accesibilidad.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* ❌ Nunca */
-* { outline: none; }
+* { outline: none; }   /* deja a ciegas a quien navega con teclado */
 /* ✅ Usar :focus-visible */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-  border-radius: 4px;
-}</code></pre></div></div>
+:focus-visible {   /* foco solo para la navegación por teclado */
+  outline: 2px solid var(--accent);   /* anillo visible y a juego con la marca */
+  outline-offset: 3px;   /* separa el anillo de los bordes */
+  border-radius: 4px;   /* conserva la forma redondeada del foco */
+}   /* cierra la regla del foco visible */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Elimina el <code>outline</code> de todos los elementos al enfocarse.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>outline</code>: <code>none</code> con el selector universal, y <code>:focus-visible</code> después.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Mantén el foco <code>visible</code> con <code>:focus-visible</code> para los usuarios de teclado.</dd>
+    </dl>
+  </div>
+  </div>
   </div>
 
   

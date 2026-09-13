@@ -93,26 +93,34 @@
 <section id="aspectratio" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon cyan"><i class="fa fa-expand"></i></div>
-    <div style="flex:1"><div class="section-num">19 · Aspect Ratio</div><h2 class="section-title">aspect-ratio</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~4 min</span></div></div>
+    <div style="flex:1"><div class="section-num">22 · Aspect Ratio</div><h2 class="section-title">aspect-ratio</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~4 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('aspectratio',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p>Antes de 2021, mantener una proporción fija (como 16:9) requería el "padding-top hack". Hoy es una sola línea.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Antes (hack con padding-top) */
-.video-wrap { position: relative; padding-top: 56.25%; }
-.video-wrap iframe { position: absolute; inset: 0; }
+.video-wrap { position: relative; padding-top: 56.25%; } /* el padding simula la proporción 16:9 */
+.video-wrap iframe { position: absolute; inset: 0; } /* el video rellena el espacio reservado */
 
 /* Ahora (una línea) */
-.video { aspect-ratio: 16 / 9; width: 100%; }
-.square { aspect-ratio: 1; }
-.poster { aspect-ratio: 2 / 3; }
+.video { aspect-ratio: 16 / 9; width: 100%; } /* proporción directa sin hacks */
+.square { aspect-ratio: 1; } /* un cuadrado perfecto */
+.poster { aspect-ratio: 2 / 3; } /* proporción vertical estilo póster */
 
 /* Combinado con object-fit en imágenes */
 img {
-  aspect-ratio: 16 / 9;
+  aspect-ratio: 16 / 9;      /* reserva el espacio antes de cargar */
   object-fit: cover;       /* recorta sin deformar */
-  object-position: center;
-  width: 100%;
+  object-position: center; /* enfoca el centro del recorte */
+  width: 100%;             /* ocupa todo el ancho del contenedor */
 }</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Mantiene una proporción fija comparando el antiguo truco del <code>padding</code> con la propiedad moderna.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>aspect-ratio</code> con valores como 16 / 9, 1 o 2 / 3, combinado con <code>object-fit</code> y <code>object-position</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Reserva el espacio antes de que cargue la imagen y evita saltos de layout (CLS).</dd>
+    </dl>
+  </div>
   <div class="demo-box"><div class="demo-label">Proporciones comunes</div>
     <div class="ar-demo-grid">
       <div class="ar-box" style="aspect-ratio:1;">1:1</div>

@@ -93,7 +93,7 @@
 <section id="display" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon"><i class="fa fa-table-cells"></i></div>
-    <div style="flex:1"><div class="section-num">13 · Display</div><h2 class="section-title">Propiedad Display</h2><div class="section-meta"><span class="level-badge lb-basic">Básico</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <div style="flex:1"><div class="section-num">15 · Display</div><h2 class="section-title">Propiedad Display</h2><div class="section-meta"><span class="level-badge lb-basic">Básico</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('display',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">display: block;         /* ocupa todo el ancho */
@@ -103,6 +103,14 @@ display: none;          /* oculto, sin ocupar espacio */
 display: flex;          /* contenedor flexbox */
 display: grid;          /* contenedor grid */
 display: contents;      /* desaparece la caja, hijos suben al flujo */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Cambia el tipo de caja de un elemento: a bloque, en línea, oculto o contenedor <code>flex</code>/<code>grid</code>.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>display</code> con <code>block</code>, <code>inline</code>, <code>inline-block</code>, <code>none</code>, <code>flex</code>, <code>grid</code> y contents.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Decide cómo se colocan y relacionan los elementos en el flujo del documento.</dd>
+    </dl>
+  </div>
   <div class="demo-box"><div class="demo-label">Comparación visual</div>
     <div class="disp-compare">
       <div class="disp-block"><div class="disp-row-label">display: block</div><span class="dsample">Elemento A</span><span class="dsample">Elemento B (toda la línea)</span></div>
@@ -134,10 +142,18 @@ display: contents;      /* desaparece la caja, hijos suben al flujo */</code></p
   </div>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* content-visibility: rendimiento en listas largas */
 .article-item {
-  content-visibility: auto;
+  content-visibility: auto;              /* omite render de lo fuera de pantalla */
   contain-intrinsic-size: 0 200px; /* altura estimada */
-}
+}                                        /* cierra .article-item */
 /* El navegador omite el renderizado de items fuera del viewport */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Salta el renderizado de los elementos que aún no están en pantalla y reserva su altura.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>content-visibility</code>: <code>auto</code> con <code>contain-intrinsic-size</code> para la altura estimada.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Acelera la carga inicial de listas o artículos muy largos.</dd>
+    </dl>
+  </div>
 </section>
 
 <div class="section-pagination"><a class="pag-link prev" href="box-model.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Box Model</strong></span></a><a class="pag-link next" href="position.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Posicionamiento</strong></span><i class="fa fa-arrow-right"></i></a></div>

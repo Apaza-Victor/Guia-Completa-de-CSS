@@ -110,45 +110,53 @@ p {
 /* ── Accesibilidad: prefers-reduced-motion ── */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;      /* animaciones casi instantáneas */
+    animation-iteration-count: 1 !important;    /* solo una repetición */
+    transition-duration: 0.01ms !important;     /* transiciones sin duración */
+    scroll-behavior: auto !important;           /* scroll instantáneo */
   }
 }
 
 /* ── prefers-contrast ── */
 @media (prefers-contrast: high) {
   :root {
-    --text: #000;
-    --bg: #fff;
-    --border: #000;
+    --text: #000;                  /* texto negro puro */
+    --bg: #fff;                    /* fondo blanco puro */
+    --border: #000;                /* bordes en negro */
   }
-  .glass-card { backdrop-filter: none; background: white; }
+  .glass-card { backdrop-filter: none; background: white; }   /* quita el cristal */
 }
 
 /* ── :focus-visible — teclado solo ── */
 :focus-visible {
-  outline: 3px solid var(--accent);
-  outline-offset: 3px;
+  outline: 3px solid var(--accent);   /* anillo de foco visible */
+  outline-offset: 3px;                /* separado del elemento */
 }
-:focus:not(:focus-visible) { outline: none; }
+:focus:not(:focus-visible) { outline: none; }   /* sin borde al hacer clic */
 
 /* ── prefers-color-scheme ── */
 @media (prefers-color-scheme: light) {
-  :root { --bg: #fff; --text: #111; }
+  :root { --bg: #fff; --text: #111; }   /* colores claros automáticos */
 }
 
 /* ── Forced colors (Windows High Contrast) ── */
 @media (forced-colors: active) {
-  .btn { border: 2px solid ButtonText; }
+  .btn { border: 2px solid ButtonText; }   /* respeta los colores forzados */
 }
 
 /* ── Content visibility — performance ── */
 .off-screen {
-  content-visibility: auto;
-  contain-intrinsic-size: 0 500px;
+  content-visibility: auto;        /* omite render fuera de pantalla */
+  contain-intrinsic-size: 0 500px; /* reserva la altura estimada */
 }</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Equilibra los títulos, limpia los párrafos y respeta las preferencias de accesibilidad.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>text-wrap: balance/pretty</code> y media queries como <code>prefers-reduced-motion</code>, <code>prefers-contrast</code> y <code>forced-colors</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Texto más legible y experiencias adaptadas a cada usuario.</dd>
+    </dl>
+  </div>
   <div class="h2">Demo: text-wrap: balance</h1>
   <div class="glass-card" data-aos="fade-up">
     <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.8rem;">Compara cómo se distribuye el texto con y sin balance:</p>
@@ -182,7 +190,7 @@ p {
   <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>text-wrap: pretty</strong> es ideal para párrafos largos — evita que la última línea quede con una sola palabra (viuda) o que un título termine en una línea huérfana.</span></div>
 </section>
 
-<div class="section-pagination"><a class="pag-link prev" href="opentype.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>OpenType & @font-palette</strong></span></a><span></span></div>
+<div class="section-pagination"><a class="pag-link prev" href="opentype.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>OpenType & @font-palette</strong></span></a><a class="pag-link next" href="listas.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Listas</strong></span><i class="fa fa-arrow-right"></i></a></div>
 
 </main>
 </div><!-- /page-wrapper -->

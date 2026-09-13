@@ -93,30 +93,38 @@
 <section id="print" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon amber"><i class="fa fa-print"></i></div>
-    <div style="flex:1"><div class="section-num">23 · Print CSS</div><h2 class="section-title">CSS para Impresión</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <div style="flex:1"><div class="section-num">27 · Print CSS</div><h2 class="section-title">CSS para Impresión</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('print',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p>Facturas, tickets, recibos y reportes PDF generados desde HTML necesitan reglas específicas para impresión, distintas de las de pantalla.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">@media print {
   /* Ocultar elementos innecesarios al imprimir */
-  nav, footer, .no-print, button { display: none; }
+  nav, footer, .no-print, button { display: none; } /* quita la interfaz en papel */
 
   /* Forzar colores de fondo (algunos navegadores los omiten) */
-  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } /* conserva los fondos al imprimir */
 
   /* Saltos de página controlados */
-  .pagina { page-break-after: always; }
+  .pagina { page-break-after: always; } /* salto de página tras cada bloque */
   h2, h3   { page-break-after: avoid; }   /* evita título huérfano */
-  table, img { page-break-inside: avoid; }
+  table, img { page-break-inside: avoid; } /* evita partir tablas e imágenes */
 
   /* Tamaño de página */
-  @page { size: A4; margin: 2cm; }
+  @page { size: A4; margin: 2cm; } /* papel A4 con márgenes de 2 cm */
 
   /* Mostrar la URL de los links en el PDF */
-  a::after { content: " (" attr(href) ")"; font-size: .7em; }
+  a::after { content: " (" attr(href) ")"; font-size: .7em; } /* imprime la dirección tras cada enlace */
 
-  body { font-size: 12pt; color: #000; background: #fff; }
+  body { font-size: 12pt; color: #000; background: #fff; } /* texto legible sobre blanco */
 }</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Aplica reglas solo al imprimir o exportar a PDF: oculta la interfaz y controla saltos de página.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>@media</code> print, <code>display</code>: <code>none</code>, <code>page-break-after</code>/inside, <code>@page</code> y <code>print-color-adjust</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para que facturas, tickets y reportes salgan limpios y legibles en papel.</dd>
+    </dl>
+  </div>
   <div class="demo-box"><div class="demo-label">Vista previa simulada de impresión</div>
     <div class="print-preview-frame">
       <span class="no-print-tag"><i class="fa fa-eye-slash"></i> Este botón tiene class="no-print" — no aparecería al imprimir</span>

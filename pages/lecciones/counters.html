@@ -93,30 +93,38 @@
 <section id="counters" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon amber"><i class="fa fa-list-ol"></i></div>
-    <div style="flex:1"><div class="section-num">43 · CSS Counters</div><h2 class="section-title">Contadores CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <div style="flex:1"><div class="section-num">54 · CSS Counters</div><h2 class="section-title">Contadores CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('counters',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p>Los contadores CSS generan numeración automática sin tocar el HTML ni usar JavaScript. Ideal para listas, tablas de contenido o pasos.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Contador básico */
-ol {
-  list-style: none;
+ol {   /* abre la regla de la lista numerada */
+  list-style: none;   /* elimina la numeración nativa del navegador */
   counter-reset: item;          /* inicia el contador en 0 */
-}
-ol li {
+}   /* cierra la regla de la lista */
+ol li {   /* apunta a cada elemento de la lista */
   counter-increment: item;      /* suma 1 en cada li */
-}
-ol li::before {
+}   /* cierra la regla de los li */
+ol li::before {   /* inserta contenido antes de cada li */
   content: counter(item) ". ";  /* lo inserta visualmente */
-}
+}   /* cierra la regla del pseudo-elemento */
 
 /* Contadores anidados (numeración tipo 1.1, 1.2, 2.1...) */
-ol { counter-reset: section; }
-ol li { counter-increment: section; }
-ol li::before { content: counters(section, ".") " "; }
+ol { counter-reset: section; }   /* reinicia el contador en cada lista */
+ol li { counter-increment: section; }   /* suma uno por cada nivel anidado */
+ol li::before { content: counters(section, ".") " "; }   /* muestra 1.1, 1.2, 2.1 */
 
 /* Cambiar el estilo numérico */
 content: counter(item, upper-roman);  /* I, II, III */
 content: counter(item, lower-alpha);  /* a, b, c */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Genera numeración automática en las listas sin tocar el HTML.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>counter-reset</code>, <code>counter-increment</code> y <code>content</code> con <code>counter()</code> o <code>counters()</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Numera pasos, índices o listas anidadas tipo 1.1 desde el propio CSS.</dd>
+    </dl>
+  </div>
   <div class="demo-box"><div class="demo-label">Demo: lista con contador automático</div>
     <ul class="counter-list">
       <li>Definir la estructura HTML</li>

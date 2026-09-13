@@ -93,24 +93,32 @@
 <section id="animaciones" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon"><i class="fa fa-wand-magic-sparkles"></i></div>
-    <div style="flex:1"><div class="section-num">26 · Animaciones</div><h2 class="section-title">Animaciones CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~7 min</span></div></div>
+    <div style="flex:1"><div class="section-num">30 · Animaciones</div><h2 class="section-title">Animaciones CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~7 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('animaciones',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">@keyframes slideUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to   { opacity: 1; transform: translateY(0); }
-}
+  from { opacity: 0; transform: translateY(30px); }   /* estado inicial: oculto y abajo */
+  to   { opacity: 1; transform: translateY(0); }   /* estado final: visible en su lugar */
+}                              /* cierra el keyframes */
 .elemento {
-  animation: slideUp 0.6s ease-out forwards;
-  animation-iteration-count: infinite;
-  animation-direction: alternate;
-  animation-fill-mode: forwards;
-  animation-play-state: running | paused;
-}
+  animation: slideUp 0.6s ease-out forwards;   /* nombre, duración y tipo de curva */
+  animation-iteration-count: infinite;   /* repite la animación sin fin */
+  animation-direction: alternate;   /* alterna el sentido en cada ciclo */
+  animation-fill-mode: forwards;   /* conserva el estado final al terminar */
+  animation-play-state: running | paused;   /* pausa o reanuda la animación */
+}                              /* cierra la regla .elemento */
 /* Accesibilidad */
 @media (prefers-reduced-motion: reduce) {
-  * { animation: none !important; transition: none !important; }
-}</code></pre></div>
+  * { animation: none !important; transition: none !important; }   /* desactiva todo si el usuario lo pide */
+}                              /* cierra la media query */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Elimina transiciones para respetar preferencias del sistema.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>@media</code> y <code>prefers-reduced-motion</code> con <code>animation</code> <code>none</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Mejorar la accesibilidad y evitar molestias por movimiento.</dd>
+    </dl>
+  </div>
   <div class="demo-box"><div class="demo-label">Animaciones en vivo</div>
     <div class="anim-grid">
       <div><div class="anim-box a-spin"><i class="fa fa-gear"></i></div><div class="anim-label">spinColor</div></div>
@@ -157,7 +165,7 @@
   </div>
 </section>
 
-<div class="section-pagination"><a class="pag-link prev" href="transformaciones.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Transformaciones</strong></span></a><a class="pag-link next" href="filtros.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Filtros CSS</strong></span><i class="fa fa-arrow-right"></i></a></div>
+<div class="section-pagination"><a class="pag-link prev" href="transformaciones.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Transformaciones</strong></span></a><a class="pag-link next" href="../lecciones/sombras.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Sombras</strong></span><i class="fa fa-arrow-right"></i></a></div>
 
 </main>
 </div><!-- /page-wrapper -->

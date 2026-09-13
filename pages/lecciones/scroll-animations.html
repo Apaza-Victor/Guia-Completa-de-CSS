@@ -93,29 +93,37 @@
 <section id="scrollanim" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon sky"><i class="fa fa-arrow-down-up-across-line"></i></div>
-    <div style="flex:1"><div class="section-num">30 · Scroll Animations</div><h2 class="section-title">Animaciones por Scroll</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
+    <div style="flex:1"><div class="section-num">37 · Scroll Animations</div><h2 class="section-title">Animaciones por Scroll</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('scrollanim',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p>Hasta 2024, animar elementos según el scroll requería JavaScript (IntersectionObserver). Ahora CSS lo hace nativamente con <code>animation-timeline</code>.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* scroll(): vincula la animación al scroll del documento */
 .barra-progreso {
-  animation: crecer linear;
-  animation-timeline: scroll(root);
+  animation: crecer linear; /* animación declarada como siempre */
+  animation-timeline: scroll(root); /* el scroll de la página es la línea de tiempo */
 }
-@keyframes crecer { from { width: 0%; } to { width: 100%; } }
+@keyframes crecer { from { width: 0%; } to { width: 100%; } } /* la barra crece de 0 a 100% */
 
 /* view(): anima cuando el elemento ENTRA al viewport */
 .item-fade {
-  animation: aparecer linear both;
-  animation-timeline: view();
-  animation-range: entry 0% cover 30%;
+  animation: aparecer linear both; /* animación ligada a la vista */
+  animation-timeline: view(); /* avanza al entrar en pantalla */
+  animation-range: entry 0% cover 30%; /* controla el recorrido de la animación */
 }
 @keyframes aparecer {
-  from { opacity: 0; transform: translateY(40px); }
-  to   { opacity: 1; transform: translateY(0); }
+  from { opacity: 0; transform: translateY(40px); } /* empieza invisible y desplazada */
+  to   { opacity: 1; transform: translateY(0); } /* termina visible en su lugar */
 }
 
 /* Sin JavaScript, sin IntersectionObserver, sin librerías */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Vincula animaciones al scroll del documento o al paso del elemento por el viewport.</dd>
+      <dt>¿Qué se usa?</dt><dd>animation-timeline con <code>scroll()</code> o <code>view()</code>, animation-range y los <code>@keyframes</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para barras de progreso y apariciones al hacer scroll sin JavaScript.</dd>
+    </dl>
+  </div>
   <div class="demo-box"><div class="demo-label">Scroll dentro del recuadro para ver la animación nativa (Chrome/Edge)</div>
     <div class="scroll-anim-track">
       <div class="scroll-anim-item">Elemento 1 — observa cómo aparece</div>

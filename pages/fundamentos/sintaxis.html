@@ -97,21 +97,58 @@
     <button class="mark-done-btn" onclick="markDone('sintaxis',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p>Una regla CSS tiene tres partes: <strong>selector</strong>, <strong>propiedad</strong> y <strong>valor</strong>.</p>
+
+  <div class="demo-box" data-aos="fade-up">
+    <div class="demo-label">Referencia visual: anatomía de una regla</div>
+    <svg viewBox="0 0 760 200" role="img" aria-label="Diagrama de una regla CSS: 1 el selector h1, 2 la propiedad color, 3 el valor #3b82f6" style="width:100%;height:auto;">
+      <style>
+        text{font-family:var(--font-mono)}
+        .sy-sel{fill:var(--accent)}
+        .sy-prop{fill:#f59e0b}
+        .sy-val{fill:#22c55e}
+        .sy-pun{fill:var(--text-muted)}
+        .sy-line{stroke:var(--border);stroke-dasharray:4 4;stroke-width:1.5}
+        .sy-chip{fill:var(--bg-2);stroke:var(--border)}
+        .sy-lab{fill:var(--text);font-size:12px;font-weight:700}
+      </style>
+      <text class="sy-sel" x="78" y="80" font-size="30" font-weight="800">h1 {</text>
+      <text class="sy-prop" x="240" y="80" font-size="30" font-weight="800">color:</text>
+      <text class="sy-val" x="420" y="80" font-size="30" font-weight="800">#3b82f6;</text>
+      <text class="sy-pun" x="610" y="80" font-size="30" font-weight="800">}</text>
+      <line class="sy-line" x1="140" y1="96" x2="140" y2="126"/>
+      <line class="sy-line" x1="330" y1="96" x2="330" y2="136"/>
+      <line class="sy-line" x1="530" y1="96" x2="530" y2="126"/>
+      <rect class="sy-chip" x="50" y="134" width="180" height="34" rx="8"/>
+      <text class="sy-lab" x="140" y="156" text-anchor="middle">1 · Selector</text>
+      <rect class="sy-chip" x="240" y="144" width="180" height="34" rx="8"/>
+      <text class="sy-lab" x="330" y="166" text-anchor="middle">2 · Propiedad</text>
+      <rect class="sy-chip" x="440" y="134" width="180" height="34" rx="8"/>
+      <text class="sy-lab" x="530" y="156" text-anchor="middle">3 · Valor</text>
+    </svg>
+  </div>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* selector { propiedad: valor; } */
 h1 {
-  color: #3b82f6;
-  font-size: 2rem;
-  font-weight: 800;
-  text-align: center;
-}
+  color: #3b82f6;               /* color del texto */
+  font-size: 2rem;             /* tamaño de fuente */
+  font-weight: 800;            /* grosor de la letra */
+  text-align: center;          /* centra el texto */
+}                              /* cierra la regla h1 */
 .card {
-  background: white;
-  border: 1px solid #e2e8f0;
-  border-radius: 12px;
-  padding: 1.5rem;
-  transition: transform .3s ease;
-}
-.card:hover { transform: translateY(-4px); }</code></pre></div>
+  background: white;           /* fondo de la tarjeta */
+  border: 1px solid #e2e8f0;   /* borde gris claro */
+  border-radius: 12px;         /* esquinas redondeadas */
+  padding: 1.5rem;             /* espacio interno */
+  transition: transform .3s ease;  /* anima la transformación */
+}                              /* cierra la regla .card */
+.card:hover { transform: translateY(-4px); }  /* eleva la tarjeta al pasar el mouse */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Define el estilo de un encabezado y de una tarjeta con sombra al pasar el mouse.</dd>
+      <dt>¿Qué se usa?</dt><dd>Selectores de etiqueta y de clase con declaraciones.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Muestra la estructura básica de toda regla CSS.</dd>
+    </dl>
+  </div>
   <div class="demo-box"><div class="demo-label">Resultado visual</div><h2 style="color:var(--accent);font-size:1.8rem;font-weight:800;text-align:center;letter-spacing:-1px;margin:0;">Título con estilos CSS</h2></div>
   <div class="h2">Editor CSS en vivo</div>
   <div class="live-editor-wrap">
@@ -177,6 +214,14 @@ h1 {
 @supports (display: grid) { }   /* detección de soporte */
 @layer base, components, utils;  /* cascade layers (moderno) */
 @container (min-width: 400px) {} /* container queries (moderno) */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Enmarcan bloques de reglas que el navegador solo aplica cuando se cumple una condición: el ancho de pantalla (<code>@media</code>), el soporte del navegador (<code>@supports</code>), el tamaño de un contenedor (<code>@container</code>) o un momento de la animación (<code>@keyframes</code>).</dd>
+      <dt>¿Qué se usa?</dt><dd>La arroba seguida de una palabra clave y un bloque <code>{ … }</code>: <code>@import</code> para traer otras hojas, <code>@media</code> para diseño responsive, <code>@keyframes</code> para animaciones, <code>@font-face</code> para tipografías y los modernos <code>@layer</code> y <code>@container</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Trasladar la lógica condicional al propio CSS: cada regla se aplica, se ignora o queda en segundo plano según el contexto, sin JavaScript ni condicionales en el HTML.</dd>
+    </dl>
+  </div>
   <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Cascade Layers (@layer)</strong> es una de las features más importantes de CSS moderno. Permite ordenar la especificidad sin importar el orden de los archivos.</span></div>
 </section>
 
