@@ -9,12 +9,24 @@
 <meta name="color-scheme" content="light dark"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
-<link rel="stylesheet" href="../../assets/css/styles.css"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
 <link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
 </head>
 <body data-depth="../../">
@@ -42,9 +54,9 @@
       
     <li><a href="../../index.html">Inicio</a></li>
     <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
-    <li><a href="../../pages/lecciones/index.html">Lecciones</a></li>
-    <li><a href="../../pages/layout/index.html">Layout</a></li>
-    <li><a href="../../pages/ui/index.html">UI</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
     <li><a href="../../pages/glosario.html">Glosario</a></li>
     <li><a href="../../pages/recursos.html">Recursos</a></li>
     </ul>
@@ -70,9 +82,9 @@
     </div>
     <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
     <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
-    <a href="../../pages/lecciones/index.html" class="mobile-link"><i class="fa fa-list-check fa-fw"></i>Todas las lecciones</a>
-    <a href="../../pages/layout/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Layout</a>
-    <a href="../../pages/ui/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>UI</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
     <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
     <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
   </div>
@@ -93,124 +105,221 @@
 <section id="selectores" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon violet"><i class="fa fa-crosshairs"></i></div>
-    <div style="flex:1"><div class="section-num">03 · Selectores</div><h2 class="section-title">Selectores CSS</h2><div class="section-meta"><span class="level-badge lb-basic">Básico</span><span class="read-time"><i class="fa fa-clock"></i> ~7 min</span></div></div>
+    <div style="flex:1"><div class="section-num">03 · Selectores</div><h2 class="section-title">Selectores CSS</h2><div class="section-meta"><span class="level-badge lb-basic">Básico</span><span class="read-time"><i class="fa fa-clock"></i> ~14 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('selectores',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
+  <p style="font-size:.87rem;">Un selector es un patrón que le dice al navegador <strong style="color:var(--accent-alt);">qué elementos</strong> deben recibir los estilos de una regla. Existen tres familias: <strong>selectores simples</strong> (etiqueta, clase, id, atributo), <strong>combinadores</strong> (relaciones entre elementos) y <strong>pseudo-clases / pseudo-elementos</strong> (estados y partes concretas). Dominar el selector correcto = CSS más corto, más predecible y sin clases de relleno en el HTML.</p>
+
+  <div class="h2">1 · Selectores simples (¿qué elemento estilizo?)</div>
   <div class="card-grid sel-grid">
-    <div class="glass-card"><code class="chip">* { }</code><div class="h3">Universal</div><p style="font-size:.83rem;">Todos los elementos.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* aplica a todos los elementos */
-* { box-sizing: border-box; margin: 0; }</code></pre></div>
+    <div class="glass-card"><code class="chip">* { }</code><div class="h3">Universal</div><p style="font-size:.83rem;">Todos los elementos sin excepción.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">* { box-sizing: border-box; margin: 0; }</code></pre></div>
     <div class="code-explain">
       <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
       <dl>
-        <dt>¿Qué hace?</dt><dd>Estiliza todo el documento.</dd>
-        <dt>¿Qué se usa?</dt><dd>El asterisco como selector.</dd>
-        <dt>¿Para qué sirve?</dt><dd>Reset global de cajas y márgenes.</dd>
+        <dt>¿Qué hace?</dt><dd>Aplica la regla a cada elemento del documento, incluidos los que se creen después.</dd>
+        <dt>¿Cómo y cuándo se usa?</dt><dd>Casi exclusivamente para <strong>resets</strong> globales (márgenes, caja de bordes) porque su especificidad es cero (0,0,0,0).</dd>
+        <dt>Casos de uso</dt><dd>Reset de márgenes, forzar <code>box-sizing</code> global, depurar mostrando todos los contornos de golpe.</dd>
       </dl>
     </div></div>
-    <div class="glass-card"><code class="chip">p { }</code><div class="h3">Etiqueta/Tipo</div><p style="font-size:.83rem;">Todos los elementos de ese tipo HTML.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* mejor legibilidad del párrafo */
-p { line-height: 1.7; }</code></pre></div>
+    <div class="glass-card"><code class="chip">p { }</code><div class="h3">Etiqueta / Tipo</div><p style="font-size:.83rem;">Todos los elementos de esa etiqueta HTML.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">p { line-height: 1.7; }
+article img { border-radius: 8px; }</code></pre></div>
     <div class="code-explain">
       <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
       <dl>
-        <dt>¿Qué hace?</dt><dd>Ajusta el interlineado del párrafo.</dd>
-        <dt>¿Qué se usa?</dt><dd>La etiqueta p como selector.</dd>
-        <dt>¿Para qué sirve?</dt><dd>Texto más cómodo de leer.</dd>
+        <dt>¿Qué hace?</dt><dd>Estiliza todos los elementos con esa etiqueta del documento.</dd>
+        <dt>¿Cómo y cuándo se usa?</dt><dd>Para personalizar la tipografía base (h1–h6, p, a) o dar estilo a etiquetas reutilizables como <code>img</code> sin necesidad de una clase en cada una.</dd>
+        <dt>Casos de uso</dt><dd>Reset de tipografía, margen vertical de encabezados, bordes redondeados estándar de imágenes de artículo.</dd>
       </dl>
     </div></div>
-    <div class="glass-card"><code class="chip">.clase { }</code><div class="h3">Clase</div><p style="font-size:.83rem;">Reutilizable en múltiples elementos.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* fondo azul y texto blanco */
-.btn { background: #3b82f6; color: #fff; }</code></pre></div>
+    <div class="glass-card"><code class="chip">.clase { }</code><div class="h3">Clase</div><p style="font-size:.83rem;">Reutilizable en tantos elementos como quieras.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">.btn { background: #3b82f6; color: #fff; }
+.card-title, .card-body { padding: 1rem; }</code></pre></div>
     <div class="code-explain">
       <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
       <dl>
-        <dt>¿Qué hace?</dt><dd>Estiliza elementos con clase btn.</dd>
-        <dt>¿Qué se usa?</dt><dd>El punto antes del nombre de la clase.</dd>
-        <dt>¿Para qué sirve?</dt><dd>Reutiliza estilos en varios elementos.</dd>
+        <dt>¿Qué hace?</dt><dd>Estiliza todos los elementos cuyo atributo <code>class</code> contenga ese nombre (pueden ser varios: <code>class="btn btn-primary"</code>).</dd>
+        <dt>¿Cómo y cuándo se usa?</dt><dd>Es el selector principal en proyectos reales: agrupa <strong>estados, variantes y componentes</strong> reutilizables. Un elemento puede tener varias clases separadas por espacio.</dd>
+        <dt>Casos de uso</dt><dd>Botones, tarjetas, estados (is-active), utilidades de espaciado, componentes de UI.</dd>
       </dl>
     </div></div>
-    <div class="glass-card"><code class="chip">#id { }</code><div class="h3">ID</div><p style="font-size:.83rem;">Único por página. Alta especificidad.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* sección de alto completo */
-#hero { min-height: 100vh; }</code></pre></div>
+    <div class="glass-card"><code class="chip">#id { }</code><div class="h3">ID</div><p style="font-size:.83rem;">Único por página y de alta especificidad.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">#hero { min-height: 100vh; }</code></pre></div>
     <div class="code-explain">
       <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
       <dl>
-        <dt>¿Qué hace?</dt><dd>Aplica estilos al elemento con ese id.</dd>
-        <dt>¿Qué se usa?</dt><dd>La almohadilla seguida del nombre.</dd>
-        <dt>¿Para qué sirve?</dt><dd>Selector único de alta especificidad.</dd>
+        <dt>¿Qué hace?</dt><dd>Aplica los estilos solo al elemento con ese id. Un id debe ser único en el documento.</dd>
+        <dt>¿Cómo y cuándo se usa?</dt><dd>Reservado para <strong>anclas de página</strong> (<code>#seccion</code>), elementos que necesita JavaScript o héroes singulares. No se usa para estilos reutilizables porque su especificidad (1,0,0,0) es difícil de sobrescribir.</dd>
+        <dt>Casos de uso</dt><dd>Enlace <code>href="#hero"</code>, menú móvil, contenedor de partículas, temas aislados.</dd>
       </dl>
     </div></div>
-    <div class="glass-card"><code class="chip">div p { }</code><div class="h3">Descendiente</div><p style="font-size:.83rem;"><code>p</code> dentro de <code>div</code> a cualquier nivel.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* p dentro de div a cualquier nivel */
-div p { line-height: 1.7; }</code></pre></div>
+    <div class="glass-card"><code class="chip">[attr]</code><div class="h3">Atributo (existencia)</div><p style="font-size:.83rem;">Elementos que tienen ese atributo.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">[hidden] { display: none !important; }
+input[required] { border-left: 3px solid #f59e0b; }</code></pre></div>
     <div class="code-explain">
       <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
       <dl>
-        <dt>¿Qué hace?</dt><dd>Estiliza todos los <code>p</code> que están dentro de un <code>div</code>, a cualquier profundidad.</dd>
-        <dt>¿Qué se usa?</dt><dd>Un espacio entre los dos selectores.</dd>
-        <dt>¿Para qué sirve?</dt><dd>Estilizar el contenido según su contenedor sin añadir clases.</dd>
+        <dt>¿Qué hace?</dt><dd>Cualquier elemento que tenga ese atributo presente, sin importar su valor.</dd>
+        <dt>¿Cómo y cuándo se usa?</dt><dd>Cuando el simple <strong>franca presencia</strong> del atributo cambia el comportamiento o estilo (un campo obligatorio, algo ocultable).</dd>
+        <dt>Casos de uso</dt><dd>Reforzar <code>[hidden]</code> contra otros estilos, marcar campos requeridos, seleccionar inputs con <code>[type]</code>.</dd>
       </dl>
     </div></div>
-    <div class="glass-card"><code class="chip">div &gt; p { }</code><div class="h3">Hijo directo</div><p style="font-size:.83rem;">Solo <code>p</code> hijos directos de <code>div</code>.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* solo los li hijos directos */
-ul &gt; li { border-bottom: 1px solid #ddd; }</code></pre></div>
+    <div class="glass-card"><code class="chip">[attr="x"]</code><div class="h3">Atributo (valor exacto)</div><p style="font-size:.83rem;">Atributo con ese valor literal.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">input[type="email"] { border: 2px solid #3b82f6; }</code></pre></div>
     <div class="code-explain">
       <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
       <dl>
-        <dt>¿Qué hace?</dt><dd>Selecciona solo los <code>p</code> que son hijos directos de un <code>div</code>.</dd>
-        <dt>¿Qué se usa?</dt><dd>El signo mayor que (&gt;) entre el padre y el hijo.</dd>
-        <dt>¿Para qué sirve?</dt><dd>Evitar que el estilo salte a niveles más profundos del árbol.</dd>
+        <dt>¿Qué hace?</dt><dd>Selecciona elementos cuyo atributo sea exactamente ese valor.</dd>
+        <dt>¿Cómo y cuándo se usa?</dt><dd>El más usado de la familia: permite estilar por tipo de campo o por cualquier atributo de datos sin tocar el HTML.</dd>
+        <dt>Casos de uso</dt><dd>Estilos distintos por <code>type</code> de input, <code>data-estado="correcto"</code>, enlace con protocolo fijo, <code>aria-current="page"</code> para la navegación activa.</dd>
       </dl>
     </div></div>
-    <div class="glass-card"><code class="chip">h1, h2 { }</code><div class="h3">Agrupación</div><p style="font-size:.83rem;">Mismos estilos a múltiples selectores.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* mismos estilos a ambos */
-h1, h2 { font-family: 'Georgia', serif; }</code></pre></div>
+    <div class="glass-card"><code class="chip">[attr^="x"]</code><div class="h3">Atributo (empieza por)</div><p style="font-size:.83rem;">Atributo cuyo valor comienza con esa cadena.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">a[href^="https"]::after { content: "↗"; }
+a[href^="mailto:"] { color: #10b981; }</code></pre></div>
     <div class="code-explain">
       <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
       <dl>
-        <dt>¿Qué hace?</dt><dd>Aplica los mismos estilos a varios selectores a la vez.</dd>
-        <dt>¿Qué se usa?</dt><dd>Comas para separar cada selector.</dd>
-        <dt>¿Para qué sirve?</dt><dd>Evitar repetir el mismo bloque para cada regla.</dd>
+        <dt>¿Qué hace?</dt><dd><code>^=</code> filtra por inicio del valor. <code>$=</code> filtra por final. <code>*=</code> filtra si lo contiene en cualquier lugar.</dd>
+        <dt>¿Cómo y cuándo se usa?</dt><dd>Para distinguir enlaces externos, archivos descargables (<code>[href$=".pdf"]</code>) o atributos que comparten un prefijo.</dd>
+        <dt>Casos de uso</dt><dd>Badge de enlace externo, color por dominio, icono según extensión de archivo, links de anclaje (<code>href^="#"</code>).</dd>
       </dl>
     </div></div>
-    <div class="glass-card"><code class="chip">[type="text"] { }</code><div class="h3">Atributo</div><p style="font-size:.83rem;">Selecciona por atributo HTML.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* resalta el campo de correo */
-input[type="email"] { border: 2px solid #3b82f6; }</code></pre></div>
+    <div class="glass-card"><code class="chip">[attr="x" i]</code><div class="h3">Atributo (ignorar mayúsculas)</div><p style="font-size:.83rem;">Comparación sin distinguir mayúsculas.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">[lang="es" i] { quotes: "«" "»"; }</code></pre></div>
     <div class="code-explain">
       <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
       <dl>
-        <dt>¿Qué hace?</dt><dd>Selecciona inputs con ese atributo.</dd>
-        <dt>¿Qué se usa?</dt><dd>Corchetes con atributo y valor.</dd>
-        <dt>¿Para qué sirve?</dt><dd>Estilos según el tipo de campo.</dd>
-      </dl>
-    </div></div>
-    <div class="glass-card"><code class="chip">h1 + p { }</code><div class="h3">Hermano adyacente</div><p style="font-size:.83rem;">El <code>p</code> inmediatamente después de <code>h1</code>.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* solo el p justo después de h1 */
-h1 + p { margin-top: 0; }</code></pre></div>
-    <div class="code-explain">
-      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
-      <dl>
-        <dt>¿Qué hace?</dt><dd>Selecciona el <code>p</code> inmediatamente después de un <code>h1</code>.</dd>
-        <dt>¿Qué se usa?</dt><dd>El signo más (+) entre los dos selectores.</dd>
-        <dt>¿Para qué sirve?</dt><dd>Estilizar la introducción que sigue a un título.</dd>
-      </dl>
-    </div></div>
-    <div class="glass-card"><code class="chip">h1 ~ p { }</code><div class="h3">Hermanos generales</div><p style="font-size:.83rem;">Todos los <code>p</code> al mismo nivel que siguen a <code>h1</code>.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* todos los p que siguen a h1 */
-h1 ~ p { color: #64748b; }</code></pre></div>
-    <div class="code-explain">
-      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
-      <dl>
-        <dt>¿Qué hace?</dt><dd>Selecciona todos los <code>p</code> hermanos que van después de un <code>h1</code>.</dd>
-        <dt>¿Qué se usa?</dt><dd>El signo de virgulilla (~) entre los dos selectores.</dd>
-        <dt>¿Para qué sirve?</dt><dd>Aplicar estilos a toda una sección posterior sin clases.</dd>
+        <dt>¿Qué hace?</dt><dd>La bandera <code>i</code> (case-insensitive) hace que el valor coincida aunque cambie el caso (ES o es).</dd>
+        <dt>¿Cómo y cuándo se usa?</dt><dd>Cuando el valor real del atributo no está controlado por ti y puede variar en mayúsculas.</dd>
+        <dt>Casos de uso</dt><dd>Atributos de idioma, <code>data-*</code> generados por terceros, valores de tipo "Sí/SI".</dd>
       </dl>
     </div></div>
   </div>
-  
-  <div class="h2">Mini-juego: adivina el selector</div>
-  <div class="sel-game-wrap" data-aos="fade-up">
-    <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.8rem;">¿Qué selector aplica estilos a los elementos <strong style="color:var(--accent-alt);">resaltados</strong>?</p>
-    <div class="sel-game-board" id="sel-board">Cargando...</div>
-    <div class="sel-answer-row" id="sel-answers"></div>
-    <div id="sel-feedback" style="margin-top:.6rem;font-size:.82rem;min-height:1.4rem;"></div>
-    <button onclick="nextSelChallenge()" style="margin-top:.8rem;background:var(--bg-2);border:1px solid var(--border);color:var(--text-muted);border-radius:var(--radius-sm);padding:.35rem .9rem;font-size:.75rem;cursor:pointer;font-family:var(--font);transition:all var(--transition);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
-      <i class="fa fa-forward"></i> Siguiente reto
-    </button>
+
+  <div class="h2">2 · Combinadores (relaciones entre elementos)</div>
+  <p style="font-size:.85rem;">Unen dos o más selectores y significan una <strong>relación en el árbol</strong> del documento. Aquí está el selector que aplica estilos al elemento resaltado en cada caso:</p>
+  <div class="demo-box" data-aos="fade-up">
+    <div class="demo-label"><i class="fa fa-sitemap"></i> Árbol de ejemplo · <code>div &gt; p</code>, <code>h2 + p</code>, <code>h2 ~ p</code></div>
+    <svg viewBox="0 0 760 210" style="width:100%;height:auto;font-family:Poppins,sans-serif;" role="img" aria-label="Diagrama de combinadores CSS">
+      <rect x="110" y="20" width="540" height="170" rx="14" fill="rgba(59,130,246,.10)" stroke="#3b82f6" stroke-dasharray="5 4"/>
+      <text x="380" y="45" text-anchor="middle" font-size="14" font-weight="700" fill="#3b82f6">&lt;div&gt;</text>
+      <rect x="60" y="65" width="180" height="48" rx="10" fill="rgba(148,163,184,.22)" stroke="#64748b"/>
+      <text x="150" y="94" text-anchor="middle" font-size="13" fill="#94a3b8">&lt;h2&gt;Título&lt;/h2&gt;</text>
+      <rect x="300" y="65" width="200" height="48" rx="10" fill="rgba(16,185,129,.18)" stroke="#10b981"/>
+      <text x="400" y="94" text-anchor="middle" font-size="13" fill="#10b981">&lt;p&gt;Intro (h2 + p)&lt;/p&gt;</text>
+      <rect x="300" y="125" width="200" height="48" rx="10" fill="rgba(16,185,129,.12)" stroke="#10b981" stroke-dasharray="5 4"/>
+      <text x="400" y="154" text-anchor="middle" font-size="13" fill="#10b981">&lt;p&gt;Siguiente (h2 ~ p)&lt;/p&gt;</text>
+      <rect x="60" y="125" width="180" height="48" rx="10" fill="rgba(59,130,246,.14)" stroke="#3b82f6"/>
+      <text x="150" y="154" text-anchor="middle" font-size="13" fill="#3b82f6">&lt;p&gt;Hijo directo (div &gt; p)&lt;/p&gt;</text>
+      <line x1="340" y1="175" x2="340" y2="190" stroke="#10b981" stroke-width="2"/>
+      <line x1="400" y1="190" x2="460" y2="190" stroke="#10b981" stroke-width="2"/>
+      <text x="460" y="195" font-size="11" fill="#10b981">hermanos del mismo padre</text>
+    </svg>
   </div>
-<div class="success-box"><i class="fa fa-check-circle"></i><span><strong>Buena práctica:</strong> Preferir clases sobre IDs para estilos. Los IDs deben reservarse para anclas de página y JavaScript.</span></div>
-  <div class="h2">Especificidad al detalle</div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">div p { }        /* descendiente: cualquier p dentro de un div */
+div &gt; p { }      /* hijo directo: solo los p que son hijos inmediatos */
+h1 + p { }       /* hermano adyacente: el p que sigue justo a un h1 */
+h1 ~ p { }       /* hermanos generales: todos los p que siguen a un h1 */
+a, button { }    /* lista de selectores: aplica a todos los de la lista */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Cada combinador cambia la relación exigida entre los elementos: estar dentro (a cualquier nivel), ser hijo directo, ser el hermano inmediato o ser un hermano posterior.</dd>
+      <dt>¿Cómo y cuándo se usa?</dt><dd>Elige el combinador <strong>más estricto</strong> que resuelva el caso: <code>&gt;</code> evita que el estilo "se filtre" a anidaciones profundas; <code>+</code> y <code>~</code> evitan clases para estilizar texto que sigue a un título.</dd>
+      <dt>Casos de uso</dt><dd>Separadores de <code>ul &gt; li</code>, primera línea de un resumen (<code>h2 + p</code>), márgenes de párrafos posteriores (<code>h3 ~ p</code>).</dd>
+    </dl>
+  </div>
+
+  <div class="h2">3 · Pseudo-clases (estados y posiciones)</div>
+  <p style="font-size:.85rem;">Se escriben con un solo dos puntos (<code>:</code>) y seleccionan elementos por <strong>estado</strong> (hover, focus, checked) o por <strong>posición</strong> en el árbol (primer hijo, enésimo). Empiezan con letra <code>:</code> y son la forma de dar <strong>feedback interactivo</strong> sin JavaScript.</p>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">:hover / :active</code><div class="h3">Estado del puntero</div><p style="font-size:.83rem;">Puntero encima / clic sostenido.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>:hover</code> aplica estilos al pasar el ratón; <code>:active</code> al mantener pulsado.</dd>
+        <dt>¿Cómo y cuándo se usa?</dt><dd>Para micro-interacciones. Recuerda: <code>:hover</code> no existe en pantallas táctiles, así que nunca debe ser el único mecanismo para una acción.</dd>
+        <dt>Casos de uso</dt><dd>Eleve botones, cambie color de enlaces, muestre submenús (deferido al volar), efecto de presión en tarjetas.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:focus / :focus-visible</code><div class="h3">Foco del teclado</div><p style="font-size:.83rem;">Elemento con el foco de navegación.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">input:focus { border-color: #3b82f6; }
+:focus-visible { outline: 3px solid #60a5fa; }</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>:focus</code> coincide mientras el elemento recibe foco (clic o teclado). <code>:focus-visible</code> solo cuando el foco llega por <strong>teclado</strong>.</dd>
+        <dt>¿Cómo y cuándo se usa?</dt><dd>Usa <code>:focus-visible</code> para el anillo accesible (WCAG 2.4.7) y <code>:focus</code> para estados suaves de campos.</dd>
+        <dt>Casos de uso</dt><dd>Borde del input al editar, anillo de foco en Tar para navegar, respetar <code>outline: none</code> solo con alternativa visible.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:first-child / nth-child()</code><div class="h3">Posición estructural</div><p style="font-size:.83rem;">Posición dentro de su padre.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">li:first-child { font-weight: 700; }
+li:nth-child(2n) { background: #f1f5f9; }
+li:last-child { border-bottom: none; }</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Seleccionan según el orden real entre hermanos. <code>nth-child(2n)</code> pares, <code>3n+1</code> cada tercero empezando en el primero.</dd>
+        <dt>¿Cómo y cuándo se usa?</dt><dd>Zebras de tablas y listas, quitar bordes del último ítem, destacar el primero. Ojo: <code>nth-child</code> cuenta <strong>todos</strong> los hermanos; <code>nth-of-type</code> solo los de esa etiqueta.</dd>
+        <dt>Casos de uso</dt><dd>Filas alternadas, espaciado de tarjetas, <code>nth-child(n+4)</code> para ocultar lo que desborda.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:not( ) / :is( ) / :where( )</code><div class="h3">Funciones lógicas</div><p style="font-size:.83rem;">Negar, agrupar e igualar peso.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">input:not(:disabled) { cursor: text; }
+:is(h1, h2, h3) { line-height: 1.25; }
+:where(a, a:visited) { color: inherit; }</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>:not()</code> excluye; <code>:is()</code> aplica a cualquiera de la lista usando la especificidad del más específico; <code>:where()</code> como <code>:is()</code> pero con especificidad cero.</dd>
+        <dt>¿Cómo y cuándo se usa?</dt><dd><code>:not()</code> para excepciones claras; <code>:is()</code> para agrupar encabezados; <code>:where()</code> para resets suaves que cualquier regla posterior sobrescriba fácilmente.</dd>
+        <dt>Casos de uso</dt><dd>Desactivar estilos de hover en el botón activo, agrupar h1–h6 en una regla, resets de enlaces reutilizables.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:has( )</code><div class="h3">Relacional (padre)</div><p style="font-size:.83rem;">Elemento que CONTIENE a otro.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">.card:has(> img) { padding: 0; }
+form:has(input:invalid) { border-color: #ef4444; }</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Selecciona un elemento porque <strong>contiene</strong> (o cumple) el selector de su argumento: el único selector que "mira hacia dentro".</dd>
+        <dt>¿Cómo y cuándo se usa?</dt><dd>Estilos condicionados a la presencia de un hijo o a un estado interno; permite <strong>componentes sin JavaScript</strong>.</dd>
+        <dt>Casos de uso</dt><dd>Sección con imagen dobla su padding, tarjetas cuyo enlace interno tiene focus, formulario inválido resaltado al vuelo.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:root / :target / :empty</code><div class="h3">Documento y anclas</div><p style="font-size:.83rem;">Raíz, destino de la URL y vacíos.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">:root { --accent: #3b82f6; }
+section:target { outline: 2px solid --accent; }</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>:root</code> es el elemento <code>&lt;html&gt;</code> (ideal para variables globales). <code>:target</code> resalta el elemento al que apunta el fragmento de la URL (<code>#seccion</code>).</dd>
+        <dt>¿Cómo y cuándo se usa?</dt><dd><code>:root</code> para design tokens; <code>:target</code> para brillar la sección alcanzada por un enlace de navegación.</dd>
+        <dt>Casos de uso</dt><dd>Variables de tema claro/oscuro, TOC resaltado, acordeones solo-CSS con <code>:target</code>.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:checked / :disabled / :required</code><div class="h3">Formularios</div><p style="font-size:.83rem;">Estados de controles de formulario.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">input:checked + label { color: #3b82f6; }
+input:disabled { opacity: .5; cursor: not-allowed; }</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Cada estado del control: marcado, deshabilitado, requerido, válido (<code>:valid</code>), inválido (<code>:invalid</code>), en rango, autocompletado.</dd>
+        <dt>¿Cómo y cuándo se usa?</dt><dd>Feedback del formulario sin JS: resaltar el radio activo (con <code>+</code> alcanzas la etiqueta), atenuar lo deshabilitado, marcar lo obligatorio.</dd>
+        <dt>Casos de uso</dt><dd>Wizard por pestañas con radios, estilos de opción seleccionada, mensaje de error visual en inputs inválidos.</dd>
+      </dl>
+    </div></div>
+  </div>
+
+  <div class="h2">4 · Pseudo-elementos (partes y contenido decorativo)</div>
+  <p style="font-size:.85rem;">Se escriben con <strong>doble dos puntos</strong> (<code>::</code>) y estilizan una <em>parte</em> del elemento (primera letra, línea, marcador, selección) o crean contenido extra. Son elementos que <strong>no existen en el HTML</strong>: nacen y mueren con el CSS.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">q::before { content: "«"; }  q::after { content: "»"; }
+p::first-letter { font-size: 2.5em; float: left; }
+p::first-line { font-variant: small-caps; }
+::selection { background: #3b82f6; color: #fff; }
+li::marker { color: #3b82f6; }
+input::placeholder { color: #94a3b8; }</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd><code>::before/::after</code> insertan contenido <strong>decorativo</strong> (vrúa la propiedad <code>content</code>); <code>::first-letter/::first-line</code> estilizan partes tipográficas; <code>::selection</code> el texto marcado; <code>::marker</code> la viñeta; <code>::placeholder</code> el texto guía del input.</dd>
+      <dt>¿Cómo y cuándo se usa?</dt><dd>Para adornos que no deben contaminar el HTML (comillas, iconos, capas de fondo, separadores) y para personalizar la tipografía de partes concretas del texto.</dd>
+      <dt>Casos de uso</dt><dd>Letra capital, comillas tipográficas automáticas, iconos de enlace externo, separadores de sección, placeholder más claro.</dd>
+    </dl>
+  </div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> <code>::before</code> y <code>::after</code> requieren <code>content</code> aunque sea vacío (<code>content: ""</code>), y solo funcionan en elementos que aceptan contenido (no en <code>img</code> ni <code>input</code> directamente).</span></div>
+
+  <div class="h2">5 · Especificidad al detalle</div>
   <p>Cuando varias reglas apuntan al mismo elemento gana la de mayor especificidad; en empate, la última definida. El peso se lee como <code>(a, b, c, d)</code>: conteo de IDs, conteo de clases/atributos/pseudo-clases y conteo de elementos/pseudo-elementos.</p>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">#menu .item a { color: blue; }    /* ID (1) + clase (1) + elemento (1) => (1,1,1) */
 .menu-item a { color: red; }     /* clase (1) + elemento (1) => (0,1,1) pierde */
@@ -238,7 +347,111 @@ a { color: green; }              /* solo elemento (1) => (0,0,1) pierde igual */
   </div>
   <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> usa <code>:where()</code> cuando quieras especificidad cero (clases de reset) y <code>:is()/:has()</code> cuando necesites condicionar sin inflar peso; evita niveles de anidación largos.</span></div>
   <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> <code>!important</code> no se cuenta como especificidad: rompe la cascada y solo empata por orden. Antes de usarlo, reduce el peso del selector.</span></div>
-  <div class="quiz-box" data-quiz="selectores"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Selectores</span><span class="quiz-score-badge" id="qscore-selectores">0/3</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-selectores"></div></div>
+  <div class="success-box"><i class="fa fa-check-circle"></i><span><strong>Buena práctica:</strong> Preferir clases sobre IDs para los estilos. Los IDs deben reservarse para anclas de página y JavaScript. Además, mantén la especificidad "plana": evita <code>#id .clase .otra</code>.</span></div>
+
+  <div class="h2">Mini-juego: adivina el selector</div>
+  <div class="sel-game-wrap" data-aos="fade-up">
+    <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.8rem;">¿Qué selector aplica estilos a los elementos <strong style="color:var(--accent-alt);">resaltados</strong>?</p>
+    <div class="sel-game-board" id="sel-board">Cargando...</div>
+    <div class="sel-answer-row" id="sel-answers"></div>
+    <div id="sel-feedback" style="margin-top:.6rem;font-size:.82rem;min-height:1.4rem;"></div>
+    <button onclick="nextSelChallenge()" style="margin-top:.8rem;background:var(--bg-2);border:1px solid var(--border);color:var(--text-muted);border-radius:var(--radius-sm);padding:.35rem .9rem;font-size:.75rem;cursor:pointer;font-family:var(--font);transition:all var(--transition);" onmouseover="this.style.borderColor='var(--accent)'" onmouseout="this.style.borderColor='var(--border)'">
+      <i class="fa fa-forward"></i> Siguiente reto
+    </button>
+  </div>
+
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p>El truco de los <strong>combinadores</strong> es elegir el más estricto que resuelva el caso: <code>&gt;</code> evita que un estilo se filtre a anidaciones profundas, mientras que <code>+</code> y <code>~</code> estilizan el texto que sigue a un título sin añadir clases. Las funciones lógicas como <code>:is()</code> mantienen además la especificidad bajo control.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Combinadores y funciones lógicas */
+nav &gt; ul { display: flex; }           /* hijo directo de nav */
+h2 + p { font-weight: 600; }           /* el p justo después de un h2 */
+h2 ~ p { color: var(--text-muted); }   /* todos los p posteriores */
+:is(h1, h2, h3) { line-height: 1.25; } /* agrupa sin repetir la regla */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Cada combinador exige una relación distinta en el árbol del documento y aplica el estilo al elemento indicado.</dd>
+      <dt>¿Qué se usa?</dt><dd>Hijo directo (<code>&gt;</code>), hermano adyacente (<code>+</code>), hermanos generales (<code>~</code>) y la función <code>:is()</code> para agrupar.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Menos clases de relleno en el HTML y estilos que reaccionan a la estructura real del contenido.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Resultado visual</div>
+    <ul style="list-style:none;display:flex;gap:1rem;margin:0 0 .6rem;padding:0;">
+      <li style="background:rgba(59,130,246,.18);padding:.4rem .9rem;border-radius:.4rem;font-size:.85rem;">nav &gt; ul</li>
+      <li style="border:1px solid var(--border);padding:.4rem .9rem;border-radius:.4rem;font-size:.85rem;">ítem</li>
+    </ul>
+    <p style="font-weight:600;margin:0;">Este párrafo es el hermano adyacente del título anterior (h2 + p).</p>
+  </div>
+  <div class="glass-card"><strong class="h3">Cómo aplicarlo en un proyecto real</strong><ul style="margin-top:.5rem;">
+    <li>En el <strong>HEADER</strong> y la navegación: <code>nav &gt; ul</code> apunta solo a los ítems directos y <code>a:hover</code> da el feedback sin depender de clases por enlace.</li>
+    <li>En <strong>CAJAS</strong> y tarjetas: <code>.card + .card</code> añade margen solo entre tarjetas seguidas y <code>.card:has(&gt; img)</code> quita el padding cuando hay imagen.</li>
+    <li>En <strong>LISTAS</strong> y tablas: <code>li:first-child</code> y <code>li:last-child</code> quitan los bordes de los extremos y <code>li:nth-child(2n)</code> pinta las filas alternas.</li>
+  </ul></div>
+  <ul style="margin:.6rem 0 0 1.2rem;">
+    <li>Prefiere <code>&gt;</code> sobre el descendente para no aplicar estilos a anidaciones profundas accidentales.</li>
+    <li>Usa <code>:where()</code> para resets que quieras sobrescribir después y <code>:is()</code> solo cuando agrupes reglas equivalentes.</li>
+    <li>Reserva los ids para anclas y JavaScript; una especificidad «plana» de clases se sobrescribe sin <code>!important</code>.</li>
+    <li>Acompaña todo <code>:hover</code> con su <code>:focus-visible</code> para que la interacción no dependa solo del mouse.</li>
+  </ul>
+
+  <div class="h2">6 · Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>box-sizing</code></td><td>Elige el modelo de caja; en los resets suele ir con el selector universal.</td><td><code>border-box</code>, <code>content-box</code></td><td><code>* { box-sizing: border-box }</code></td></tr>
+        <tr><td><code>margin</code></td><td>Espacio exterior de la caja; el reset lo lleva a 0.</td><td><code>0</code>, <code>auto</code>, <code>1rem</code></td><td><code>* { margin: 0 }</code></td></tr>
+        <tr><td><code>color</code></td><td>Color del texto; muy común en estados como <code>:hover</code>.</td><td><code>red</code>, <code>#3b82f6</code>, <code>inherit</code></td><td><code>a:hover { color: #1d4ed8 }</code></td></tr>
+        <tr><td><code>background</code></td><td>Fondo de la caja; sirve para resaltar posiciones concretas.</td><td><code>#f1f5f9</code>, <code>#3b82f6</code>, <code>transparent</code></td><td><code>li:nth-child(2n) { background: #f1f5f9 }</code></td></tr>
+        <tr><td><code>border-radius</code></td><td>Redondea las esquinas; típico en imágenes de artículo.</td><td><code>8px</code>, <code>50%</code>, <code>.5em</code></td><td><code>article img { border-radius: 8px }</code></td></tr>
+        <tr><td><code>transform</code></td><td>Transforma el elemento; base de las micro-interacciones.</td><td><code>translateY(-2px)</code>, <code>rotate(45deg)</code></td><td><code>.btn:hover { transform: translateY(-2px) }</code></td></tr>
+        <tr><td><code>outline</code></td><td>Anillo exterior; clave en el foco accesible con <code>:focus-visible</code>.</td><td><code>3px solid #60a5fa</code>, <code>none</code></td><td><code>:focus-visible { outline: 3px solid #60a5fa }</code></td></tr>
+        <tr><td><code>display</code></td><td>Tipo de caja que genera el elemento; refuerza atributos como <code>[hidden]</code>.</td><td><code>block</code>, <code>none</code>, <code>flex</code></td><td><code>[hidden] { display: none !important }</code></td></tr>
+        <tr><td><code>content</code></td><td>Genera el contenido decorativo de <code>::before</code> y <code>::after</code>.</td><td><code>"«"</code>, <code>""</code>, <code>attr(data-x)</code></td><td><code>q::before { content: "«" }</code></td></tr>
+        <tr><td><code>font-weight</code></td><td>Grosor de la letra; resalta el primer hijo o los encabezados.</td><td><code>400</code>, <code>700</code>, <code>900</code></td><td><code>li:first-child { font-weight: 700 }</code></td></tr>
+        <tr><td><code>line-height</code></td><td>Alto de línea; mejora la lectura en encabezados agrupados.</td><td><code>1.25</code>, <code>1.7</code>, <code>1.5</code></td><td><code>:is(h1, h2, h3) { line-height: 1.25 }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>*</code></td><td>Universal: todos los elementos; ideal para resets globales.</td><td>(0,0,0)</td><td><code>* { box-sizing: border-box }</code></td></tr>
+        <tr><td><code>.clase</code></td><td>Clase: reutilizable y con especificidad equilibrada.</td><td>(0,1,0)</td><td><code>.btn { display: inline-block }</code></td></tr>
+        <tr><td><code>#id</code></td><td>ID: único por página y difícil de sobrescribir.</td><td>(1,0,0)</td><td><code>#hero { padding-top: 4rem }</code></td></tr>
+        <tr><td><code>div &gt; p</code></td><td>Combinador hijo directo: solo los <code>&lt;p&gt;</code> hijos inmediatos.</td><td>(0,0,2)</td><td><code>main &gt; article { padding: 1rem }</code></td></tr>
+        <tr><td><code>h2 + p</code></td><td>Combinador hermano adyacente: el <code>&lt;p&gt;</code> justo después de un <code>&lt;h2&gt;</code>.</td><td>(0,0,2)</td><td><code>h2 + p { font-weight: 600 }</code></td></tr>
+        <tr><td><code>h2 ~ p</code></td><td>Combinador hermanos generales: todos los <code>&lt;p&gt;</code> posteriores.</td><td>(0,0,2)</td><td><code>h3 ~ p { line-height: 1.7 }</code></td></tr>
+        <tr><td><code>[type="email"]</code></td><td>Atributo con valor exacto: estilos condicionados sin clases.</td><td>(0,1,0)</td><td><code>input[type="email"] { border-color: #3b82f6 }</code></td></tr>
+        <tr><td><code>:hover</code></td><td>Pseudo-clase de estado: puntero encima del elemento.</td><td>(0,1,0)</td><td><code>.btn:hover { transform: translateY(-2px) }</code></td></tr>
+        <tr><td><code>:focus-visible</code></td><td>Pseudo-clase de foco por teclado (WCAG 2.4.7).</td><td>(0,1,0)</td><td><code>:focus-visible { outline: 3px solid #60a5fa }</code></td></tr>
+        <tr><td><code>:nth-child(2n)</code></td><td>Pseudo-clase estructural: filas pares entre hermanos.</td><td>(0,1,0)</td><td><code>li:nth-child(2n) { background: #f1f5f9 }</code></td></tr>
+        <tr><td><code>:has(&gt; img)</code></td><td>Pseudo-clase relacional: selecciona el padre que contiene al argumento.</td><td>(0,1,0) más argumento</td><td><code>.card:has(&gt; img) { padding: 0 }</code></td></tr>
+        <tr><td><code>::before</code></td><td>Pseudo-elemento: inserta contenido decorativo al inicio.</td><td>(0,0,1)</td><td><code>q::before { content: "«" }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>(0,0,0)</code></td><td>Especificidad del selector universal.</td><td>La más baja posible; cualquier otra regla la gana.</td><td>Resets con <code>*</code> y bases con <code>:where()</code>.</td></tr>
+        <tr><td><code>(0,0,1)</code></td><td>Un elemento o pseudo-elemento.</td><td>Gana a reglas menos específicas, pierde frente a clases.</td><td>Estilos por etiqueta (<code>p</code>, <code>a</code>).</td></tr>
+        <tr><td><code>(0,1,0)</code></td><td>Una clase, atributo o pseudo-clase.</td><td>Vence a las reglas de elemento.</td><td>Componentes y estados de UI.</td></tr>
+        <tr><td><code>(1,0,0)</code></td><td>Un id.</td><td>Muy difícil de sobrescribir por otras reglas.</td><td>Anclas de página y elementos únicos.</td></tr>
+        <tr><td><code>especificidad 0</code></td><td>Comportamiento de <code>:where()</code>.</td><td>La regla nunca infla el peso del selector.</td><td>Resets que quieras sobrescribir después.</td></tr>
+        <tr><td><code>máxima de la lista</code></td><td>Comportamiento de <code>:is()</code>.</td><td>La regla hereda la especificidad del argumento más específico.</td><td>Agrupar encabezados <code>h1</code>–<code>h6</code> en una regla.</td></tr>
+        <tr><td><code>"«"</code></td><td>Valor de <code>content</code> para contenido generado.</td><td>Inserta texto o símbolos decorativos en el documento.</td><td>Comillas, iconos y separadores con <code>::before</code>/<code>::after</code>.</td></tr>
+        <tr><td><code>!important</code></td><td>Anotación que rompe la cascada.</td><td>Gana sobre cualquier especificidad (solo orden decide entre sí).</td><td>Parches puntuales; evita depender de él.</td></tr>
+      </tbody>
+    </table>
+  </div>
+<div class="quiz-box" data-quiz="selectores"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Selectores</span><span class="quiz-score-badge" id="qscore-selectores">0/3</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-selectores"></div></div>
 </section>
 
 <div class="section-pagination"><a class="pag-link prev" href="sintaxis.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Sintaxis</strong></span></a><a class="pag-link next" href="colores.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Colores</strong></span><i class="fa fa-arrow-right"></i></a></div>
@@ -268,12 +481,12 @@ a { color: green; }              /* solo elemento (1) => (0,0,1) pierde igual */
       </ul>
     </div>
     <div>
-      <div class="footer-title">Layout y Efectos</div>
+      <div class="footer-title">Maquetación y efectos</div>
       <ul class="footer-links">
-        <li><a href="../../pages/layout/flexbox.html">Flexbox</a></li>
-        <li><a href="../../pages/layout/grid.html">CSS Grid</a></li>
-        <li><a href="../../pages/ui/animaciones.html">Animaciones</a></li>
-        <li><a href="../../pages/ui/filtros.html">Filtros CSS</a></li>
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
       </ul>
     </div>
     <div>
@@ -289,7 +502,7 @@ a { color: green; }              /* solo elemento (1) => (0,0,1) pierde igual */
       <div class="footer-title">Cierre de la guía</div>
       <ul class="footer-links">
         <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
-        <li><a href="../../pages/ui/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
         <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
       </ul>
     </div>
@@ -301,12 +514,24 @@ a { color: green; }              /* solo elemento (1) => (0,0,1) pierde igual */
 <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
 
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
 <script src="../../assets/js/main.js"></script>
 
 </body>

@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Librerías y Frameworks · Fundamentos de CSS | CSS Master Guide</title>
+<meta name="description" content="Lección Librerías y Frameworks del módulo Fundamentos de CSS de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-lightbulb"></i> Fundamentos de CSS</a>
+  <span class="sep">/</span>
+  <span class="current">Librerías y Frameworks</span>
+</nav>
+
+<section id="librerias" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon"><i class="fa fa-cubes"></i></div>
+    <div style="flex:1"><div class="section-num">14 · Librerías y Frameworks</div><h2 class="section-title">Librerías y Frameworks CSS</h2><div class="section-meta"><span class="level-badge lb-basic">Básico</span><span class="read-time"><i class="fa fa-clock"></i> ~14 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('librerias',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p style="font-size:.87rem;">Un <strong>framework</strong> CSS es un conjunto de estilos preescritos (y a veces JavaScript) que resuelve la parte repetitiva de la interfaz: normalización, grid, componentes y utilidades. Un <strong>librería</strong> o <em>toolset</em> aporta piezas concretas (buttons, tokens, helpers) sin imponer una estructura. Esta lección compara los grandes nombres —Bootstrap, Tailwind, Bulma…— para que sepas <strong>a) qué hace cada uno</strong>, <strong>b) cómo se usa</strong> y <strong>c) cuándo conviene elegirlo</strong>.</p>
+
+  <div class="h2">1 · Librería, framework: primeras distinciones</div>
+  <div class="card-grid cols-3">
+    <div class="glass-card"><code class="chip">CSS propio</code><div class="h3">Escribir tu CSS</div><p style="font-size:.83rem;">Nada intermedio: tú controlas cada propiedad.</p><div class="code-explain" style="margin-top:.6rem;">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es?</dt><dd>Tú defineles reglas, nombres y estructura (a menudo con metodologías como BEM o ITCSS).</dd>
+        <dt>¿Cómo se usa?</dt><dd>Ideal cuando el diseño es muy personalizado y el equipo ya domina CSS.</dd>
+        <dt>Casos de uso</dt><dd>Landings de marca, sistemas de diseño propios, sitios con presupuesto de bytes mínimo.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">CSS framework</code><div class="h3">Framework de componentes</div><p style="font-size:.83rem;">Clases listas: buttons, cards, grid de 12.</p><div class="code-explain" style="margin-top:.6rem;">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es?</dt><dd>Una hoja completa con estilos de componentes y layout; añades clases al HTML (<code>class="btn btn-primary"</code>) y el componente "aparece".</dd>
+        <dt>¿Cómo se usa?</dt><dd>Se enlaza por CDN o se compila; sus clases ya traen responsive, estados y accesibilidad básica.</dd>
+        <dt>Casos de uso</dt><dd>Dashboards, prototipos, equipos que no quieren escribir estilos mecánicos.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Utilidades (utility-first)</code><div class="h3">Utilidades / design tokens</div><p style="font-size:.83rem;">Clases por propiedad: <code>text-center</code>.</p><div class="code-explain" style="margin-top:.6rem;">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es?</dt><dd>Familias de clases atómicas (<code>p-4</code>, <code>bg-blue-600</code>) o tokens (<code>--spacing: 1rem</code>) con las que "compones" el estilo pieza a pieza en el HTML.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Se combinan sobre el elemento; el resultado depende de qué utilidades aplicas (Tailwind es el caso más popular).</dd>
+        <dt>Casos de uso</dt><dd>Prototipos rápidos, diseños fluidos, proyectos donde el CSS generado se purga al mínimo.</dd>
+      </dl>
+    </div></div>
+  </div>
+
+  <div class="h2">2 · Comparativa completa de los grandes nombres</div>
+  <p style="font-size:.85rem;">Cada opción entra en una categoría distinta: no compiten "todos contra todos", sino por <strong>estilo de trabajo</strong>. Escoge según cómo piensa tu equipo el CSS.</p>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">Bootstrap</code><div class="h3">Component framework</div><p style="font-size:.83rem;">El clásico: componentes listos y grid.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es y cómo se usa?</dt><dd>Clases de componentes (navbar, dropdown, modal), grid de 12 columnas y utilidades; incluye JavaScript para la interacción (bundles de ~28 KB gzipped de CSS + ~60 KB de JS). Se añade con <code>link</code> + <code>script</code> por CDN y basta.</dd>
+        <dt>Ventajas</dt><dd>Curva de inicio casi nula, documentación enorme, secciones completas salen en minutos, acceso por teclado integrado en sus widgets.</dd>
+        <dt>Cuándo elegirlo</dt><dd>Dashboards y administradores, prototipos, equipos sin CSS profundo o con plazos cortísimos.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Tailwind CSS</code><div class="h3">Utility-first</div><p style="font-size:.83rem;">Clases atómicas que compones en el HTML.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es y cómo se usa?</dt><dd>No hay componentes: escribes utilidades (<code>flex items-center gap-4 bg-blue-600</code>). Se configura en <code>tailwind.config</code> y se compila con un build (o Play CDN para prototipos); la salida se <strong>purga</strong>: solo pesa lo que usas.</dd>
+        <dt>Ventajas</dt><dd>Diseño muy personalizado sin overrides, peso final mínimo, sin JS, coherencia por tokens, gran ecosistema.</dd>
+        <dt>Cuándo elegirlo</dt><dd>Productos con diseño a medida, equipos que prefieren CSS generado "a aire" y páginas que deben cargar ultra-rápido.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Bulma</code><div class="h3">Solo CSS, semántico</div><p style="font-size:.83rem;">Clases descriptivas sin JavaScript.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es y cómo se usa?</dt><dd>Framework 100% CSS con clases semánticas (<code>is-primary</code>, <code>has-text-centered</code>) y flexbox por dentro; no lleva JS incluido (tú añades lo que necesites).</dd>
+        <dt>Ventajas</dt><dd>Bastante ligero, legible en el HTML, sin híbridos JS, ideal para sitios estáticos o JAMstack.</dd>
+        <dt>Cuándo elegirlo</dt><dd>Landings y blogs que quieren calidad rápida sin interacciones complejas propias de Bootstrap.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Foundation</code><div class="h3">Framework empresarial</div><p style="font-size:.83rem;">Robusto y modular.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es y cómo se usa?</dt><dd>Similar en espíritu a Bootstrap (componentes, grid, Sass/SCSS) pero más orientado a proyectos enterprise con Sass avanzado (a usar el sistema de tips y breakpoints).</dd>
+        <dt>Ventajas</dt><dd>Modularidad real por Sass, sin opiniones fuertes de diseño.</dd>
+        <dt>Cuándo elegirlo</dt><dd>Bases corporativas con equipo que ya trabaja con Sass y quiere controlar el build.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Pico / Pure</code><div class="h3">Librerías mínimas</div><p style="font-size:.83rem;">Pocos KB, estilos base sólidos.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es y cómo se usa?</dt><dd>Pico.css es una hoja de ~10 KB que estiliza tus elementos <em>sin clases</em> (el HTML semántico ya se ve bien); Pure es un set de módulos CSS pequeños y agnósticos.</dd>
+        <dt>Ventajas</dt><dd>Peso mínimo, respetado del sistema y accesible, sobreescribes casi todo.</dd>
+        <dt>Cuándo elegirlas</dt><dd>Artículos, docs, MVPs que no quieren ni clases ni build y dejan que el diseño propio crezca encima.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Open Props / tokens</code><div class="h3">Design tokens sueltos</div><p style="font-size:.83rem;">Variables que adoptas, no un look.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es y cómo se usa?</dt><dd>Cajas de custom properties (<code>--red-600</code>, <code>--ease-spring</code>, <code>--size-fluid-2</code>) y utilidades CSS-only que consumes con <code>var()</code> dentro TU CSS.</dd>
+        <dt>Ventajas</dt><dd>Usas tokens probados sin renunciar a escribir el CSS tú mismo; ideal junto a arquitectura propia.</dd>
+        <dt>Cuándo elegirlo</dt><dd>Cuando quieres consistencia de escala sin adoptar el look de un framework.</dd>
+      </dl>
+    </div></div>
+  </div>
+
+  <div class="h2">3 · Bootstrap vs Tailwind, cara a cara</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Criterio</th><th>Bootstrap 5</th><th>Tailwind CSS 4</th></tr></thead>
+      <tbody>
+        <tr><td>Filosofía</td><td>Componentes listos (btn, card, navbar)</td><td>Utilidades atómicas que tú compones</td></tr>
+        <tr><td>Cómo se escribe</td><td><code>&lt;button class="btn btn-primary"&gt;</code></td><td><code>&lt;button class="bg-blue-600 px-4 py-2 rounded"&gt;</code></td></tr>
+        <tr><td>Peso en el navegador</td><td>~28 KB CSS gzipped (entero) + JS opcional</td><td>Solo lo que usas (build); purga en producción</td></tr>
+        <tr><td>JavaScript</td><td>Incluido para dropdowns, modales…</td><td>Sin JS de framework</td></tr>
+        <tr><td>Personalización</td><td>Vía variables Sass/CSS y overrides</td><td>Config por tokens; el diseño "es tuyo" casi del 100%</td></tr>
+        <tr><td>Curva de aprendizaje</td><td>Baja (copiar-pegar componentes)</td><td>Media (aprender el sistema de utilidades)</td></tr>
+        <tr><td>Mejor para</td><td>Prototipos, admins, velocidad de construcción</td><td>Productos personalizados, rendimiento crítico</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="demo-box" data-aos="fade-up">
+    <div class="demo-label"><i class="fa fa-code"></i> El mismo botón: Bootstrap vs Tailwind vs CSS propio</div>
+    <svg viewBox="0 0 760 180" style="width:100%;height:auto;font-family:JetBrains Mono,monospace;" role="img" aria-label="Comparación de marcado de un botón en Bootstrap, Tailwind y CSS propio">
+      <text x="16" y="26" font-size="12" font-weight="700" fill="#3b82f6">BOOTSTRAP — clases de componente</text>
+      <rect x="16" y="36" width="728" height="30" rx="6" fill="rgba(59,130,246,.09)"/>
+      <text x="26" y="56" font-size="12" fill="#94a3b8">&lt;button <tspan fill="#f59e0b">class</tspan>=<tspan fill="#22c55e">"btn btn-primary"</tspan>&gt;Enviar&lt;/button&gt;</text>
+      <text x="16" y="90" font-size="12" font-weight="700" fill="#10b981">TAILWIND — utilidades</text>
+      <rect x="16" y="100" width="728" height="30" rx="6" fill="rgba(16,185,129,.09)"/>
+      <text x="26" y="120" font-size="12" fill="#94a3b8">&lt;button <tspan fill="#f59e0b">class</tspan>=<tspan fill="#22c55e">"bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded"</tspan>&gt;Enviar&lt;/button&gt;</text>
+      <text x="16" y="154" font-size="12" font-weight="700" fill="#f59e0b">CSS PROPIO — una clase y tus reglas</text>
+      <rect x="16" y="164" width="728" height="0" rx="6" fill="rgba(245,158,11,.09)"/>
+      <text x="26" y="180" font-size="12" fill="#94a3b8">&lt;button <tspan fill="#f59e0b">class</tspan>=<tspan fill="#22c55e">"btn-enviar"</tspan>&gt;Enviar&lt;/button&gt;  ·  .btn-enviar { background:#2563eb; … }</text>
+    </svg>
+  </div>
+
+  <div class="h2">4 · ¿Cómo se integran? CDN y build tools</div>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">&lt;link&gt; + CDN</code><div class="h3">CDN (sin build)</div><p style="font-size:.83rem;">Enlazar la hoja directamente.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Un <code>&lt;link&gt;</code> a un CDN (jsDelivr, unpkg, cdnjs) carga el framework completo listo para usar, sin instalar nada.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Ideal para Bootstrap y Bulma; en Tailwind el CDN "oficial" es solo para jugar (no es apto para producción por rendimiento).</dd>
+        <dt>Casos de uso</dt><dd>Prototipos, HTML suelto, dependencias que no quieres versionar.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">npm + build</code><div class="h3">Compilar con bundler</div><p style="font-size:.83rem;">Solo lo que usas, versionado.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Instalas el paquete (<code>npm i tailwindcss</code>) y en el build se generan estilos: se pueden customizar por config, importar parciales Sass, y en producción se purga.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Config, import en el CSS (<code>@import "tailwindcss"</code>) o SCSS (<code>@use "bootstrap/scss/bootstrap"</code> con variable sobreescritas antes).</dd>
+        <dt>Casos de uso</dt><dd>Proyectos con Vite/webpack, apps con un solo bundle final, customización real del framework.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">@layer / CSS vars</code><div class="h3">Sobrescribir sin combate</div><p style="font-size:.83rem;">Tu CSS gana a la librería sin guerras.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Bootstrap 5 define sus colores como variables (<code>--bs-primary</code>); Tailwind alimenta un <code>theme</code>. Puedes repintar todo cambiando tokens o reordenar prioridades con <code>@layer</code>.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Redefine una variable global tras cargar el framework, o declara tus utilidades dentro del <code>@layer</code> que vaya al final para que tu CSS naturalmente gane orden, sin especificidad extrema.</dd>
+        <dt>Casos de uso</dt><dd>Marca sobre un frame listo, temas claro/oscuro con tokens, convenciones internas que no combaten con la librería.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Sass / preprocesadores</code><div class="h3">CSS con superpoderes</div><p style="font-size:.83rem;">Variables, nesting, mixins y parciales.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Sass (SCSS) compila a CSS: añade variables propias (<code>$primary</code>), anidación, <code>@mixin</code> y <code>@use</code> por módulos. Ironía residual: mucho de esto ya existe como custom properties y nesting nativo.</dd>
+        <dt>¿Cómo se usa?</dt><dd>A menudo es la capa donde se personalizan los frameworks Sass-based (Bootstrap, Foundation): importas y sobreescribes variables antes de compilar.</dd>
+        <dt>Casos de uso</dt><dd>Bases enterprise, theming de frameworks, equipos heredados con SCSS.</dd>
+      </dl>
+    </div></div>
+  </div>
+
+  <div class="h2">5 · Riesgos reales y cómo esquivarlos</div>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">Peso</code><div class="h3">Un framework entero para 3 botones</div><p style="font-size:.83rem;">CDN completo vs CSS purgado.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué pasa?</dt><dd>Cargar Bootstrap completo para un landing de marca es desmesurado: las utilidades de Tailwind sin build pesan poco.</dd>
+        <dt>¿Cómo se evita?</dt><dd>Compilar, purgar o elegir una librería mínima; medir con "Coverage" en DevTools cuánto CSS realmente usas.</dd>
+        <dt>Casos de uso</dt><dd>Revistas HTML: una librería mínima (Pico, Pure) suele ser suficiente.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Design genérico</code><div class="h3">Estética de "plantilla"</div><p style="font-size:.83rem;">Todo el mundo reconoce Bootstrap sin tocar.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué pasa?</dt><dd>Los componentes por defecto se ven iguales en miles de sitios; el look pierde identidad.</dd>
+        <dt>¿Cómo se evita?</dt><dd>Sobrescribir tokens (variables), combinar con tipografía y utilidades propias, o usar un framework de utilidades como Tailwind que deja el diseño 100% tuyo.</dd>
+        <dt>Casos de uso</dt><dd>Cualquier sitio de marca que use Bootstrap debe fijar al menos colores, radios y fuentes.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Dependencia</code><div class="h3">Actualizar o morir</div><p style="font-size:.83rem;">Major versions rompen API.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué pasa?</dt><dd>Bootstrap 4→5, Tailwind 3→4 o la eliminación de utilidades te obligan a migrar el HTML.</dd>
+        <dt>¿Cómo se evita?</dt><dd>Congelar versiones, omitir deep dependencies, y mantener el framework delgado (cuanto menos marco, menos migración).</dd>
+        <dt>Casos de uso</dt><dd>Side projects que llevan años en prod; documentarlo en el README del proyecto.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">No sustituye al CSS</code><div class="h3">El framework no te exime de aprender</div><p style="font-size:.83rem;">Llega el día del layout raro.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué pasa?</dt><dd>Cuando un componente debe resolverse "al revés" de lo que ofrece la librería, hay que entender el box model, flex y la especificidad para salir del paso.</dd>
+        <dt>¿Cómo se evita?</dt><dd>Aprender CSS real (como en esta guía) y ver el framework como un atajo de PRODUCTO, no como el conocimiento.</dd>
+        <dt>Casos de uso</dt><dd>Ajustes finos de accesibilidad, layouts no estándar, optimizaciones de rendimiento.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Regla de oro:</strong> <em>Bootstrap te da el "qué", Tailwind te da el "cómo", Open Props te da los "porqué" (tokens), y el CSS propio te da el "cuándo".</em> El mejor proyecto suele combinar: un framework o librería para la base y tu CSS para la identidad.</span></div>
+  <div class="success-box"><i class="fa fa-check-circle"></i><span><strong>Buena práctica:</strong> decide el stack por "coste vs control": admin → Bootstrap; producto a medida → Tailwind si quieres rápido, o tokens + CSS propio; contenido estático → librería mínima. Y SIEMPRE mide el peso final de tu CSS en producción.</span></div>
+  <div class="info-box"><i class="fa fa-circle-info"></i><span><strong>Dónde aprender más:</strong> siempre acude a la documentación oficial (en español en MDN, y para cada framework: getbootstrap.com, tailwindcss.com, bulma.io, pico.css). Evita tutoriales desactualizados de versiones muy antiguas.</span></div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p>Un framework se personaliza sin pelearte con la especificidad: repintas sus <em>tokens</em> (variables CSS como <code>--bs-primary</code>) y ordenas tu CSS en <code>@layer utilidades</code> para que gane de forma natural cuando lo necesites.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* 1 · Repintar el framework con sus tokens */
+:root {
+  --bs-primary: #7c3aed;                 /* nuevo color de marca */
+  --bs-btn-border-radius: .75rem;        /* radios redondeados */
+}
+
+/* 2 · Utilidades propias en una capa final */
+@layer base, framework, utilidades;
+@layer utilidades {
+  .card-marca { border-radius: 1rem; box-shadow: 0 8px 24px rgb(0 0 0 / .08); }
+}
+
+/* 3 · Componer utilidades en el HTML (Tailwind-style) */
+/* &lt;button class="bg-blue-600 px-4 py-2 rounded"&gt;Enviar&lt;/button&gt; */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Cambia el look del framework sin editarlo y deja que tu CSS gane por orden de capas, no por especificidad.</dd>
+      <dt>¿Qué se usa?</dt><dd>Custom properties como <code>--bs-primary</code>, la regla <code>@layer</code> con <code>utilidades</code> al final y utilidades atómicas en el HTML.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para tener la base rápida del framework y la identidad de tu marca sin combates de cascada.</dd>
+    </dl>
+  </div>
+  <div class="demo-box">
+    <div class="demo-label">El mismo botón, repintado con tokens</div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <button type="button" style="background:#0d6efd;border:none;color:#fff;padding:.6rem 1.2rem;border-radius:.375rem;cursor:pointer;">Default</button>
+      <button type="button" style="background:#7c3aed;border:none;color:#fff;padding:.6rem 1.2rem;border-radius:.75rem;cursor:pointer;">Repintado</button>
+    </div>
+    <p style="font-size:.82rem;color:var(--text-muted);margin-top:.8rem;">El segundo hereda color y radio de las variables: cambia una vez el token y todo lo que lo consume cambia.</p>
+  </div>
+  <div class="glass-card" data-aos="fade-up">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>Header y navegación:</strong> repinta <code>--bs-primary</code> y el navbar de Bootstrap hereda tu color de marca sin sobrescribir sus componentes.</li>
+      <li><strong>Tarjetas y contenedores:</strong> define utilidades propias en <code>@layer utilidades</code> (radios, sombras, espaciados) y aplícalas donde el framework no llega.</li>
+      <li><strong>Botones y formularios:</strong> compón estados con utilidades (<code>hover:bg-blue-700</code>) o con tokens (<code>--bs-btn-border-radius</code>) para mantener coherencia global.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Mide con "Coverage" de DevTools el CSS que de verdad usas antes de cargar un CDN completo.</li>
+    <li>Fija colores, radios y tipografía propios encima de un framework o todo parecerá plantilla genérica.</li>
+    <li>Si el rendimiento importa, compila y purga (Tailwind) en vez de enlazar la hoja completa.</li>
+    <li>El framework no te exime de entender flexbox, box model y especificidad: llega el día del layout raro.</li>
+  </ul>
+
+  <div class="h2">6 · Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>display</code></td><td>Tipo de caja; es la base de las utilidades <code>flex</code> y <code>grid</code>.</td><td><code>flex</code>, <code>grid</code>, <code>block</code></td><td><code>display: flex</code></td></tr>
+        <tr><td><code>gap</code></td><td>Espacio entre ítems de flex/grid; en Tailwind sale como <code>gap-4</code>.</td><td><code>1rem</code>, <code>0.5rem</code>, <code>1.25rem</code></td><td><code>gap: 1rem</code></td></tr>
+        <tr><td><code>padding</code></td><td>Espacio interior; las utilidades <code>p-4</code> y <code>px-4</code> lo aplican.</td><td><code>1rem</code>, <code>0</code>, <code>5%</code></td><td><code>padding: 1rem</code></td></tr>
+        <tr><td><code>background-color</code></td><td>Fondo; las utilidades <code>bg-blue-600</code> lo pintan con tokens.</td><td><code>#2563eb</code>, <code>transparent</code></td><td><code>background-color: #2563eb</code></td></tr>
+        <tr><td><code>color</code></td><td>Color del texto; las utilidades <code>text-white</code> lo fijan.</td><td><code>#fff</code>, <code>inherit</code>, <code>currentColor</code></td><td><code>color: #fff</code></td></tr>
+        <tr><td><code>border-radius</code></td><td>Esquinas redondeadas; la utilidad <code>rounded</code> lo controla.</td><td><code>.25rem</code>, <code>.375rem</code>, <code>50%</code></td><td><code>border-radius: .375rem</code></td></tr>
+        <tr><td><code>max-width</code></td><td>Ancho máximo; los contenedores de framework lo usan para centrar.</td><td><code>1140px</code>, <code>100%</code>, <code>65ch</code></td><td><code>max-width: 1140px</code></td></tr>
+        <tr><td><code>grid-template-columns</code></td><td>Define las columnas del grid de 12 del framework.</td><td><code>repeat(12, 1fr)</code>, <code>1fr</code></td><td><code>grid-template-columns: repeat(12, 1fr)</code></td></tr>
+        <tr><td><code>--bs-primary</code></td><td>Custom property: token de color de marca que repinta Bootstrap 5.</td><td><code>#0d6efd</code>, <code>auto</code></td><td><code>--bs-primary: #0d6efd</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>.btn { }</code></td><td>Clase de componente: la base de todo botón del framework.</td><td>(0,1,0)</td><td><code>.btn { display: inline-block }</code></td></tr>
+        <tr><td><code>.btn-primary { }</code></td><td>Clase modificadora: la variante de color principal.</td><td>(0,1,0)</td><td><code>.btn-primary { background-color: var(--bs-primary) }</code></td></tr>
+        <tr><td><code>.container { }</code></td><td>Contenedor centrado con ancho máximo según breakpoint.</td><td>(0,1,0)</td><td><code>.container { max-width: 1140px }</code></td></tr>
+        <tr><td><code>.row { }</code></td><td>Fila del grid de 12 columnas.</td><td>(0,1,0)</td><td><code>.row { display: grid; grid-template-columns: repeat(12, 1fr) }</code></td></tr>
+        <tr><td><code>.is-primary { }</code></td><td>Clase semántica de Bulma para la variante principal.</td><td>(0,1,0)</td><td><code>.is-primary { background-color: #00d1b2 }</code></td></tr>
+        <tr><td><code>.bg-blue-600 { }</code></td><td>Utilidad atómica de Tailwind: una propiedad por clase.</td><td>(0,1,0)</td><td><code>.bg-blue-600 { background-color: #2563eb }</code></td></tr>
+        <tr><td><code>:root { }</code></td><td>Elemento raíz: donde se declaran los tokens del framework.</td><td>(0,1,0)</td><td><code>:root { --ease-spring: cubic-bezier(.25,1,.5,1) }</code></td></tr>
+        <tr><td><code>@layer utilidades { }</code></td><td>Capa de cascada: ordena la prioridad de tus utilidades.</td><td>Capa (no especificidad)</td><td><code>@layer utilidades { .texto-rojo { color: red } }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>12</code></td><td>Columnas del grid de Bootstrap.</td><td>Divide cada fila en 12 fracciones combinables.</td><td>Layouts responsive de componente.</td></tr>
+        <tr><td><code>1fr</code></td><td>Fracción del grid.</td><td>Reparte el espacio disponible entre columnas.</td><td>Columnas propias fuera del framework.</td></tr>
+        <tr><td><code>p-4</code></td><td>Utilidad de espaciado de Tailwind.</td><td>Aplica <code>padding</code> tomado de la escala (1rem).</td><td>Espaciar sin escribir CSS manual.</td></tr>
+        <tr><td><code>sm · md · lg · xl</code></td><td>Breakpoints de los frameworks.</td><td>Activan variantes según el ancho de pantalla.</td><td><code>md:flex</code> o <code>col-md-6</code>.</td></tr>
+        <tr><td><code>--bs-primary</code></td><td>Token de color de marca.</td><td>Repinta todos los componentes que lo consumen.</td><td>Theming de Bootstrap 5.</td></tr>
+        <tr><td><code>btn btn-primary</code></td><td>Clases de componente.</td><td>Botón listo con estados, foco y accesibilidad básica.</td><td>UI rápida con Bootstrap.</td></tr>
+        <tr><td><code>hover:bg-blue-700</code></td><td>Variante con prefijo de Tailwind.</td><td>Estilo aplicado solo al pasar el puntero.</td><td>Estados de hover con utilidades.</td></tr>
+        <tr><td><code>@import "tailwindcss"</code></td><td>Punto de entrada en el build.</td><td>Compila y purga solo el CSS que el HTML usa.</td><td>Integración de Tailwind con bundler.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="quiz-box" data-quiz="librerias"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Librerías y Frameworks</span><span class="quiz-score-badge" id="qscore-librerias">0/3</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-librerias"></div></div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="tablas.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Tablas</strong></span></a><span></span></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

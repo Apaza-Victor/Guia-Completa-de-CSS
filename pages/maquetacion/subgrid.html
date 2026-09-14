@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Subgrid · Layout y Posicionamiento | CSS Master Guide</title>
+<meta name="description" content="Lección Subgrid del módulo Layout y Posicionamiento de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-th-large"></i> Layout y Posicionamiento</a>
+  <span class="sep">/</span>
+  <span class="current">Subgrid</span>
+</nav>
+
+<section id="subgrid" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon emerald"><i class="fa fa-border-all"></i></div>
+    <div style="flex:1"><div class="section-num">23 · Subgrid</div><h2 class="section-title">CSS Subgrid</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('subgrid',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>Subgrid permite que un elemento grid hijo herede las tracks del grid padre. Ideal para alinear contenido entre cards o formularios con tamaños variables.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ── Sin subgrid (problema) ── */
+.grid {
+  display: grid; /* activa el layout grid */
+  grid-template-columns: repeat(3, 1fr); /* tres columnas iguales */
+  gap: 1rem; /* separación entre celdas */
+}
+.card { display: flex; flex-direction: column; } /* cards apiladas en columna */
+.card h2 { min-height: 3rem; }  /* hardcodeado, no se alinea */
+
+/* ── Con subgrid (solución) ── */
+.grid {
+  display: grid; /* mismo grid de tres columnas */
+  grid-template-columns: repeat(3, 1fr); /* ancho repartido en tercios */
+  gap: 1rem; /* mismos huecos entre celdas */
+  grid-template-rows: subgrid; /* NO — esto va en el hijo */
+}
+.card {
+  display: grid; /* el card también es grid */
+  grid-row: span 3;            /* el card ocupa 3 filas */
+  grid-template-rows: subgrid; /* hereda las 3 filas del padre */
+}
+/* Ahora todos los h2, p y botones se alinean entre cards */
+
+/* ── Subgrid en un eje solo ── */
+.card {
+  grid-column: span 2; /* ocupa dos columnas del padre */
+  grid-template-columns: subgrid; /* hereda columnas del padre */
+}
+
+/* ── Ejemplo real: formularios alineados ── */
+.form-grid {
+  display: grid; /* formulario en grid de dos columnas */
+  grid-template-columns: auto 1fr; /* etiqueta + campo flexible */
+  gap: 0.5rem 1rem; /* separación vertical y horizontal */
+}
+.form-group {
+  display: grid; /* cada grupo es su propio grid */
+  grid-column: span 2; /* el grupo ocupa todo el ancho */
+  grid-template-columns: subgrid; /* hereda las columnas del padre */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Compara el problema de no usar <code>subgrid</code> y su solución: el hijo hereda las tracks del <code>grid</code> padre.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>grid-template-rows</code>: <code>subgrid</code> y <code>grid-template-columns</code>: <code>subgrid</code>, con <code>grid-row</code> y <code>grid-column</code>: span.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para alinear títulos y botones de cards o campos de formularios entre sí.</dd>
+    </dl>
+  </div>
+  <div class="h2">Demo: alineación de cards</div>
+  <div class="glass-card" data-aos="fade-up">
+    <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.8rem;">Sin subgrid, los títulos de cada card tienen alturas diferentes. Con subgrid, se alinean automáticamente:</p>
+    <div class="subgrid-demo">
+      <div class="sg-card"><div class="sg-tag">Sin subgrid</div><div class="sg-title">Título corto</div><div class="sg-desc">Descripción más larga que se extiende en varias líneas para demostrar el problema de alineación.</div><div class="sg-btn">Botón</div></div>
+      <div class="sg-card"><div class="sg-tag">Sin subgrid</div><div class="sg-title">Un título muy largo que ocupa varias líneas</div><div class="sg-desc">Corta.</div><div class="sg-btn">Botón</div></div>
+      <div class="sg-card"><div class="sg-tag">Sin subgrid</div><div class="sg-title">Medio</div><div class="sg-desc">Otra descripción con longitud diferente.</div><div class="sg-btn">Botón</div></div>
+    </div>
+    <div style="margin:1.5rem 0;border-top:1px dashed var(--border);"></div>
+    <div class="subgrid-demo" id="subgrid-demo">
+      <div class="sg-card sg-sub"><div class="sg-tag" style="background:rgba(16,185,129,.15);color:#10b981;">Con subgrid</div><div class="sg-title">Título corto</div><div class="sg-desc">Descripción más larga que se extiende en varias líneas para demostrar el problema de alineación.</div><div class="sg-btn">Botón</div></div>
+      <div class="sg-card sg-sub"><div class="sg-tag" style="background:rgba(16,185,129,.15);color:#10b981;">Con subgrid</div><div class="sg-title">Un título muy largo que ocupa varias líneas</div><div class="sg-desc">Corta.</div><div class="sg-btn">Botón</div></div>
+      <div class="sg-card sg-sub"><div class="sg-tag" style="background:rgba(16,185,129,.15);color:#10b981;">Con subgrid</div><div class="sg-title">Medio</div><div class="sg-desc">Otra descripción con longitud diferente.</div><div class="sg-btn">Botón</div></div>
+    </div>
+  </div>
+  <div class="info-box"><i class="fa fa-circle-info"></i><span><strong>Soporte:</strong> Subgrid tiene soporte completo desde Chrome 117, Firefox 71, Safari 16 (2023). Ya es seguro usarlo en producción.</span></div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p><strong>grid-template-columns: subgrid</strong> hace que un grid hijo herede las columnas de su padre en lugar de crear las suyas. Es la herramienta exacta para alinear formularios: todas las filas comparten la misma columna de etiquetas y la misma de campos, aunque cada grupo sea un grid independiente.</p>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Formulario base: etiqueta automática + campo flexible */
+.form-grid {
+  display: grid;
+  grid-template-columns: auto 1fr;  /* etiqueta + campo */
+  gap: .75rem 1rem;
+}
+
+/* Cada fila hereda esas columnas y se mantiene alineada */
+.form-group {
+  display: grid;             /* condición: el hijo también es grid */
+  grid-column: 1 / -1;       /* ocupa todo el ancho del padre */
+  grid-template-columns: subgrid;  /* hereda las pistas del padre */
+}</code></pre></div>
+
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Define un formulario de dos columnas y hace que cada grupo herede esas columnas con <code>subgrid</code>, alineando etiquetas y campos entre filas.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>display: grid</code> en padre e hijo, <code>grid-template-columns: auto 1fr</code> en el padre, <code>grid-column: 1 / -1</code> y <code>grid-template-columns: subgrid</code> en cada grupo.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Que todas las filas de un formulario compartan exactamente las mismas medidas sin repetir anchos de etiqueta.</dd>
+    </dl>
+  </div>
+
+  <div class="demo-box"><div class="demo-label">Filas de formulario alineadas con subgrid</div>
+    <div style="display:grid;grid-template-columns:auto 1fr;gap:.5rem 1rem;font-size:.78rem;align-items:center;">
+      <div style="display:grid;grid-column:1/-1;grid-template-columns:subgrid;">
+        <strong style="color:var(--text-strong);">Nombre</strong>
+        <span style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:.4rem .6rem;color:var(--text-muted);">Campo</span>
+      </div>
+      <div style="display:grid;grid-column:1/-1;grid-template-columns:subgrid;">
+        <strong style="color:var(--text-strong);">Correo</strong>
+        <span style="background:var(--bg-card);border:1px solid var(--border);border-radius:6px;padding:.4rem .6rem;color:var(--text-muted);">Campo</span>
+      </div>
+    </div>
+    <p style="font-size:.75rem;color:var(--text-muted);margin-top:.5rem;">Las columnas de etiquetas quedan a la misma medida porque los grupos heredan las pistas del mismo padre.</p>
+  </div>
+
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>Header / nav y tablas:</strong> filas de datos con <code>grid-template-columns: subgrid</code> para que las columnas de encabezado y cuerpo compartan anchos exactos.</li>
+      <li><strong>Tarjetas y contenedores:</strong> cards en <code>grid-row: span 3</code> con <code>grid-template-rows: subgrid</code> para alinear títulos, texto y botones entre sí.</li>
+      <li><strong>Formularios:</strong> el caso estrella: pares etiqueta + campo en <code>subgrid</code> mantienen la columna de labels alineada fila tras fila.</li>
+    </ul>
+  </div>
+
+  <ul>
+    <li><strong>Buenas prácticas:</strong> recuerda que <code>gap</code> no se hereda; decláralo también en el hijo <code>subgrid</code> si quieres separación interna.</li>
+    <li><strong>Buenas prácticas:</strong> elige cuál eje heredar: <code>grid-template-rows: subgrid</code> para alturas de cards o <code>grid-template-columns: subgrid</code> para columnas de datos.</li>
+    <li><strong>Error típico:</strong> escribir <code>grid-template-columns: subgrid</code> sin <code>display: grid</code> en el hijo: sin grid no hay tracks que heredar.</li>
+    <li><strong>Error típico:</strong> usar subgrid sin que el hijo sea ítem directo del grid padre o sin que el área quede dentro de las pistas; la herencia no atraviesa envoltorios extra.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>display: grid</code></td><td>Activa el layout grid del hijo, requisito para poder heredar con subgrid.</td><td><code>grid, inline-grid</code></td><td><code>display: grid</code></td></tr>
+        <tr><td><code>grid-template-columns</code></td><td>Define las columnas; con <code>subgrid</code> hereda las tracks del padre.</td><td><code>repeat(), 1fr, subgrid</code></td><td><code>grid-template-columns: subgrid</code></td></tr>
+        <tr><td><code>grid-template-rows</code></td><td>Define las filas; con <code>subgrid</code> hereda las del grid del padre.</td><td><code>auto, 1fr, subgrid</code></td><td><code>grid-template-rows: subgrid</code></td></tr>
+        <tr><td><code>grid-column</code></td><td>Ubicación del hijo en columnas; con <code>span</code> fija cuántas ocupa.</td><td><code>span 2, auto</code></td><td><code>grid-column: span 2</code></td></tr>
+        <tr><td><code>grid-row</code></td><td>Ubicación del hijo en filas para alinear su área con las tracks heredadas.</td><td><code>span 3, auto</code></td><td><code>grid-row: span 3</code></td></tr>
+        <tr><td><code>gap</code></td><td>Separa las tracks; en un subgrid NO se hereda, se declara en cada grid.</td><td><code>1rem, 0.5rem 1rem</code></td><td><code>gap: 1rem</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>.grid</code></td><td>El grid padre que define las tracks maestras heredables.</td><td>Clase · (0,1,0)</td><td><code>.grid { grid-template-columns: repeat(3, 1fr); }</code></td></tr>
+        <tr><td><code>.card</code></td><td>El grid hijo que hereda con <code>grid-template-rows: subgrid</code>.</td><td>Clase · (0,1,0)</td><td><code>.card { grid-template-rows: subgrid; }</code></td></tr>
+        <tr><td><code>.form-grid</code></td><td>Formulario en grid que define el par etiqueta-campo.</td><td>Clase · (0,1,0)</td><td><code>.form-grid { grid-template-columns: auto 1fr; }</code></td></tr>
+        <tr><td><code>.form-group</code></td><td>Grupo que hereda las columnas del formulario con subgrid.</td><td>Clase · (0,1,0)</td><td><code>.form-group { grid-template-columns: subgrid; }</code></td></tr>
+        <tr><td><code>.grid &gt; .card</code></td><td>Hijos directos del grid, los únicos que pueden ser subgrid del padre.</td><td>Clase + clase · (0,2,0)</td><td><code>.grid &gt; .card { grid-row: span 3; }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>subgrid</code></td><td>Palabra clave que hace heredar el eje completo de tracks del padre.</td><td>Alinea los items del hijo con las columnas/filas del padre.</td><td>Cards y formularios con contenido variable.</td></tr>
+        <tr><td><code>span 3</code></td><td>Número de tracks que ocupa el elemento hijo.</td><td>Define el área sobre la que se repite la subgrid.</td><td>Fijar cuántas filas/columnas abarca la card.</td></tr>
+        <tr><td><code>1fr</code></td><td>Fracción del espacio libre disponible.</td><td>Reparte el ancho o alto en partes iguales o proporcionales.</td><td>Columnas fluidas que llenan el contenedor.</td></tr>
+        <tr><td><code>repeat(3, 1fr)</code></td><td>Repite un patrón de tracks varias veces.</td><td>Genera N columnas idénticas de una vez.</td><td>Rejillas uniformes de tarjetas.</td></tr>
+        <tr><td><code>auto 1fr</code></td><td>Par de tracks: una automática y una flexible.</td><td>Etiqueta al tamaño del texto y campo que ocupa el resto.</td><td>Filas de formularios etiqueta + input.</td></tr>
+        <tr><td><code>0.5rem 1rem</code></td><td>Valores de <code>gap</code> vertical y horizontal.</td><td>Separa filas y columnas de forma independiente.</td><td>Formularios que exigen aire distinto por eje.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="grid.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>CSS Grid</strong></span></a><a class="pag-link next" href="multicolumn.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Multi-column</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Pseudo-elementos · UI: Interfaz, Efectos y CSS Moderno | CSS Master Guide</title>
+<meta name="description" content="Lección Pseudo-elementos del módulo UI: Interfaz, Efectos y CSS Moderno de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-window-restore"></i> UI: Interfaz, Efectos y CSS Moderno</a>
+  <span class="sep">/</span>
+  <span class="current">Pseudo-elementos</span>
+</nav>
+
+<section id="pseudoelementos" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon violet"><i class="fa fa-code"></i></div>
+    <div style="flex:1"><div class="section-num">45 · Pseudo-elementos</div><h2 class="section-title">Pseudo-elementos CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~15 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('pseudoelementos',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>Los pseudo-elementos crean elementos virtuales dentro del DOM sin tocar el HTML. Se usan doble punto <code>::</code>.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ::before y ::after — los más usados */
+.card::before {
+  content: "★ Nuevo"; /* texto virtual del pseudo-elemento */
+  position: absolute; /* lo saca del flujo normal */
+  top: -8px; right: -8px; /* se pega a la esquina superior derecha */
+  background: #ef4444; /* fondo rojo tipo badge */
+  color: white; /* texto en blanco */
+  padding: 2px 8px; /* relleno compacto del badge */
+  border-radius: 99px; /* forma de píldora */
+  font-size: 0.6rem; /* letra pequeña */
+}
+.card::after {
+  content: ""; /* vacío: solo decorativo */
+  position: absolute; /* cubre la caja del card */
+  inset: 0; /* se estira a todos los bordes */
+  border: 2px solid transparent; /* borde invisible por defecto */
+  border-radius: inherit; /* hereda las esquinas del card */
+  transition: border-color 0.3s; /* anima el cambio de color */
+}
+.card:hover::after { border-color: #3b82f6; } /* borde azul al pasar el ratón */
+
+/* ::marker — bullets de listas */
+li::marker { color: #3b82f6; font-size: 1.2em; } /* personaliza el bullet de la lista */
+
+/* ::placeholder — input placeholder */
+input::placeholder { color: #94a3b8; font-style: italic; } /* estiliza el texto de ayuda */
+
+/* ::selection — texto seleccionado */
+::selection { background: #3b82f6; color: white; } /* cambia colores al seleccionar */
+
+/* ::first-letter — primera letra */
+h1::first-letter { font-size: 2em; float: left; margin-right: 0.3rem; } /* letra capital de libro */
+
+/* ::first-line — primera línea del párrafo */
+p::first-line { font-weight: 700; font-variant: small-caps; } /* marca la primera línea */
+
+/* ::file-selector-button — botón de input file */
+input[type="file"]::file-selector-button {
+  background: #3b82f6; /* fondo del botón Examinar */
+  color: white; /* texto del botón en blanco */
+  border: none; /* sin borde por defecto */
+  padding: 0.5rem 1rem; /* área de clic cómoda */
+  border-radius: 6px; /* esquinas suaves */
+  cursor: pointer; /* mano al pasar el ratón */
+}
+
+/* ::backdrop — fondo detrás de un dialog/modal */
+dialog::backdrop { background: rgba(0,0,0,0.6); backdrop-filter: blur(4px); } /* oscurece y desenfoca el fondo del modal */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Crea elementos virtuales sin tocar el HTML: badges, bordes al hover y estilos de partes del propio elemento.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>content</code> y <code>position</code>: <code>absolute</code> con <code>::before</code>/<code>::after</code>, más pseudo-elementos como <code>::marker</code> o <code>::selection</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para añadir capas decorativas o contenido sin contaminar el markup.</dd>
+    </dl>
+  </div>
+  <div class="h2">Demo: pseudo-elementos en acción</div>
+  <div class="glass-card" data-aos="fade-up">
+    <div class="pseudo-builder">
+      <div class="pb-preview" id="pseudo-demo-el">
+        Este elemento usa ::before y ::after
+      </div>
+      <p style="font-size:.78rem;color:var(--text-muted);margin-top:.5rem;">El badge rojo es <code>::before</code> y el borde brillante al hover es <code>::after</code>.</p>
+    </div>
+    <div class="demo-box" style="margin-top:1rem;"><div class="demo-label">Demo: ::marker personalizado</div>
+      <ul class="pseudo-list">
+        <li>Primer ítem — marker violeta con ::marker</li>
+        <li>Segundo ítem — también con marker violeta</li>
+        <li>Tercer ítem — mismo estilo automático</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Regla:</strong> <code>::before</code> y <code>::after</code> solo funcionan en elementos que aceptan hijos (no en elementos vacíos como <code>input</code>, <code>img</code>, <code>br</code>).</span></div>
+  <div class="info-box"><i class="fa fa-circle-info"></i><span><strong>::file-selector-button</strong> es el pseudo-elemento más nuevo (2024). Permite estilizar el botón de "Examinar" del input type="file" sin recrearlo con JavaScript.</span></div>
+
+  <div class="h2">Contenido virtual: la propiedad content al detalle</div>
+  <p style="font-size:.85rem;">La propiedad <code>content</code> es la que <strong>crea la materia</strong> de todo pseudo-elemento. Sin ella, <code>::before</code> y <code>::after</code> no existen. Acepta distintos tipos de valores y cada uno abre un uso diferente.</p>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">content: "texto"</code><div class="h3">String literal</div><p style="font-size:.83rem;">Inserta el texto exacto que pongas entre comillas.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Crea un nodo de texto puro dentro del pseudo-elemento. Cualquier carácter —emojis, guiones, números— se muestra tal cual, sin interpretarse como CSS.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Combínalo con <code>position: absolute</code> para badges flotantes ("Nuevo", "–30 %"), con <code>transform</code> para animar la entrada, o con <code>display: none</code> para ocultar el pseudo en ciertos puntos de quiebre.</dd>
+        <dt>Casos de uso</dt><dd>Comillas tipográficas, botones con prefijo de flecha, etiquetas de precio con moneda, badges de idioma ("EN"), separadores decorativos.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">content: attr()</code><div class="h3">Valor del atributo HTML</div><p style="font-size:.83rem;">Lee un atributo del elemento y lo inyecta como contenido.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Coge el valor de un atributo <code>data-*</code>, <code>title</code>, <code>href</code>… del elemento padre y lo escribe en el pseudo-elemento. El contenido se actualiza al cambiar el HTML sin tocar el CSS.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>content: attr(data-label)</code> con <code>::before</code> genera tooltips, badges o indicadores dinámicos. Necesitas el atributo en el HTML y el CSS lee su valor como si fuera un string.</dd>
+        <dt>Casos de uso</dt><dd>Tooltip puro CSS leyendo <code>data-tooltip</code>, reloj que muestra el valor de <code>data-hora</code>, indicador "Máx: 200" con <code>content: attr(max)</code>.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">content: counter()</code><div class="h3">Contador automático</div><p style="font-size:.83rem;">Genera un número secuencial sin escribirlo en el HTML.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Lee un contador declarado con <code>counter-reset</code> en el contenedor padre y lo inyecta: <code>counter(section)</code> es el valor actual, <code>counter(section, upper-roman)</code> cambia a números romanos.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Declara <code>counter-reset: section;</code> en el padre, suma con <code>counter-increment: section;</code> en cada hijo, y posiciona el resultado con <code>content: counter(section)</code> en <code>::before</code>. Formatea con la función <code>list-style-type</code> al final.</dd>
+        <dt>Casos de uso</dt><dd>Pasos numerados de un tutorial, numerales en acordeones, listas ordenadas con estilo personalizado, pasos de un formulario multi-página.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">content: open-quote / url()</code><div class="h3">Comillas y recursos</div><p style="font-size:.83rem;">Inserta comillas tipográficas o una imagen.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>content: open-quote;</code> inserta el primer carácter de comillas declarado en <code>quotes</code> de la regla padre; su cierre cierra. <code>content: url(imagen.png)</code> carga una imagen como contenido inline del pseudo-elemento.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>open-quote</code>/<code>close-quote</code> se usan en conjuntos (<code>::before</code> abre, <code>::after</code> cierra) y heredan idioma. <code>url()</code> funciona en <code>::before</code>/<code>::after</code> para iconos o bullets sin íconos de fuente.</dd>
+        <dt>Casos de uso</dt><dd>Citas estilizadas con comillas «y» en español, comillas "inglesas" en inglés, bullets de lista con imagen personalizada, íconos de sistema (check, alerta) insertados con <code>url()</code>.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* counter() — pasos numerados sin HTML */
+.pasos { counter-reset: paso; } /* reinicia el contador al entrar */
+.paso::before { counter-increment: paso; content: "Paso " counter(paso) " "; font-weight: 800; color: #3b82f6; } /* numera cada hijo */
+
+/* open-quote — comillas tipográficas */
+article p::before { content: open-quote; font-size: 2em; float: left; line-height: 1; margin-right: .2rem; }
+article p::after  { content: close-quote; }
+
+/* url() — icono como contenido */
+li::before { content: url("data:image/svg+xml,…"); margin-right: .4rem; vertical-align: middle; }
+
+/* Tooltip puro CSS con attr() */
+[data-tooltip] { position: relative; }
+[data-tooltip]::after { content: attr(data-tooltip); position: absolute; bottom: 120%; left: 50%; transform: translateX(-50%); background: #1e293b; color: white; padding: .4rem .7rem; border-radius: 6px; font-size: .75rem; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .2s; }
+[data-tooltip]:hover::after { opacity: 1; }</code></pre></div>
+
+  <div class="h2">Partes tipográficas: ::first-letter / ::first-line</div>
+  <p style="font-size:.85rem;">Estos pseudo-elementos estilizan <strong>porciones del texto real</strong>: la primera letra y la primera línea, respectivamente. No se crean ni se copian, son meras vistas del contenido existente.</p>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">::first-letter</code><div class="h3">Letra capital</div><p style="font-size:.83rem;">Afecta solo a la primera letra del bloque.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Selecciona la <strong>primera letra</strong> o dígito de un elemento de bloque (párrafo, encabezado, bloque de texto). Se aplica como si fuera un contenedor independiente: se puede dar <code>float: left</code>, tamaño, color propio.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Requiere que el elemento sea de bloque (<code>display: block</code>), empiece con texto visible, y no esté vacío. Estilízalo con <code>font-size</code>, <code>float</code>, <code>line-height</code> y <code>color</code>: la letra queda flotada y el resto del párrafo la rodea.</dd>
+        <dt>Casos de uso</dt><dd>Letra capital tipo revista o novela, primera letra en negrita en artículos de prensa, numeral de iniciador en párrafos formales, título en estampilla con fuente decorativa.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">::first-line</code><div class="h3">Primera línea visible</div><p style="font-size:.83rem;">Estiliza solo la línea inicial del párrafo.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Coincide con la primera línea de texto de un bloque. A diferencia de <code>::first-letter</code>, la cantidad de caracteres que cubre <strong>cambia con el ancho del contenedor</strong>: al ajustar la ventana se re-calcula automáticamente.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Acepta un subconjunto de propiedades tipográficas: <code>font-weight</code>, <code>font-size</code>, <code>color</code>, <code>letter-spacing</code>, <code>font-variant</code>, <code>text-decoration</code>, <code>text-transform</code>, pero <strong>no</strong> <code>margin</code> ni <code>padding</code>. Úsalo para el "lead" de un artículo.</dd>
+        <dt>Casos de uso</dt><dd>Primera línea en negrita y con small-caps, decir "resumen" en prensa, título en poemas, introducción que destaca sin necesidad de una etiqueta extra.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Letra capital — estilo editorial */
+.articulo p:first-of-type::first-letter {
+  font-size: 3.5em; float: left; line-height: .8; margin: 0 .15em 0 0;
+  color: #3b82f6; font-family: Georgia, serif; font-weight: 900;
+}
+
+/* Primera línea — lead tipográfico */
+.articulo p:first-of-type::first-line {
+  font-weight: 700; font-variant: small-caps; letter-spacing: .05em;
+}</code></pre></div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> <code>::first-letter</code> permite <code>float</code>, <code>margin</code> y <code>padding</code>, algo que <code>::first-line</code> no acepta. Diseña la letra capital completa con float y luego ajusta el "lead" con <code>::first-line</code> para un look de revista.</span></div>
+
+  <div class="h2">Selección, marcado y espaciado tipográfico</div>
+  <p style="font-size:.85rem;">Tres pseudo-elementos controlan cosas que rara vez se ven en el CSS tradicional: el color de fondo del texto seleccionado, las viñetas de listas y el estilo de los campos.</p>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">::selection</code><div class="h3">Texto seleccionado</div><p style="font-size:.83rem;">Estiliza lo que el usuario marca con el ratón o el teclado.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Cambia el <code>background</code> y el <code>color</code> del fragmento de texto que el usuario tiene seleccionado. Funciona con el click-drag o con shift+teclado.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>::selection</code> acepta solo un puñado de propiedades: <code>background</code>, <code>color</code>, <code>text-shadow</code>. Usa la paleta del tema para que la selección se vea coherente: fondo con el color de acento (puede estar en baja opacidad) y texto en blanco.</dd>
+        <dt>Casos de uso</dt><dd>Hacer que la selección en un tema oscuro no quede en un gris ilegible, marque el acento del producto, resalte de lectura en artículos, colorear solo el fondo o solo el texto de la selección.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">::highlight()</code><div class="h3">Resaltado CSS Custom Highlight</div><p style="font-size:.83rem;">Estiliza rangos de texto registrados desde JavaScript.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Es la sintaxis CSS del <em>Custom Highlight API</em> (2024): aplica estilos a <strong>rangos de texto</strong> (no a elementos) que JavaScript marca con <code>Range</code> y registra en <code>CSS.highlights.set()</code>. El <code>::before</code> no podría hacer esto porque trabaja sobre un elemento, no sobre un fragmento de texto arbitrario.</dd>
+        <dt>¿Cómo se usa?</dt><dd>En CSS: <code>::highlight(term) { background: #fef08a; color: #78350f; }</code>. El nombre debe coincidir con el que registras en JS (<code>CSS.highlights.set("term", new Highlight(...))</code>). Sin el registro JS no hay nada que pintar, por eso es la excepción "híbrida" de los pseudo-elementos.</dd>
+        <dt>Casos de uso</dt><dd>Buscar-y-resaltar dentro de la página (las coincidencias se iluminan y actualizan en vivo), marcar errores de ortografía propios, destacar vocabulario en un texto al vuelo, resaltar varias palabras de una búsqueda con colores distintos.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">::marker</code><div class="h3">Viñeta de la lista</div><p style="font-size:.83rem;">Estiliza el punto o número que aparece antes de cada ítem.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Selecciona el marcador —viñeta o numeral— de un <code>&lt;li&gt;</code> dentro de <code>&lt;ul&gt;</code> o <code>&lt;ol&gt;</code>. Admite <code>color</code>, <code>font-size</code>, <code>content</code> (para cambiar el símbolo) y <code>padding</code>.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>li::marker { color: #3b82f6; content: "→"; font-size: .9em; }</code> convierte el bullet por defecto en una flecha del color del tema. Para listas ordenadas, el número se actualiza automáticamente.</dd>
+        <dt>Casos de uso</dt><dd>Viñetas coloridas que sigan la paleta del tema, bullets de checklist con ✔, numerales romanos personalizados, flechas o íconos en vez de puntos.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">::placeholder</code><div class="h3">Texto guía de inputs</div><p style="font-size:.83rem;">Estiliza el texto de ayuda que desaparece al escribir.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Coincide con el atributo <code>placeholder</code> de un campo y le da estilo propio. No es un valor real: el navegador lo muestra hasta que el usuario escribe.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Da <code>font-style: italic</code>, <code>color</code> y opacidad para distinguirlo del texto introducido. Úsalo con <code>:focus</code> en el input para cambiar el aspecto o atenuar aún más. Combinado con <code>:placeholder-shown</code> puedes animar el borde.</dd>
+        <dt>Casos de uso</dt><dd>Placeholder con color suave, asterisco de obligatorio visible solo mientras está vacío, instrucciones que se desvanecen, campo de búsqueda con icono del placeholder.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">::file-selector-button</code><div class="h3">Botón de archivo</div><p style="font-size:.83rem;">Estiliza el botón "Examinar" del input type="file".</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Selecciona el botón que abre el explorador de archivos del sistema. Antes (pre-2024) era imposible acceder a él sin recrear el input completo con JavaScript.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Estilízalo como cualquier botón: <code>background</code>, <code>color</code>, <code>padding</code>, <code>border-radius</code>, <code>cursor: pointer</code>. Puedes darle <code>font-size</code> y <code>:hover</code> independientes.</dd>
+        <dt>Casos de uso</dt><dd>Botón "Examinar" con color de marca, botón redondo con solo icono, campo de archivo que parece un botón CTA alineado con el diseño, botón de subida con hover effect propio.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ::selection — color de acento para la selección */
+::selection { background: rgba(59,130,246,.3); color: #0f172a; }
+
+/* ::marker — viñetas personalizadas */
+ul.campo li::marker { content: "✓ "; color: #10b981; font-size: 1.1em; }
+ol.pasos li::marker { content: counter(pasos, decimal-leading-zero) ". "; font-weight: 800; color: #3b82f6; }
+
+/* ::placeholder */
+input[type="email"]::placeholder { color: #64748b; font-style: italic; }
+input::placeholder { opacity: .7; }
+
+/* ::file-selector-button */
+input[type="file"]::file-selector-button { background: #3b82f6; color: #fff; border: none; padding: .5rem 1.2rem; border-radius: 8px; cursor: pointer; font-weight: 600; transition: background .2s; }
+input[type="file"]::file-selector-button:hover { background: #2563eb; }</code></pre></div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>::selection</strong> solo acepta <code>background</code>, <code>color</code> y <code>text-shadow</code>. Cualquier otra propiedad (como <code>font-size</code>) se ignora silenciosamente.</span></div>
+
+  <div class="h2">Fondo modal y scrollbar personalizada</div>
+  <p style="font-size:.85rem;">Dos pseudo-elementos menos conocidos pero muy potentes: uno controla la <strong>capa oscura</strong> detrás de un modal y el otro permite rediseñar por completo la barra de desplazamiento del navegador (con soporte WebKit/Blink).</p>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">::backdrop</code><div class="h3">Overlay del modal</div><p style="font-size:.83rem;">El fondo semitransparente detrás de un <code>&lt;dialog&gt;</code>.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Coincide con la capa que el navegador dibuja <strong>detrás</strong> de un <code>&lt;dialog&gt;</code> en modal, bloqueando la interacción con el resto de la página. Sustituye al "overlay" que antes se construía con divs vacíos.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Aplica <code>background</code> con opacidad, <code>backdrop-filter</code> para blur, y anima su entrada o salida. Solo se aplica cuando el diálogo es modal; los <code>&lt;dialog&gt;</code> abiertos con <code>.showModal()</code> lo activan.</dd>
+        <dt>Casos de uso</dt><dd>Dialog de confirmación con blur de fondo, modal de registro que desenfoca la landing, pop-up de cookies con transición de entrada, cuadro de alerta sobre el contenido.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">::-webkit-scrollbar</code><div class="h3">Scrollbar del navegador</div><p style="font-size:.83rem;">Estiliza la barra de desplazamiento en Chrome, Edge, Safari.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Selecciona la barra de desplazamiento completa (<code>::-webkit-scrollbar</code>), la pista (<code>::-webkit-scrollbar-track</code>) y el asa (<code>::-webkit-scrollbar-thumb</code>). Firefox usa <code>scrollbar-width: thin</code> + <code>scrollbar-color</code> como alternativa.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Da <code>width</code> reducida al scrollbar, <code>border-radius</code> a la thumb y un color que siga la paleta del tema. Para ocultarlo completamente (en paneles desplazables por gestos), <code>::-webkit-scrollbar { display: none }</code>.</dd>
+        <dt>Casos de uso</dt><dd>Scrollbar minimalista en paneles laterales, scrollbar con color de acento, scrollbar oculta en hero de pantalla completa, scrollbar que cambia con el tema oscuro.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ::backdrop — overlay modal con blur */
+dialog::backdrop { background: rgba(0,0,0,.55); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+dialog { border: none; border-radius: 16px; box-shadow: 0 25px 60px rgba(0,0,0,.3); padding: 2rem; }
+
+/* Scrollbar personalizada — Chrome, Edge, Safari */
+.panel::-webkit-scrollbar { width: 6px; } /* estrecha */
+.panel::-webkit-scrollbar-track { background: transparent; }
+.panel::-webkit-scrollbar-thumb { background: #3b82f6; border-radius: 99px; } /* asa azul redonda */
+.panel::-webkit-scrollbar-thumb:hover { background: #2563eb; }
+
+/* Alternativa Firefox */
+.panel { scrollbar-width: thin; scrollbar-color: #3b82f6 transparent; }</code></pre></div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> <code>::backdrop</code> solo existe para <code>&lt;dialog&gt;</code> y <code>&lt;video&gt;</code> en modo fullscreen. No confundas con la clase <code>.backdrop</code> de Bootstrap o similares: es un pseudo-elemento del navegador, no un div que tú creas.</span></div>
+  <div class="success-box"><i class="fa fa-check-circle"></i><span><strong>Buena práctica:</strong> incluye siempre la versión <code>-webkit-</code> para <code>backdrop-filter</code> y el <code>scrollbar-width: thin</code> de Firefox: cubres el 98 % de los navegadores con tres líneas extra.</span></div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p><code>::before</code> y <code>::after</code> crean elementos virtuales que viven como primer y último hijo del elemento real. Su materia la decide la propiedad <code>content</code>: sin ella el pseudo-elemento no existe. Con <code>content: ""</code> obtienes una capa decorativa pura; con texto, un badge como el de este ejemplo.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Badge "Nuevo" que vive dentro de la tarjeta */
+.tarjeta { position: relative; }
+.tarjeta::before {
+  content: "Nuevo";         /* materia del pseudo-elemento: obligatoria */
+  position: absolute;       /* lo saca del flujo normal */
+  top: -10px; right: -10px; /* se ancla a la esquina superior derecha */
+  background: #ef4444;      /* fondo rojo del badge */
+  color: #fff;              /* texto en blanco */
+  padding: 2px 10px;        /* relleno compacto */
+  border-radius: 99px;      /* forma de píldora */
+  font-size: 0.7rem;        /* letra pequeña */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Dibuja un texto o una capa dentro de la tarjeta sin que aparezca en el HTML. Con <code>content</code> no vacío es un texto; con <code>content: ""</code> es solo decoración (bordes, overlays).</dd>
+      <dt>¿Qué se usa?</dt><dd>La propiedad <code>content</code> siempre, más <code>position: absolute</code> con <code>top</code>/<code>right</code> (o <code>inset</code>) para colocarlo sobre el elemento.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Badges, etiquetas, iconos y bordes flotantes sin una sola etiqueta extra en el markup.</dd>
+    </dl>
+  </div>
+  <div class="demo-box">
+    <div class="demo-label">El mismo badge ::before aplicado en vivo</div>
+    <div style="position:relative;max-width:280px;padding:1.2rem;border:1px solid var(--border);border-radius:12px;background:var(--bg-card);">
+      <span style="position:absolute;top:-10px;right:-10px;background:#ef4444;color:#fff;padding:2px 10px;border-radius:99px;font-size:.7rem;font-weight:700;white-space:nowrap;">Nuevo</span>
+      Tarjeta de ejemplo: su contenido y su caja están intactos; el badge es puro CSS con <code>content</code> y <code>position: absolute</code>.
+    </div>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>En el header o nav:</strong> añade con <code>::after</code> la flecha de un submenú o un subrayado animado con <code>content: ""</code> bajo el enlace activo.</li>
+      <li><strong>En cajas y tarjetas:</strong> badges de oferta ("-30 %"), etiquetas de idioma y el borde luminoso del hover, todo sin etiquetas extra en el HTML.</li>
+      <li><strong>En botones y formularios:</strong> icono de búsqueda en el <code>::after</code> del botón, asterisco de campo obligatorio o tooltip leído desde un atributo con <code>content: attr(data-tooltip)</code>.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Recuerda que <code>::before</code>/<code>::after</code> no existen en elementos vacíos como <code>&lt;img&gt;</code>, <code>&lt;input&gt;</code> o <code>&lt;br&gt;</code>: pon el pseudo-elemento en su contenedor.</li>
+    <li>Olvidar <code>content</code> (aunque sea <code>content: ""</code>) hace que el pseudo-elemento no se dibuje.</li>
+    <li>Combina siempre <code>position: absolute</code> con un ancestro <code>position: relative</code>, o el badge terminará descolocado en otra parte de la página.</li>
+    <li>Para estados, escribe el orden correcto <code>.tarjeta:hover::after</code> y no dupliques decoración que ya aporta <code>::marker</code> en las listas.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>content</code></td><td>Crea la "materia" del pseudo-elemento; obligatoria en <code>::before</code> y <code>::after</code>.</td><td><code>string, attr(), counter(), url(), open-quote</code></td><td><code>.badge::before { content: "★ Nuevo"; }</code></td></tr>
+        <tr><td><code>position: absolute</code></td><td>Saca el pseudo-elemento del flujo para posicionarlo con libertad.</td><td><code>absolute, relative</code></td><td><code>.card::before { position: absolute; }</code></td></tr>
+        <tr><td><code>inset</code></td><td>Ajusta el pseudo-elemento a los cuatro bordes del contenedor de golpe.</td><td><code>0, 2px, 10%, auto</code></td><td><code>.card::after { inset: 0; }</code></td></tr>
+        <tr><td><code>background</code></td><td>Fondo del pseudo-elemento (badges y capas decorativas).</td><td><code>color, gradient</code></td><td><code>::selection { background: #3b82f6; }</code></td></tr>
+        <tr><td><code>border-radius: inherit</code></td><td>Hereda las esquinas redondeadas del elemento padre.</td><td><code>inherit</code></td><td><code>.card::after { border-radius: inherit; }</code></td></tr>
+        <tr><td><code>float</code></td><td>Flota la <code>::first-letter</code> para crear letra capital.</td><td><code>left, right</code></td><td><code>p::first-letter { float: left; }</code></td></tr>
+        <tr><td><code>transform</code></td><td>Anima y posiciona pseudo-elementos (checkmarks, overlays).</td><td><code>rotate(), translate(), scale()</code></td><td><code>.sw-box::after { transform: rotate(-45deg) scale(0); }</code></td></tr>
+        <tr><td><code>transition</code></td><td>Suaviza los cambios del pseudo-elemento sobre <code>border-color</code>, <code>transform</code>, etc.</td><td><code>border-color 0.3s, transform 0.3s</code></td><td><code>.card::after { transition: border-color 0.3s; }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>::before</code></td><td>Primer hijo virtual de un elemento.</td><td>Pseudo-elemento (0,1,0)</td><td><code>.btn::before { content: "→ "; }</code></td></tr>
+        <tr><td><code>::after</code></td><td>Último hijo virtual de un elemento.</td><td>Pseudo-elemento (0,1,0)</td><td><code>.btn::after { content: ""; }</code></td></tr>
+        <tr><td><code>::first-letter</code></td><td>Primera letra del bloque de texto.</td><td>Pseudo-elemento (0,1,0)</td><td><code>p::first-letter { font-size: 3em; }</code></td></tr>
+        <tr><td><code>::first-line</code></td><td>Primera línea visible del bloque de texto.</td><td>Pseudo-elemento (0,1,0)</td><td><code>p::first-line { font-variant: small-caps; }</code></td></tr>
+        <tr><td><code>::selection</code></td><td>Texto que el usuario selecciona con el ratón.</td><td>Pseudo-elemento (0,1,0)</td><td><code>::selection { background: #3b82f6; color: #fff; }</code></td></tr>
+        <tr><td><code>::marker</code></td><td>Viñeta o numeral de cada elemento de lista.</td><td>Pseudo-elemento (0,1,0)</td><td><code>li::marker { color: var(--accent); }</code></td></tr>
+        <tr><td><code>::placeholder</code></td><td>Texto guía que se muestra antes de escribir.</td><td>Pseudo-elemento (0,1,0)</td><td><code>input::placeholder { opacity: 0.7; }</code></td></tr>
+        <tr><td><code>::backdrop</code></td><td>Capa detrás de un <code>&lt;dialog&gt;</code> modal.</td><td>Pseudo-elemento (0,1,0)</td><td><code>dialog::backdrop { backdrop-filter: blur(8px); }</code></td></tr>
+        <tr><td><code>::file-selector-button</code></td><td>Botón "Examinar" de un input de archivo.</td><td>Pseudo-elemento (0,1,0)</td><td><code>input[type="file"]::file-selector-button { ... }</code></td></tr>
+        <tr><td><code>::highlight(nombre)</code></td><td>Rangos de texto registrados desde JavaScript (Custom Highlight API).</td><td>Pseudo-elemento + API</td><td><code>::highlight(term) { background: #fef08a; }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>"texto"</code></td><td>Inserta texto literal entre comillas.</td><td>Textos y símbolos que acompañan al elemento.</td><td>Badges, etiquetas predefinidas y flechas.</td></tr>
+        <tr><td><code>""</code> (cadena vacía)</td><td>Crea el pseudo-elemento sin contenido visible.</td><td>Base para capas decorativas absolutas.</td><td>Bordes al hover y overlays de color.</td></tr>
+        <tr><td><code>attr(atributo)</code></td><td>Lee un atributo (<code>data-*</code>, <code>title</code>...) y lo inyecta.</td><td>Contenido dinámico desde el atributo.</td><td>Tooltips e indicadores con <code>data-*</code>.</td></tr>
+        <tr><td><code>counter(nombre)</code></td><td>Vierte el valor de un contador CSS.</td><td>Numeración automática y secuencial.</td><td>Pasos 1, 2, 3 de un tutorial.</td></tr>
+        <tr><td><code>open-quote / close-quote</code></td><td>Inserta las comillas del idioma definidas con <code>quotes</code>.</td><td>Comillas tipográficas automáticas.</td><td>Citas con « » o comillas inglesas.</td></tr>
+        <tr><td><code>url(imagen.svg)</code></td><td>Carga una imagen como contenido del pseudo-elemento.</td><td>Iconos propios sin etiquetas extra.</td><td>Viñetas y bullets custom en listas.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="pseudo-clases.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Pseudo-clases</strong></span></a><a class="pag-link next" href="funciones.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Funciones CSS</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

@@ -9,12 +9,24 @@
 <meta name="color-scheme" content="light dark"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
-<link rel="stylesheet" href="../../assets/css/styles.css"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
 <link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
 </head>
 <body data-depth="../../">
@@ -42,9 +54,9 @@
       
     <li><a href="../../index.html">Inicio</a></li>
     <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
-    <li><a href="../../pages/lecciones/index.html">Lecciones</a></li>
-    <li><a href="../../pages/layout/index.html">Layout</a></li>
-    <li><a href="../../pages/ui/index.html">UI</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
     <li><a href="../../pages/glosario.html">Glosario</a></li>
     <li><a href="../../pages/recursos.html">Recursos</a></li>
     </ul>
@@ -70,9 +82,9 @@
     </div>
     <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
     <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
-    <a href="../../pages/lecciones/index.html" class="mobile-link"><i class="fa fa-list-check fa-fw"></i>Todas las lecciones</a>
-    <a href="../../pages/layout/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Layout</a>
-    <a href="../../pages/ui/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>UI</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
     <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
     <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
   </div>
@@ -210,6 +222,88 @@
     </table>
   </div>
   <div class="tip-box"><i class="fa fa-lightbulb"></i><span>Puedes forzar la herencia con <code>inherit</code>, resetear al valor inicial con <code>initial</code>, o usar el valor del navegador con <code>unset</code>.</span></div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p>Toda regla CSS responde a la misma pregunta: un <strong>selector</strong> elige a quién, una <strong>propiedad</strong> qué se cambia y un <strong>valor</strong> el resultado. Solo con dominar «regla» entiendes el 90 % de cualquier hoja de estilos; el resto son propiedades concretas que se escriben con esa misma anatomía.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* selector { propiedad: valor; } */
+p { color: #3b82f6; }        /* selector de etiqueta: todos los p */
+.btn { padding: 1rem 2rem; } /* selector de clase: caja con aire */
+.btn { color: inherit; }     /* fuerza el color heredado del padre */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Construye tres reglas con la misma anatomía: selector, propiedad y valor.</dd>
+      <dt>¿Qué se usa?</dt><dd>Selectores de etiqueta y de clase, la propiedad <code>color</code> y el valor global <code>inherit</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Ver que todo estilo es una regla más; <code>inherit</code> mantiene botones y enlaces sincronizados con su entorno.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Resultado visual</div>
+    <p style="color:#3b82f6;font-weight:700;margin:0 0 .5rem;">Selector p: texto azul heredable</p>
+    <span style="display:inline-block;background:#3b82f6;color:#fff;padding:1rem 2rem;border-radius:.5rem;font-size:.9rem;">Selector .btn: clase reutilizable</span>
+  </div>
+  <div class="glass-card"><strong class="h3">Cómo aplicarlo en un proyecto real</strong><ul style="margin-top:.5rem;">
+    <li>En el <strong>HEADER</strong> y la navegación: define la marca con una regla de enlace (<code>a { color: var(--accent) }</code>) y deja que los botones del menú hereden con <code>color: inherit</code>.</li>
+    <li>En <strong>CAJAS</strong>, tarjetas y contenedores: escribe una sola regla de clase (<code>.card</code>) con <code>padding</code>, <code>border</code> y <code>border-radius</code>, y reutilízala en todas las tarjetas.</li>
+    <li>En <strong>BOTONES</strong> y formularios: crea una regla base y otra de estado (<code>.btn:hover</code>) sin tocar el HTML; todo el estilo vive en la hoja externa.</li>
+  </ul></div>
+  <ul style="margin:.6rem 0 0 1.2rem;">
+    <li>Evita estilos inline: solo para casos puntuales y son difíciles de sobrescribir.</li>
+    <li>Cierra cada declaración con <code>;</code> para que la regla siguiente no se pegue a la anterior.</li>
+    <li>Prefiere clases reutilizables en lugar de una regla nueva para cada elemento.</li>
+    <li>Si un valor es inválido el navegador lo ignora sin romper la regla: corrige el valor, no el selector.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>color</code></td><td>Pinta el color del texto; es una propiedad que se hereda de padre a hijo.</td><td><code>red</code>, <code>#3b82f6</code>, <code>rgb(…)</code></td><td><code>color: #3b82f6</code></td></tr>
+        <tr><td><code>background</code></td><td>Pinta el fondo de la caja; no se hereda.</td><td><code>#f0f4ff</code>, <code>linear-gradient(…)</code></td><td><code>background: #f0f4ff</code></td></tr>
+        <tr><td><code>font-family</code></td><td>Elige la familia tipográfica del texto; se hereda.</td><td><code>'Poppins', Arial, sans-serif</code></td><td><code>font-family: Arial, sans-serif</code></td></tr>
+        <tr><td><code>font-size</code></td><td>Define el tamaño de la letra; se hereda.</td><td><code>16px</code>, <code>1rem</code></td><td><code>font-size: 1rem</code></td></tr>
+        <tr><td><code>font-weight</code></td><td>Controla el grosor de la letra (100–900); se hereda.</td><td><code>400</code>, <code>700</code>, <code>bold</code></td><td><code>font-weight: 700</code></td></tr>
+        <tr><td><code>line-height</code></td><td>Fija el alto de línea; se hereda.</td><td><code>1.5</code>, <code>1.7</code></td><td><code>line-height: 1.7</code></td></tr>
+        <tr><td><code>text-align</code></td><td>Alinea el texto dentro de su bloque; se hereda.</td><td><code>left</code>, <code>center</code>, <code>justify</code></td><td><code>text-align: center</code></td></tr>
+        <tr><td><code>margin</code></td><td>Pone el espacio exterior de la caja; no se hereda.</td><td><code>0</code>, <code>auto</code>, <code>1rem</code></td><td><code>margin: 0</code></td></tr>
+        <tr><td><code>padding</code></td><td>Pone el espacio interior de la caja; no se hereda.</td><td><code>0</code>, <code>1rem</code></td><td><code>padding: 1rem</code></td></tr>
+        <tr><td><code>display</code></td><td>Elige el tipo de caja que genera el elemento; no se hereda.</td><td><code>block</code>, <code>inline</code>, <code>flex</code></td><td><code>display: block</code></td></tr>
+        <tr><td><code>border</code></td><td>Dibuja el contorno de la caja; no se hereda.</td><td><code>1px solid #e2e8f0</code></td><td><code>border: 1px solid #000</code></td></tr>
+        <tr><td><code>position</code></td><td>Elige el método de posicionamiento del elemento; no se hereda.</td><td><code>static</code>, <code>relative</code>, <code>absolute</code></td><td><code>position: relative</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>p { }</code></td><td>Por etiqueta o tipo: aplica a todos los elementos de esa etiqueta.</td><td>Elemento (0,0,1)</td><td><code>p { color: #3b82f6 }</code></td></tr>
+        <tr><td><code>.clase { }</code></td><td>Por clase: reutilizable en tantos elementos como quieras.</td><td>Clase (0,1,0)</td><td><code>.btn { background: #3b82f6 }</code></td></tr>
+        <tr><td><code>#id { }</code></td><td>Por id: único por página y de especificidad muy alta.</td><td>ID (1,0,0)</td><td><code>#hero { min-height: 100vh }</code></td></tr>
+        <tr><td><code>* { }</code></td><td>Universal: todos los elementos del documento.</td><td>(0,0,0)</td><td><code>* { margin: 0 }</code></td></tr>
+        <tr><td><code>h1, h2, h3 { }</code></td><td>Lista de selectores: una misma regla para varios, separados por coma.</td><td>Suma la del más específico</td><td><code>h1, h2 { color: #111 }</code></td></tr>
+        <tr><td><code>div p { }</code></td><td>Descendiente: cualquier <code>&lt;p&gt;</code> que esté dentro de un <code>&lt;div&gt;</code>.</td><td>(0,0,2)</td><td><code>div p { line-height: 1.7 }</code></td></tr>
+        <tr><td><code>a:hover { }</code></td><td>Pseudo-clase de estado: se aplica al pasar el puntero por el enlace.</td><td>(0,1,1)</td><td><code>a:hover { color: #1d4ed8 }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>block</code> / <code>inline</code></td><td>Palabra clave de <code>display</code>.</td><td>Caja en bloque (ancho completo) o fluyendo en línea.</td><td>Elegir el tipo de caja de un elemento.</td></tr>
+        <tr><td><code>inherit</code></td><td>Valor global que fuerza la herencia.</td><td>El hijo replica el valor calculado del padre.</td><td>Cuando una propiedad no hereda y quieres que sí.</td></tr>
+        <tr><td><code>initial</code></td><td>Valor global que reinicia al valor inicial.</td><td>Ignora herencia y estilos previos de esa propiedad.</td><td>Resetear una propiedad concreta.</td></tr>
+        <tr><td><code>unset</code></td><td>Valor global «natural».</td><td>Hereda si la propiedad hereda y si no, reinicia.</td><td>Devolver una propiedad a su comportamiento por defecto.</td></tr>
+        <tr><td><code>1rem</code></td><td>Longitud relativa al root (<code>&lt;html&gt;</code>).</td><td>Escala con el <code>font-size</code> base de la página.</td><td>Tamaños y espaciados accesibles.</td></tr>
+        <tr><td><code>100vh</code></td><td>Longitud relativa al viewport.</td><td>100% de la altura visible del navegador.</td><td>Secciones que ocupan toda la pantalla.</td></tr>
+        <tr><td><code>#3b82f6</code></td><td>Color en hexadecimal de 6 dígitos.</td><td>Color exacto definido por dos dígitos por canal.</td><td>Colores de marca copiados del diseño.</td></tr>
+      </tbody>
+    </table>
+  </div>
 <div class="quiz-box" data-quiz="intro"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Introducción</span><span class="quiz-score-badge" id="qscore-intro">0/3</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-intro"></div></div>
 </section>
 
@@ -240,12 +334,12 @@
       </ul>
     </div>
     <div>
-      <div class="footer-title">Layout y Efectos</div>
+      <div class="footer-title">Maquetación y efectos</div>
       <ul class="footer-links">
-        <li><a href="../../pages/layout/flexbox.html">Flexbox</a></li>
-        <li><a href="../../pages/layout/grid.html">CSS Grid</a></li>
-        <li><a href="../../pages/ui/animaciones.html">Animaciones</a></li>
-        <li><a href="../../pages/ui/filtros.html">Filtros CSS</a></li>
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
       </ul>
     </div>
     <div>
@@ -261,7 +355,7 @@
       <div class="footer-title">Cierre de la guía</div>
       <ul class="footer-links">
         <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
-        <li><a href="../../pages/ui/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
         <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
       </ul>
     </div>
@@ -273,12 +367,24 @@
 <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
 
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
 <script src="../../assets/js/main.js"></script>
 
 </body>

@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Recetas: componentes para copiar · Cheatsheets y Recetas | CSS Master Guide</title>
+<meta name="description" content="Lección Recetas: componentes para copiar del módulo Cheatsheets y Recetas de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-clipboard-list"></i> Cheatsheets y Recetas</a>
+  <span class="sep">/</span>
+  <span class="current">Recetas: componentes para copiar</span>
+</nav>
+
+<section id="recetas" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon teal"><i class="fa fa-utensils"></i></div>
+    <div style="flex:1"><div class="section-num">70 · Recetas de Componentes</div><h2 class="section-title">Recetas: Componentes Listos para Usar</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('recetas',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+
+  <p>Tres componentes de producción en copiar-y-pegar. Están construidos sobre variables CSS, así que cambia un token y se re-skinnean solos.</p>
+
+  <div class="h2">Botón principal con brillo</div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.btn-hero {
+  position: relative;
+  overflow: hidden;
+  padding: .8rem 1.6rem;
+  border-radius: 12px;
+  border: 0;
+  background: linear-gradient(135deg, var(--accent), var(--accent-2));
+  color: #fff;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+.btn-hero:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(59,130,246,.4); }
+.btn-hero::after {                 /* brillo que recorre el botón */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255,255,255,.35) 50%, transparent 60%);
+  transform: translateX(-100%);
+  transition: transform .7s ease;
+}
+.btn-hero:hover::after { transform: translateX(100%); }</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Un botón con degradado, elevación al pasar el ratón y un destello de luz que atraviesa la superficie.</dd>
+      <dt>¿Cómo se adapta?</dt><dd>Cambia <code>--accent</code>/<code>--accent-2</code> en el tema y el degradado, la sombra y el brillo siguen sincronizados.</dd>
+      <dt>¿Accesible?</dt><dd>El foco y el estado <code>:hover</code> comparten elevación; añade <code>:focus-visible</code> (outline) para teclado.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">Tarjeta glassmorphism</div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.glass-card {
+  position: relative;
+  border-radius: 16px;
+  padding: 1.5rem;
+  background: color-mix(in oklab, var(--card, #1f2437) 62%, transparent);
+  border: 1px solid color-mix(in oklab, #fff 12%, transparent);
+  box-shadow: 0 10px 40px rgba(0,0,0,.25);
+  backdrop-filter: blur(14px);
+  transition: transform .3s ease, border-color .3s ease;
+}
+.glass-card:hover { transform: translateY(-4px); border-color: color-mix(in oklab, var(--accent) 55%, #fff); }</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Una tarjeta translúcida con difuminado de fondo, heredable de cualquier tema claro u oscuro.</dd>
+      <dt>¿Y el rendimiento?</dt><dd><code>backdrop-filter</code> es costoso: úsalo en pocas tarjetas 'hero', no en 40 cards de una vez.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">Spinner con 3 puntos</div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.dots { display: flex; gap: .45rem; }
+.dots i {
+  width: .55rem; height: .55rem;
+  border-radius: 50%;
+  background: var(--accent);
+  animation: bounce-dot .9s ease-in-out infinite;
+}
+.dots i:nth-child(2) { animation-delay: .15s; }
+.dots i:nth-child(3) { animation-delay: .3s; }
+
+@keyframes bounce-dot {
+  0%, 60%, 100% { transform: translateY(0); opacity: .45; }
+  30%           { transform: translateY(-6px); opacity: 1; }
+}</code></pre></div>
+
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Receta completa:</strong> tome tres componentes así y uné los tokens a tu <code>:root</code>; el resultado es un sistema de UI coherente sin framework, directamente en tu hoja de estilos.</span></div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="cheat-animaciones-y-efectos.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Cheatsheet: Animaciones y Efectos</strong></span></a><span></span></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Headers y Navbars · Layout y Posicionamiento | CSS Master Guide</title>
+<meta name="description" content="Lección Headers y Navbars del módulo Layout y Posicionamiento de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-th-large"></i> Layout y Posicionamiento</a>
+  <span class="sep">/</span>
+  <span class="current">Headers y Navbars</span>
+</nav>
+
+<section id="headers" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon cyan"><i class="fa fa-bars"></i></div>
+    <div style="flex:1"><div class="section-num">18 · Headers y Navbars</div><h2 class="section-title">Headers y Navbars</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~22 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('headers',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>El <strong>header</strong> es la zona superior de la página y la <strong>navbar</strong> (o nav) es su sistema de navegación interior. Aunque suelen ir juntos, son responsabilidades distintas: el header aporta identidad y contexto (logo, título, avatares), y la nav organiza los enlaces que llevan al visitante a cada sección. En esta lección aprendes a construirlos bien con Flexbox, <code>position: sticky</code>, un menú móvil con hamburguesa y accesibilidad de teclado y lectores de pantalla.</p>
+
+  <div class="h2">Header vs Nav: qué hace cada uno</div>
+  <p>HTML ya tiene dos etiquetas pensadas para esto. La diferencia práctica se nota al estilizarlas:</p>
+  <ul>
+    <li><code>&lt;header&gt;</code> con <code>role="banner"</code> agrupa el bloque superior (logo, nombre, búsqueda, botones) y suele repetirse en todas las páginas.</li>
+    <li><code>&lt;nav&gt;</code> con <code>aria-label="Principal"</code> envuelve solo los enlaces de navegación y se marca como tal para lectores de pantalla.</li>
+    <li>Un <code>&lt;a&gt;</code> (skip-link) al inicio permite saltar directamente al contenido y es el primer requisito de accesibilidad de cualquier navbar.</li>
+  </ul>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">HTML</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-markup">&lt;a class="skip-link" href="#main-content"&gt;Saltar al contenido&lt;/a&gt;
+&lt;header class="site-header"&gt;
+  &lt;div class="header-inner container"&gt;
+    &lt;a class="brand" href="/"&gt;Mi Marca&lt;/a&gt;
+    &lt;nav class="main-nav" aria-label="Principal"&gt;
+      &lt;a href="/" aria-current="page"&gt;Inicio&lt;/a&gt;
+      &lt;a href="/blog"&gt;Blog&lt;/a&gt;
+      &lt;a href="/acerca"&gt;Acerca&lt;/a&gt;
+    &lt;/nav&gt;
+    &lt;a class="btn-ph btn-sm" href="/contacto"&gt;Contactar&lt;/a&gt;
+  &lt;/div&gt;
+&lt;/header&gt;</code></pre></div>
+
+  <div class="h2">Patrón real 1 · Navbar con Flexbox</div>
+  <p>La navbar clásica es una <strong>fila</strong>: logo a la izquierda, enlaces al centro y un botón (CTA) a la derecha. Con <strong>Flexbox</strong> todo se alinea en una línea y el <code>gap</code> sustituye a los márgenes.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.site-header { background-color: var(--bg-2); border-bottom: 1px solid var(--border); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; }
+.main-nav { display: flex; gap: 1.2rem; }
+.main-nav a { color: var(--text-muted); text-decoration: none; }
+.main-nav a:hover { color: var(--text-strong); }
+.main-nav a[aria-current="page"] { color: var(--accent); font-weight: 700; }</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Reparte logo, enlaces y CTA en una sola línea con el espacio repartido entre ellos.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>display:flex</code>, <code>align-items:center</code>, <code>justify-content:space-between</code> y <code>gap</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Es el patrón base de cualquier navbar de escritorio, sin recurrir a floats.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Resultado visual</div>
+  <div style="display:flex;align-items:center;justify-content:space-between;padding:.7rem 1rem;background:var(--bg-2);border:1px solid var(--border);border-radius:10px;"><span style="font-weight:800;color:var(--accent);">Mi Marca</span><span style="display:flex;gap:1rem;font-size:.85rem;"><span style="color:#fff;">Inicio</span><span style="color:var(--text-muted);">Blog</span><span style="color:var(--text-muted);">Acerca</span></span><span style="background:var(--accent);color:#fff;padding:.3rem .7rem;border-radius:8px;font-size:.8rem;">Contactar</span></div></div>
+
+  <div class="h2">Patrón real 2 · Header pegajoso con position: sticky</div>
+  <p>Para que la barra quede <strong>fija arriba al hacer scroll</strong> se usa <code>position: sticky</code> con <code>top: 0</code>: al llegar al borde se queda pegada, y como sigue participando del flujo no tapa contenido (a diferencia de <code>position: fixed</code>, que necesita un padding compensatorio en el body).</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.site-header {
+  position: sticky;        /* se queda fijo al hacer scroll */
+  top: 0;                  /* pegado al borde superior */
+  z-index: 100;            /* por encima del resto del contenido */
+  backdrop-filter: blur(8px);   /* efecto vidrio sobre el contenido */
+  background: rgba(15, 23, 42, .82);
+}
+body { padding-top: 0; }   /* sticky no roba espacio: sin compensar */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Keep in mind</div>
+    <dl>
+      <dt>Los tres requisitos</dt><dd><code>position: sticky</code> exige un <code>top</code>/<code>left</code> y que ningún ancestro tenga <code>overflow: hidden</code> (ahí deja de "pegarse").</dd>
+      <dt>z-index</dt><dd>Sin <code>z-index</code> la barra puede quedar debajo de elementos posicionados. Añade siempre contexto con <code>z-index</code>.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">Patrón real 3 · Menú móvil con hamburguesa</div>
+  <p>En pantallas pequeñas los enlaces se esconden y un <strong>botón hamburguesa</strong> los despliega. El truco más simple sin JavaScript usa <strong>el "checkbox hack"</strong>: un <code>&lt;input type="checkbox"&gt;</code> oculto controla la visibilidad del panel mediante el combinador de hermano <code>~</code>.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">HTML + CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-markup">&lt;header class="site-header"&gt;
+  &lt;input type="checkbox" id="menu-toggle" class="menu-toggle"&gt;
+  &lt;label for="menu-toggle" class="hamburger"&gt;☰ Menú&lt;/label&gt;
+  &lt;nav class="main-nav"&gt;&lt;a href="/"&gt;Inicio&lt;/a&gt;&lt;a href="/blog"&gt;Blog&lt;/a&gt;&lt;/nav&gt;
+&lt;/header&gt;</code></pre></div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS (mobile-first)</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.main-nav { display: none; }                    /* oculto en móvil */
+.menu-toggle { position: absolute; opacity: 0; } /* checkbox invisible */
+.hamburger { display: inline-flex; cursor: pointer; }
+.menu-toggle:checked ~ .main-nav {              /* panel abierto */
+  display: flex; flex-direction: column; gap: .8rem; padding: 1rem 0;
+}
+@media (min-width: 768px) {                     /* escritorio */
+  .main-nav { display: flex; gap: 1.2rem; }
+  .hamburger { display: none; }
+}</code></pre></div>
+  <div class="demo-box"><div class="demo-label">Resultado visual (cambia el ancho de la ventana)</div>
+  <div style="display:flex;align-items:center;gap:1rem;padding:.7rem 1rem;background:var(--bg-2);border:1px solid var(--border);border-radius:10px;"><span style="font-weight:800;color:var(--accent);">Mi Marca</span><span style="display:flex;gap:.8rem;font-size:.85rem;flex-wrap:wrap;"><span style="color:#fff;">Inicio</span><span style="color:var(--text-muted);">Blog</span><span style="color:var(--text-muted);">Acerca</span></span></div></div>
+
+  <div class="h2">Buenas prácticas y errores frecuentes</div>
+  <div class="card-grid cols-2" style="margin-top:1rem;">
+    <div class="glass-card"><strong class="h3">✅ Buenas prácticas</strong><ul style="margin-top:.5rem;"><li>Usar <code>&lt;nav aria-label&gt;</code> y <code>aria-current="page"</code></li><li><code>sticky</code> antes que <code>fixed</code> (no roba espacio)</li><li>Los dos puntos de foco: <code>:focus-visible</code> visible al teclear</li><li>Botón con <code>&lt;label&gt;</code> accesible y texto "Menú"</li></ul></div>
+    <div class="glass-card"><strong class="h3">❌ Errores frecuentes</strong><ul style="margin-top:.5rem;"><li>Barra fija tapando el contenido (falta compensar o usar sticky)</li><li>Ocultar el focus <code>outline:none</code></li><li>Menú hamburguesa en escritorio por falta de breakpoint</li><li>Anidar <code>&lt;nav&gt;</code> dentro de <code>&lt;nav&gt;</code></li></ul></div>
+  </div>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Resumen de las propiedades, selectores y valores clave para construir cabeceras y navegación:</p>
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>position</code></td><td>Cómo se ubica la barra respecto al flujo y al scroll</td><td><code>static</code>, <code>sticky</code>, <code>fixed</code></td><td><code>position:sticky; top:0;</code></td></tr>
+        <tr><td><code>display</code></td><td>Modo de layout interno de la barra y de los enlaces</td><td><code>flex</code>, <code>grid</code>, <code>none</code></td><td><code>display:flex; gap:1rem;</code></td></tr>
+        <tr><td><code>justify-content</code></td><td>Reparto horizontal del espacio entre logo, nav y CTA</td><td><code>space-between</code>, <code>center</code>, <code>flex-end</code></td><td><code>justify-content:space-between</code></td></tr>
+        <tr><td><code>z-index</code></td><td>Capas superpuestas de la navbar frente al contenido</td><td>número, <code>auto</code></td><td><code>z-index:100</code></td></tr>
+        <tr><td><code>backdrop-filter</code></td><td>Efecto de desenfoque del contenido que pasa por detrás</td><td><code>blur()</code>, <code>none</code></td><td><code>backdrop-filter:blur(8px)</code></td></tr>
+        <tr><td><code>gap</code></td><td>Separación entre enlaces sin usar márgenes</td><td>longitud, <code>normal</code></td><td><code>gap:1.2rem</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>header</code> / <code>nav</code></td><td>Elementos semánticos de cabecera y navegación (0,0,1) y (0,0,1)</td><td>Básico</td><td><code>header { }</code></td></tr>
+        <tr><td><code>nav a</code></td><td>Descendiente: enlaces dentro de la barra de navegación</td><td>Básico (0,0,2)</td><td><code>nav a:hover { }</code></td></tr>
+        <tr><td><code>[aria-current="page"]</code></td><td>Enlace del enlace activo, según atributo</td><td>Medio (0,1,0)</td><td><code>a[aria-current="page"] { }</code></td></tr>
+        <tr><td><code>input:checked ~ nav</code></td><td>Hermano general: abre el menú tras marcar la hamburguesa</td><td>Medio (0,1,2)</td><td><code>.menu-toggle:checked ~ .main-nav</code></td></tr>
+        <tr><td><code>@media (min-width:768px)</code></td><td>Regla condicional: aplica estilos de escritorio</td><td>Responsive</td><td><code>@media (min-width:768px){}</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Valores clave</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>sticky</code></td><td>Posicionamiento combinado: flujo + fijación al hacer scroll</td><td>La barra se queda arriba sin robar espacio</td><td>Navbars y toppers de sección</td></tr>
+        <tr><td><code>space-between</code></td><td>Valor de <code>justify-content</code> que reparte el espacio restante</td><td>Logo a la izquierda, nav/CTA a la derecha</td><td>Fila logo · enlaces · botón</td></tr>
+        <tr><td><code>:checked ~</code></td><td>Combinador de hermano posterior activado por estado</td><td>Muestra el menú sin JavaScript</td><td>Hamburguesa/off-canvas simples</td></tr>
+        <tr><td><code>blur()</code></td><td>Función de desenfoque para <code>backdrop-filter</code></td><td>Barra translúcida con el contenido desenfocado detrás</td><td>Headers flotantes modernos</td></tr>
+        <tr><td><code>100</code> (z-index)</td><td>Valor numérico de pila de capas</td><td>Garantiza la barra por encima del contenido</td><td>Elementos fijos o sticky</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quiz-box" data-quiz="headers">
+    <div class="quiz-header"><i class="fa fa-lightbulb"></i> Comprueba lo aprendido · Headers y Navbars</div>
+    <div class="quiz-question" data-id="q1"><p class="quiz-q">¿Qué ventaja tiene <code>position: sticky</code> frente a <code>fixed</code> en una navbar?</p><label class="quiz-opt"><input type="radio" name="headers-q1" value="a">No necesita z-index.<br></label><label class="quiz-opt"><input type="radio" name="headers-q1" value="b">Sigue ocupando su espacio en el flujo y no tapa contenido.<br></label><label class="quiz-opt"><input type="radio" name="headers-q1" value="c">Funciona siempre, incluso con overflow oculto.<br></label></div>
+    <div class="quiz-question" data-id="q2"><p class="quiz-q">¿Qué combinador abre el menú móvil con el checkbox hack?</p><label class="quiz-opt"><input type="radio" name="headers-q2" value="a">El descendiente <code>&gt;</code>.<br></label><label class="quiz-opt"><input type="radio" name="headers-q2" value="b">El hermano general <code>~</code> con <code>:checked</code>.<br></label><label class="quiz-opt"><input type="radio" name="headers-q2" value="c">El adjacente <code>+</code> sin <code>:checked</code>.<br></label></div>
+    <div class="quiz-question" data-id="q3"><p class="quiz-q">¿Qué atributo marca el enlace de la página actual en una nav?</p><label class="quiz-opt"><input type="radio" name="headers-q3" value="a"><code>aria-current="page"</code>.<br></label><label class="quiz-opt"><input type="radio" name="headers-q3" value="b"><code>target="_self"</code>.<br></label><label class="quiz-opt"><input type="radio" name="headers-q3" value="c"><code>rel="current"</code>.<br></label></div>
+    <div class="quiz-actions"><button class="btn-check-answers" onclick="checkQuiz('headers')"><i class="fa fa-check"></i> Comprobar respuestas</button><button class="btn-reset-quiz" onclick="resetQuiz('headers')"><i class="fa fa-rotate-left"></i> Resetear</button></div>
+    <div class="quiz-result" id="headers-result" role="status" aria-live="polite"></div>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="position.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Posicionamiento</strong></span></a><a class="pag-link next" href="cajas-contenedores.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Cajas, tarjetas y contenedores</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

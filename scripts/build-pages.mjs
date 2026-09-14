@@ -42,16 +42,22 @@ const GROUPS = [
         kw: ['list-style','list-style-type','::marker','marker','listas','ul','ol','viñetas','markers personalizados'] },
       { id: 'tablas',        file: 'tablas.html',           label: 'Tablas', level: 'basic', icon: 'fa-table',
         kw: ['table','border-collapse','thead','tbody','th','td','zebra','striped','tablas','caption'] },
+      { id: 'librerias',     file: 'librerias-frameworks.html', label: 'Librerías y Frameworks', level: 'basic', icon: 'fa-cubes',
+        kw: ['bootstrap','tailwind','bulma','foundation','framework css','utilidades','utility-first','CDN','librería css','sass','componentes','grid de 12','design tokens','purga'] },
     ],
   },
   {
-    dir: 'layout', label: 'Layout y Posicionamiento', num: 'Módulo II', icon: 'fa-th-large',
+    dir: 'maquetacion', label: 'Layout y Posicionamiento', num: 'Módulo II', icon: 'fa-th-large',
     color: 'linear-gradient(135deg,#06b6d4,#3b82f6)',
     desc: 'Estructura visual de la página: box model, display, posición, Flexbox, Grid, Subgrid, multi-columna, aspect-ratio, contención y diseño responsive.',
     lessons: [
       { id: 'boxmodel',      file: 'box-model.html',        label: 'Box Model' },
       { id: 'display',       file: 'display.html',          label: 'Display' },
       { id: 'position',      file: 'position.html',         label: 'Posicionamiento' },
+      { id: 'headers',       file: 'headers-navbars.html',  label: 'Headers y Navbars', level: 'mid', icon: 'fa-bars',
+        kw: ['header','navbar','nav','menú','sticky','hamburguesa','logo','cta','offcanvas','skip link','aria','navegación'] },
+      { id: 'cajas',         file: 'cajas-contenedores.html', label: 'Cajas, tarjetas y contenedores', level: 'mid', icon: 'fa-box-open',
+        kw: ['contenedor','container','tarjeta','card','caja','centrado','center','max-width','margin auto','glass card','componente','box'] },
       { id: 'floats',        file: 'floats.html',           label: 'Floats & Clear', level: 'mid', icon: 'fa-arrow-right-long',
         kw: ['float','clear','clearfix','floats','legacy','texto alrededor','layout antiguo'] },
       { id: 'flexbox',       file: 'flexbox.html',          label: 'Flexbox' },
@@ -70,7 +76,7 @@ const GROUPS = [
     ],
   },
   {
-    dir: 'ui', label: 'UI: Interfaz, Efectos y CSS Moderno', num: 'Módulo III', icon: 'fa-window-restore',
+    dir: 'estilos-efectos', label: 'UI: Interfaz, Efectos y CSS Moderno', num: 'Módulo III', icon: 'fa-window-restore',
     color: 'linear-gradient(135deg,#f59e0b,#ef4444)',
     desc: 'Efectos visuales, animaciones, CSS moderno, formularios y componentes interactivos para una interfaz completa, rematados con el proyecto final.',
     lessons: [
@@ -129,7 +135,22 @@ const GROUPS = [
     ],
   },
   {
-    dir: 'glosario', label: 'Glosario', num: 'Módulo IV', icon: 'fa-book-open',
+    dir: 'cheatsheets', label: 'Cheatsheets y Recetas', num: 'Módulo IV', icon: 'fa-clipboard-list',
+    color: 'linear-gradient(135deg,#8b5cf6,#ec4899)',
+    desc: 'Referencia rápida para el día a día: cheatsheets visuales de Flexbox, Grid, unidades, colores y animaciones, más recetas de componentes listos para copiar (botones, tarjetas, loaders y efectos).',
+    lessons: [
+      { id: 'cheat-flexgrid', file: 'cheat-flexbox-grid.html', label: 'Cheatsheet: Flexbox y Grid', level: 'basic', icon: 'fa-grip',
+        kw: ['cheatsheet','flexbox','grid','resumen','referencia rápida','flex-direction','justify-content','align-items','gap','grid-template-columns','grid-template-areas','place-items','atajos'] },
+      { id: 'cheat-unidades-color', file: 'cheat-unidades-y-colores.html', label: 'Cheatsheet: Unidades y Colores', level: 'basic', icon: 'fa-ruler-combined',
+        kw: ['cheatsheet','unidades','px','rem','em','vh','vw','clamp','colores','hex','rgb','hsl','oklch','color-mix','resumen','referencia rápida'] },
+      { id: 'cheat-animaciones', file: 'cheat-animaciones-y-efectos.html', label: 'Cheatsheet: Animaciones y Efectos', level: 'mid', icon: 'fa-wand-magic-sparkles',
+        kw: ['cheatsheet','animaciones','transition','@keyframes','transform','filter','box-shadow','hover','resumen','referencia rápida','efectos'] },
+      { id: 'recetas', file: 'recetas-componentes.html', label: 'Recetas: componentes para copiar', level: 'mid', icon: 'fa-puzzle-piece',
+        kw: ['recetas','botones','button','tarjetas','card','loader','spinner','navbar','badge','tooltip','skeleton','componente','copiar','patrón','snippet'] },
+    ],
+  },
+  {
+    dir: 'glosario', label: 'Glosario', num: 'Módulo V', icon: 'fa-book-open',
     color: 'linear-gradient(135deg,#3b82f6,#6366f1)',
     desc: 'Diccionario rápido de CSS con más de 70 términos, propiedades y conceptos explicados en una línea.',
     standalone: true,
@@ -139,7 +160,7 @@ const GROUPS = [
     ],
   },
   {
-    dir: 'recursos', label: 'Recursos Web', num: 'Módulo V', icon: 'fa-globe',
+    dir: 'recursos', label: 'Recursos Web', num: 'Módulo VI', icon: 'fa-globe',
     color: 'linear-gradient(135deg,#14b8a6,#06b6d4)',
     desc: 'Directorio con las mejores webs para CSS: documentación, herramientas, generadores, juegos, comunidades, frameworks y recursos gratuitos — con buscador.',
     standalone: true,
@@ -153,43 +174,28 @@ const GROUPS = [
 const VISIBLE_GROUPS = GROUPS.filter(g => !g.hidden);
 
 // ── REPARTO DE LECCIONES ───────────────────────────────────
-// Las carpetas de módulo (fundamentos, layout, ui) solo contienen
-// las lecciones esenciales. El resto vive en pages/lecciones/ y quedan
-// enlazadas desde su módulo y desde el índice global.
-const LECCIONES_EXTRA = new Set([
-  'fontface','variablefonts','opentype','textwrap',
-  'listas','tablas',
-  'subgrid','multicolumn','aspectratio','contain','containerqueries','print','floats','imagenes',
-  'masks','shapes','scrollanim','scrollsnap','funciones','errores','layers',
-  'nesting','scope','arquitectura','cssproperty','logical','interaction','accesibilidad','counters','scrollbars','objectfit',
-  'sombras','gradientes','background','darkmode','viewtransitions','anchor',
-  'coloresmodernos','modosfusion','compatibilidad','matematicas',
-]);
-
-// Carpeta donde vive una lección. '' (raíz de pages/) solo ocurre para
-// módulos "standalone" como glosario o recursos (pages/glosario.html,
-// sin carpeta propia). El resto: pages/lecciones/ o la del módulo.
+// Cada lección vive en la carpeta de su módulo (fundamentos, maquetacion,
+// estilos-efectos…), de modo que cada sección muestra únicamente sus lecciones.
+// '' (raíz de pages/) solo ocurre para módulos "standalone" como
+// glosario o recursos (pages/glosario.html, sin carpeta propia).
 function homeOf(group, l) {
-  if (group.standalone) return '';
-  return LECCIONES_EXTRA.has(l.id) ? 'lecciones' : group.dir;
+  return group.standalone ? '' : group.dir;
 }
 
-// Href relativo hacia una lección visto desde la carpeta `fromDir`
-// ('' para páginas sueltas de pages/).
+// Href relativo hacia una lección visto desde la carpeta `fromDir`.
 function rel(group, l, fromDir) {
   const toDir = homeOf(group, l);
-  if (toDir === '') return fromDir === 'lecciones' ? `../${l.file}` : l.file;
+  if (toDir === '') return fromDir === '' ? l.file : `../${l.file}`;
   if (fromDir === toDir) return l.file;
-  return fromDir === 'lecciones'
-    ? `../${group.dir}/${l.file}`
-    : `../lecciones/${l.file}`;
+  return `../${toDir}/${l.file}`;
 }
 
 // Icono por defecto de cada módulo (para lecciones sin icono propio).
 const MODULE_ICONS = {
   fundamentos: 'fa-layer-group',
-  layout: 'fa-grip-vertical',
-  ui: 'fa-wand-magic-sparkles',
+  maquetacion: 'fa-grip-vertical',
+  'estilos-efectos': 'fa-wand-magic-sparkles',
+  cheatsheets: 'fa-clipboard-list',
   glosario: 'fa-book-open',
   recursos: 'fa-globe',
 };
@@ -197,12 +203,12 @@ const MODULE_ICONS = {
 // Logo oficial de CSS (endorsed por el W3C CSS Working Group), embebido
 // como data URI para funcionar offline.
 
-// Lee el array SECTIONS actual de assets/js/main.js para conservar iconos,
+// Lee el array SECTIONS actual de assets/js/data/sections.js para conservar iconos,
 // niveles y etiquetas entre builds.
-const MAIN_JS_PATH = resolve(ROOT, 'assets', 'js', 'main.js');
+const SECTIONS_DATA_PATH = resolve(ROOT, 'assets', 'js', 'data', 'sections.js');
 function readSectionMeta() {
   try {
-    const mjs = readFileSync(MAIN_JS_PATH, 'utf8');
+    const mjs = readFileSync(SECTIONS_DATA_PATH, 'utf8');
     const re = /{id:'([^']+)',num:'([^']+)',label:'([^']+)',level:'([^']+)',icon:'([^']+)',(?:page:'[^']*',(?:hub:'[^']+',)?file:'[^']+',)?keywords:(\[[^\]]*\])\}/g;
     const map = new Map();
     let mm;
@@ -372,12 +378,24 @@ function head(title, desc, depth) {
 <meta name="color-scheme" content="light dark"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
-<link rel="stylesheet" href="${depth}assets/css/styles.css"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="${depth}assets/css/base.css"/>
+<link rel="stylesheet" href="${depth}assets/css/layout.css"/>
+<link rel="stylesheet" href="${depth}assets/css/components.css"/>
+<link rel="stylesheet" href="${depth}assets/css/responsive.css"/>
+<link rel="stylesheet" href="${depth}assets/css/print.css"/>
 <link rel="icon" type="image/svg+xml" href="${depth}assets/img/css3-logo.svg"/>
 </head>
 `;
@@ -387,9 +405,9 @@ function desktopNav(depth) {
   const links = `
     <li><a href="${depth}index.html">Inicio</a></li>
     <li><a href="${depth}pages/fundamentos/index.html">Fundamentos</a></li>
-    <li><a href="${depth}pages/lecciones/index.html">Lecciones</a></li>
-    <li><a href="${depth}pages/layout/index.html">Layout</a></li>
-    <li><a href="${depth}pages/ui/index.html">UI</a></li>
+    <li><a href="${depth}pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="${depth}pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="${depth}pages/estilos-efectos/index.html">Estilos y efectos</a></li>
     <li><a href="${depth}pages/glosario.html">Glosario</a></li>
     <li><a href="${depth}pages/recursos.html">Recursos</a></li>`;
   return `<nav id="main-nav" role="navigation" aria-label="Navegación principal">
@@ -434,9 +452,9 @@ function desktopNav(depth) {
     </div>
     <a href="${depth}index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
     <a href="${depth}pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
-    <a href="${depth}pages/lecciones/index.html" class="mobile-link"><i class="fa fa-list-check fa-fw"></i>Todas las lecciones</a>
-    <a href="${depth}pages/layout/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Layout</a>
-    <a href="${depth}pages/ui/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>UI</a>
+    <a href="${depth}pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="${depth}pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="${depth}pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
     <a href="${depth}pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
     <a href="${depth}pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
   </div>
@@ -472,12 +490,12 @@ function footer(depth) {
       </ul>
     </div>
     <div>
-      <div class="footer-title">Layout y Efectos</div>
+      <div class="footer-title">Maquetación y efectos</div>
       <ul class="footer-links">
-        <li><a href="${depth}pages/layout/flexbox.html">Flexbox</a></li>
-        <li><a href="${depth}pages/layout/grid.html">CSS Grid</a></li>
-        <li><a href="${depth}pages/ui/animaciones.html">Animaciones</a></li>
-        <li><a href="${depth}pages/ui/filtros.html">Filtros CSS</a></li>
+        <li><a href="${depth}pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="${depth}pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="${depth}pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="${depth}pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
       </ul>
     </div>
     <div>
@@ -493,7 +511,7 @@ function footer(depth) {
       <div class="footer-title">Cierre de la guía</div>
       <ul class="footer-links">
         <li><a href="${depth}pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
-        <li><a href="${depth}pages/ui/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="${depth}pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
         <li><a href="${depth}pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
       </ul>
     </div>
@@ -524,12 +542,24 @@ function pdfModal() {
 }
 
 function scripts(depth) {
-  return `<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+  return `<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="${depth}assets/js/data/sections.js"></script>
+<script src="${depth}assets/js/data/quizzes.js"></script>
+<script src="${depth}assets/js/data/resources.js"></script>
+<script src="${depth}assets/js/data/glossary.js"></script>
+<script src="${depth}assets/js/data/checklist.js"></script>
+<script src="${depth}assets/js/core.js"></script>
+<script src="${depth}assets/js/theme.js"></script>
+<script src="${depth}assets/js/nav.js"></script>
+<script src="${depth}assets/js/search.js"></script>
+<script src="${depth}assets/js/quiz.js"></script>
+<script src="${depth}assets/js/render.js"></script>
+<script src="${depth}assets/js/demos.js"></script>
 <script src="${depth}assets/js/main.js"></script>
 
 </body>
@@ -561,7 +591,7 @@ ${scripts(depth)}`;
 }
 
 // Navegación anterior/siguiente dentro de un módulo (puede cruzar
-// entre la carpeta del módulo y pages/lecciones/)
+// entre la carpeta del módulo y sus lecciones)
 function pagination(group, idx, fromDir) {
   const lessons = group.lessons;
   const prev = idx > 0 ? lessons[idx - 1] : null;
@@ -581,7 +611,7 @@ function breadcrumb(group, lessonLabel, fromDir) {
   return `<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
   <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
   <span class="sep">/</span>
-  <a href="${fromDir === 'lecciones' ? `../${group.dir}/index.html` : './index.html'}"><i class="fa ${group.icon}"></i> ${group.label}</a>
+  <a href="./index.html"><i class="fa ${group.icon}"></i> ${group.label}</a>
   <span class="sep">/</span>
   <span class="current">${lessonLabel}</span>
 </nav>`;
@@ -636,8 +666,8 @@ function moduleHub(group, sections) {
 ${lesson}
 ${pagination(group, 0, homeOf(group, first))}`;
   }
-  // Solo las lecciones esenciales viven en la carpeta del módulo
-  const core = group.lessons.filter(l => homeOf(group, l) !== 'lecciones');
+  // Todas las lecciones del módulo viven en su carpeta
+  const core = group.lessons;
   const cards = core.map(l => {
     const h = sections[l.id];
     const meta = existingEntries.get(l.id) || {};
@@ -756,57 +786,7 @@ function hubPage(g, sections) {
   });
 }
 
-// Índice completo de lecciones (página sintética, no es un módulo)
-function leccionesPage(sections) {
-  const depth = '../../';
-  const totalLessons = VISIBLE_GROUPS.reduce((acc, g) => acc + g.lessons.length, 0);
-  const mods = VISIBLE_GROUPS.map(g => {
-    const min = g.lessons.reduce((acc, l) => acc + (+sectionRead(sections[l.id]) || 0), 0);
-const cards = g.lessons.map(l => {
-      const h = sections[l.id];
-      const meta = existingEntries.get(l.id) || {};
-      return lessonCard(rel(g, l, 'lecciones'), sectionNum(h), l.label, sectionLevel(h),
-        meta.icon || l.icon || MODULE_ICONS[g.dir], shortConcept(h, l.id));
-    }).join('\n      ');
-    return `<div class="lecciones-mod" data-aos="fade-up">
-      <div class="lecciones-mod-head">
-        <span class="lecciones-icon" style="background:${g.color};"><i class="fa ${g.icon}"></i></span>
-        <span class="lecciones-mod-title">${g.num} · ${g.label}</span>
-        <span class="lecciones-mod-meta">${g.lessons.length} lecciones · ~${min} min</span>
-      </div>
-      <div class="card-grid cols-2 module-card-grid">
-        ${cards}
-      </div>
-    </div>`;
-  }).join('\n\n');
-  const mainInner = `<nav class="breadcrumb-mod" aria-label="Ruta de navegación"><a href="../../index.html"><i class="fa fa-home"></i> Inicio</a><span class="sep">/</span><span class="current">Todas las lecciones</span></nav>
-<section class="content-section module-landing" id="todas-lecciones">
-  <div class="section-header" data-aos="fade-up">
-    <div class="section-icon" style="background:linear-gradient(135deg,var(--accent),var(--accent-2));"><i class="fa fa-list-check"></i></div>
-    <div style="flex:1">
-      <div class="section-num">Índice completo</div>
-      <h2 class="section-title">Todas las lecciones</h2>
-      <div class="section-meta">
-        <span class="level-badge lb-basic" style="background:rgba(16,185,129,.15);color:#10b981;">${VISIBLE_GROUPS.length} módulos</span>
-        <span class="level-badge lb-mid" style="background:rgba(245,158,11,.15);color:#f59e0b;">${totalLessons} lecciones</span>
-        <span class="read-time"><i class="fa fa-clock"></i> Recorrido completo</span>
-      </div>
-    </div>
-    <a href="../../index.html" class="mark-done-btn" style="text-decoration:none;"><i class="fa fa-home"></i> Inicio</a>
-  </div>
-  <p>Todas las lecciones de la guía agrupadas por módulo, en el orden recomendado del programa de estudios. Usa el buscador del menú para saltar directo a cualquier tema.</p>
-  ${introBlock()}
-${mods}
-</section>`;
-  return buildPage({
-    title: 'Todas las lecciones · CSS Master Guide',
-    desc: 'Índice completo de las lecciones de la CSS Master Guide, organizadas por módulo.',
-    depth,
-    mainInner,
-  });
-}
-const leccionesDir = resolve(PAGES_DIR, 'lecciones');
-mkdirSync(leccionesDir, { recursive: true });
+
 for (const g of GROUPS) {
   const count = g.lessons.length;
   // Módulo de una sola lección SIN carpeta propia: vive como página
@@ -828,20 +808,17 @@ for (const g of GROUPS) {
   }
   const dir = resolve(PAGES_DIR, g.dir);
   mkdirSync(dir, { recursive: true });
-  // Cada lección se escribe en su carpeta (módulo o lecciones/)
+  // Cada lección se escribe en la carpeta de su módulo
   g.lessons.forEach((l, i) => {
     const home = homeOf(g, l);
     writeFileSync(resolve(PAGES_DIR, home, l.file), lessonPage(g, i, sections, home), 'utf8');
     writtenPages++;
   });
-  // Hub del módulo (solo tarjetas de las lecciones esenciales)
+  // Hub del módulo (tarjetas de todas sus lecciones)
   writeFileSync(resolve(dir, 'index.html'), hubPage(g, sections), 'utf8');
   writtenPages++;
 }
 
-// Índice completo de lecciones (48)
-writeFileSync(resolve(leccionesDir, 'index.html'), leccionesPage(sections), 'utf8');
-writtenPages++;
 
 // ── REESCRIBE index.html (hub principal) ───────────────────
 const heroTweaked = hero
@@ -856,6 +833,173 @@ const moduleCards = VISIBLE_GROUPS.map((g, i) => {
 }).join('\n    ');
 
 const totalLessons = VISIBLE_GROUPS.reduce((acc, g) => acc + g.lessons.length, 0);
+
+// Secciones informativas extra de la portada (deben estar también en index.html
+// para que vivan sin --hub; aquí se conservan si algún día se regenera con --hub).
+const homeExtra = `
+<section class="content-section module-landing" id="porque" style="scroll-margin-top:90px;">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-icon emerald"><i class="fa fa-gauge-high"></i></div>
+    <div style="flex:1">
+      <div class="section-num">Características</div>
+      <h2 class="section-title">¿Por qué esta guía?</h2>
+      <div class="section-meta"><span class="level-badge lb-basic" style="background:rgba(16,185,129,.15);color:#10b981;">100% práctica</span><span class="read-time"><i class="fa fa-clock"></i> Teoría + práctica</span></div>
+    </div>
+  </div>
+  <div class="card-grid cols-3" data-aos="fade-up">
+    <div class="glass-card">
+      <div style="width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(59,130,246,.12);color:var(--accent);font-size:1rem;margin-bottom:.6rem;"><i class="fa fa-layer-group"></i></div>
+      <div class="h3">72 lecciones organizadas</div>
+      <p style="font-size:.83rem;">Teoría progresiva repartida en 6 módulos por nivel y temática. Siempre sabes qué sigue y en qué orden avanzar sin perderte.</p>
+    </div>
+    <div class="glass-card">
+      <div style="width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(16,185,129,.12);color:#10b981;font-size:1rem;margin-bottom:.6rem;"><i class="fa fa-laptop-code"></i></div>
+      <div class="h3">Demos y comparativas en vivo</div>
+      <p style="font-size:.83rem;">Cada lección incluye ejemplos interactivos, diagramas SVG propios y tablas comparativas para ver el efecto de cada propiedad al instante.</p>
+    </div>
+    <div class="glass-card">
+      <div style="width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(245,158,11,.12);color:#f59e0b;font-size:1rem;margin-bottom:.6rem;"><i class="fa fa-brain"></i></div>
+      <div class="h3">Quizzes y retos</div>
+      <p style="font-size:.83rem;">Un quiz por cada lección, un selector game y ejercicios guiados para afianzar cada tema antes de avanzar al siguiente.</p>
+    </div>
+    <div class="glass-card">
+      <div style="width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(6,182,212,.12);color:#06b6d4;font-size:1rem;margin-bottom:.6rem;"><i class="fa fa-code-branch"></i></div>
+      <div class="h3">CSS moderno de verdad</div>
+      <p style="font-size:.83rem;">Variables y @property, @layer, container queries, subgrid, funciones matemáticas, animaciones y las features más recientes del lenguaje.</p>
+    </div>
+    <div class="glass-card">
+      <div style="width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(236,72,153,.12);color:#ec4899;font-size:1rem;margin-bottom:.6rem;"><i class="fa fa-user-check"></i></div>
+      <div class="h3">Accesible (WCAG)</div>
+      <p style="font-size:.83rem;">Foco visible, skip-link, HTML semántico y contraste validado. Aprende CSS como se debe aplicar en interfaces reales.</p>
+    </div>
+    <div class="glass-card">
+      <div style="width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:rgba(59,130,246,.12);color:var(--accent);font-size:1rem;margin-bottom:.6rem;"><i class="fa fa-circle-check"></i></div>
+      <div class="h3">Progreso y búsqueda</div>
+      <p style="font-size:.83rem;">Marca lecciones como completadas, sigue tu avance con la barra de lectura y usa el buscador global para saltar a cualquier tema al instante.</p>
+    </div>
+  </div>
+</section>
+
+<section class="content-section module-landing" id="ruta" style="scroll-margin-top:90px;">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-icon violet"><i class="fa fa-road"></i></div>
+    <div style="flex:1">
+      <div class="section-num">Camino recomendado</div>
+      <h2 class="section-title">Tu ruta de aprendizaje</h2>
+      <div class="section-meta"><span class="level-badge lb-basic" style="background:rgba(245,158,11,.15);color:#f59e0b;">5 pasos</span><span class="read-time"><i class="fa fa-clock"></i> De cero a experto</span></div>
+    </div>
+  </div>
+  <div class="card-grid cols-2 module-card-grid" data-aos="fade-up">
+    <a class="glass-card module-lesson-card module-main" href="pages/fundamentos/index.html">
+      <span class="ml-icon" aria-hidden="true"><i class="fa fa-lightbulb"></i></span>
+      <span class="ml-body">
+        <span class="ml-title">Fundamentos</span>
+        <span class="ml-desc">Sintaxis, selectores, colores, unidades y fuentes: la base que usará todo lo demás.</span>
+        <span class="ml-meta"><span class="ml-num">01</span><span class="level-badge lb-basic">Básico</span></span>
+      </span>
+      <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+    </a>
+    <a class="glass-card module-lesson-card module-main" href="pages/maquetacion/index.html">
+      <span class="ml-icon" aria-hidden="true"><i class="fa fa-th-large"></i></span>
+      <span class="ml-body">
+        <span class="ml-title">Maquetación</span>
+        <span class="ml-desc">Box model, display, position, Flexbox, Grid y diseño responsive y moderno.</span>
+        <span class="ml-meta"><span class="ml-num">02</span><span class="level-badge lb-basic">Básico</span></span>
+      </span>
+      <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+    </a>
+    <a class="glass-card module-lesson-card module-main" href="pages/estilos-efectos/index.html">
+      <span class="ml-icon" aria-hidden="true"><i class="fa fa-window-restore"></i></span>
+      <span class="ml-body">
+        <span class="ml-title">Estilos y efectos</span>
+        <span class="ml-desc">Transiciones, animaciones, filtros, formularios y las features más recientes de CSS.</span>
+        <span class="ml-meta"><span class="ml-num">03</span><span class="level-badge lb-mid">Intermedio</span></span>
+      </span>
+      <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+    </a>
+    <a class="glass-card module-lesson-card module-main" href="pages/cheatsheets/index.html">
+      <span class="ml-icon" aria-hidden="true"><i class="fa fa-clipboard-list"></i></span>
+      <span class="ml-body">
+        <span class="ml-title">Cheatsheets y Recetas</span>
+        <span class="ml-desc">Referencias visuales de Flexbox, Grid, unidades, colores y animaciones, más componentes listos para copiar.</span>
+        <span class="ml-meta"><span class="ml-num">04</span><span class="level-badge lb-basic">Referencia</span></span>
+      </span>
+      <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+    </a>
+    <a class="glass-card module-lesson-card module-main" href="pages/estilos-efectos/proyecto-final.html">
+      <span class="ml-icon" aria-hidden="true"><i class="fa fa-rocket"></i></span>
+      <span class="ml-body">
+        <span class="ml-title">Proyecto Final</span>
+        <span class="ml-desc">Junta todo en una landing completa, paso a paso, con lo que aprendiste en la guía.</span>
+        <span class="ml-meta"><span class="ml-num">05</span><span class="level-badge lb-mid">Proyecto</span></span>
+      </span>
+      <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+    </a>
+  </div>
+</section>
+
+<section class="content-section module-landing" id="contenido" style="scroll-margin-top:90px;">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-icon amber"><i class="fa fa-cubes"></i></div>
+    <div style="flex:1">
+      <div class="section-num">Temario</div>
+      <h2 class="section-title">Qué vas a encontrar</h2>
+      <div class="section-meta"><span class="level-badge lb-basic" style="background:rgba(245,158,11,.15);color:#f59e0b;">De la A a la Z</span><span class="read-time"><i class="fa fa-clock"></i> Todo el ecosistema CSS</span></div>
+    </div>
+  </div>
+  <p style="font-size:.85rem;">Estos son algunos de los temas y técnicas cubiertos a lo largo de los módulos:</p>
+  <div style="display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.5rem;">
+    <span class="chip">Selectores y combinadores</span>
+    <span class="chip">Cascada y especificidad</span>
+    <span class="chip">Unidades CSS</span>
+    <span class="chip">Colores y gradientes</span>
+    <span class="chip">Tipografías y fuentes</span>
+    <span class="chip">Box model</span>
+    <span class="chip">Flexbox</span>
+    <span class="chip">CSS Grid</span>
+    <span class="chip">Subgrid y multi-columna</span>
+    <span class="chip">Posicionamiento</span>
+    <span class="chip">Responsive y mobile-first</span>
+    <span class="chip">Container queries</span>
+    <span class="chip">Variables y @property</span>
+    <span class="chip">@layer y cascada moderna</span>
+    <span class="chip">Animaciones y transiciones</span>
+    <span class="chip">Transformaciones 2D/3D</span>
+    <span class="chip">Filtros y modos de fusión</span>
+    <span class="chip">Pseudo-clases y pseudo-elementos</span>
+    <span class="chip">Formularios estilizados</span>
+    <span class="chip">Dark mode</span>
+    <span class="chip">Scroll snap y scrollbars</span>
+    <span class="chip">Funciones matemáticas</span>
+    <span class="chip">Compatibilidad y prefijos</span>
+    <span class="chip">Accesibilidad</span>
+    <span class="chip">Frameworks y utilidades</span>
+  </div>
+  <div class="glass-card" data-aos="fade-up">
+    <div class="h3">Así se verá tu primer CSS bien escrito</div>
+    <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">:root {
+  --bg: #0f172a;
+  --accent: #3b82f6;
+}
+.card {
+  display: grid;
+  gap: 1rem;
+  padding: clamp(1rem, 3vw, 2rem);
+}
+.card:hover { transform: translateY(-4px); }</code></pre></div>
+  </div>
+</section>
+
+<section class="content-section module-landing" id="empieza" style="scroll-margin-top:90px;">
+  <div class="glass-card" data-aos="zoom-in" style="text-align:center;padding:3rem 2rem;background:linear-gradient(135deg,rgba(59,130,246,.12),rgba(6,182,212,.06));">
+    <div class="h2" style="margin-top:0;">¿Listo para dominar CSS?</div>
+    <p style="font-size:.9rem;max-width:520px;margin:.5rem auto 0;">Empieza gratis, a tu ritmo y sin registrarte: desde la primera regla hasta el proyecto final.</p>
+    <div style="display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap;margin-top:1.2rem;">
+      <a href="pages/fundamentos/index.html" class="btn-ph"><i class="fa fa-play"></i> Empezar por Fundamentos</a>
+      <a href="pages/cheatsheets/index.html" class="btn-oh"><i class="fa fa-clipboard-list"></i> Cheatsheets y Recetas</a>
+    </div>
+  </div>
+</section>`;
 
 const indexMain = `${heroTweaked}
 
@@ -876,7 +1020,9 @@ const indexMain = `${heroTweaked}
   <div class="card-grid cols-2 module-card-grid" data-aos="fade-up">
 ${moduleCards}
   </div>
-</section>`;
+</section>
+
+${homeExtra}`;
 
 const indexPage = buildPage({
   title: 'CSS Master Guide – Guía Completa de CSS3',
@@ -895,12 +1041,12 @@ if (process.argv.includes('--hub')) {
   console.log('✔ index.html hub sobrescrito (--hub)');
 }
 
-// ── ACTUALIZA assets/js/main.js (array SECTIONS): GROUPS-driven ─
+// ── ACTUALIZA assets/js/data/sections.js (array SECTIONS): GROUPS-driven ─
 // La numeración es secuencial según el orden de GROUPS. Las
 // entradas existentes conservan label/level/icon/keywords; las
 // nuevas lecciones los aportan desde sus campos level/icon/kw.
-const mainJsPath = resolve(ROOT, 'assets', 'js', 'main.js');
-let mainJs = readFileSync(mainJsPath, 'utf8');
+const sectionsDataPath = resolve(ROOT, 'assets', 'js', 'data', 'sections.js');
+let mainJs = readFileSync(sectionsDataPath, 'utf8');
 // `existingEntries` ya se cargó con readSectionMeta() antes de generar.
 
 const flat = [];
@@ -919,8 +1065,8 @@ const newEntries = flat.map((l, i) => {
 const start = mainJs.indexOf('const SECTIONS = [');
 const end = mainJs.indexOf('];', start) + 2;
 mainJs = mainJs.slice(0, start) + 'const SECTIONS = [\n' + newEntries.join(',\n') + '\n  \n];' + mainJs.slice(end);
-writeFileSync(mainJsPath, mainJs, 'utf8');
+writeFileSync(sectionsDataPath, mainJs, 'utf8');
 
 console.log(`✔ Páginas generadas: ${writtenPages}`);
 console.log(`✔ index.html hub regenerado`);
-console.log(`✔ js/main.js SECTIONS actualizado (${newEntries.length} secciones)`);
+console.log(`✔ data/sections.js SECTIONS actualizado (${newEntries.length} secciones)`);

@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Transformaciones · UI: Interfaz, Efectos y CSS Moderno | CSS Master Guide</title>
+<meta name="description" content="Lección Transformaciones del módulo UI: Interfaz, Efectos y CSS Moderno de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-window-restore"></i> UI: Interfaz, Efectos y CSS Moderno</a>
+  <span class="sep">/</span>
+  <span class="current">Transformaciones</span>
+</nav>
+
+<section id="transformaciones" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon rose"><i class="fa fa-rotate"></i></div>
+    <div style="flex:1"><div class="section-num">32 · Transformaciones</div><h2 class="section-title">Transform CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~14 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('transformaciones',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">transform: translate(50px, 20px);        /* mueve 50px derecha y 20px abajo */
+transform: rotate(45deg);                /* rota 45° a la derecha */
+transform: scale(1.5);                   /* escala 1.5 veces su tamaño */
+transform: skewX(20deg);                 /* inclina 20° sobre el eje X */
+/* Combinar (se aplican derecha a izquierda) */
+transform: rotate(15deg) scale(1.2) translateY(-8px);  /* combina rotación, escala y desplazamiento */
+transform-origin: top left;              /* punto de origen de la transformación */
+/* 3D */
+transform: perspective(500px) rotateY(30deg);   /* añade profundidad y rota en el eje Y */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Mueve, gira, escala e inclina los elementos sin alterar el flujo del documento.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>translate</code>, <code>rotate</code>, <code>scale</code>, skewX, <code>transform-origin</code> y la variante 3D con <code>perspective</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Crear animaciones y efectos visuales que se renderizan en la GPU.</dd>
+    </dl>
+  </div>
+
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> El orden de las funciones en <code>transform</code> importa: se aplican de <strong>izquierda a derecha</strong> sobre un mismo sistema de coordenadas. Por ejemplo, <code>translateX(100px) rotate(45deg)</code> primero traslada y luego rota desde esa nueva posición.</span></div>
+
+  <div class="h2">Funciones 2D al detalle</div>
+  <p style="font-size:.85rem;">Cada función de <code>transform</code> tiene un propósito específico, rangos de valores y casos de uso particular. A continuación, cada una explicada a fondo.</p>
+
+  <svg viewBox="0 0 760 240" style="width:100%;height:auto;" role="img" aria-label="Diagrama de ejes de transformación CSS: X horizontal, Y vertical, Z perpendicular al pantalla">
+    <rect x="0" y="0" width="760" height="240" rx="14" fill="rgba(59,130,246,.06)" stroke="#3b82f6" stroke-width="1"/>
+    <text x="380" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#3b82f6">Ejes de Transformación CSS</text>
+    <circle cx="380" cy="130" r="6" fill="#f59e0b"/>
+    <text x="380" y="155" text-anchor="middle" font-size="12" fill="#f59e0b">transform-origin</text>
+    <line x1="380" y1="130" x2="620" y2="130" stroke="#3b82f6" stroke-width="2.5" marker-end="url(#arrow-blue)"/>
+    <text x="640" y="135" font-size="13" font-weight="600" fill="#3b82f6">X</text>
+    <text x="500" y="120" font-size="11" fill="#3b82f6">translateX / rotateX / scaleX / skewX</text>
+    <line x1="380" y1="130" x2="380" y2="230" stroke="#10b981" stroke-width="2.5" marker-end="url(#arrow-green)"/>
+    <text x="395" y="235" font-size="13" font-weight="600" fill="#10b981">Y</text>
+    <text x="400" y="215" font-size="11" fill="#10b981">translateY / rotateY / scaleY / skewY</text>
+    <line x1="380" y1="130" x2="290" y2="80" stroke="#a78bfa" stroke-width="2.5" marker-end="url(#arrow-purple)" stroke-dasharray="5 3"/>
+    <text x="270" y="75" font-size="13" font-weight="600" fill="#a78bfa">Z</text>
+    <text x="200" y="75" font-size="11" fill="#a78bfa">translateZ / rotateZ / perspective</text>
+    <defs>
+      <marker id="arrow-blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#3b82f6"/></marker>
+      <marker id="arrow-green" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#10b981"/></marker>
+      <marker id="arrow-purple" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#a78bfa"/></marker>
+    </defs>
+  </svg>
+
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">transform</code><div class="h3">Shorthand</div><p style="font-size:.83rem;">Propiedad que agrupa todas las funciones de transformación en una sola declaración.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Agrupa múltiples funciones de transformación en una sola propiedad. El navegador aplica las funciones de <strong>izquierda a derecha</strong> sobre un mismo sistema de coordenadas.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Escribir una o más funciones separadas por espacio. También acepta el valor <code>none</code> para eliminar transformaciones. Acepta cualquier combinación de funciones 2D/3D.</dd>
+        <dt>Casos de uso</dt><dd>Microinteracciones de botones, animaciones con <code>@keyframes</code>, desplazamientos suaves, efecto flip card 3D.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">translate()</code><div class="h3">Desplazamiento</div><p style="font-size:.83rem;">Mueve el elemento a lo largo de los ejes X e Y sin alterar el flujo del documento.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">translate(50px, 20px);  /* 50px derecha, 20px abajo */
+translateX(-100%);       /* centra horizontalmente */
+translateY(var(--off));  /* valor dinámico */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Desplaza el elemento desde su posición original sin generar reflow: se renderiza en la GPU.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Acepta <code>px</code>, <code>%</code> (respecto al propio elemento), <code>em</code>, <code>rem</code>, <code>vw</code>. La sintaxis moderna usa espacio en vez de coma. <code>translateX()</code> y <code>translateY()</code> mueven en un solo eje.</dd>
+        <dt>Casos de uso</dt><dd>Centrar elementos con <code>translate(-50%, -50%)</code>, animar entrada desde fuera de pantalla, menús laterales, tooltips con desplazamiento.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">rotate()</code><div class="h3">Rotación 2D</div><p style="font-size:.83rem;">Gira el elemento en el plano 2D alrededor de <code>transform-origin</code>.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">rotate(45deg);    /* gira 45° sentido horario */
+rotate(-90deg);    /* 90° sentido antihorario */
+rotate(0.5turn);   /* media vuelta = 180° */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Rota el elemento alrededor del punto definido por <code>transform-origin</code>. Valores positivos = sentido horario. El elemento no se deforma visualmente.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Acepta <code>deg</code>, <code>grad</code>, <code>rad</code>, <code>turn</code>. Se anima suavemente de 0° a 360°. El valor por defecto del origen es el centro del elemento.</dd>
+        <dt>Casos de uso</dt><dd>Spinners de carga, flechas que rotan al expandir acordeones, portadas inclinadas, iconos de refresh.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">scale()</code><div class="h3">Escala</div><p style="font-size:.83rem;">Aumenta o reduce el tamaño del elemento desde su centro.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">scale(1.5);       /* 50% más grande */
+scale(0.8, 1.2);  /* 20% menos ancho, 20% más alto */
+scale(-1, 1);      /* espejo horizontal */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Cambia el tamaño proporcionalmente. <code>1</code> = tamaño original; <code>&lt;1</code> reduce; <code>&gt;1</code> agranda. Negativos = espejo. No afecta el layout: el espacio que ocupa no cambia.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>scale(X)</code> para ambos ejes o <code>scale(X, Y)</code> por separado. También: <code>scaleX()</code> y <code>scaleY()</code>. <code>scale(0)</code> colapsa visualmente el elemento.</dd>
+        <dt>Casos de uso</dt><dd>Zoom en hover de tarjetas, feedback de botón con <code>scale(0.95)</code>, animaciones de entrada con crecimiento, reflejos con <code>scaleX(-1)</code>.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">skew()</code><div class="h3">Inclinación</div><p style="font-size:.83rem;">Deforma el elemento inclinándolo sobre uno o ambos ejes.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">skewX(20deg);       /* inclina sobre el eje X */
+skewY(-10deg);      /* inclina sobre el eje Y */
+skew(15deg, 5deg);  /* ambos ejes */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Distorsiona el elemento inclinando sus ejes. <code>skewX()</code> inclina horizontal, <code>skewY()</code> vertical. No cambia la caja del elemento.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Se usa con <code>deg</code>. Valores pequeños (5–15°) son los más habituales. Combinado con <code>transform-origin</code> puede simular perspectiva.</dd>
+        <dt>Casos de uso</dt><dd>Bordes inclinados en hero sections, decoraciones tipográficas, sombras paralelas, efecto cómic en títulos.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">transform-origin</code><div class="h3">Punto de origen</div><p style="font-size:.83rem;">Define el punto fijo alrededor del cual se aplican las transformaciones.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">transform-origin: center;     /* defecto: 50% 50% */
+transform-origin: top left;   /* esquina superior izquierda */
+transform-origin: 50% 50% 0;  /* componente Z para 3D */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Determina el punto de anclaje de la transformación. Por defecto es el centro exacto (<code>50% 50%</code>). Las rotaciones y escalas giran o crecen desde ese punto.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Acepta palabras clave (<code>top</code>, <code>left</code>, <code>center</code>, <code>bottom</code>, <code>right</code>), porcentajes o longitudes. Para 3D acepta un tercer valor (eje Z).</dd>
+        <dt>Casos de uso</dt><dd>Puertas que se abren desde el borde, escalas desde una esquina, giros de manecillas, flip cards con origen en el eje Y.</dd>
+      </dl>
+    </div></div>
+  </div>
+
+  <div class="h2">Propiedades 3D al detalle</div>
+  <p style="font-size:.85rem;">Las transformaciones 3D añaden profundidad al espacio del navegador. Se construyen sobre las 2D y añaden el eje Z (perpendicular a la pantalla).</p>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">perspective()</code><div class="h3">Profundidad 3D</div><p style="font-size:.83rem;">Define la distancia del observador al plano Z = 0.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">.container { perspective: 800px; }  /* en el padre */
+.element { transform: translateZ(50px); }  /* en el hijo */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Crea un efecto de profundidad 3D. Un valor bajo (200–400px) genera perspectiva pronunciada; un valor alto (800–1200px) suaviza el efecto.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Se aplica al <strong>contenedor padre</strong>. Los hijos con <code>translateZ()</code> o <code>rotateX/Y()</code> usan esa perspectiva. También existe como función dentro de <code>transform</code>.</dd>
+        <dt>Casos de uso</dt><dd>Flip cards, carruseles 3D, galerías con profundidad, efectos parallax en elementos estáticos.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">rotateX / rotateY / rotateZ</code><div class="h3">Rotaciones 3D</div><p style="font-size:.83rem;">Gira el elemento sobre cada uno de los tres ejes del espacio.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">rotateX(45deg);   /* gira sobre eje horizontal */
+rotateY(45deg);   /* gira sobre eje vertical */
+rotateZ(45deg);   /* igual que rotate(45deg) */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>rotateX()</code> inclina hacia adelante/atrás, <code>rotateY()</code> gira lateralmente, <code>rotateZ()</code> equivale a <code>rotate()</code> en 2D.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Requieren un <code>perspective</code> en el padre para ser visibles. Los valores se expresan en grados. <code>rotateY(180deg)</code> produce un efecto de vuelta o flip.</dd>
+        <dt>Casos de uso</dt><dd>Tarjetas flip, cubos 3D, animaciones de "puerta", giros de book pages, carruseles.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">rotate3d()</code><div class="h3">Rotación por vector</div><p style="font-size:.83rem;">Rota el elemento alrededor de un vector 3D personalizado.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">rotate3d(1, 1, 0, 45deg);  /* vector (1,1,0) */
+rotate3d(0, 1, 0.5, 90deg); /* vector personalizado */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Cuatro valores: <code>x</code>, <code>y</code>, <code>z</code> (componentes del vector) y el ángulo. El navegador normaliza el vector y rota alrededor de esa dirección.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Las tres primeras componentes definen la dirección; la cuarta es el ángulo en grados. Útil cuando las rotaciones individuales X/Y/Z no logran la dirección deseada.</dd>
+        <dt>Casos de uso</dt><dd>Efectos de rotación diagonal, animaciones complejas en 3D, giros sobre ejes arbitrarios en infografías.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">transform-style</code><div class="h3">Estilo 3D</div><p style="font-size:.83rem;">Controla si los hijos se apilan en 3D o se aplanan.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">.card { transform-style: preserve-3d; }  /* hijos en 3D */
+.card { transform-style: flat; }         /* defecto: aplanados */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>preserve-3d</code> mantiene a los hijos en el mismo espacio 3D del padre. <code>flat</code> (por defecto) aplana cada hijo en su propio plano.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Se aplica al contenedor con hijos en 3D. Sin <code>preserve-3d</code>, las transformaciones Z de los hijos no serán visibles.</dd>
+        <dt>Casos de uso</dt><dd>Flip cards con frente y dorso, cubos 3D, escenas con múltiples capas a distintas profundidades.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">backface-visibility</code><div class="h3">Visibilidad del dorso</div><p style="font-size:.83rem;">Controla si se ve la cara trasera de un elemento rotado más de 90°.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">.front { backface-visibility: hidden; }
+.back  { backface-visibility: hidden; transform: rotateY(180deg); }</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Cuando un elemento se rota más de 90° en 3D, su cara trasera se vuelve visible. <code>hidden</code> oculta esa cara trasera.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Se aplica a ambas caras de un componente 3D (frente y dorso) para un efecto flip limpio.</dd>
+        <dt>Casos de uso</dt><dd>Tarjetas flip, cubos rotativos, animaciones de vuelta de página, carruseles 3D.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">translateZ()</code><div class="h3">Desplazamiento en profundidad</div><p style="font-size:.83rem;">Mueve el elemento hacia o desde el observador en el eje Z.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">translateZ(50px);   /* se acerca al observador */
+translateZ(-50px);  /* se aleja del observador */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Desplaza el elemento en el eje Z. Valores positivos lo acercan (parece más grande), negativos lo alejan (parece más pequeño). Requiere <code>perspective</code> para ser visible.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Acepta <code>px</code>, <code>rem</code>, <code>em</code>. Junto con <code>perspective</code> genera el efecto de profundidad. También existe <code>translate3d(X, Y, Z)</code> como shorthand.</dd>
+        <dt>Casos de uso</dt><dd>Efecto "elevación" en cards (sombra más grande = más cerca), parallax de capas, animaciones de entrada con profundidad.</dd>
+      </dl>
+    </div></div>
+  </div>
+
+  <div class="h2">El orden importa: composición izquierda a derecha</div>
+  <p style="font-size:.85rem;">Cuando se combinan varias funciones, cada una opera sobre el resultado de la anterior. El sistema de coordenadas <strong>se mueve y rota</strong> con cada función, por lo que el orden cambia radicalmente el resultado final.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Orden A: primero traslada, luego rota desde la nueva posición */
+transform: rotate(45deg) translateX(100px);
+
+/* Orden B: primero rota las coordenadas, luego traslada en X rotado */
+transform: translateX(100px) rotate(45deg);
+/* Resultado diferente: los 100px de X ahora siguen la dirección rotada */</code></pre></div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>El orden importa:</strong> <code>rotate(45deg) scale(1.5)</code> no es lo mismo que <code>scale(1.5) rotate(45deg)</code>. En el primero se escala después de rotar; en el segundo, se rota un elemento ya escalado. Si el resultado no es el esperado, prueba a intercambiar el orden.</span></div>
+
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip de rendimiento:</strong> <code>transform</code> y <code>opacity</code> se animan en el compositor de la GPU sin provocar reflow ni repaint. Usa <code>translate</code> en lugar de <code>top/left/margin</code> y <code>scale</code> en lugar de <code>width/height</code> para animaciones fluidas y de alto rendimiento.</span></div>
+
+  <div class="success-box"><i class="fa fa-check-circle"></i><span><strong>Buena práctica:</strong> Para centrar un elemento absolutamente, combina <code>position: absolute</code> con <code>top: 50%; left: 50%; transform: translate(-50%, -50%);</code>. Es más fiable que calcular márgenes negativos.</span></div>
+
+  <div class="demo-box"><div class="demo-label">Hover para ver cada transformación</div>
+    <div class="transform-demo">
+      <div><div class="tf-box tf-translate">translate</div><div class="anim-label">translate</div></div>
+      <div><div class="tf-box tf-rotate">rotate</div><div class="anim-label">rotate</div></div>
+      <div><div class="tf-box tf-scale">scale</div><div class="anim-label">scale</div></div>
+      <div><div class="tf-box tf-skew">skew</div><div class="anim-label">skewX</div></div>
+      <div><div class="tf-box tf-combined" style="background:linear-gradient(135deg,#f43f5e,#60a5fa);">combo</div><div class="anim-label">combinado</div></div>
+    </div>
+  </div>
+  
+  <div class="h2">Transformaciones 3D</div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Perspectiva: define la distancia del observador */
+.parent { perspective: 800px; }        /* crea profundidad en el contenedor */
+
+/* Rotaciones 3D */
+transform: rotateX(45deg);             /* rota sobre el eje horizontal X */
+transform: rotateY(45deg);             /* rota sobre el eje vertical Y */
+transform: rotateZ(45deg);        /* igual que rotate() */
+transform: rotate3d(1, 1, 0, 45deg);   /* rota con un vector 3D personalizado */
+
+/* Efecto flip card */
+.card { transform-style: preserve-3d; transition: transform .6s; }   /* conserva las caras 3D y transición */
+.card:hover { transform: rotateY(180deg); }   /* gira la tarjeta al pasar el mouse */
+.card-front, .card-back { backface-visibility: hidden; }   /* oculta la cara trasera */
+.card-back { transform: rotateY(180deg); }   /* deja el dorso preparado para el giro */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Rota elementos en los tres ejes sobre un contenedor con perspectiva.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>perspective</code>, rotateX/Y/Z, <code>rotate3d</code>, <code>transform-style</code> y <code>backface-visibility</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Construir efectos como tarjetas flip y profundidad 3D.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Flip Card 3D — Hover para girar</div>
+    <div style="perspective:600px;width:120px;height:80px;cursor:pointer;" class="flip-card-outer">
+      <div style="width:120px;height:80px;transform-style:preserve-3d;transition:transform .6s;position:relative;" id="flip-card-inner" onmouseenter="this.style.transform='rotateY(180deg)'" onmouseleave="this.style.transform='rotateY(0deg)'">
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,var(--accent),var(--accent-alt));border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.8rem;backface-visibility:hidden;">Frente</div>
+        <div style="position:absolute;inset:0;background:linear-gradient(135deg,#06b6d4,#10b981);border-radius:8px;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:.8rem;backface-visibility:hidden;transform:rotateY(180deg);">Dorso</div>
+      </div>
+    </div>
+  </div>
+  <div class="h2">Rendimiento de transformaciones</div>
+  <div style="overflow-x:auto;">
+    <table class="perf-table">
+      <thead><tr><th>Propiedad</th><th>Rendimiento</th><th>¿Reflow?</th><th>Recomendación</th></tr></thead>
+      <tbody>
+        <tr><td><code>transform</code></td><td class="perf-fast">🟢 GPU</td><td class="perf-fast">No</td><td>✅ Usar siempre</td></tr>
+        <tr><td><code>opacity</code></td><td class="perf-fast">🟢 GPU</td><td class="perf-fast">No</td><td>✅ Usar siempre</td></tr>
+        <tr><td><code>filter</code></td><td class="perf-ok">🟡 GPU*</td><td class="perf-fast">No</td><td>⚠ Con moderación</td></tr>
+        <tr><td><code>width/height</code></td><td class="perf-slow">🔴 CPU</td><td class="perf-slow">Sí</td><td>❌ Evitar animar</td></tr>
+        <tr><td><code>top/left/margin</code></td><td class="perf-slow">🔴 CPU</td><td class="perf-slow">Sí</td><td>❌ Usar translate</td></tr>
+        <tr><td><code>color/background</code></td><td class="perf-ok">🟡 CPU</td><td class="perf-fast">No (repaint)</td><td>⚠ Moderación</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p><code>transform</code> mueve, gira, escala e inclina un elemento sin alterar el flujo del documento: el espacio que ocupa no cambia y la animación ocurre en el GPU. <code>transform-origin</code> decide el punto fijo de la operación (el centro por defecto), y el orden de las funciones importa porque cada una opera sobre el resultado de la anterior.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.logo {
+  transform: translateY(-4px) scale(1.06); /* sube un poco y agranda en hover */
+  transform-origin: left center;           /* crece desde su borde izquierdo */
+  transition: transform 0.3s ease-out;     /* suaviza el cambio */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Combina <code>translateY()</code> y <code>scale()</code> sobre el elemento sin mover a sus hermanos; con <code>transform-origin</code> el crecimiento parte del borde izquierdo.</dd>
+      <dt>¿Qué se usa?</dt><dd>Las funciones <code>translate()</code>, <code>rotate()</code>, <code>scale()</code> y <code>skew()</code>, la propiedad <code>transform-origin</code> y la variante 3D con <code>perspective</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Micro-interacciones fluidas y baratas: elevar tarjetas, rotar iconos y escalar botones, todo sobre el compositor.</dd>
+    </dl>
+  </div>
+  <div class="demo-box">
+    <div class="demo-label">Pasa el cursor para ver transform en acción</div>
+    <div style="display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center;">
+      <div style="width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#06b6d4);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;transition:transform .3s ease-out;" onmouseover="this.style.transform='scale(1.25)'" onmouseout="this.style.transform=''">scale</div>
+      <div style="width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#06b6d4,#10b981);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;transition:transform .3s ease-out;" onmouseover="this.style.transform='rotate(45deg)'" onmouseout="this.style.transform=''">rotate</div>
+      <div style="width:72px;height:72px;border-radius:12px;background:linear-gradient(135deg,#f59e0b,#f43f5e);display:flex;align-items:center;justify-content:center;color:#fff;font-size:.7rem;transform-origin:top left;transition:transform .3s ease-out;" onmouseover="this.style.transform='translateY(-8px) scale(1.1)'" onmouseout="this.style.transform=''">combo</div>
+    </div>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li>En el header anima el logo con <code>scale()</code> y el menú móvil con <code>translateY()</code> al abrir o cerrar, sobre el GPU.</li>
+      <li>En tarjetas eleva con <code>translateY(-6px) scale(1.02)</code> en hover y deja la transición declarada en la base.</li>
+      <li>En botones usa <code>scale(0.96)</code> en <code>:active</code> y flechas con <code>rotate(180deg)</code> en acordeones.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Anima <code>transform</code>, nunca <code>top</code>/<code>left</code>/<code>width</code>/<code>height</code>, para evitar reflow y mantener 60fps.</li>
+    <li>Combínala con <code>transform-origin</code> cuando debas crecer desde un borde o girar desde una esquina.</li>
+    <li>Recuerda que el orden importa: <code>rotate() translate()</code> no equivale a <code>translate() rotate()</code>.</li>
+    <li>Para el flip card 3D aplica <code>perspective</code> en el padre y <code>backface-visibility: hidden</code> en cada cara.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>transform</code></td><td>Agrupa las funciones de transformación en una sola declaración; se aplica de izquierda a derecha.</td><td><code>translate(), rotate(), scale(), skew(), perspective()</code></td><td><code>transform: rotate(15deg) scale(1.2);</code></td></tr>
+        <tr><td><code>transform-origin</code></td><td>Fija el punto de ancla de la transformación; el valor por defecto es <code>50% 50%</code>.</td><td><code>center, top left, bottom right</code>, px y %</td><td><code>transform-origin: top left;</code></td></tr>
+        <tr><td><code>translate</code></td><td>Propiedad individual; desplaza el elemento sobre X/Y sin generar reflow.</td><td><code>translate: 50px;</code> o <code>translate: 50px -20px;</code></td><td><code>translate: 50px -20px;</code></td></tr>
+        <tr><td><code>rotate</code></td><td>Propiedad individual; gira el elemento sobre el plano.</td><td><code>rotate: 45deg;</code> o <code>rotate: 0.5turn;</code></td><td><code>rotate: 90deg;</code></td></tr>
+        <tr><td><code>scale</code></td><td>Propiedad individual; escala el elemento.</td><td><code>scale: 1.5;</code> o <code>scale: 2 0.5;</code></td><td><code>scale: 1.1;</code></td></tr>
+        <tr><td><code>perspective</code></td><td>Crea profundidad 3D en el contenedor padre.</td><td><code>200px</code> (pronunciada) a <code>1200px</code> (suave)</td><td><code>.parent { perspective: 800px; }</code></td></tr>
+        <tr><td><code>transform-style</code></td><td>Preserva el espacio 3D de los hijos o los aplana.</td><td><code>preserve-3d, flat</code></td><td><code>transform-style: preserve-3d;</code></td></tr>
+        <tr><td><code>backface-visibility</code></td><td>Oculta o muestra la cara trasera al rotar más de 90°.</td><td><code>hidden, visible</code></td><td><code>backface-visibility: hidden;</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>:hover</code></td><td>Disparador clásico de transformaciones en micro-interacciones.</td><td>Pseudo-clase (0,1,0)</td><td><code>.card:hover { transform: rotateY(180deg); }</code></td></tr>
+        <tr><td><code>:active</code></td><td>Estado de pulsación; cambio momentáneo de escala.</td><td>Pseudo-clase (0,1,0)</td><td><code>.btn:active { transform: scale(0.95); }</code></td></tr>
+        <tr><td><code>:focus-visible</code></td><td>Aplica transformaciones sutiles al enfocar con teclado.</td><td>Pseudo-clase (0,1,0)</td><td><code>.tf-box:focus-visible { transform: scale(1.1); }</code></td></tr>
+        <tr><td><code>.card</code> (contenedor 3D)</td><td>Contexto 3D: guarda la perspectiva y el estilo de las caras.</td><td>Clase (0,1,0)</td><td><code>.card { perspective: 600px; transform-style: preserve-3d; }</code></td></tr>
+        <tr><td><code>.card-front / .card-back</code></td><td>Caras de la flip card; la trasera nace girada 180°.</td><td>Clase (0,1,0)</td><td><code>.card-back { transform: rotateY(180deg); }</code></td></tr>
+        <tr><td><code>.flip-card-outer</code></td><td>Contenedor con perspectiva de la card que gira.</td><td>Clase (0,1,0)</td><td><code>.flip-card-outer { perspective: 600px; }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>translate(X, Y)</code></td><td>Desplaza sin tocar el flujo; el % se refiere al propio elemento.</td><td>Positivo mueve a derecha/abajo, negativo a izquierda/arriba.</td><td>Centrar con <code>translate(-50%, -50%)</code>.</td></tr>
+        <tr><td><code>rotate(ángulo)</code></td><td>Gira en sentido horario si el ángulo es positivo.</td><td>Cambia la orientación sin deformar.</td><td>Spinners y flechas de acordeón.</td></tr>
+        <tr><td><code>scale(factor)</code></td><td>Multiplica el tamaño desde el origen; menor que 1 reduce, mayor agranda.</td><td>No altera el espacio que ocupa en el layout.</td><td>Zoom en hover de tarjetas.</td></tr>
+        <tr><td><code>skew(ángulo)</code></td><td>Inclina el elemento sobre el eje X o Y.</td><td>Deforma visualmente; la caja de layout no cambia.</td><td>Bordes inclinados y efecto cómic.</td></tr>
+        <tr><td><code>perspective(distancia)</code></td><td>Simula la profundidad al observador.</td><td>Valores bajos dan una perspectiva muy pronunciada.</td><td>Usarla como función o como propiedad padre.</td></tr>
+        <tr><td><code>rotateY(180deg)</code></td><td>Rotación lateral que produce el efecto flip.</td><td>Con <code>backface-visibility: hidden</code> oculta la cara trasera.</td><td>Flip cards y vueltas de página.</td></tr>
+        <tr><td><code>scale(-1, 1)</code></td><td>Factor negativo: reflejo espejo horizontal.</td><td>Invierte el elemento como ante un espejo.</td><td>Reflejos e iconos invertidos.</td></tr>
+        <tr><td><code>translateZ(distancia)</code></td><td>Acerca (positivo) o aleja (negativo) al observador; requiere perspectiva.</td><td>Efecto de elevación en profundidad.</td><td>Parallax y sombras que acompañan el tamaño.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="transiciones.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Transiciones</strong></span></a><a class="pag-link next" href="animaciones.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Animaciones</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

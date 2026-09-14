@@ -2,16 +2,17 @@
    Cada lección vive en su propia página dentro de pages/ y el hub
    (index.html) enlaza a los módulos. Comprueba que:
      1) index.html es el hub y enlaza a todos los módulos reales.
-     2) cada lección de SECTIONS (assets/js/main.js) existe en su página
-        con su <section id="…"> íntegra y no vacía. */
+     2) cada lección de SECTIONS (assets/js/data/sections.js) existe en
+        su página con su <section id="…"> íntegra y no vacía. */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 const ROOT = resolve('.');
 const GROUPS = {
-  fundamentos: ['intro','sintaxis','selectores','colores','tipografia','reset','unidades','fontface','variablefonts','opentype','textwrap','listas','tablas'],
-  layout: ['boxmodel','display','position','floats','flexbox','grid','subgrid','multicolumn','aspectratio','contain','responsive','imagenes','containerqueries','print'],
-  ui: ['transiciones','transformaciones','animaciones','sombras','gradientes','background','filtros','masks','shapes','scrollanim','scrollsnap','variables','darkmode','pseudoclases','pseudoelementos','funciones','errores','layers','nesting','scope','arquitectura','cssproperty','logical','interaction','accesibilidad','formularios','counters','scrollbars','objectfit','viewtransitions','anchor','proyecto','coloresmodernos','modosfusion','compatibilidad','matematicas'],
+  fundamentos: ['intro','sintaxis','selectores','colores','tipografia','reset','unidades','fontface','variablefonts','opentype','textwrap','listas','tablas','librerias'],
+  maquetacion: ['boxmodel','display','position','headers','cajas','floats','flexbox','grid','subgrid','multicolumn','aspectratio','contain','responsive','imagenes','containerqueries','print'],
+  'estilos-efectos': ['transiciones','transformaciones','animaciones','sombras','gradientes','background','filtros','masks','shapes','scrollanim','scrollsnap','variables','darkmode','pseudoclases','pseudoelementos','funciones','errores','layers','nesting','scope','arquitectura','cssproperty','logical','interaction','accesibilidad','formularios','counters','scrollbars','objectfit','viewtransitions','anchor','proyecto','coloresmodernos','modosfusion','compatibilidad','matematicas'],
+  cheatsheets: ['cheat-flexgrid','cheat-unidades-color','cheat-animaciones','recetas'],
   glosario: ['glosario'],
   recursos: ['recursos'],
 };
@@ -25,7 +26,7 @@ function getSec(html, id) {
   return html.slice(s, e + '</section>'.length);
 }
 
-const mainJs = readFileSync(resolve(ROOT, 'assets/js/main.js'), 'utf8');
+const sectionsJs = readFileSync(resolve(ROOT, 'assets/js/data/sections.js'), 'utf8');
 const indexPage = readFileSync(resolve(ROOT, 'index.html'), 'utf8');
 const diff = [];
 let checked = 0;
@@ -34,7 +35,7 @@ const totalIds = new Set(Object.values(GROUPS).flat());
 const re = /{id:'([^']+)',num:'[^']+',label:'[^']+',level:'[^']+',icon:'[^']+',page:'([^']*)',(?:hub:'[^']+',)?file:'([^']+)'/g;
 const inMain = new Map();
 let mm;
-while ((mm = re.exec(mainJs)) !== null) inMain.set(mm[1], { page: mm[2], file: mm[3] });
+while ((mm = re.exec(sectionsJs)) !== null) inMain.set(mm[1], { page: mm[2], file: mm[3] });
 
 // 1) Hub multi-página
 if (!indexPage.includes('<section id="hero"')) diff.push('index.html: no es un hub (falta #hero)');
@@ -44,7 +45,7 @@ if (!indexPage.includes('id="modules-index"')) diff.push('index.html: falta la s
 for (const [dir, ids] of Object.entries(GROUPS)) {
   for (const id of ids) {
     const entry = inMain.get(id);
-    if (!entry) { diff.push(`${id}: no encontrada en SECTIONS de main.js`); continue; }
+    if (!entry) { diff.push(`${id}: no encontrada en SECTIONS de data/sections.js`); continue; }
     const pageFile = entry.page ? `pages/${entry.page}/${entry.file}` : `pages/${entry.file}`;
     let page;
     try {
@@ -62,7 +63,7 @@ for (const [dir, ids] of Object.entries(GROUPS)) {
   // 3) Módulos con hub: pages/<dir>/index.html existe, tiene su sección
   //    #mod-<dir> y el hub raíz lo enlaza. Standalone (glosario, recursos)
   //    son páginas sueltas pages/<dir>.html enlazadas desde el hub raíz.
-  const HUB_MODS = ['fundamentos', 'layout', 'ui'];
+  const HUB_MODS = ['fundamentos', 'maquetacion', 'estilos-efectos', 'cheatsheets'];
   if (HUB_MODS.includes(dir)) {
     const hubPath = `pages/${dir}/index.html`;
     try {
@@ -87,11 +88,11 @@ for (const [dir, ids] of Object.entries(GROUPS)) {
 const setList = Array.from(totalIds).sort().join('|');
 const inMainList = Array.from(inMain.keys()).sort().join('|');
 if (setList !== inMainList) {
-  diff.push(`SECTIONS no coincide con GROUPS (${totalIds.size} esperadas, ${inMain.size} en main.js)`);
+  diff.push(`SECTIONS no coincide con GROUPS (${totalIds.size} esperadas, ${inMain.size} en data/sections.js)`);
 }
 
 console.log(`✔ Lecciones verificadas en pages/: ${checked}`);
-console.log(`✔ Total secciones registradas (main.js): ${inMain.size}`);
+console.log(`✔ Total secciones registradas (data/sections.js): ${inMain.size}`);
 if (!diff.length) {
   console.log(`✔ Todos los módulos, híbridos y lecciones son correctos y el hub enlaza todo.`);
 } else {

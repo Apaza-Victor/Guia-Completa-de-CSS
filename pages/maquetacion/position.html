@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Posicionamiento · Layout y Posicionamiento | CSS Master Guide</title>
+<meta name="description" content="Lección Posicionamiento del módulo Layout y Posicionamiento de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-th-large"></i> Layout y Posicionamiento</a>
+  <span class="sep">/</span>
+  <span class="current">Posicionamiento</span>
+</nav>
+
+<section id="position" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon cyan"><i class="fa fa-location-dot"></i></div>
+    <div style="flex:1"><div class="section-num">17 · Position</div><h2 class="section-title">Posicionamiento CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~13 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('position',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">position: static;    /* flujo normal (default) */
+position: relative;  /* desplaza desde su posición */
+position: absolute;  /* respecto al ancestro "positioned" */
+position: fixed;     /* fijo en el viewport */
+position: sticky;    /* normal hasta umbral, luego fixed */
+
+/* inset = top + right + bottom + left */
+.modal { position: fixed; z-index: 1000; inset: 0; }  /* cubre toda la pantalla con z alto */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Coloca un elemento respecto al flujo, a su contenedor posicionado o al viewport.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>position</code> con <code>static</code>, <code>relative</code>, <code>absolute</code>, <code>fixed</code> o <code>sticky</code>, e <code>inset</code> para los cuatro lados.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Diseñar capas, modales y elementos que acompañan el scroll.</dd>
+    </dl>
+  </div>
+  <div class="h2">Cada valor al detalle: qué, cómo y cuándo</div>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">static</code><div class="h3">Estático (default)</div><p style="font-size:.83rem;">Flujo normal del documento.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Comportamiento por defecto: ignora <code>top/right/bottom/left</code> y <code>z-index</code>. Es el estado de reposo de la mayoría de elementos.</dd>
+        <dt>¿Cómo se usa?</dt><dd>No hace falta escribirlo casi nunca; se pone para "desactivar" un posicionamiento heredado de otra regla.</dd>
+        <dt>Casos de uso</dt><dd>Resets puntuales, <code>position: static</code> dentro de un media query para volver al flujo.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">relative</code><div class="h3">Relativo</div><p style="font-size:.83rem;">Se desplaza desde su sitio real.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Mantiene el hueco original en el flujo y permite moverlo con offsets; <code>top/left/right/bottom</code> lo separan de donde habría estado.</dd>
+        <dt>¿Cómo se usa?</dt><dd><strong>Ruido clave:</strong> es el anclaje que <code>absolute</code> busca. Casi siempre se pone para que los hijos absolutos se ubiquen respecto a él.</dd>
+        <dt>Casos de uso</dt><dd>Contenedor de badges/tooltips flotantes, tarjetas con ribetes, ajustes finos de iconos (un par de px).</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">absolute</code><div class="h3">Absoluto</div><p style="font-size:.83rem;">Fuera del flujo, relativo al ancestro posicionado.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Sale del flujo (no reserva hueco) y se coloca respecto al ancestro <code>position</code> más cercano; si ninguno, contra el viewport inicial.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Los offsets lo sitúan; con <code>inset: 0</code> + <code>margin: auto</code> se centra; con <code>inset: 0</code> llena todo el padre (overlay clásico).</dd>
+        <dt>Casos de uso</dt><dd>Modales, dropdowns, badges sobre imágenes, tooltips, capas de texto sobre héroes.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">fixed</code><div class="h3">Fijo</div><p style="font-size:.83rem;">Frente al viewport, como un sello.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Se ancla al viewport y no se mueve al hacer scroll (a menos que un ancestro con <code>transform/filter</code> cree un contexto y lo cambie).</dd>
+        <dt>¿Cómo se usa?</dt><dd>Para elementos "siempre visibles": <code>position: fixed; top: 0; left: 0; width: 100%</code> para un header, o <code>inset: 0</code> para un modal pantalla completa.</dd>
+        <dt>Casos de uso</dt><dd>Navbars pegadas, botones "volver arriba", cupcakes/libres de cookies, modales y lightboxes.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">sticky</code><div class="h3">Pegajoso</div><p style="font-size:.83rem;">Fluye normal y se "clava" al pasar el umbral.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Comporta como <code>relative</code> hasta llegar al offset indicado (<code>top: 0</code>), y desde ahí se comporta como <code>fixed</code> mientras su contenedor siga visible.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Requiere un offset (<code>top</code>/<code>left</code>), un contenedor con altura, y que ningún ancestro tenga <code>overflow: hidden</code> (que lo rompería).</dd>
+        <dt>Casos de uso</dt><dd>Encabezados de tabla fijos, títulos de sección que acompañan, barra de acción que sigue al hacer scroll.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">inset: 0</code><div class="h3">Shorthand de offsets</div><p style="font-size:.83rem;">top + right + bottom + left en una línea.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduacion-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Aplica los cuatro desplazamientos a la vez, igual que <code>margin</code>: <code>inset: 0</code> pega el elemento a los 4 lados de su contenedor de referencia.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>inset: auto</code> para offsets individuales o <code>top</code>/<code>inset-inline</code> en dirección física o lógica.</dd>
+        <dt>Casos de uso</dt><dd>Overlays completos, modales, centrado de hijos absolutos, "stretch" dentro del padre.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="demo-box"><div class="demo-label">Demo interactivo de position</div>
+    <div class="pos-container">
+      <div class="pos-box pos-static">static</div>
+      <div class="pos-box pos-relative">relative<br><small style="font-size:.6rem;">(top:20 left:30)</small></div>
+      <div class="pos-box pos-absolute">absolute<br><small style="font-size:.6rem;">(top:10 right:10)</small></div>
+    </div>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span>Para que <code>absolute</code> funcione correctamente, el padre debe tener <code>position: relative</code> (o cualquier valor distinto de static).</span></div>
+  
+  <div class="h2">Z-index &amp; Stacking Context</div>
+  <p style="font-size:.88rem;">El <strong>stacking context</strong> es un grupo de capas renderizadas juntas. Cada contexto tiene su propio z-index interno.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Z-index solo funciona en elementos positioned */
+.elemento { position: relative; z-index: 10; }  /* sube el elemento 10 niveles */
+
+/* Qué crea un nuevo Stacking Context */
+.context {
+  position: absolute/relative/fixed/sticky + z-index != auto;  /* posición + z-index distinto de auto */
+  opacity: < 1;          /* ¡sorpresa! */
+  transform: cualquier valor;    /* crea contexto de apilado */
+  filter: cualquier valor;       /* también crea su propio contexto */
+  isolation: isolate;    /* la forma limpia de crearlo */
+  will-change: transform;        /* optimiza animaciones futuras */
+}                        /* cierra .context */
+
+/* Aislar un componente (buena práctica) */
+.modal-wrapper { isolation: isolate; }  /* aísla el componente del resto */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Apila elementos posicionados y crea contextos de capas que se ordenan entre sí.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>z-index</code> sobre elementos positioned e <code>isolation</code>: <code>isolate</code> para aislar componentes.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Decidir qué capa queda encima sin depender del orden del DOM.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Drag mental: z-index en acción</div>
+    <div class="zindex-arena" style="position:relative;height:140px;">
+      <div class="z-box" style="background:linear-gradient(135deg,#3b82f6,#60a5fa);left:10px;top:20px;z-index:3;">z-index: 3</div>
+      <div class="z-box" style="background:linear-gradient(135deg,#06b6d4,#3b82f6);left:60px;top:50px;z-index:1;">z-index: 1</div>
+      <div class="z-box" style="background:linear-gradient(135deg,#10b981,#06b6d4);left:120px;top:10px;z-index:2;">z-index: 2</div>
+    </div>
+    <p style="font-size:.75rem;color:var(--text-muted);margin-top:.5rem;">El cuadro con z-index:3 está siempre por encima aunque esté primero en el DOM.</p>
+  </div>
+
+  <div class="h2">Overflow &amp; Scroll</div>
+  <p style="font-size:.88rem;">Controla qué pasa cuando el contenido es más grande que su contenedor:</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">overflow: visible;  /* default: el contenido desborda */
+overflow: hidden;   /* recorta el desbordamiento */
+overflow: scroll;   /* scrollbar siempre visible */
+overflow: auto;     /* scrollbar solo si necesario ✓ */
+overflow-x: hidden; overflow-y: auto; /* ejes por separado */
+/* Scroll suave */
+scroll-behavior: smooth;               /* desplazamiento suave */
+/* Scroll snap */
+.container { scroll-snap-type: x mandatory; overflow-x: scroll; }  /* snap horizontal obligatorio */
+.item      { scroll-snap-align: start; }                           /* cada ítem encaja al inicio */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Controla qué ocurre si el contenido supera el tamaño de su contenedor.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>overflow</code> con <code>visible</code>, <code>hidden</code>, scroll y <code>auto</code>, más <code>scroll-behavior</code> y scroll-snap.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Evitar desbordes y crear áreas desplazables con scroll suave o de encaje.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Overflow: comparación visual</div>
+    <div class="overflow-demo-wrap">
+      <div class="overflow-box" style="overflow:visible;"><div class="ov-label">visible</div><p>Este texto es muy largo y desborda el contenedor porque overflow es visible por defecto en CSS.</p></div>
+      <div class="overflow-box" style="overflow:hidden;"><div class="ov-label">hidden</div><p>Este texto es muy largo y desborda el contenedor pero está oculto y recortado silenciosamente.</p></div>
+      <div class="overflow-box" style="overflow:auto;"><div class="ov-label">auto</div><p>Este texto es muy largo y aparece una scrollbar automáticamente cuando es necesario para ver todo el contenido.</p></div>
+      <div class="overflow-box" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"><div class="ov-label">ellipsis</div><p style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">texto-muy-largo-que-se-trunca-con-puntos-suspensivos.css</p></div>
+    </div>
+  </div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><code>overflow:hidden</code> en un padre crea un nuevo stacking context y puede ocultar tooltips o dropdowns posicionados con absolute. Usa <code>overflow:clip</code> si solo quieres recortar sin crear el contexto.</span></div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p><strong>position: relative</strong> convertido en anclaje del contenedor: cualquier hijo con <code>position: absolute</code> se colocará respecto a él y no contra la página. Con un par de offsets (<code>bottom: 0; right: 0</code>) superpones badges, notificaciones o etiquetas sobre cualquier caja sin sacarla del layout.</p>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* 1. El contenedor ancla: cualquier valor que NO sea static */
+.avatar-wrap { position: relative; display: inline-block; }
+
+/* 2. Badge que "flota" sobre la esquina del avatar */
+.badge-offline {
+  position: absolute;   /* se posiciona contra .avatar-wrap */
+  bottom: 0; right: 0;  /* esquina inferior derecha */
+  padding: .3rem .55rem;
+  border-radius: 999px;
+}
+/* El badge no reserva hueco: se dibuja encima del padre */</code></pre></div>
+
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Ancla un contenedor con <code>relative</code> y pega un hijo <code>absolute</code> a su esquina sin ocupar espacio en el flujo.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>position: relative</code> en el padre, <code>position: absolute</code> en el hijo y los offsets <code>bottom</code>/<code>right</code> (o el atajo <code>inset</code>).</dd>
+      <dt>¿Para qué sirve?</dt><dd>Superponer elementos pequeños (estados, notificaciones, etiquetas) sobre cualquier caja con un control exacto de posición.</dd>
+    </dl>
+  </div>
+
+  <div class="demo-box"><div class="demo-label">Badge pegado a la esquina con absolute + relative</div>
+    <div style="position:relative;display:inline-block;width:96px;height:96px;border-radius:18px;background:linear-gradient(135deg,var(--accent),var(--accent-alt));">
+      <span style="position:absolute;bottom:-6px;right:-6px;padding:.35rem .6rem;border-radius:999px;background:#10b981;color:#fff;font-size:.7rem;font-weight:700;">OK</span>
+    </div>
+    <p style="font-size:.75rem;color:var(--text-muted);margin-top:.5rem;">El badge se ubica respecto a la caja <code>relative</code>, no respecto a la ventana.</p>
+  </div>
+
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>Header / nav:</strong> un botón <code>relative</code> con un contador de notificaciones <code>absolute</code> en la esquina superior derecha.</li>
+      <li><strong>Tarjetas y contenedores:</strong> precios, estados o etiquetas absolutas sobre imágenes de producto; el padre <code>relative</code> las mantiene dentro de la tarjeta.</li>
+      <li><strong>Héroes y botones:</strong> tooltips, "Nuevo" o iconos decorativos que flotan sobre un CTA sin mover el flujo del resto del contenido.</li>
+    </ul>
+  </div>
+
+  <ul>
+    <li><strong>Buenas prácticas:</strong> declara primero el <code>relative</code> en el padre; un hijo <code>absolute</code> sin ancestro posicionado cae al viewport (o al primer contenedor positioned).</li>
+    <li><strong>Buenas prácticas:</strong> usa offsets lógicos en direcciones RTL cuando el badge mire a un lado que pueda cambiar de idioma.</li>
+    <li><strong>Error típico:</strong> superponer contenido con <code>absolute</code> y olvidar el <code>z-index</code>, o creer que z-index funciona sobre un elemento <code>static</code>.</li>
+    <li><strong>Error típico:</strong> colocar un badge con valores negativos que quedan recortados por un padre con <code>overflow: hidden</code> (crea un nuevo stacking context).</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>position</code></td><td>Elige contra qué se coloca el elemento y si reserva hueco en el flujo.</td><td><code>static, relative, absolute, fixed, sticky</code></td><td><code>position: sticky</code></td></tr>
+        <tr><td><code>top</code>, <code>right</code>, <code>bottom</code>, <code>left</code></td><td>Desplazan el elemento desde cada borde de su contenedor de referencia.</td><td><code>&lt;length&gt;, %, auto</code></td><td><code>top: 0; left: 0</code></td></tr>
+        <tr><td><code>inset</code></td><td>Shorthand de <code>top + right + bottom + left</code> en una sola línea.</td><td><code>&lt;length&gt;, %, auto</code></td><td><code>inset: 0</code></td></tr>
+        <tr><td><code>z-index</code></td><td>Orden de apilamiento de los elementos posicionados dentro de un contexto.</td><td>Entero positivo o negativo</td><td><code>z-index: 1000</code></td></tr>
+        <tr><td><code>isolation</code></td><td>Crea un nuevo stacking context de forma limpia y aislada.</td><td><code>auto, isolate</code></td><td><code>isolation: isolate</code></td></tr>
+        <tr><td><code>overflow</code></td><td>Controla el contenido que desborda el contenedor.</td><td><code>visible, hidden, scroll, auto, clip</code></td><td><code>overflow: auto</code></td></tr>
+        <tr><td><code>scroll-behavior</code></td><td>Define si el desplazamiento interno es suave o instantáneo.</td><td><code>auto, smooth</code></td><td><code>scroll-behavior: smooth</code></td></tr>
+        <tr><td><code>scroll-snap-type</code></td><td>Fija la dirección y la dureza del snap al hacer scroll.</td><td><code>none, x, y, mandatory, proximity</code></td><td><code>scroll-snap-type: x mandatory</code></td></tr>
+        <tr><td><code>scroll-snap-align</code></td><td>El punto del ítem que encaja con el área de snap del contenedor.</td><td><code>none, start, center, end</code></td><td><code>scroll-snap-align: start</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>.contenedor</code></td><td>Clase contenedor <code>relative</code>: ancla de referencia para los hijos absolutos.</td><td>Media · (0,1,0)</td><td><code>.contenedor { position: relative }</code></td></tr>
+        <tr><td><code>.modal</code></td><td>Clase fixed que cubre el viewport con <code>inset: 0</code> y z-index alto.</td><td>Media · (0,1,0)</td><td><code>.modal { position: fixed; inset: 0; z-index: 1000 }</code></td></tr>
+        <tr><td><code>.pos-box</code></td><td>Clase base de la demo interactiva de los valores de position.</td><td>Media · (0,1,0)</td><td><code>.pos-absolute { position: absolute }</code></td></tr>
+        <tr><td><code>.context</code></td><td>Clase de la demo de stacking context y sus disparadores.</td><td>Media · (0,1,0)</td><td><code>.context { isolation: isolate }</code></td></tr>
+        <tr><td><code>.z-box</code></td><td>Clase de la demo de apilamiento: z-index sobre elementos posicionados.</td><td>Media · (0,1,0)</td><td><code>.z-box { position: absolute; z-index: 3 }</code></td></tr>
+        <tr><td><code>header</code></td><td>Elemento típico fijo en la parte superior del viewport.</td><td>Baja · (0,0,1)</td><td><code>header { position: fixed; top: 0; width: 100% }</code></td></tr>
+        <tr><td><code>thead th</code></td><td>Encabezados de tabla que se "clavan" con sticky al hacer scroll.</td><td>Baja · (0,0,2)</td><td><code>thead th { position: sticky; top: 0 }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>static</code></td><td>Flujo normal del documento: ignora offsets y z-index (valor por defecto).</td><td>El elemento queda en su sitio, sin capas.</td><td>Base de cualquier posicionamiento.</td></tr>
+        <tr><td><code>relative</code></td><td>Conserva su hueco en el flujo y se desplaza desde donde le tocaría.</td><td>Ajustes finos y anclaje para hijos absolutos.</td><td>Contenedor de badges, tooltips y ribetes.</td></tr>
+        <tr><td><code>absolute</code></td><td>Sale del flujo y se coloca respecto al ancestro posicionado más cercano.</td><td>Posicionamiento libre dentro del padre.</td><td>Badges sobre imágenes, dropdowns y overlays.</td></tr>
+        <tr><td><code>fixed</code></td><td>Se ancla al viewport y no se mueve con el scroll.</td><td>Elemento siempre visible en pantalla.</td><td>Navbars, botones "volver arriba" y modales.</td></tr>
+        <tr><td><code>sticky</code></td><td>Relativo hasta el umbral indicado; a partir de ahí se comporta como fijo.</td><td>Se "clava" al pasar el offset sin salir del flujo.</td><td>Encabezados de tabla y acciones que acompañan.</td></tr>
+        <tr><td><code>inset: 0</code></td><td>Pega el elemento a los 4 lados de su contenedor de referencia.</td><td>Rellena todo el padre o viewport.</td><td>Overlays y modales a pantalla completa.</td></tr>
+        <tr><td><code>z-index: &lt;n&gt;</code></td><td>Nivel del elemento dentro de su stacking context.</td><td>Queda por encima de capas con z menor.</td><td>Modales y menús sobre el contenido.</td></tr>
+        <tr><td><code>isolate</code></td><td>Valor de <code>isolation</code> que aísla el apilado de un componente.</td><td>Crea un stacking context sin depender del orden del DOM.</td><td>Componentes que no deben interferir con el resto.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="display.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Display</strong></span></a><a class="pag-link next" href="headers-navbars.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Headers y Navbars</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

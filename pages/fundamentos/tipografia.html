@@ -9,12 +9,24 @@
 <meta name="color-scheme" content="light dark"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
-<link rel="stylesheet" href="../../assets/css/styles.css"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
 <link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
 </head>
 <body data-depth="../../">
@@ -42,9 +54,9 @@
       
     <li><a href="../../index.html">Inicio</a></li>
     <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
-    <li><a href="../../pages/lecciones/index.html">Lecciones</a></li>
-    <li><a href="../../pages/layout/index.html">Layout</a></li>
-    <li><a href="../../pages/ui/index.html">UI</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
     <li><a href="../../pages/glosario.html">Glosario</a></li>
     <li><a href="../../pages/recursos.html">Recursos</a></li>
     </ul>
@@ -70,9 +82,9 @@
     </div>
     <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
     <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
-    <a href="../../pages/lecciones/index.html" class="mobile-link"><i class="fa fa-list-check fa-fw"></i>Todas las lecciones</a>
-    <a href="../../pages/layout/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Layout</a>
-    <a href="../../pages/ui/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>UI</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
     <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
     <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
   </div>
@@ -192,6 +204,91 @@ h1 { hyphens: auto; }              /* guiones automáticos si el idioma está de
   <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> aplicar <code>word-break: break-all</code> corta también palabras normales a mitad de frase; reserva <code>word-break: break-word</code> solo para desbordes.</span></div>
     </div>
   </div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p>La tipografía se gana con tres decisiones: tamaños en <code>rem</code> o <code>clamp()</code> (que respetan el ajuste de fuente del usuario), un <code>line-height</code> generoso para el cuerpo y el shorthand <code>font</code> para estilos de marca. Con eso cubres el 90 % de la legibilidad de cualquier página.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">h2 { font-size: clamp(1.5rem, 2vw + 1rem, 2.5rem); } /* título fluido */
+body { font-size: 1rem; line-height: 1.7; }         /* cuerpo legible */
+.meta { font: 600 .8rem/1 'Poppins', sans-serif;    /* shorthand */
+        text-transform: uppercase; letter-spacing: .08em; }</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Fija un tamaño fluido para el titular, una base legible para el cuerpo y una etiqueta de marca.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>clamp()</code> con <code>vw</code>, <code>rem</code>, <code>line-height</code> sin unidad y el shorthand <code>font</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Tipografía que escala sin media queries y texto secundario que no compite con el titular.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Resultado visual</div>
+    <div style="font-size:clamp(1.5rem,2vw + 1rem,2.5rem);font-weight:800;color:var(--text-strong);line-height:1.15;">Título fluido</div>
+    <p style="font-size:1rem;line-height:1.7;color:var(--text-muted);margin:.5rem 0 0;">Cuerpo con line-height generoso que acompaña a cualquier tamaño de pantalla.</p>
+    <span style="font:600 .8rem/1 'Poppins',sans-serif;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);">Etiqueta de marca</span>
+  </div>
+  <div class="glass-card"><strong class="h3">Cómo aplicarlo en un proyecto real</strong><ul style="margin-top:.5rem;">
+    <li>En el <strong>HEADER</strong> y el hero: titular con <code>clamp()</code>, el logotipo con el shorthand <code>font</code> y <code>letter-spacing</code> en la marca.</li>
+    <li>En <strong>CAJAS</strong> y tarjetas: cuerpo con <code>line-height: 1.7</code>, resúmenes truncados con <code>-webkit-line-clamp</code> y <code>max-width: 65ch</code> para no estirar la línea de lectura.</li>
+    <li>En <strong>FORMULARIOS</strong> y listas: etiquetas en mayúsculas con <code>letter-spacing</code> y placeholders atenuados con <code>::placeholder</code>.</li>
+  </ul></div>
+  <ul style="margin:.6rem 0 0 1.2rem;">
+    <li>Usa <code>rem</code> para tamaños (o <code>clamp()</code> para fluidos) y reserva <code>px</code> para bordes y detalles fijos.</li>
+    <li>Escribe <code>line-height</code> sin unidad para que escale con la fuente.</li>
+    <li>Limita el proyecto a dos familias tipográficas: una de títulos y una de cuerpo.</li>
+    <li>No confíes solo en <code>text-align: justify</code>; combínalo con <code>hyphens: auto</code> y <code>lang</code> declarado.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>font-family</code></td><td>Lista de familias de fuente con respaldo; se hereda.</td><td><code>'Poppins', Arial, sans-serif</code></td><td><code>font-family: 'Poppins', sans-serif</code></td></tr>
+        <tr><td><code>font-size</code></td><td>Tamaño de la letra; <code>rem</code> es lo recomendado.</td><td><code>1.2rem</code>, <code>16px</code>, <code>clamp(…)</code></td><td><code>font-size: 1rem</code></td></tr>
+        <tr><td><code>font-weight</code></td><td>Grosor de la letra, de 100 a 900.</td><td><code>400</code>, <code>700</code>, <code>900</code></td><td><code>font-weight: 700</code></td></tr>
+        <tr><td><code>line-height</code></td><td>Alto de línea; sin unidad es relativo al tamaño.</td><td><code>1.7</code>, <code>1.5</code>, <code>1.2</code></td><td><code>line-height: 1.7</code></td></tr>
+        <tr><td><code>letter-spacing</code></td><td>Espacio entre letras.</td><td><code>0.05em</code>, <code>-1px</code>, <code>5px</code></td><td><code>letter-spacing: 0.05em</code></td></tr>
+        <tr><td><code>text-transform</code></td><td>Transforma la capitalización del texto.</td><td><code>uppercase</code>, <code>lowercase</code>, <code>capitalize</code></td><td><code>text-transform: uppercase</code></td></tr>
+        <tr><td><code>text-align</code></td><td>Alineación del texto en su bloque.</td><td><code>left</code>, <code>center</code>, <code>justify</code></td><td><code>text-align: center</code></td></tr>
+        <tr><td><code>text-decoration</code></td><td>Subrayado, tachado o sin decoración.</td><td><code>underline</code>, <code>none</code>, <code>line-through</code></td><td><code>text-decoration: underline</code></td></tr>
+        <tr><td><code>text-overflow</code></td><td>Trunca el texto desbordado con puntos suspensivos.</td><td><code>ellipsis</code>, <code>clip</code></td><td><code>text-overflow: ellipsis</code></td></tr>
+        <tr><td><code>white-space</code></td><td>Controla los saltos de línea y espacios.</td><td><code>nowrap</code>, <code>normal</code>, <code>pre</code></td><td><code>white-space: nowrap</code></td></tr>
+        <tr><td><code>overflow-wrap</code></td><td>Corta palabras que no caben en la línea.</td><td><code>break-word</code>, <code>normal</code></td><td><code>overflow-wrap: break-word</code></td></tr>
+        <tr><td><code>hyphens</code></td><td>Añade guiones automáticos al dividir palabras.</td><td><code>auto</code>, <code>none</code>, <code>manual</code></td><td><code>hyphens: auto</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>p { }</code></td><td>Párrafos: el cuerpo de texto que debe ser legible.</td><td>(0,0,1)</td><td><code>p { line-height: 1.7 }</code></td></tr>
+        <tr><td><code>h1, h2, h3 { }</code></td><td>Encabezados: jerarquía de la escala tipográfica.</td><td>(0,0,1)</td><td><code>h1, h2, h3 { font-weight: 700 }</code></td></tr>
+        <tr><td><code>a { }</code></td><td>Enlaces; con diseño propio suele quitarse el subrayado.</td><td>(0,0,1)</td><td><code>a { text-decoration: none }</code></td></tr>
+        <tr><td><code>p::first-letter { }</code></td><td>Pseudo-elemento: la letra capital del párrafo.</td><td>(0,0,2)</td><td><code>p::first-letter { font-size: 2.5em; float: left }</code></td></tr>
+        <tr><td><code>p::first-line { }</code></td><td>Pseudo-elemento: la primera línea del párrafo.</td><td>(0,0,2)</td><td><code>p::first-line { font-variant: small-caps }</code></td></tr>
+        <tr><td><code>::selection { }</code></td><td>Pseudo-elemento: el texto que marca el usuario.</td><td>(0,0,1)</td><td><code>::selection { background: #3b82f6; color: #fff }</code></td></tr>
+        <tr><td><code>.resumen { }</code></td><td>Clase para truncar descripciones en varias líneas.</td><td>(0,1,0)</td><td><code>.resumen { -webkit-line-clamp: 3 }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>1rem</code></td><td>Longitud relativa al root.</td><td>Tamaño accesible que escala con el <code>font-size</code> de <code>&lt;html&gt;</code>.</td><td>Tamaños de texto base y de componentes.</td></tr>
+        <tr><td><code>clamp(1rem, 2.5vw, 2rem)</code></td><td>Función fluida.</td><td>Fija mínimo, valor preferido y máximo.</td><td>Titulares responsive sin media queries.</td></tr>
+        <tr><td><code>100–900</code></td><td>Pesos numéricos de <code>font-weight</code>.</td><td>Grosor fino a extragrueso según el paso.</td><td>Jerarquías y negritas de encabezados.</td></tr>
+        <tr><td><code>1.7</code></td><td>Número sin unidad en <code>line-height</code>.</td><td>Alto de línea relativo al tamaño de fuente.</td><td>Cuerpo de texto legible.</td></tr>
+        <tr><td><code>0.05em</code></td><td>Longitud relativa al propio texto.</td><td>Espacio entre letras proporcional al tamaño.</td><td><code>letter-spacing</code> en títulos y marcas.</td></tr>
+        <tr><td><code>uppercase</code></td><td>Palabra clave de <code>text-transform</code>.</td><td>Convierte el texto a mayúsculas.</td><td>Etiquetas, marcas y cabeceras.</td></tr>
+        <tr><td><code>ellipsis</code></td><td>Palabra clave de <code>text-overflow</code>.</td><td>Corta la línea desbordada mostrando puntitos.</td><td>Títulos de una línea con <code>overflow: hidden</code>.</td></tr>
+        <tr><td><code>break-word</code></td><td>Valor de <code>overflow-wrap</code>.</td><td>Corta la palabra que sobresale sin romper otras.</td><td>URLs, hashes y palabras técnicas largas.</td></tr>
+        <tr><td><code>auto</code></td><td>Valor de <code>hyphens</code>.</td><td>Guiones automáticos con el diccionario del idioma.</td><td>Textos justificados con <code>lang</code> declarado.</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <div class="section-pagination"><a class="pag-link prev" href="colores.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Colores</strong></span></a><a class="pag-link next" href="reset.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Reset & Normalize</strong></span><i class="fa fa-arrow-right"></i></a></div>
@@ -221,12 +318,12 @@ h1 { hyphens: auto; }              /* guiones automáticos si el idioma está de
       </ul>
     </div>
     <div>
-      <div class="footer-title">Layout y Efectos</div>
+      <div class="footer-title">Maquetación y efectos</div>
       <ul class="footer-links">
-        <li><a href="../../pages/layout/flexbox.html">Flexbox</a></li>
-        <li><a href="../../pages/layout/grid.html">CSS Grid</a></li>
-        <li><a href="../../pages/ui/animaciones.html">Animaciones</a></li>
-        <li><a href="../../pages/ui/filtros.html">Filtros CSS</a></li>
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
       </ul>
     </div>
     <div>
@@ -242,7 +339,7 @@ h1 { hyphens: auto; }              /* guiones automáticos si el idioma está de
       <div class="footer-title">Cierre de la guía</div>
       <ul class="footer-links">
         <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
-        <li><a href="../../pages/ui/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
         <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
       </ul>
     </div>
@@ -254,12 +351,24 @@ h1 { hyphens: auto; }              /* guiones automáticos si el idioma está de
 <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
 
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
 <script src="../../assets/js/main.js"></script>
 
 </body>

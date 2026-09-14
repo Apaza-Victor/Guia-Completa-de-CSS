@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Errores comunes · UI: Interfaz, Efectos y CSS Moderno | CSS Master Guide</title>
+<meta name="description" content="Lección Errores comunes del módulo UI: Interfaz, Efectos y CSS Moderno de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-window-restore"></i> UI: Interfaz, Efectos y CSS Moderno</a>
+  <span class="sep">/</span>
+  <span class="current">Errores comunes</span>
+</nav>
+
+<section id="errores" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon rose"><i class="fa fa-bug"></i></div>
+    <div style="flex:1"><div class="section-num">47 · Errores Comunes</div><h2 class="section-title">10 errores CSS frecuentes</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~8 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('errores',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>Estos errores cuestan horas a developers de todos los niveles. Aprende a reconocerlos para no caer en ellos.</p>
+
+  <div class="accordion-custom">
+    <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">01</span> Olvidar box-sizing: border-box</span><i class="fa fa-chevron-down acc-chevron"></i></div>
+    <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>Sin box-sizing</strong><p>Un div con <code>width:200px; padding:20px</code> mide realmente 240px, rompiendo el layout.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* ✅ Siempre en el reset */
+*, *::before, *::after { box-sizing: border-box; }   /* incluye padding y borde en el ancho */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Fija <code>border-box</code> en todos los elementos y pseudo-elementos.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>box-sizing</code>: <code>border-box</code> aplicado con el selector universal.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Una caja de <code>200px</code> conserva su ancho aunque tenga <code>padding</code>; el layout no se rompe.</dd>
+    </dl>
+  </div>
+  </div>
+  </div>
+
+  <div class="accordion-custom">
+    <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">02</span> Abusar de !important</span><i class="fa fa-chevron-down acc-chevron"></i></div>
+    <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>!important en exceso</strong><p>Rompe la cascada. Si lo usas mucho, el problema real es la especificidad mal diseñada.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* ❌ Evitar */
+.btn { color: red !important; }   /* fuerza el color y rompe la cascada */
+/* ✅ Solucionar la especificidad */
+.card .btn { color: red; }   /* especificidad clara sin recurrir a !important */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Fuerza el color con !important y gana a cualquier otra regla.</dd>
+      <dt>¿Qué se usa?</dt><dd>!important, que eleva la prioridad al máximo aunque no conviene.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Prefiere subir la especificidad con una clase concreta para que la cascada siga siendo mantenible.</dd>
+    </dl>
+  </div>
+  </div>
+  </div>
+
+  <div class="accordion-custom">
+    <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">03</span> width/height en elementos inline</span><i class="fa fa-chevron-down acc-chevron"></i></div>
+    <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>span con width</strong><p>Los elementos inline (<code>span</code>, <code>a</code>, <code>em</code>) ignoran <code>width</code> y <code>height</code>.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* ❌ No funciona */
+span { width: 200px; height: 50px; }   /* los inline ignoran ancho y alto */
+/* ✅ Cambiar display */
+span { display: inline-block; width: 200px; }   /* inline-block sí acepta medidas */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Intenta dar ancho y alto a un elemento <code>inline</code>, que lo ignora.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>width</code> y <code>height</code> sobre un span, sin resultado <code>visible</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Con <code>display</code>: <code>inline-block</code> el span acepta dimensiones y sigue fluyendo en la línea.</dd>
+    </dl>
+  </div>
+  </div>
+  </div>
+
+  <div class="accordion-custom">
+    <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">04</span> Usar px para tipografía</span><i class="fa fa-chevron-down acc-chevron"></i></div>
+    <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>px fijos en fuentes</strong><p>Bloquea el zoom del navegador y las preferencias de accesibilidad del usuario.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* ❌ Evitar */
+p { font-size: 16px; }   /* tamaño fijo que no respeta el zoom */
+/* ✅ Usar rem */
+p { font-size: 1rem; }   /* rem escala con el tamaño raíz del usuario */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Fija el tamaño de fuente en píxeles absolutos.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>font-size</code> en px dentro de la regla p.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Usa rem para que el texto escale con la configuración del usuario y el zoom del navegador.</dd>
+    </dl>
+  </div>
+  </div>
+  </div>
+
+  <div class="accordion-custom">
+    <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">05</span> position:absolute sin padre relative</span><i class="fa fa-chevron-down acc-chevron"></i></div>
+    <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>Absolute sin contexto</strong><p>Sin un padre con <code>position relative</code>, el elemento se posiciona respecto al viewport.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">.padre { position: relative; }   /* fija el contexto de posición */
+.hijo  { position: absolute; top: 0; right: 0; }   /* se ancla al padre, no al viewport */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Coloca el hijo en <code>absolute</code> para anclarlo a su elemento padre.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>position</code>: <code>relative</code> en el padre y <code>absolute</code> con top y right en el hijo.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Sin el padre <code>relative</code>, el hijo se posicionaría respecto al viewport y se movería al hacer scroll.</dd>
+    </dl>
+  </div>
+  </div>
+  </div>
+
+  <div class="accordion-custom">
+    <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">06</span> Animar propiedades costosas</span><i class="fa fa-chevron-down acc-chevron"></i></div>
+    <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>Animar width, height, margin, top</strong><p>Provocan reflow. Usa siempre <code>transform</code> y <code>opacity</code>.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* ❌ Lento */
+.btn:hover { margin-top: -4px; }   /* margin provoca reflow en cada frame */
+/* ✅ GPU-accelerated */
+.btn:hover { transform: translateY(-4px); }   /* transform se procesa en la GPU */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Anima margin-top al pasar el cursor, provocando reflow en cada frame.</dd>
+      <dt>¿Qué se usa?</dt><dd>margin-top en el hover, una propiedad costosa para el renderizado.</dd>
+      <dt>¿Para qué sirve?</dt><dd><code>transform</code>: translateY mueve el elemento en GPU sin recalcular el layout.</dd>
+    </dl>
+  </div>
+  </div>
+  </div>
+
+  <div class="accordion-custom">
+    <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">07</span> Selectores demasiado específicos</span><i class="fa fa-chevron-down acc-chevron"></i></div>
+    <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>Cadenas de selectores largas</strong><p>Dificultan el override y el mantenimiento del código.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* ❌ Demasiado específico */
+body main .wrapper section article .card h2 { color: red; }   /* cadena frágil y difícil de mantener */
+/* ✅ Clase simple */
+.card-title { color: red; }   /* una clase simple con la misma fuerza */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Selecciona el encabezado con una cadena larga de ancestros.</dd>
+      <dt>¿Qué se usa?</dt><dd>Un selector compuesto por muchos elementos descendientes.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Una clase .card-title simplifica el estilo y facilita sobrescribirlo después.</dd>
+    </dl>
+  </div>
+  </div>
+  </div>
+
+  <div class="accordion-custom">
+    <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">08</span> No usar prefers-reduced-motion</span><i class="fa fa-chevron-down acc-chevron"></i></div>
+    <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>Animaciones sin respeto al usuario</strong><p>Usuarios con epilepsia, vértigo o migraña pueden verse afectados por animaciones intensas.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">@media (prefers-reduced-motion: reduce) {   /* se activa si el usuario pide menos movimiento */
+  *, *::before, *::after {   /* apunta a todos los elementos y pseudo-elementos */
+    animation-duration: .01ms !important;   /* convierte la animación en casi instantánea */
+    transition-duration: .01ms !important;   /* casi elimina las transiciones */
+  }   /* cierra el selector universal */
+}   /* cierra la media query */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Detecta que el usuario prefiere menos movimiento y acorta las animaciones.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>prefers-reduced-motion</code> dentro de una media query.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Protege a quienes sufren con el movimiento y cumple los requisitos de accesibilidad.</dd>
+    </dl>
+  </div>
+  </div>
+  </div>
+
+  <div class="accordion-custom">
+    <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">09</span> Contraste insuficiente</span><i class="fa fa-chevron-down acc-chevron"></i></div>
+    <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>Texto poco legible</strong><p>WCAG AA exige ratio mínimo 4.5:1 para texto normal y 3:1 para texto grande.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* ❌ Ratio bajo ~2:1 */
+p { color: #aaa; background: #fff; }   /* contraste muy bajo, incumple WCAG */
+/* ✅ Ratio ~5.5:1 */
+p { color: #475569; background: #fff; }   /* gris oscuro que sí cumple el 4.5:1 */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Pinta texto gris claro sobre fondo blanco, casi ilegible.</dd>
+      <dt>¿Qué se usa?</dt><dd>color <code>#aaa</code> con <code>background</code> <code>#fff</code>, con muy poco contraste.</dd>
+      <dt>¿Para qué sirve?</dt><dd>WCAG AA pide mínimo 4.5:1; usa un gris oscuro como <code>#475569</code>.</dd>
+    </dl>
+  </div>
+  </div>
+  </div>
+
+  <div class="accordion-custom">
+    <div class="acc-header" onclick="toggleAcc(this)"><span class="acc-title"><span style="color:#ef4444;font-weight:800;">10</span> Quitar outline sin alternativa</span><i class="fa fa-chevron-down acc-chevron"></i></div>
+    <div class="acc-body"><div class="error-item"><div class="error-badge">❌</div><div class="error-content"><strong>* { outline: none }</strong><p>Los usuarios de teclado no pueden ver qué elemento está enfocado. Rompe la accesibilidad.</p></div></div><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* ❌ Nunca */
+* { outline: none; }   /* deja a ciegas a quien navega con teclado */
+/* ✅ Usar :focus-visible */
+:focus-visible {   /* foco solo para la navegación por teclado */
+  outline: 2px solid var(--accent);   /* anillo visible y a juego con la marca */
+  outline-offset: 3px;   /* separa el anillo de los bordes */
+  border-radius: 4px;   /* conserva la forma redondeada del foco */
+}   /* cierra la regla del foco visible */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Elimina el <code>outline</code> de todos los elementos al enfocarse.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>outline</code>: <code>none</code> con el selector universal, y <code>:focus-visible</code> después.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Mantén el foco <code>visible</code> con <code>:focus-visible</code> para los usuarios de teclado.</dd>
+    </dl>
+  </div>
+  </div>
+  </div>
+
+  
+  <div class="h2">Calculadora de Especificidad</div>
+  <p style="font-size:.88rem;">La especificidad se calcula como (A, B, C, D): inline, IDs, clases/atributos/pseudo-clases, elementos/pseudo-elementos.</p>
+  <div class="spec-calc-wrap" data-aos="fade-up">
+    <div class="spec-input-row">
+      <input type="text" class="spec-text-input" id="spec-input" placeholder="Escribe un selector: #nav .item:hover span" value="#nav .item:hover span" aria-label="Selector CSS"/>
+      <button class="spec-calc-btn" onclick="calcSpec()"><i class="fa fa-calculator"></i> Calcular</button>
+    </div>
+    <div class="spec-result-row" id="spec-result-row">
+      <div class="spec-pill"><div class="spec-pill-val" id="spec-a">0</div><div class="spec-pill-lbl">Inline</div></div>
+      <div style="font-size:1.5rem;color:var(--text-muted);align-self:center;">,</div>
+      <div class="spec-pill"><div class="spec-pill-val" id="spec-b">1</div><div class="spec-pill-lbl">IDs</div></div>
+      <div style="font-size:1.5rem;color:var(--text-muted);align-self:center;">,</div>
+      <div class="spec-pill"><div class="spec-pill-val" id="spec-c">2</div><div class="spec-pill-lbl">Clases</div></div>
+      <div style="font-size:1.5rem;color:var(--text-muted);align-self:center;">,</div>
+      <div class="spec-pill"><div class="spec-pill-val" id="spec-d">1</div><div class="spec-pill-lbl">Elementos</div></div>
+      <div style="align-self:center;margin-left:.5rem;">
+        <div style="font-size:.72rem;color:var(--text-muted);margin-bottom:.2rem;">Total</div>
+        <div class="spec-total" id="spec-total">0121</div>
+      </div>
+    </div>
+    <p id="spec-verdict" style="font-size:.78rem;color:var(--text-muted);margin-top:.6rem;"></p>
+  </div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span>Un selector con especificidad (0,1,0,0) siempre gana sobre (0,0,99,0) sin importar cuántas clases haya. Los IDs son muy poderosos — úsalos con cautela.</span></div>
+
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p>La mayoría de los errores de esta lección comparten dos raíces: un modelo de caja mal entendido y una especificidad fuera de control. <code>box-sizing: border-box</code> hace que el <code>padding</code> y el borde cuenten dentro del ancho declarado, y dominar la especificidad te permite ganar la cascada sin recurrir a <code>!important</code>.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Reset global: el ancho declarado siempre se respeta */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* Una caja de 200px conserva su ancho aunque tenga padding */
+.caja { width: 200px; padding: 20px; border: 2px solid var(--accent); }
+
+/* Gana la cascada por especificidad, no por fuerza bruta */
+.card   .btn { color: #fff; }      /* (0,2,0) vence a (0,1,0) */
+.btn        { color: #f43f5e; }    /* esta declaración queda pisada */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Activa <code>border-box</code> en todo el documento y muestra cómo una regla más específica vence sin usar <code>!important</code>.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>box-sizing: border-box</code> con el selector universal y la especificidad de <code>.card .btn</code> frente a <code>.btn</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Evita el desborde por paddings y mantiene la cascada predecible y mantenible.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">El mismo ancho con y sin border-box</div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <div style="width:210px;background:rgba(239,68,68,.06);border:2px solid #ef4444;padding:20px;font-size:.74rem;color:var(--text-muted);"><strong style="color:var(--text-strong);display:block;">content-box</strong>width: 200px; padding: 20px; border: 2px → en total mide 244px y desborda.</div>
+      <div style="width:210px;box-sizing:border-box;background:rgba(16,185,129,.06);border:2px solid #10b981;padding:20px;font-size:.74rem;color:var(--text-muted);"><strong style="color:var(--text-strong);display:block;">border-box</strong>width: 200px; padding: 20px; border: 2px → sigue midiendo 200px.</div>
+    </div>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>HEADER/nav:</strong> con <code>border-box</code> en el reset, la altura del menú no se desborda por sus paddings.</li>
+      <li><strong>CAJAS/TARJETAS:</strong> los porcentajes de la rejilla conviven con los paddings: <code>width: 100%</code> + <code>padding: 1rem</code> ya no desborda.</li>
+      <li><strong>BOTONES:</strong> sobrescribe estilos con una clase contenedora de mayor especificidad, por ejemplo <code>.tema-oscuro .btn</code>, sin tocar con <code>!important</code>.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Pon el reset de <code>box-sizing</code> una sola vez y al inicio del CSS; aplicarlo por bloques lleva a mediciones inconsistentes.</li>
+    <li>Desconfía de las cadenas largas de selectores: una clase simple como <code>.card-title</code> es más fácil de sobrescribir.</li>
+    <li>Anima con <code>transform</code> y <code>opacity</code>, nunca con <code>width</code>, <code>margin</code> ni <code>top</code>: evita reflow en cada frame.</li>
+    <li>No borres el <code>outline</code> global sin ofrecer <code>:focus-visible</code> como alternativa para la navegación por teclado.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>box-sizing</code></td><td>Controla cómo se calcula el ancho y el alto de la caja.</td><td><code>border-box</code>, <code>content-box</code></td><td><code>box-sizing: border-box</code></td></tr>
+        <tr><td><code>!important</code></td><td>Eleva una declaración al máximo de prioridad (rompe la cascada).</td><td><code>!important</code></td><td><code>color: red !important</code></td></tr>
+        <tr><td><code>font-size</code></td><td>Tamaño de fuente; conviene evitarlo en px fijos.</td><td><code>1rem</code>, <code>16px</code></td><td><code>font-size: 1rem</code></td></tr>
+        <tr><td><code>transform</code></td><td>Mueve o escala el elemento sin provocar reflow.</td><td><code>translateY(-4px)</code>, <code>scale()</code></td><td><code>transform: translateY(-4px)</code></td></tr>
+        <tr><td><code>outline</code></td><td>Anillo de foco accesible para navegación por teclado.</td><td><code>2px solid var(--accent)</code>, <code>none</code></td><td><code>outline: 2px solid var(--accent)</code></td></tr>
+        <tr><td><code>outline-offset</code></td><td>Separación del anillo con respecto al borde.</td><td><code>3px</code>, <code>0</code></td><td><code>outline-offset: 3px</code></td></tr>
+        <tr><td><code>animation-duration</code></td><td>Duración de la animación; se recorta con movimiento reducido.</td><td><code>.01ms</code>, <code>1s</code></td><td><code>animation-duration: .01ms !important</code></td></tr>
+        <tr><td><code>color</code>/<code>background</code></td><td>Par de colores que define el contraste del texto.</td><td><code>#475569</code>/<code>#fff</code></td><td><code>color: #475569; background: #fff</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>*</code></td><td>Universal: aplica el reset de <code>box-sizing</code> a todo.</td><td>Universal · (0,0,0)</td><td><code>* { box-sizing: border-box }</code></td></tr>
+        <tr><td><code>*::before, *::after</code></td><td>Pseudo-elementos incluidos en el reset global.</td><td>Pseudo-elemento · (0,0,1)</td><td><code>*, *::before, *::after { … }</code></td></tr>
+        <tr><td><code>span</code></td><td>Elemento inline que ignora <code>width</code> y <code>height</code>.</td><td>Elemento · (0,0,1)</td><td><code>span { display: inline-block }</code></td></tr>
+        <tr><td><code>.card .btn</code></td><td>Sube la especificidad con clases en vez de <code>!important</code>.</td><td>Clase descendiente · (0,2,0)</td><td><code>.card .btn { color: red }</code></td></tr>
+        <tr><td><code>.card-title</code></td><td>Clase simple por encima de cadenas de selectores largas.</td><td>Clase · (0,1,0)</td><td><code>.card-title { color: red }</code></td></tr>
+        <tr><td><code>:focus-visible</code></td><td>Foco visible solo cuando viene del teclado.</td><td>Pseudo-clase · (0,1,0)</td><td><code>:focus-visible { outline: 2px solid … }</code></td></tr>
+        <tr><td><code>@media (prefers-reduced-motion: reduce)</code></td><td>Media query que anula animaciones si el usuario lo pide.</td><td>Media query · sin especificidad</td><td><code>@media (prefers-reduced-motion: reduce) { … }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>border-box</code></td><td>Modelo de caja que incluye padding y borde en el ancho.</td><td>El ancho declarado se respeta.</td><td>En el reset global.</td></tr>
+        <tr><td><code>content-box</code></td><td>Modelo de caja por defecto.</td><td>El ancho es solo del contenido.</td><td>Cuando se necesita el ancho real del contenido.</td></tr>
+        <tr><td><code>inline-block</code></td><td>Display que acepta dimensiones en elementos inline.</td><td>El <code>span</code> respeta <code>width</code>.</td><td>Iconos y chips en línea.</td></tr>
+        <tr><td><code>relative</code></td><td>Contexto de posición del padre.</td><td>Ancla a los hijos <code>absolute</code>.</td><td>Antes de usar <code>absolute</code>.</td></tr>
+        <tr><td><code>absolute</code></td><td>Posición respecto al ancestro posicionado.</td><td>Sale del flujo normal.</td><td>Menús y tooltips.</td></tr>
+        <tr><td><code>translateY(-4px)</code></td><td>Transform de movimiento.</td><td>Se procesa en GPU sin reflow.</td><td>Hover de tarjetas.</td></tr>
+        <tr><td><code>.01ms</code></td><td>Duración casi nula.</td><td>Anula animaciones y transiciones.</td><td>Con <code>prefers-reduced-motion</code>.</td></tr>
+        <tr><td><code>#475569</code></td><td>Gris oscuro con contraste AA.</td><td>Ratio ≈ 5.5:1 sobre blanco.</td><td>Texto legible.</td></tr>
+        <tr><td><code>2px solid var(--accent)</code></td><td>Anillo de foco a juego con la marca.</td><td>Foco visible y reutilizable.</td><td>En <code>:focus-visible</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="funciones.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Funciones CSS</strong></span></a><a class="pag-link next" href="cascade-layers.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>@layer (Cascade Layers)</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

@@ -9,12 +9,24 @@
 <meta name="color-scheme" content="light dark"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
-<link rel="stylesheet" href="../../assets/css/styles.css"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
 <link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
 </head>
 <body data-depth="../../">
@@ -42,9 +54,9 @@
       
     <li><a href="../../index.html">Inicio</a></li>
     <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
-    <li><a href="../../pages/lecciones/index.html">Lecciones</a></li>
-    <li><a href="../../pages/layout/index.html">Layout</a></li>
-    <li><a href="../../pages/ui/index.html">UI</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
     <li><a href="../../pages/glosario.html">Glosario</a></li>
     <li><a href="../../pages/recursos.html">Recursos</a></li>
     </ul>
@@ -70,9 +82,9 @@
     </div>
     <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
     <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
-    <a href="../../pages/lecciones/index.html" class="mobile-link"><i class="fa fa-list-check fa-fw"></i>Todas las lecciones</a>
-    <a href="../../pages/layout/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Layout</a>
-    <a href="../../pages/ui/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>UI</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
     <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
     <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
   </div>
@@ -93,7 +105,7 @@
 <section id="colores" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon emerald"><i class="fa fa-palette"></i></div>
-    <div style="flex:1"><div class="section-num">04 · Colores</div><h2 class="section-title">Colores en CSS</h2><div class="section-meta"><span class="level-badge lb-basic">Básico</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
+    <div style="flex:1"><div class="section-num">04 · Colores</div><h2 class="section-title">Colores en CSS</h2><div class="section-meta"><span class="level-badge lb-basic">Básico</span><span class="read-time"><i class="fa fa-clock"></i> ~14 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('colores',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">color: red;                        /* Nombre */
@@ -112,6 +124,79 @@ color: oklch(60% 0.2 264);         /* OKLCh (moderno) */</code></pre></div>
       <dt>¿Para qué sirve?</dt><dd>Elige el formato que mejor se adapte a tu caso.</dd>
     </dl>
   </div>
+  <div class="h2">Formatos de color al detalle</div>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">color: red</code><div class="h3">Palabras clave</div><p style="font-size:.83rem;">Nombres legibles para humanos.</p><div class="code-explain" style="margin-top:.6rem;">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hacen?</dt><dd>148 nombres estándar (<code>red</code>, <code>rebeccapurple</code>, <code>currentColor</code>) que el navegador convierte a color.</dd>
+        <dt>¿Cómo se usan?</dt><dd>Directamente donde vaya un color; <code>currentColor</code> toma el color de texto del elemento y permite prop lógicamente ligadas (bordes, SVG, sombras que siguen al texto).</dd>
+        <dt>Casos de uso</dt><dd>Prototipos rápidos, estilos de ejemplo, <code>currentColor</code> para iconos y bordes sincronizados con el texto.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">#3b82f6</code><div class="h3">HEX</div><p style="font-size:.83rem;">Notación hexadecimal compacta.</p><div class="code-explain" style="margin-top:.6rem;">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>RR GG BB en base 16: <code>#3b82f6</code> = rojo <code>3b</code>, verde <code>82</code>, azul <code>f6</code>. <code>#3b82f6cc</code> añade alfa (transparencia).</dd>
+        <dt>¿Cómo se usa?</dt><dd>Completo (6 dígitos) o abreviado (<code>#fff</code> = <code>#ffffff</code>). Ideal copiado de herramientas de diseño (Figma, devtools).</dd>
+        <dt>Casos de uso</dt><dd>Colores de marca fijos, tokens copiados del diseño, vars en dark reemplazadas por oklch.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">rgb(59 130 246 / .5)</code><div class="h3">RGB / RGBA</div><p style="font-size:.83rem;">Mezcla aditiva de rojo, verde y azul.</p><div class="code-explain" style="margin-top:.6rem;">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Fija cada canal de 0 a 255; el 4º valor (0–1 o %) es la opacidad. La sintaxis moderna usa espacios y <code>/</code> para el alfa: <code>rgb(99 102 241 / 0.5)</code>.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Útil cuando tienes los valores canales separados (calculados o variaciones con <code>calc()</code>).</dd>
+        <dt>Casos de uso</dt><dd>Overlays semitransparentes, variantes de marca por canal, pasar valores desde variables o JS.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">hsl(239 84% 67%)</code><div class="h3">HSL / HSLA</div><p style="font-size:.83rem;">Tono, saturación y luminosidad.</p><div class="code-explain" style="margin-top:.6rem;">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>h</code>: ángulo de color (0–360), <code>s</code>%: saturación, <code>l</code>%: claridad; alfa opcional tras <code>/</code>.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Somos buenos editando "luz" (aclarar = subir <code>l</code>), lo que lo hace ideal para <strong>paletas por tono</strong>.</dd>
+        <dt>Casos de uso</dt><dd>Generar sombras/tints del mismo color, variantes hover más claras, temas con un solo hue.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">oklch(60% .2 264)</code><div class="h3">OKLCh (moderno)</div><p style="font-size:.83rem;">Perceptualmente uniforme, para diseño serio.</p><div class="code-explain" style="margin-top:.6rem;">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>L: luminosidad perceptiva (%), C: croma, H: tono. Iguales diferencias numéricas = diferencias visibles similares.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Mejor que HSL para tokens y escalas: cambiar <code>L</code> produce tintes y sombras que se "sienten" consistentes.</dd>
+        <dt>Casos de uso</dt><dd>Design tokens, escalas de color para temas, gradientes suaves de largo recorrido.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">color-mix(in oklab, …)</code><div class="h3">Mezcla y colores relativos</div><p style="font-size:.83rem;">Derivar paletas en el propio CSS.</p><div class="code-explain" style="margin-top:.6rem;">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hacen?</dt><dd><code>color-mix()</code> combina dos colores en un espacio (srgb, hsl, oklab); la <em>relative color syntax</em> <code>hsl(from var(--brand) h s calc(l - 15%))</code> deriva variantes de un color base.</dd>
+        <dt>¿Cómo se usan?</dt><dd>En lugar de calcular a mano en el editor: defines la base y CSS produce fondo, hover y textos derivados.</dd>
+        <dt>Casos de uso</dt><dd>Botones con sombra del mismo tono, hover automático, temas por componentes, degradados derivados.</dd>
+      </dl>
+    </div></div>
+  </div>
+
+  <div class="h2">¿Qué propiedades aceptan color? — Referencia</div>
+  <p style="font-size:.85rem;">No solo <code>color</code> y <code>background-color</code> usan colores. Casi cualquier elemento decorativo puede pintarse:</p>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>¿Qué pinta?</th><th>Ejemplo</th><th>Cuándo se usa</th></tr></thead>
+      <tbody>
+        <tr><td><code>color</code></td><td>Color del texto</td><td><code>color: #e2e8f0</code></td><td>Todo texto, iconos de fuente, heredable</td></tr>
+        <tr><td><code>background-color</code></td><td>Fondo de la caja</td><td><code>background-color: oklch(…)</code></td><td>Secciones, chips, tablas, botones</td></tr>
+        <tr><td><code>border / outline</code></td><td>Contornos de la caja</td><td><code>border: 1px solid #64748b</code></td><td>Separadores, campos de formulario, anillo de foco</td></tr>
+        <tr><td><code>box-shadow / text-shadow</code></td><td>Sombra de caja o texto</td><td><code>box-shadow: 0 0 0 3px rgb(59 130 246 / .3)</code></td><td>Elevación, halos de foco, resaltados</td></tr>
+        <tr><td><code>accent-color</code></td><td>Controles de formulario nativos</td><td><code>accent-color: #3b82f6</code></td><td>Radios, checks, range, progress al color de marca</td></tr>
+        <tr><td><code>caret-color</code></td><td>Cursor de escritura</td><td><code>caret-color: #3b82f6</code></td><td>Campos activos, temas oscuros</td></tr>
+        <tr><td><code>fill / stroke</code></td><td>Relleno y trazo de SVG</td><td><code>fill: currentColor</code></td><td>Iconos y gráficos que heredan el color del texto</td></tr>
+        <tr><td><code>gradient stops</code></td><td>Paradas de <code>background-image</code></td><td><code>linear-gradient(90deg, red, blue)</code></td><td>Fondos decorativos, barras, avatares</td></tr>
+        <tr><td><code>text-decoration-color</code></td><td>Subrayados, tachados</td><td><code>text-decoration-color: #f59e0b</code></td><td>Enlaces con subrayado de marca</td></tr>
+        <tr><td><code>scrollbar-color</code></td><td>Barras de scroll del navegador</td><td><code>scrollbar-color: #3b82f6 #1e293b</code></td><td>Personalización sutil de scrollbars (Firefox)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Ojo al contraste (WCAG):</strong> para texto normal necesitas al menos contraste 4.5:1 contra el fondo, y 3:1 para texto grande o elementos de UI. Un color de marca puede verse bello pero ilegible: valida con <code>color-mix()</code> o herramientas de contraste antes de fijarlo como texto.</span></div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> referencia los colores siempre desde tokens (<code>var(--accent)</code>) y nunca repitas hex literales: si mañana cambia la marca, cambias una línea.</span></div>
   <div class="h2">Color Picker interactivo</div>
   <div class="glass-card" data-aos="zoom-in">
     <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-start;">
@@ -182,6 +267,92 @@ color: rgb(99 102 241 / 0.5);  /* sintaxis moderna sin comas */</code></pre></di
     </dl>
   </div>
   <div class="info-box"><i class="fa fa-circle-info"></i><span><code>color-mix()</code> tiene soporte en todos los navegadores modernos desde 2023. Es la forma nativa de crear variantes de un color sin JavaScript.</span></div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p>El mejor hábito de color es definir la <strong>marca una sola vez</strong> y derivar el resto desde CSS: <code>hsl()</code> te permite pensar en luz (tocar la luminosidad aclara u oscurece) y <code>color-mix()</code> genera hovers y fondos sin calculadora ni hex literales repetidos.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">:root { --brand: hsl(239 84% 67%); }                    /* token de marca */
+.btn { background: var(--brand); }                      /* consume el token */
+.btn:hover { background: color-mix(in oklab, var(--brand), white 15%); }  /* más claro */
+.btn:active { background: color-mix(in oklab, var(--brand), black 10%); } /* más oscuro */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Guarda el color base en una variable y deriva sus variantes de estado con <code>color-mix()</code>.</dd>
+      <dt>¿Qué se usa?</dt><dd>La variable <code>var(--brand)</code>, el formato <code>hsl()</code> y la función <code>color-mix()</code> en el espacio <code>oklab</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Cambiar la marca en una línea y obtener hovers coherentes sin calcular hex a mano.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Resultado visual</div>
+    <div style="display:flex;gap:.6rem;">
+      <div style="flex:1;text-align:center;padding:1rem;border-radius:.5rem;background:var(--brand);font-size:.82rem;">Base</div>
+      <div style="flex:1;text-align:center;padding:1rem;border-radius:.5rem;background:color-mix(in oklab, var(--brand), white 15%);font-size:.82rem;">Hover (claro)</div>
+      <div style="flex:1;text-align:center;padding:1rem;border-radius:.5rem;background:color-mix(in oklab, var(--brand), black 10%);font-size:.82rem;">Activo (oscuro)</div>
+    </div>
+  </div>
+  <div class="glass-card"><strong class="h3">Cómo aplicarlo en un proyecto real</strong><ul style="margin-top:.5rem;">
+    <li>En el <strong>HEADER</strong> y la navegación: enlaza con <code>a { color: var(--brand) }</code>, sincroniza los iconos con <code>fill: currentColor</code> y el foco de los enlaces con un anillo en <code>rgb(… / .3)</code>.</li>
+    <li>En <strong>CAJAS</strong> y tarjetas: fondo con el token de marca, bordes del mismo tono y sombras derivadas con <code>color-mix()</code> para que todo el componente coexista.</li>
+    <li>En <strong>BOTONES</strong> y formularios: <code>background</code> derivado para hover y activo, <code>accent-color</code> para radios y checks, y <code>caret-color</code> para el cursor de escritura.</li>
+  </ul></div>
+  <ul style="margin:.6rem 0 0 1.2rem;">
+    <li>Define los colores en <code>:root</code> y nunca repitas hex literales: si cambia la marca, cambias una línea.</li>
+    <li>Valida el contraste (WCAG: 4.5:1 en texto normal) antes de fijar un color de marca para texto.</li>
+    <li>Deriva variantes con <code>color-mix()</code> o la sintaxis relativa (<code>hsl(from …)</code>) en lugar de calcular a mano.</li>
+    <li>Usa <code>currentColor</code> para iconos, bordes y SVG que deben seguir al color del texto.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>color</code></td><td>Pinta el texto del elemento; se hereda.</td><td><code>red</code>, <code>#3b82f6</code>, <code>hsl(…)</code></td><td><code>color: #e2e8f0</code></td></tr>
+        <tr><td><code>background-color</code></td><td>Pinta el fondo de la caja.</td><td><code>oklch(…)</code>, <code>transparent</code></td><td><code>background-color: #3b82f6</code></td></tr>
+        <tr><td><code>border</code></td><td>Pinta el contorno de la caja.</td><td><code>1px solid #64748b</code></td><td><code>border: 1px solid #64748b</code></td></tr>
+        <tr><td><code>outline</code></td><td>Anillo de foco o resalte fuera del borde.</td><td><code>3px solid rgb(59 130 246 / .4)</code></td><td><code>outline: 3px solid var(--accent)</code></td></tr>
+        <tr><td><code>box-shadow</code></td><td>Sombra exterior de la caja.</td><td><code>0 0 0 3px rgb(59 130 246 / .3)</code></td><td><code>box-shadow: 0 4px 20px rgba(0,0,0,.4)</code></td></tr>
+        <tr><td><code>text-shadow</code></td><td>Sombra del texto.</td><td><code>0 1px 2px #000</code></td><td><code>text-shadow: 0 1px 2px rgba(0,0,0,.6)</code></td></tr>
+        <tr><td><code>accent-color</code></td><td>Pinta los controles nativos de formulario.</td><td><code>#3b82f6</code>, <code>auto</code></td><td><code>accent-color: #3b82f6</code></td></tr>
+        <tr><td><code>caret-color</code></td><td>Pinta el cursor de escritura en los campos.</td><td><code>#3b82f6</code>, <code>auto</code></td><td><code>caret-color: #3b82f6</code></td></tr>
+        <tr><td><code>fill</code></td><td>Relleno de las formas de un SVG.</td><td><code>currentColor</code>, <code>none</code></td><td><code>fill: currentColor</code></td></tr>
+        <tr><td><code>stroke</code></td><td>Trazo de las formas de un SVG.</td><td><code>currentColor</code>, <code>#94a3b8</code></td><td><code>stroke: currentColor</code></td></tr>
+        <tr><td><code>background-image</code></td><td>Fondo con degradados; sus paradas aceptan color.</td><td><code>linear-gradient(90deg, red, blue)</code></td><td><code>background-image: linear-gradient(135deg, #3b82f6, #06b6d4)</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>:root { }</code></td><td>El elemento raíz; donde se definen los tokens de color globales.</td><td>(0,1,0)</td><td><code>:root { --accent: #3b82f6 }</code></td></tr>
+        <tr><td><code>:root[data-theme="dark"] { }</code></td><td>Raíz con tema oscuro: cambia el valor del token de marca.</td><td>(0,2,0)</td><td><code>:root[data-theme="dark"] { --accent: #60a5fa }</code></td></tr>
+        <tr><td><code>.clase { }</code></td><td>Clase: componentes que consumen un token de color.</td><td>(0,1,0)</td><td><code>.btn { background-color: var(--accent) }</code></td></tr>
+        <tr><td><code>a { }</code></td><td>Enlace: fija el color de marca de la navegación.</td><td>(0,0,1)</td><td><code>a { color: var(--accent) }</code></td></tr>
+        <tr><td><code>input[type="color"] { }</code></td><td>Input nativo de color: el propio selector de color del navegador.</td><td>(0,1,1)</td><td><code>input[type="color"] { border: none }</code></td></tr>
+        <tr><td><code>.btn:hover { }</code></td><td>Estado del puntero: variante derivada con <code>color-mix()</code>.</td><td>(0,2,0)</td><td><code>.btn:hover { background-color: color-mix(in oklab, var(--accent), white 15%) }</code></td></tr>
+        <tr><td><code>::selection { }</code></td><td>Pseudo-elemento del texto seleccionado por el usuario.</td><td>(0,0,1)</td><td><code>::selection { background: #3b82f6; color: #fff }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>red</code></td><td>Palabra clave de color.</td><td>Uno de los 148 nombres estándar que entiende el navegador.</td><td>Prototipos rápidos y ejemplos.</td></tr>
+        <tr><td><code>#3b82f6</code></td><td>HEX de 6 dígitos (RR GG BB).</td><td>Color exacto copiado de una herramienta de diseño.</td><td>Colores de marca fijos y tokens.</td></tr>
+        <tr><td><code>#fff</code></td><td>HEX abreviado de 3 dígitos.</td><td>Equivale a <code>#ffffff</code> de forma compacta.</td><td>Blancos, negros y colores repetidos.</td></tr>
+        <tr><td><code>rgb(99 102 241 / 0.5)</code></td><td>RGB moderno con canal alfa.</td><td>Color con opacidad en un solo valor.</td><td>Overlays y variantes semitransparentes.</td></tr>
+        <tr><td><code>hsl(239 84% 67%)</code></td><td>Tono, saturación y luminosidad.</td><td>Fácil de aclarar y oscurecer cambiando la luminosidad.</td><td>Paletas por tono y variantes hover.</td></tr>
+        <tr><td><code>oklch(60% 0.2 264)</code></td><td>Espacio perceptual uniforme.</td><td>Diferencias numéricas iguales = diferencias visibles similares.</td><td>Design tokens y escalas de color.</td></tr>
+        <tr><td><code>color-mix(in oklab, a 70%, b)</code></td><td>Mezcla de dos colores en un espacio.</td><td>Deriva variantes del mismo tono sin calcular a mano.</td><td>Hovers, sombras y fondos derivados.</td></tr>
+        <tr><td><code>light-dark(#1e293b, #e2e8f0)</code></td><td>Adaptación a la preferencia de tema.</td><td>Cambia el color según el tema claro u oscuro del sistema.</td><td>Componentes con tema automático.</td></tr>
+        <tr><td><code>currentColor</code></td><td>Referencia al color de texto del elemento.</td><td>Bordes, SVG y sombras siguen al color del texto.</td><td>Iconos e inputs sincronizados con su texto.</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <div class="section-pagination"><a class="pag-link prev" href="selectores.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Selectores</strong></span></a><a class="pag-link next" href="tipografia.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Tipografía</strong></span><i class="fa fa-arrow-right"></i></a></div>
@@ -211,12 +382,12 @@ color: rgb(99 102 241 / 0.5);  /* sintaxis moderna sin comas */</code></pre></di
       </ul>
     </div>
     <div>
-      <div class="footer-title">Layout y Efectos</div>
+      <div class="footer-title">Maquetación y efectos</div>
       <ul class="footer-links">
-        <li><a href="../../pages/layout/flexbox.html">Flexbox</a></li>
-        <li><a href="../../pages/layout/grid.html">CSS Grid</a></li>
-        <li><a href="../../pages/ui/animaciones.html">Animaciones</a></li>
-        <li><a href="../../pages/ui/filtros.html">Filtros CSS</a></li>
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
       </ul>
     </div>
     <div>
@@ -232,7 +403,7 @@ color: rgb(99 102 241 / 0.5);  /* sintaxis moderna sin comas */</code></pre></di
       <div class="footer-title">Cierre de la guía</div>
       <ul class="footer-links">
         <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
-        <li><a href="../../pages/ui/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
         <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
       </ul>
     </div>
@@ -244,12 +415,24 @@ color: rgb(99 102 241 / 0.5);  /* sintaxis moderna sin comas */</code></pre></di
 <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
 
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
 <script src="../../assets/js/main.js"></script>
 
 </body>

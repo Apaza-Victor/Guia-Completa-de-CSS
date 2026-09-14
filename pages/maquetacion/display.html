@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Display · Layout y Posicionamiento | CSS Master Guide</title>
+<meta name="description" content="Lección Display del módulo Layout y Posicionamiento de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-th-large"></i> Layout y Posicionamiento</a>
+  <span class="sep">/</span>
+  <span class="current">Display</span>
+</nav>
+
+<section id="display" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon"><i class="fa fa-table-cells"></i></div>
+    <div style="flex:1"><div class="section-num">16 · Display</div><h2 class="section-title">Propiedad Display</h2><div class="section-meta"><span class="level-badge lb-basic">Básico</span><span class="read-time"><i class="fa fa-clock"></i> ~11 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('display',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">display: block;         /* ocupa todo el ancho */
+display: inline;        /* solo ancho del contenido */
+display: inline-block;  /* inline pero acepta width/height */
+display: none;          /* oculto, sin ocupar espacio */
+display: flex;          /* contenedor flexbox */
+display: grid;          /* contenedor grid */
+display: contents;      /* desaparece la caja, hijos suben al flujo */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Cambia el tipo de caja de un elemento: a bloque, en línea, oculto o contenedor <code>flex</code>/<code>grid</code>.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>display</code> con <code>block</code>, <code>inline</code>, <code>inline-block</code>, <code>none</code>, <code>flex</code>, <code>grid</code> y contents.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Decide cómo se colocan y relacionan los elementos en el flujo del documento.</dd>
+    </dl>
+  </div>
+  <div class="h2">Valores de display, uno a uno</div>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">display: block</code><div class="h3">Bloque</div><p style="font-size:.83rem;">Ocupa todo el ancho disponible.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Elemento en su propia línea: salta a una fila nueva y llena el ancho del contenedor. Acepta <code>width/height</code>, <code>margin/padding</code> en los 4 lados.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Es el valor por defecto de <code>div, p, h1–h6, ul, section</code>. Ideal para apilar secciones verticalmente y centrar con <code>margin: 0 auto</code>.</dd>
+        <dt>Casos de uso</dt><dd>Secciones, artículos, filas, contenedores base de layout.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">display: inline</code><div class="h3">En línea</div><p style="font-size:.83rem;">Solo el ancho de su contenido.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Se coloca en línea con la línea de texto; ignora <code>width/height</code> y los margins verticales. Respeta el flujo del texto (se parte al final de la línea).</dd>
+        <dt>¿Cómo se usa?</dt><dd>Valor por defecto de <code>span, a, em, strong, code</code>. Úsalo para marcar partes del texto (enlaces, énfasis, chips) sin romper el párrafo.</dd>
+        <dt>Casos de uso</dt><dd>Enlaces dentro del texto, palabras resaltadas, iconos inline con <code>vertical-align</code>.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">display: inline-block</code><div class="h3">En línea con caja</div><p style="font-size:.83rem;">En línea, pero con width/height.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Híbrido: fluye como <code>inline</code> (varios en la misma línea) pero respeta anchos, alturas y márgenes como <code>block</code>.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Para piezas que deben alinearse en una fila conservando dimensiones: chips, thumbnails, badges. Ojo con el espacio en blanco entre etiquetas (crea huecos).</dd>
+        <dt>Casos de uso</dt><dd>Calendarios, etiquetas, avatares en línea; hoy suele sustituirse por flex/grid cuando se puede.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">display: none</code><div class="h3">Oculto</div><p style="font-size:.83rem;">Desaparece sin ocupar espacio.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Retira el elemento del layout por completo (ni caja ni eventos ni foco). Distinto de <code>visibility: hidden</code>, que conserva el espacio.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Para mostrar/ocultar con <code>display:none</code>↔<code>display:block</code> según media queries o back-ends; no es animable directamente.</dd>
+        <dt>Casos de uso</dt><dd>Menús móviles, accordions cerrados, secciones solo escritorio o solo impresión.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">display: contents</code><div class="h3">Sin caja</div><p style="font-size:.83rem;">Los hijos suben al flujo del padre.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>El elemento se "disuelve": su caja desaparece del árbol visual y solo cuentan sus hijos; útil para quitar un envoltorio sin cambiar el HTML.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Cuando un wrapper rompe una liga flex/grid anidada que quieres saltar, o para esconder CSS innecesario.</dd>
+        <dt>Casos de uso</dt><dd>Pasar de un grid de secciones hacia los hijos, componentes con capas intermedias que molestan.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">display: flex / grid</code><div class="h3">Contenedores 2D</div><p style="font-size:.83rem;">Activan Flexbox o CSS Grid.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hacen?</dt><dd>Convierten el elemento en contenedor flex (una dimensión, hijos en línea y controlando crecimiento) o grid (dos dimensiones con filas y columnas propias).</dd>
+        <dt>¿Cómo se usa?</dt><dd>Son los dos valores clave del layout moderno: <code>flex</code> para filas simples y alineación; <code>grid</code> para retículas completas. Se estudian a fondo en sus lecciones dedicadas.</dd>
+        <dt>Casos de uso</dt><dd>Barras de navegación, tarjetas, columnas, retículas de productos — toda la UI actual.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> los valores <code>inline-flex</code> e <code>inline-grid</code> existen si el contenedor debe fluir en línea con el texto (botones de acción en un párrafo).</span></div>
+  <div class="demo-box"><div class="demo-label">Comparación visual</div>
+    <div class="disp-compare">
+      <div class="disp-block"><div class="disp-row-label">display: block</div><span class="dsample">Elemento A</span><span class="dsample">Elemento B (toda la línea)</span></div>
+      <div class="disp-inline"><div class="disp-row-label">display: inline</div><span class="dsample">Item 1</span><span class="dsample">Item 2</span><span class="dsample">Item 3</span></div>
+      <div class="disp-inline-block"><div class="disp-row-label">display: inline-block (ancho fijo)</div><span class="dsample">Caja 1</span><span class="dsample">Caja 2</span><span class="dsample">Caja 3</span></div>
+    </div>
+  </div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> Dar <code>width</code>/<code>height</code> a un elemento <code>inline</code> como <code>span</code>. Para eso necesitas <code>inline-block</code>.</span></div>
+  
+  <div class="h2">display:none vs visibility:hidden vs opacity:0</div>
+  <div class="glass-card" data-aos="fade-up">
+    <div style="overflow-x:auto;">
+      <table class="perf-table">
+        <thead><tr><th>Propiedad</th><th>Ocupa espacio</th><th>Eventos</th><th>Accesible</th><th>Animable</th></tr></thead>
+        <tbody>
+          <tr><td><code>display: none</code></td><td class="perf-slow">❌ No</td><td class="perf-slow">❌ No</td><td class="perf-slow">❌ No</td><td class="perf-slow">❌ No</td></tr>
+          <tr><td><code>visibility: hidden</code></td><td class="perf-fast">✓ Sí</td><td class="perf-slow">❌ No</td><td class="perf-slow">❌ No</td><td class="perf-ok">⚠ Limitado</td></tr>
+          <tr><td><code>opacity: 0</code></td><td class="perf-fast">✓ Sí</td><td class="perf-fast">✓ Sí</td><td class="perf-slow">❌ No</td><td class="perf-fast">✓ Sí (GPU)</td></tr>
+          <tr><td><code>pointer-events: none</code></td><td class="perf-fast">✓ Sí</td><td class="perf-slow">❌ No</td><td class="perf-fast">✓ Sí</td><td class="perf-fast">✓ Sí</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div style="margin-top:.8rem;display:flex;gap:.8rem;flex-wrap:wrap;align-items:center;">
+      <div style="background:linear-gradient(135deg,var(--accent),var(--accent-alt));color:#fff;padding:.6rem 1rem;border-radius:6px;font-size:.82rem;font-weight:600;" id="toggle-demo-target">Elemento toggle</div>
+      <button class="none-toggle-btn" onclick="toggleDisplayNone()">display:none ↕</button>
+      <button class="none-toggle-btn" onclick="toggleVisibility()">visibility ↕</button>
+      <button class="none-toggle-btn" onclick="toggleOpacity()">opacity ↕</button>
+    </div>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* content-visibility: rendimiento en listas largas */
+.article-item {
+  content-visibility: auto;              /* omite render de lo fuera de pantalla */
+  contain-intrinsic-size: 0 200px; /* altura estimada */
+}                                        /* cierra .article-item */
+/* El navegador omite el renderizado de items fuera del viewport */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Salta el renderizado de los elementos que aún no están en pantalla y reserva su altura.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>content-visibility</code>: <code>auto</code> con <code>contain-intrinsic-size</code> para la altura estimada.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Acelera la carga inicial de listas o artículos muy largos.</dd>
+    </dl>
+  </div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p><strong>display: inline-block</strong> es el valor híbrido que a menudo se olvida: el elemento fluye en línea con el texto pero acepta <code>width</code>, <code>height</code>, <code>padding</code> y márgenes como un bloque. Combinado con <code>vertical-align</code>, se convierte en la pieza ideal para chips, badges y mini botones que comparten línea sin romperse.</p>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Fila de acciones que conserva su tamaño real */
+.chip {
+  display: inline-block;  /* en línea, pero con dimensiones reales */
+  padding: .4rem .9rem;   /* el relleno sí engorda al chip */
+  border-radius: 999px;   /* forma de píldora */
+  vertical-align: middle; /* se alinea con la línea de texto */
+}
+
+/* Alternar sin perder layout: none quita la caja, block la devuelve */
+.menu-mobile { display: none; }        /* sin espacio ni clics */
+.menu-mobile.abierto { display: block; } /* recupera el flujo */</code></pre></div>
+
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Convierte un elemento en una caja que fluye en línea con el texto pero respeta dimensiones y márgenes, y muestra cómo alternar entre <code>none</code> y <code>block</code>.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>display</code> con <code>inline-block</code>, junto a <code>padding</code>, <code>border-radius</code>, <code>vertical-align</code> y el patrón <code>none</code>/<code>block</code> con una clase de estado.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Tener piezas pequeñas (chips, badges, acciones) alineadas en una misma línea sin depender de <code>flex</code> y con tamaño controlado.</dd>
+    </dl>
+  </div>
+
+  <div class="demo-box"><div class="demo-label">Chips inline-block alineados con vertical-align</div>
+    <div style="font-size:.84rem;">
+      <span style="display:inline-block;padding:.4rem .9rem;border-radius:999px;background:var(--accent);color:#fff;vertical-align:middle;">Chip uno</span>
+      <span style="display:inline-block;padding:.4rem .9rem;border-radius:999px;background:var(--bg-card);border:1px solid var(--border);color:var(--text-strong);vertical-align:middle;">Chip dos</span>
+      <span style="display:inline-block;padding:.4rem .9rem;border-radius:999px;background:var(--bg-card);border:1px solid var(--border);color:var(--text-strong);vertical-align:middle;">Chip tres</span>
+    </div>
+  </div>
+
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>Header / nav:</strong> enlaces como <code>inline-block</code> con <code>padding</code> horizontal y <code>margin</code> entre ellos, para clicar sin que el área se pegue al texto.</li>
+      <li><strong>Cajas, chips y avatares:</strong> badges, etiquetas y miniaturas en línea que necesitan ancho propio; <code>vertical-align: middle</code> evita desalineaciones con el texto.</li>
+      <li><strong>Botones y formularios:</strong> pares <code>inline-block</code> (label e input compactos) cuando la fila es simple y no justifica un flexbox.</li>
+    </ul>
+  </div>
+
+  <ul>
+    <li><strong>Buenas prácticas:</strong> reserva <code>inline-block</code> para piezas pequeñas; si el elemento debe crecer o encogerse con el espacio, usa <code>flex</code> o <code>grid</code>.</li>
+    <li><strong>Buenas prácticas:</strong> añade <code>vertical-align: middle</code> (o <code>top</code>) para eliminar el espacio fantasma que dejan las cajas en línea con la línea base.</li>
+    <li><strong>Error típico:</strong> dar <code>width</code>/<code>height</code> a un <code>display: inline</code>: sin <code>inline-block</code> o bloque, esas medidas se ignoran.</li>
+    <li><strong>Error típico:</strong> dejar espacios en blanco entre etiquetas <code>inline-block</code>: crean huecos invisibles entre piezas; mejor usa <code>gap</code> en un contenedor flex.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>display</code></td><td>Elige el tipo de caja y el modo de layout del elemento.</td><td><code>block, inline, inline-block, none, flex, grid, contents</code></td><td><code>display: flex</code></td></tr>
+        <tr><td><code>content-visibility</code></td><td>Omite el renderizado de lo que queda fuera del viewport para ganar rendimiento.</td><td><code>auto, visible, hidden</code></td><td><code>content-visibility: auto</code></td></tr>
+        <tr><td><code>contain-intrinsic-size</code></td><td>Reserva el tamaño estimado de los elementos con <code>content-visibility</code>.</td><td><code>&lt;ancho&gt; &lt;alto&gt;</code></td><td><code>contain-intrinsic-size: 0 200px</code></td></tr>
+        <tr><td><code>visibility</code></td><td>Oculta el elemento pero conserva su espacio en el layout.</td><td><code>visible, hidden, collapse</code></td><td><code>visibility: hidden</code></td></tr>
+        <tr><td><code>opacity</code></td><td>Aplica transparencia; conserva el espacio y sigue recibiendo eventos.</td><td><code>0 – 1</code></td><td><code>opacity: 0</code></td></tr>
+        <tr><td><code>pointer-events</code></td><td>Decide si el elemento reacciona a los eventos del puntero (clic, hover).</td><td><code>auto, none</code></td><td><code>pointer-events: none</code></td></tr>
+        <tr><td><code>width</code> / <code>height</code></td><td>Dimensiones que un elemento <code>inline</code> ignora y <code>inline-block</code> sí respeta.</td><td><code>&lt;length&gt;, %, auto</code></td><td><code>span { display: inline-block; width: 80px }</code></td></tr>
+        <tr><td><code>vertical-align</code></td><td>Alinea los elementos inline e inline-block con la línea de texto.</td><td><code>baseline, middle, top…</code></td><td><code>img { vertical-align: middle }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>div</code>, <code>p</code>, <code>h1–h6</code>, <code>ul</code></td><td>Elementos de bloque por defecto: ocupan todo el ancho.</td><td>Baja · (0,0,1)</td><td><code>section { display: block }</code></td></tr>
+        <tr><td><code>span</code>, <code>a</code>, <code>em</code>, <code>strong</code>, <code>code</code></td><td>Elementos en línea por defecto: solo el ancho de su contenido.</td><td>Baja · (0,0,1)</td><td><code>a { display: inline }</code></td></tr>
+        <tr><td><code>.chip</code></td><td>Clase para piezas <code>inline-block</code> que conservan dimensiones y paddings.</td><td>Media · (0,1,0)</td><td><code>.chip { display: inline-block; padding: 4px 10px }</code></td></tr>
+        <tr><td><code>#menu</code></td><td>Id para menús móviles que alternan <code>display: none</code> y <code>block</code>.</td><td>Alta · (1,0,0)</td><td><code>#menu { display: none }</code></td></tr>
+        <tr><td><code>[hidden]</code></td><td>Atributo HTML al que el navegador aplica <code>display: none</code> por defecto.</td><td>Media · (0,1,0)</td><td><code>[hidden] { display: none }</code></td></tr>
+        <tr><td><code>.menu &gt; li</code></td><td>Hijo directo: ítems que pasan de apilados a una fila flex.</td><td>Media · (0,1,1)</td><td><code>.menu { display: flex; gap: 1rem }</code></td></tr>
+        <tr><td><code>.article-item</code></td><td>Clase de la lección: ítems de listas largas optimizados con content-visibility.</td><td>Media · (0,1,0)</td><td><code>.article-item { content-visibility: auto }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>block</code></td><td>Ocupa todo el ancho, salta de línea y acepta width/height y márgenes en los 4 lados.</td><td>Apila secciones en vertical.</td><td>Layout base de secciones y contenedores.</td></tr>
+        <tr><td><code>inline</code></td><td>Solo el ancho del contenido; ignora width/height y márgenes verticales.</td><td>Marca texto sin romper la línea.</td><td>Enlaces y resaltados dentro de párrafos.</td></tr>
+        <tr><td><code>inline-block</code></td><td>Fluye en línea como <code>inline</code> pero respeta dimensiones y márgenes como <code>block</code>.</td><td>Cajas alineadas en fila con tamaño controlado.</td><td>Chips, badges y avatares en línea.</td></tr>
+        <tr><td><code>none</code></td><td>Retira la caja por completo: sin espacio, sin eventos y sin foco.</td><td>Oculta el elemento y libera su espacio.</td><td>Menús móviles y accordions cerrados.</td></tr>
+        <tr><td><code>contents</code></td><td>La caja del elemento se disuelve y sus hijos suben al flujo del padre.</td><td>Salta envoltorios que rompen un layout flex/grid.</td><td>Wrappers intermedios que estorban.</td></tr>
+        <tr><td><code>flex</code></td><td>Convierte el elemento en un contenedor flexbox de un eje.</td><td>Filas y columnas flexibles con alineación.</td><td>Navbars, botoneras y filas de tarjetas.</td></tr>
+        <tr><td><code>grid</code></td><td>Activa retículas bidimensionales de filas y columnas.</td><td>Layouts de página y galerías completas.</td><td>Shells, dashboards y retículas de productos.</td></tr>
+        <tr><td><code>inline-flex</code></td><td>Contenedor flex que fluye en línea con el texto de alrededor.</td><td>Botoneras que comparten línea con un párrafo.</td><td>Acciones inline dentro de contenido.</td></tr>
+        <tr><td><code>inline-grid</code></td><td>Contenedor grid en línea para widgets compactos.</td><td>Mini-retículas que no cortan el flujo del texto.</td><td>Widgets y componentes de formulario.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="box-model.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Box Model</strong></span></a><a class="pag-link next" href="position.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Posicionamiento</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

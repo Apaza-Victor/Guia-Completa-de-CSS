@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Background avanzado · UI: Interfaz, Efectos y CSS Moderno | CSS Master Guide</title>
+<meta name="description" content="Lección Background avanzado del módulo UI: Interfaz, Efectos y CSS Moderno de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-window-restore"></i> UI: Interfaz, Efectos y CSS Moderno</a>
+  <span class="sep">/</span>
+  <span class="current">Background avanzado</span>
+</nav>
+
+<section id="background" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon amber"><i class="fa fa-palette"></i></div>
+    <div style="flex:1"><div class="section-num">36 · Background</div><h2 class="section-title">Background avanzado: múltiples fondos y efectos</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('background',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+
+  <p><code>background</code> es mucho más que un color de relleno: admite varias capas a la vez, cada una con su propio tamaño, posición y comportamiento. Con eso consigues héroes con overlay de color, títulos con relleno degradado y profundidad al hacer scroll, todo sin abrir Photoshop.</p>
+
+  <div class="h2">Múltiples capas y shorthand</div>
+
+  <p>Separa las capas con comas y la primera siempre se dibuja encima. El color sólido, si lo pones, queda como última capa de respaldo.</p>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Background admite varias capas separadas por comas */
+.hero { /* empieza la regla del héroe */
+  background: url(hero.jpg) center/cover no-repeat, /* imagen arriba */
+              linear-gradient(rgba(0,0,0,.5), rgba(0,0,0,.5)), /* overlay oscuro */
+              #0f1117; /* color base debajo de todo */
+} /* fin de la regla del héroe */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Crea un fondo de tres capas: la imagen del héroe arriba, un gradiente oscuro en el medio y un color sólido de base.</dd>
+      <dt>¿Qué se usa?</dt><dd>El shorthand <code>background</code> con capas separadas por comas, <code>url()</code> para la imagen, <code>linear-gradient()</code> para el overlay y un hexadecimal como color base.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Garantiza texto legible sobre cualquier foto y evita el parpadeo blanco mientras la imagen carga.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">background-attachment y blendmodes</div>
+
+  <p>Dos propiedades pequeñas que cambian por completo la sensación de la página: una congela el fondo durante el scroll y la otra funde capas entre sí.</p>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Fondo fijo: efecto parallax sutil al hacer scroll */
+.hero { /* misma caja de antes */
+  background-attachment: fixed; /* la imagen no se desplaza */
+  background-blend-mode: multiply; /* el overlay se funde con la foto */
+} /* fin del efecto parallax */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Deja el fondo fijo mientras el contenido se mueve (parallax sutil) y multiplica el overlay con la imagen para un tono más uniforme.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>background-attachment: fixed</code> y <code>background-blend-mode: multiply</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Aporta profundidad al scroll y unifica el color del overlay con la fotografía, como si fuera un filtro real.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">background-clip: texto con gradiente</div>
+
+  <p>La joya del capítulo: recortar el fondo para que solo rellene las letras. El resultado es un degradado dentro del texto, sin imágenes ni SVG.</p>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Texto con relleno degradado sin usar imágenes */
+.titulo { /* inicio de la clase del título */
+  background: linear-gradient(90deg, #3b82f6, #a78bfa); /* gradiente */
+  -webkit-background-clip: text; /* prefijo para navegadores antiguos */
+  background-clip: text; /* recorta el fondo a las letras */
+  color: transparent; /* las letras dejan ver el degradado */
+} /* fin de la clase del título */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Aplica el gradiente únicamente al contorno de las letras y deja transparente el resto de la caja.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>background-clip: text</code> con su prefijo <code>-webkit-</code> y <code>color: transparent</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Conseguir titulares con degradado llamativos y ligeros, sin exportar ninguna imagen.</dd>
+    </dl>
+  </div>
+
+  <div class="demo-box">
+    <div class="demo-label">Overlays y texto en gradiente</div>
+    <div class="css-swatch" style="width:100%;height:150px;background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),linear-gradient(135deg,#3b82f6,#f59e0b);"><small style="color:#fff;">Imagen falsa con overlay oscuro</small></div>
+    <p style="background:linear-gradient(90deg,#3b82f6,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;font-size:20px;margin:16px auto 0;text-align:center;">Este título repite la técnica de fondo recortado</p>
+  </div>
+
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> Un fondo fijo se pinta muy caro en móviles y provoca saltos. Usa una media query para devolver <code>background-attachment</code> a <code>scroll</code> en pantallas pequeñas.</span></div>
+
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> <code>background-attachment: fixed</code> se desacelera o se rompe en iOS y en muchos móviles, donde el fondo simplemente vuelve a scrollear. Define siempre un color base sin imagen como fallback.</span></div>
+
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p><code>background</code> es un shorthand multicapa: separas las capas con comas y la primera se dibuja encima de las demás; un color sólido al final sirve como base de respaldo. Con el recorte <code>background-clip: text</code> el fondo rellena solo las letras, y con <code>color: transparent</code> el degradado se ve a través del texto.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.noticia { /* tarjeta con imagen, overlay y color base */
+  background:
+    url(portada.jpg) center/cover no-repeat, /* capa superior: la imagen */
+    linear-gradient(180deg, rgba(0,0,0,.45), rgba(0,0,0,.45)), /* overlay oscuro */
+    #0f1117;                                  /* color de respaldo */
+}
+.noticia__titulo { /* titulo con relleno degradado */
+  background: linear-gradient(90deg, #3b82f6, #a78bfa);
+  -webkit-background-clip: text; /* prefijo para navegadores antiguos */
+  background-clip: text;         /* recorta el fondo a las letras */
+  color: transparent;            /* las letras dejan ver el degradado */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Apila capas de fondo (imagen, gradiente, color) y recorta el gradiente dentro del contorno de las letras.</dd>
+      <dt>¿Qué se usa?</dt><dd>El shorthand <code>background</code> con comas, <code>linear-gradient()</code> para el overlay y <code>background-clip: text</code> con <code>color: transparent</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Conseguir héroes legibles sobre cualquier foto y titulares con degradado sin exportar imágenes.</dd>
+    </dl>
+  </div>
+  <div class="demo-box" data-aos="fade-up">
+    <div class="demo-label">Overlay sobre gradiente y texto con fondo recortado</div>
+    <div class="css-swatch" style="width:100%;height:120px;background-image:linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),linear-gradient(135deg,#3b82f6,#f59e0b);"><small style="color:#fff;">Imagen falsa con overlay oscuro</small></div>
+    <p style="background:linear-gradient(90deg,#3b82f6,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:700;font-size:18px;margin:16px auto 0;text-align:center;">Titulo con degradado recortado</p>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>Header/nav:</strong> el héroe apila <code>url() center/cover</code> más un <code>linear-gradient</code> oscuro para que el texto y los enlaces siempre contrasten sobre la foto.</li>
+      <li><strong>Tarjetas/contenedores:</strong> una capa de gradiente sutil encima de la imagen y un color base detrás evitan el parpadeo blanco mientras carga.</li>
+      <li><strong>Botones, héroes y badges:</strong> aplica <code>background-clip: text</code> a títulos y palabras clave para marcar la marca con un degradado propio.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>El color sólido va siempre en la última capa; si la imagen tarda en cargar, el respaldo sigue pintado.</li>
+    <li>Tras <code>background-clip: text</code> el texto necesita <code>color: transparent</code> para dejar ver el degradado.</li>
+    <li>Evita <code>background-attachment: fixed</code> en móviles; devuélvelo a <code>scroll</code> con una media query.</li>
+    <li>Recuerda que cada capa transparente deja ver la de abajo: pinta siempre de atrás hacia delante.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>background</code></td><td>Shorthand que agrupa todas las capas de fondo.</td><td><code>url() center/cover no-repeat</code>, <code>#0f1117</code></td><td><code>background: url(hero.jpg) center/cover no-repeat</code></td></tr>
+        <tr><td><code>background-color</code></td><td>Color de respaldo que se pinta debajo de las capas.</td><td><code>#0f1117</code>, <code>transparent</code></td><td><code>background-color: #0f1117</code></td></tr>
+        <tr><td><code>background-image</code></td><td>Imagen o gradiente de cada capa.</td><td><code>url()</code>, <code>linear-gradient()</code></td><td><code>background-image: linear-gradient(90deg, #3b82f6, #a78bfa)</code></td></tr>
+        <tr><td><code>background-position</code></td><td>Ubicación de la imagen dentro de la caja.</td><td><code>center</code>, <code>top left</code>, <code>50% 50%</code></td><td><code>background-position: center</code></td></tr>
+        <tr><td><code>background-size</code></td><td>Tamaño de la imagen.</td><td><code>cover</code>, <code>contain</code>, <code>100% auto</code></td><td><code>background-size: cover</code></td></tr>
+        <tr><td><code>background-repeat</code></td><td>Repetición de la imagen.</td><td><code>no-repeat</code>, <code>repeat</code>, <code>round</code></td><td><code>background-repeat: no-repeat</code></td></tr>
+        <tr><td><code>background-attachment</code></td><td>Comportamiento del fondo durante el scroll.</td><td><code>fixed</code>, <code>scroll</code>, <code>local</code></td><td><code>background-attachment: fixed</code></td></tr>
+        <tr><td><code>background-clip</code></td><td>Zona hasta la que pinta el fondo.</td><td><code>border-box</code>, <code>padding-box</code>, <code>text</code></td><td><code>background-clip: text</code></td></tr>
+        <tr><td><code>background-origin</code></td><td>Origen de las coordenadas de la imagen.</td><td><code>border-box</code>, <code>padding-box</code>, <code>content-box</code></td><td><code>background-origin: padding-box</code></td></tr>
+        <tr><td><code>background-blend-mode</code></td><td>Funde varias capas de fondo entre sí.</td><td><code>multiply</code>, <code>screen</code>, <code>overlay</code></td><td><code>background-blend-mode: multiply</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>.hero</code></td><td>Clase que apila varias capas de fondo y fija el parallax.</td><td>Clase · (0,1,0)</td><td><code>.hero { background-attachment: fixed }</code></td></tr>
+        <tr><td><code>.titulo</code></td><td>Clase que recorta el gradiente solo a las letras.</td><td>Clase · (0,1,0)</td><td><code>.titulo { -webkit-background-clip: text }</code></td></tr>
+        <tr><td><code>.hero:hover</code></td><td>Pseudo-clase para cambiar la posición o el fondo al pasar el cursor.</td><td>Clase + pseudo-clase · (0,2,0)</td><td><code>.hero:hover { background-position: center }</code></td></tr>
+        <tr><td><code>.hero::before</code></td><td>Pseudo-elemento para pintar un overlay aislado del contenido.</td><td>Pseudo-elemento · (0,1,1)</td><td><code>.hero::before { background: rgb(0 0 0 / 50%) }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>cover</code></td><td>Valor de <code>background-size</code>.</td><td>Cubre toda la caja recortando si hace falta.</td><td>Héros con imagen de fondo.</td></tr>
+        <tr><td><code>contain</code></td><td>Valor de <code>background-size</code>.</td><td>Muestra la imagen completa, con vacío si sobra.</td><td>Logotipos como fondo.</td></tr>
+        <tr><td><code>no-repeat</code></td><td>Valor de <code>background-repeat</code>.</td><td>Pinta la imagen una sola vez.</td><td>Imágenes y gradientes.</td></tr>
+        <tr><td><code>fixed</code></td><td>Valor de <code>background-attachment</code>.</td><td>Congela el fondo durante el scroll.</td><td>Parallax sutil en escritorio.</td></tr>
+        <tr><td><code>scroll</code></td><td>Valor de <code>background-attachment</code>.</td><td>El fondo se desplaza con la página.</td><td>Restaurar en pantallas pequeñas.</td></tr>
+        <tr><td><code>text</code></td><td>Valor de <code>background-clip</code>.</td><td>Recorta el fondo al contorno del texto.</td><td>Títulos con relleno degradado.</td></tr>
+        <tr><td><code>multiply</code></td><td>Modo de <code>background-blend-mode</code>.</td><td>Multiplica las capas y oscurece el conjunto.</td><td>Uniformar tonos sobre imágenes.</td></tr>
+        <tr><td><code>center/cover</code></td><td>Atajo de posición y tamaño en el shorthand.</td><td>Centra y cubre en una sola expresión.</td><td>Primera capa del héroe.</td></tr>
+        <tr><td><code>transparent</code></td><td>Color de fondo por defecto.</td><td>No pinta nada y deja ver lo de detrás.</td><td><code>background-color</code> inicial.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="gradientes.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Gradientes</strong></span></a><a class="pag-link next" href="filtros.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Filtros CSS</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

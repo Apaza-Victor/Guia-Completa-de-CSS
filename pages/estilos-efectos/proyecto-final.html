@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Proyecto Final (Landing Page) · UI: Interfaz, Efectos y CSS Moderno | CSS Master Guide</title>
+<meta name="description" content="Lección Proyecto Final (Landing Page) del módulo UI: Interfaz, Efectos y CSS Moderno de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-window-restore"></i> UI: Interfaz, Efectos y CSS Moderno</a>
+  <span class="sep">/</span>
+  <span class="current">Proyecto Final (Landing Page)</span>
+</nav>
+
+<section id="proyecto" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon"><i class="fa fa-rocket"></i></div>
+    <div style="flex:1"><div class="section-num">62 · Proyecto Final</div><h2 class="section-title">Mini Landing Page</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~15 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('proyecto',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>Integra todo lo aprendido: <span class="chip">Variables CSS</span> <span class="chip">Flexbox</span> <span class="chip">Grid</span> <span class="chip">Animaciones</span> <span class="chip">Responsive</span> <span class="chip">Filtros</span> <span class="chip">clamp()</span></p>
+
+  <div class="h2">Wireframe del proyecto y técnica de cada zona</div>
+  <div class="demo-box" data-aos="fade-up">
+    <div class="demo-label"><i class="fa fa-sitemap"></i> Layout de la landing — qué técnica CSS controla cada zona</div>
+    <svg viewBox="0 0 760 240" style="width:100%;height:auto;font-family:Poppins,sans-serif;" role="img" aria-label="Wireframe de la landing final mostrando qué técnica CSS usa cada zona: header con flex, hero con flex centrado, features con grid, footer con flex">
+      <defs>
+        <linearGradient id="pf-grad" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#3b82f6" stop-opacity=".2"/>
+          <stop offset="100%" stop-color="#06b6d4" stop-opacity=".1"/>
+        </linearGradient>
+      </defs>
+      <!-- Fondo general -->
+      <rect x="0" y="0" width="760" height="240" rx="14" fill="#0f172a" stroke="#1e293b" stroke-width="1.5"/>
+      <!-- Header -->
+      <rect x="12" y="12" width="736" height="36" rx="8" fill="rgba(59,130,246,.18)" stroke="#3b82f6" stroke-dasharray="5 4"/>
+      <text x="36" y="35" font-size="12" fill="#60a5fa" font-weight="600">Header</text>
+      <text x="460" y="35" font-size="11" fill="#94a3b8">display:flex + justify-content:space-between</text>
+      <!-- Hero -->
+      <rect x="12" y="58" width="736" height="90" rx="8" fill="rgba(16,185,129,.12)" stroke="#10b981" stroke-dasharray="5 4"/>
+      <text x="36" y="95" font-size="12" fill="#34d399" font-weight="600">Hero</text>
+      <text x="36" y="115" font-size="11" fill="#94a3b8">flex-direction:column + align-items:center + clamp()</text>
+      <rect x="260" y="80" width="200" height="22" rx="6" fill="rgba(59,130,246,.25)" stroke="#3b82f6"/>
+      <text x="360" y="95" text-anchor="middle" font-size="11" fill="#e2e8f0">Lanza tu idea al mundo</text>
+      <rect x="280" y="110" width="100" height="18" rx="9" fill="#3b82f6"/>
+      <text x="330" y="123" text-anchor="middle" font-size="10" fill="#fff" font-weight="600">Comenzar →</text>
+      <!-- Features -->
+      <rect x="12" y="158" width="238" height="70" rx="8" fill="rgba(245,158,11,.12)" stroke="#f59e0b" stroke-dasharray="5 4"/>
+      <text x="110" y="192" text-anchor="middle" font-size="11" fill="#fbbf24" font-weight="600">Card 1</text>
+      <text x="110" y="210" text-anchor="middle" font-size="9" fill="#94a3b8">grid item · flex column</text>
+      <rect x="261" y="158" width="238" height="70" rx="8" fill="rgba(245,158,11,.12)" stroke="#f59e0b" stroke-dasharray="5 4"/>
+      <text x="380" y="192" text-anchor="middle" font-size="11" fill="#fbbf24" font-weight="600">Card 2</text>
+      <text x="380" y="210" text-anchor="middle" font-size="9" fill="#94a3b8">grid item · flex column</text>
+      <rect x="510" y="158" width="238" height="70" rx="8" fill="rgba(245,158,11,.12)" stroke="#f59e0b" stroke-dasharray="5 4"/>
+      <text x="629" y="192" text-anchor="middle" font-size="11" fill="#fbbf24" font-weight="600">Card 3</text>
+      <text x="629" y="210" text-anchor="middle" font-size="9" fill="#94a3b8">grid item · flex column</text>
+      <text x="380" y="155" text-anchor="middle" font-size="11" fill="#94a3b8">grid-template-columns:repeat(auto-fit,minmax(200px,1fr))</text>
+      <!-- Footer -->
+      <rect x="12" y="216" width="736" height="18" rx="8" fill="rgba(148,163,184,.12)" stroke="#64748b" stroke-dasharray="5 4"/>
+      <text x="380" y="229" text-anchor="middle" font-size="11" fill="#94a3b8">Footer · display:flex + justify-content:center</text>
+    </svg>
+  </div>
+
+  <div class="h2">Guía paso a paso: desde cero hasta la landing lista</div>
+  <p style="font-size:.85rem;">Cada paso se corresponde con una o varias lecciones del curso. Sigue el orden: primero la estructura y los tokens, luego el layout, los componentes, las animaciones y al final responsive + accesibilidad.</p>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">Paso 1 — Estructura semántica</code><div class="h3">Skeleton HTML</div><p style="font-size:.83rem;">Declara la arquitectura del documento con etiquetas HTML5.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Crea la columna vertebral con <code>&lt;header&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code> y <code>&lt;nav&gt;</code>. Cada bloque representa una zona de la landing y lleva un <code>id</code> para anclas.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Coloca el <code>&lt;nav&gt;</code> dentro de <code>&lt;header&gt;</code>, un <code>&lt;section class="hero"&gt;</code> con el CTA, un <code>&lt;section class="features"&gt;</code> con las tarjetas, y cierra con <code>&lt;footer&gt;</code>. Usa la etiqueta semántica correcta: nunca <code>&lt;div&gt;</code> para todo.</dd>
+        <dt>Casos de uso</dt><dd>Landing orientada a producto, blog con hero, página de aterrizaje de SaaS, portfolio con secciones de proyecto.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Paso 2 — Tokens y tema</code><div class="h3">Variables en :root</div><p style="font-size:.83rem;">Define la paleta, radios, espaciados y sombras como variables globales.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Declara en <code>:root</code> las variables <code>--primary</code>, <code>--bg</code>, <code>--text</code>, <code>--radius</code>, <code>--nav-h</code>. Son los tokens que consumirá toda la landing.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Consulta la paleta del módulo de colores. Define una copia en <code>html[data-theme="dark"]</code> para el modo oscuro y otra en un bloque <code>html[data-theme="light"]</code>. La landing cambia con un simple atributo en <code>html</code>.</dd>
+        <dt>Casos de uso</dt><dd>Sitio con toggle de tema claro/oscuro, producto que necesita cambiar los tokens de marca sin reescribir CSS, landing con alta coherencia visual.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Paso 3 — Layout con Grid</code><div class="h3">Grilla del layout</div><p style="font-size:.83rem;">Posiciona hero, features y footer con las zonas de CSS Grid.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>El contenedor <code>.landing</code> usa <code>display: grid</code> con <code>grid-template-rows: auto 1fr auto</code>: el hero ocupa el centro expandible, el nav y el footer su altura natural.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Dentro de <code>.features</code>, la magia es <code>grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))</code>: las tarjetas se reorganizan automáticamente en móvil sin media queries.</dd>
+        <dt>Casos de uso</dt><dd>Landing con hero full-screen, grid de tarjetas de features que colapsa en columnas, footer en dos columnas (enlaces + legal).</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Paso 4 — Componentes Flex</code><div class="h3">Barra, tarjetas, CTA</div><p style="font-size:.83rem;">Header, cards y botón de acción con Flexbox.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>header</code> es un <code>flex</code> con <code>justify-content:space-between</code> para separar logo y nav links. El hero es un <code>flex-direction:column</code> centrado. Cada card es un <code>flex-direction:column</code> con icono arriba y texto abajo.</dd>
+        <dt>¿Cómo se usa?</dt><dd>El botón CTA usa <code>display:inline-flex</code> para alinear ícono y texto y <code>border-radius: 999px</code> para forma de pastilla. Asigna <code>gap</code> para el espaciado entre enlaces del nav.</dd>
+        <dt>Casos de uso</dt><dd>Navbar responsive conlogo a la izquierda y enlaces a la derecha, tarjetas con icono centrado, botón CTA con icono de flecha.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Paso 5 — Transiciones y filtros</code><div class="h3">Micro-interacciones</div><p style="font-size:.83rem;">Efecto hover en tarjetas, fade-in del hero y glassmorphism.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Añade <code>transition: transform .3s, box-shadow .3s</code> en las cards (suben con <code>translateY(-6px)</code> al hover). El hero usa un <code>@keyframes fadeUp</code> que parte de <code>opacity: 0; transform: translateY(40px)</code>.</dd>
+        <dt>¿Cómo se usa?</dt><dd>El <code>backdrop-filter: blur(16px)</code> en el <code>nav</code> genera el efecto glassmorphism. La sombra del botón al hover se anima con <code>box-shadow</code>. Combina con <code>will-change: transform</code> para renderizado suave.</dd>
+        <dt>Casos de uso</dt><dd>Navbar fija con efecto de vidrio, botones que se elevan al acercar el cursor, entrada animada del hero, cards que "respiran".</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Paso 6 — Formulario validado</code><div class="h3">Inputs con pseudo-clases</div><p style="font-size:.83rem;">Formulario sin JS usando :required, :valid, :invalid.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Los atributos <code>required</code> y <code>pattern</code> del HTML alimentan las pseudo-clases <code>:valid</code>/<code>:invalid</code>. Un borde verde <code>:valid</code> y rojo <code>:invalid</code> dan feedback inmediato.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Combina con <code>input:user-invalid</code> para evitar error desde la carga. Usa <code>::after</code> con <code>content: attr(data-error)</code> para mostrar mensajes de error sin JS. La versión <code>:placeholder-shown</code> anima labels flotantes.</dd>
+        <dt>Casos de uso</dt><dd>Formulario de registro de producto, campo de email con <code>pattern</code>, textarea con max-length visual, campo de contraseña con reglas de validación visibles.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Paso 7 — Accesibilidad</code><div class="h3">WCAG 2.1 AA</div><p style="font-size:.83rem;">Contraste, foco visible, skip-link y lectura por teclado.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Verifica que el contraste entre texto y fondo supere la ratio <strong>4.5:1</strong> (texto normal) o <strong>3:1</strong> (texto grande). Añade un <code>.skip-link</code> que saltan al contenido principal, y estiliza <code>:focus-visible</code> con un anillo contrastante.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Inspecciona con DevTools → Accessibility (Lighthouse). El <code>skip-link</code> es un enlace <code>&lt;a href="#main"&gt;</code> que está oculto hasta que recibe foco. <code>:focus-visible</code> evita el anillo en clics de ratón (solo aparece con Tab).</dd>
+        <dt>Casos de uso</dt><dd>Sitio público que debe cumplir normativa europea, landing con formulario, menú completo que debe ser navegable por Tab, overlay de cookie.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Paso 8 — Responsive final</code><div class="h3">Mobile-first completo</div><p style="font-size:.83rem;">Da el salto de desktop a móvil sin romper nada.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Trabaja desde móvil hacia arriba: el <code>grid</code> con <code>auto-fit</code> ya colapsa solo. Añade media queries para el nav (hamburger → links), para el hero (reducir <code>clamp()</code>) y para el footer (columnas a pila).</dd>
+        <dt>¿Cómo se usa?</dt><dd>Prueba en 375px (mobile), 768px (tablet), 1200px (desktop). El <code>clamp()</code> gestiona la tipografía, el <code>gap</code> el espaciado. <code>@media(max-width:768px)</code> reduce paddings y muestra el botón hamburger.</dd>
+        <dt>Casos de uso</dt><dd>Landing que debe verse en móvil sin scroll horizontal, tarjetas que pasan de 3 columnas a 1, nav que colapsa en icono, hero que reduce tipografía y oculta íconos.</dd>
+      </dl>
+    </div></div>
+  </div>
+
+  <div class="h2">Checklist de requisitos del proyecto final</div>
+  <p style="font-size:.85rem;">Marca cada punto como cumplido antes de dar por terminado el proyecto. Todos son exigibles en un sitio profesional.</p>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">Requisitos de layout</code><div class="h3">Estructura y espaciado</div><div class="code-explain">
+      <dl>
+        <dt>Responsivo en móvil</dt><dd>La landing debe mostrarse sin scroll horizontal en pantallas ≥ 320px. El nav colapsa a menú hamburguesa visible.</dd>
+        <dt>Hero full-screen</dt><dd>El hero debe ocupar al menos el 100vh en desktop y adaptarse en móvil manteniendo el CTA visible sin scroll.</dd>
+        <dt>Grid de features auto-lleno</dt><dd>Las tarjetas se reorganizan con <code>auto-fit</code> sin media query específica para cada punto de quiebre.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Requisitos de diseño</code><div class="h3">Tokens y coherencia</div><div class="code-explain">
+      <dl>
+        <dt>Tema claro/oscuro</dt><dd>La landing funciona con <code>data-theme="light"</code> y <code>data-theme="dark"</code> en <code>&lt;html&gt;</code>. Todos los colores usan <code>var()</code>.</dd>
+        <dt>Contraste 4.5:1</dt><dd>Todos los textos superan la ratio WCAG AA. Comprueba con la herramienta de DevTools o Lighthouse.</dd>
+        <dt>Border-radius coherente</dt><dd>Un único valor (p. ej. 12px) se repite en cards, botones e inputs gracias a la variable <code>--radius</code>.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Requisitos de interacción</code><div class="h3">Comportamiento y animación</div><div class="code-explain">
+      <dl>
+        <dt>Navegación por teclado</dt><dd><code>:focus-visible</code> muestra un anillo azul contrastante en todos los elementos interactivos (botones, enlaces, campos).</dd>
+        <dt>Quiz o interacción</dt><dd>Incluye al menos un quiz, acordeón o alternador de tema funcional utilizando solo pseudo-clases CSS (<code>:checked</code>, <code>:target</code> o <code>:has()</code>).</dd>
+        <dt>Transiciones suaves</dt><dd>Hover de cards, cambio de tema y apertura de menú usan <code>transition</code> con valores entre 0.2 y 0.4 s.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Requisitos de accesibilidad</code><div class="h3">WCAG y semántica</div><div class="code-explain">
+      <dl>
+        <dt>Skip-link</dt><dd>Un enlace "Saltar al contenido" visible solo al recibir foco. Lleva a <code>&lt;main id="main"&gt;</code>.</dd>
+        <dt>Etiquetas semánticas</dt><dd>Se usan <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;footer&gt;</code> y <code>&lt;article&gt;</code> correctamente.</dd>
+        <dt>ARIA label en nav</dt><dd>El <code>&lt;nav&gt;</code> lleva <code>aria-label="Navegación principal"</code>. Los iconos decorativos llevan <code>aria-hidden="true"</code>.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Antes de entregar:</strong> ejecuta Lighthouse (Auditoría) y busca que Accessibility supere 90 puntos. Si tu <code>:focus-visible</code> no se ve, revisa que no haya un <code>outline: none</code> global sin alternativa visible.</span></div>
+
+  <div class="h2">Vista previa</div>
+  <div class="project-preview" data-aos="zoom-in">
+    <div class="pp-nav"><span class="pp-nav-brand">⚡ AppLaunch</span><div class="pp-nav-links"><a href="#" onclick="return false;">Inicio</a><a href="#" onclick="return false;">Features</a><a href="#" onclick="return false;">Precio</a></div></div>
+    <div class="pp-hero"><h2>Lanza tu idea al mundo</h2><p>La plataforma más rápida para llevar tu producto al mercado.</p><a href="#" class="pp-hero-btn" onclick="return false;">Comenzar gratis →</a></div>
+    <div class="pp-features"><div class="pp-card"><i class="fa fa-bolt"></i><h4>Ultra Rápido</h4><p>Rendimiento de élite en cualquier dispositivo.</p></div><div class="pp-card"><i class="fa fa-shield-halved"></i><h4>Seguro</h4><p>Cifrado de extremo a extremo.</p></div><div class="pp-card"><i class="fa fa-chart-line"></i><h4>Escalable</h4><p>Crece sin límites.</p></div></div>
+    <div class="pp-footer">© <span id="pp-year"></span> AppLaunch · Hecho con CSS</div>
+  </div>
+  <div class="h2" style="margin-top:1.5rem;">Editor del proyecto · edita en vivo</div>
+  <div class="live-editor-wrap">
+    <div class="le-header"><span class="le-title"><i class="fa fa-rocket"></i> Landing Page completa</span><div style="display:flex;gap:.4rem;"><button class="le-run-btn" onclick="runEditor('le-proj')"><i class="fa fa-play"></i> Ejecutar</button><button class="le-run-btn" onclick="copyEditorCode('le-proj')" style="background:rgba(59,130,246,.2);border-color:rgba(59,130,246,.4);color:var(--accent);"><i class="fa fa-copy"></i> Copiar todo</button></div></div>
+    <div class="le-body">
+      <div><div class="le-col-label">HTML + CSS completo</div><textarea class="le-textarea" id="le-proj-code" spellcheck="false" style="min-height:380px;"><style>
+:root { --primary:#3b82f6; --bg:#0f1117; --text:#e2e8f0; --radius:12px; --nav-h:60px; }
+*,*::before,*::after { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Poppins',sans-serif; background:var(--bg); color:var(--text); }
+nav { display:flex; align-items:center; justify-content:space-between; padding:0 2rem; height:var(--nav-h); position:fixed; top:0; width:100%; background:rgba(15,17,23,.9); backdrop-filter:blur(16px); border-bottom:1px solid rgba(255,255,255,.08); z-index:100; }
+.brand { color:var(--primary); font-weight:800; font-size:1.1rem; }
+.nav-links { display:flex; gap:1.5rem; list-style:none; }
+.nav-links a { color:rgba(255,255,255,.7); text-decoration:none; transition:color .2s; }
+.nav-links a:hover { color:var(--primary); }
+.hero { display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; min-height:100vh; padding:calc(var(--nav-h) + 2rem) 2rem 4rem; background:radial-gradient(ellipse at center,rgba(59,130,246,.15) 0%,transparent 70%); animation:fadeUp .8s ease-out; }
+@keyframes fadeUp { from { opacity:0; transform:translateY(40px); } to { opacity:1; transform:translateY(0); } }
+.hero h1 { font-size:clamp(2rem,6vw,4rem); font-weight:900; letter-spacing:-2px; }
+.hero h1 span { color:var(--primary); }
+.hero p { color:rgba(255,255,255,.6); margin:1rem 0 2rem; max-width:500px; }
+.btn { display:inline-block; background:var(--primary); color:#fff; padding:.85rem 2rem; border-radius:999px; font-weight:600; text-decoration:none; transition:transform .3s,box-shadow .3s; }
+.btn:hover { transform:translateY(-3px); box-shadow:0 8px 30px rgba(59,130,246,.5); }
+.features { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:1.5rem; padding:5rem 2rem; max-width:1000px; margin:0 auto; }
+.card { background:rgba(255,255,255,.04); border:1px solid rgba(255,255,255,.08); border-radius:var(--radius); padding:1.5rem; text-align:center; transition:transform .3s,border-color .3s; }
+.card:hover { transform:translateY(-6px); border-color:var(--primary); }
+.icon { font-size:2rem; display:block; margin-bottom:.8rem; }
+.card h3 { font-size:1.1rem; font-weight:700; margin-bottom:.5rem; }
+.card p { font-size:.85rem; color:rgba(255,255,255,.6); }
+footer { text-align:center; padding:2rem; color:rgba(255,255,255,.3); font-size:.8rem; border-top:1px solid rgba(255,255,255,.06); }
+@media(max-width:768px) { nav { padding:0 1rem; } .nav-links { gap:.8rem; } }
+</style>
+<nav><span class="brand">⚡ AppLaunch</span><ul class="nav-links"><li><a href="#">Inicio</a></li><li><a href="#">Features</a></li><li><a href="#">Precio</a></li></ul></nav>
+<section class="hero"><h1>Lanza tu idea al <span>mundo</span></h1><p>La plataforma más rápida para llevar tu producto al mercado.</p><a href="#" class="btn">Comenzar gratis →</a></section>
+<section class="features"><div class="card"><span class="icon">⚡</span><h3>Ultra Rápido</h3><p>Rendimiento de élite.</p></div><div class="card"><span class="icon">🛡</span><h3>Seguro</h3><p>Cifrado end-to-end.</p></div><div class="card"><span class="icon">📈</span><h3>Escalable</h3><p>Crece sin límites.</p></div></section>
+<footer><p>© 2026 AppLaunch · Hecho con ❤️ y CSS</p></footer></textarea></div>
+      <div><div class="le-col-label">Vista previa</div><iframe id="le-proj-preview" title="Vista previa proyecto final" style="width:100%;min-height:380px;border:none;background:#0f1117;"></iframe></div>
+    </div>
+  </div>
+  
+  <div class="h2">Checklist del proyecto — ¿Cumple con las buenas prácticas?</div>
+  <div class="glass-card" data-aos="fade-up" id="project-checklist">
+    <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:1rem;">Marca cada ítem cuando lo hayas implementado en tu proyecto:</p>
+    <div id="checklist-items" style="display:flex;flex-direction:column;gap:.5rem;"></div>
+    <div style="margin-top:1rem;display:flex;align-items:center;gap:.8rem;">
+      <div style="flex:1;height:8px;background:var(--border);border-radius:99px;overflow:hidden;"><div id="checklist-bar" style="height:100%;background:linear-gradient(90deg,var(--accent),#10b981);border-radius:99px;width:0%;transition:width .4s ease;"></div></div>
+      <span id="checklist-score" style="font-size:.82rem;font-weight:700;color:var(--text-strong);font-family:var(--font-mono);">0/12</span>
+    </div>
+  </div>
+<div class="success-box" style="margin-top:1.5rem;"><i class="fa fa-check-circle"></i><span><strong>¡Felicitaciones!</strong> Completaste la CSS Master Guide. Ahora tienes los fundamentos para crear cualquier diseño web con CSS3. El siguiente paso: construir proyectos reales y practicar a diario.</span></div>
+
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p>Toda la landing se sustenta en <strong>tokens</strong> declarados en <code>:root</code>, una <strong>tipografía fluida</strong> con <code>clamp()</code> y una <strong>rejilla que colapsa sola</strong> con <code>repeat(auto-fit, minmax(...))</code>. Con esos tres conceptos el proyecto se adapta a cualquier pantalla y tema sin reescribir estilos ni añadir media queries de más.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Tokens globales de la landing */
+:root { --primary: #3b82f6; --radius: 12px; }   /* un solo lugar para la marca */
+
+/* Tipografía fluida del hero: nunca menor de 2rem ni mayor de 4rem */
+.hero h1 { font-size: clamp(2rem, 6vw, 4rem); }
+
+/* Tarjetas que se reorganizan solas en móvil */
+.features {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); /* 3 → 2 → 1 columnas */
+  gap: 1.5rem;
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd><code>clamp(mín, ideal, máx)</code> fija una tipografía que crece con el viewport pero dentro de límites, y <code>auto-fit</code> hace que el grid meta o saque columnas según el espacio disponible.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>clamp()</code> con una unidad fluida tipo <code>vw</code>, y <code>repeat(auto-fit, minmax(220px, 1fr))</code> apoyado en <code>gap</code> para el espaciado.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Conseguir un layout y una tipografía responsive sin punto de quiebre específico por cada tamaño de pantalla.</dd>
+    </dl>
+  </div>
+  <div class="demo-box">
+    <div class="demo-label">La rejilla auto-fit en vivo: redimensiona esta ventana</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem;">
+      <div style="background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);border-radius:var(--radius-sm);padding:1rem;text-align:center;">Card 1</div>
+      <div style="background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);border-radius:var(--radius-sm);padding:1rem;text-align:center;">Card 2</div>
+      <div style="background:rgba(59,130,246,.12);border:1px solid rgba(59,130,246,.3);border-radius:var(--radius-sm);padding:1rem;text-align:center;">Card 3</div>
+    </div>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>En el header o nav:</strong> guarda <code>--nav-h</code> y <code>--primary</code> como tokens, usa <code>justify-content: space-between</code> para separar logo y enlaces, y suma el efecto vidrio con <code>backdrop-filter</code>.</li>
+      <li><strong>En cajas y tarjetas:</strong> la sección <code>.features</code> con <code>repeat(auto-fit, minmax(...))</code> entrega tarjetas uniformes que pasan de 3 columnas a 1 sin media queries.</li>
+      <li><strong>En el hero y botones:</strong> titular con <code>clamp()</code>, CTA en píldora (<code>border-radius: 999px</code>) y entrada animada con <code>@keyframes fadeUp</code>.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Define todos los colores con <code>var()</code> y tema claro/oscuro en <code>html[data-theme="..."]</code>; no mezcles hexadecimales sueltos o perderás el control centralizado.</li>
+    <li>Elige el mínimo de <code>minmax</code> pensando en el móvil más estrecho (320px) para no provocar scroll horizontal.</li>
+    <li>No conviertas <code>clamp()</code> en un juego de valores: fija mínimo, salto fluido y máximo, y verifica legibilidad y contraste AA en ambos temas.</li>
+    <li>Respalda el layout con media queries solo para casos extremos (nav hamburguesa); si usas <code>auto-fit</code>, no ataques cada ancho con una query.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>display: grid</code></td><td>Estructura general de la landing (<code>.landing</code>).</td><td><code>grid / flex</code></td><td><code>.landing { display: grid; }</code></td></tr>
+        <tr><td><code>grid-template-rows</code></td><td>Divide la página en zonas: header, hero y footer.</td><td><code>auto 1fr auto</code></td><td><code>grid-template-rows: auto 1fr auto;</code></td></tr>
+        <tr><td><code>grid-template-columns</code></td><td>Rejilla de tarjetas auto-ajustable.</td><td><code>repeat(auto-fit, minmax(220px, 1fr))</code></td><td><code>.features { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); }</code></td></tr>
+        <tr><td><code>display: flex</code></td><td>Header, tarjetas y footer como fila flexible.</td><td><code>flex, inline-flex</code></td><td><code>header { display: flex; }</code></td></tr>
+        <tr><td><code>justify-content</code></td><td>Reparte logo/enlaces y centra el hero.</td><td><code>space-between, center</code></td><td><code>header { justify-content: space-between; }</code></td></tr>
+        <tr><td><code>flex-direction: column</code></td><td>Mete hero y tarjetas en columna.</td><td><code>column, row</code></td><td><code>.hero { flex-direction: column; }</code></td></tr>
+        <tr><td><code>backdrop-filter</code></td><td>Glassmorphism del nav fijo.</td><td><code>blur(16px)</code></td><td><code>nav { backdrop-filter: blur(16px); }</code></td></tr>
+        <tr><td><code>transition</code></td><td>Micro-interacciones de hover en las tarjetas.</td><td><code>transform 0.3s, box-shadow 0.3s</code></td><td><code>.card { transition: transform 0.3s, box-shadow 0.3s; }</code></td></tr>
+        <tr><td><code>@keyframes fadeUp</code></td><td>Entrada autónoma del contenido del hero.</td><td><code>from/to</code> con <code>opacity</code> y <code>translateY</code></td><td><code>@keyframes fadeUp { from { opacity: 0; } }</code></td></tr>
+        <tr><td><code>border-radius</code></td><td>Formas de pastilla en CTA y límite de los tokens.</td><td><code>999px, var(--radius)</code></td><td><code>.btn { border-radius: 999px; }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>:root</code></td><td>Tokens que gobiernan toda la landing.</td><td>Pseudo-clase (0,1,0)</td><td><code>:root { --primary: #3b82f6; }</code></td></tr>
+        <tr><td><code>html[data-theme="..."]</code></td><td>Switch de tema claro/oscuro de la landing.</td><td>Atributo + etiqueta (0,1,1)</td><td><code>html[data-theme="dark"] { --bg: #0f1117; }</code></td></tr>
+        <tr><td><code>.hero / .features / .card</code></td><td>Las zonas principales de la landing.</td><td>Clase (0,1,0)</td><td><code>.card { border-radius: var(--radius); }</code></td></tr>
+        <tr><td><code>.card:hover</code></td><td>Elevación de tarjetas con <code>translateY</code>.</td><td>Pseudo-clase + clase (0,2,0)</td><td><code>.card:hover { transform: translateY(-6px); }</code></td></tr>
+        <tr><td><code>input:valid / :invalid</code></td><td>Validación del formulario del hero.</td><td>Pseudo-clase de estado</td><td><code>input:valid { border-color: #10b981; }</code></td></tr>
+        <tr><td><code>input:user-invalid</code></td><td>Error visible solo después de interactuar.</td><td>Pseudo-clase (CSS de 2023)</td><td><code>input:user-invalid { border-color: #ef4444; }</code></td></tr>
+        <tr><td><code>:focus-visible</code></td><td>Anillo de foco accesible por teclado (WCAG).</td><td>Pseudo-clase (0,1,0)</td><td><code>a:focus-visible { outline: 2px solid var(--accent); }</code></td></tr>
+        <tr><td><code>@media (max-width: 768px)</code></td><td>Punto de quiebre del nav en móvil.</td><td>Media query</td><td><code>@media (max-width: 768px) { .nav-links { gap: 0.8rem; } }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>repeat(auto-fit, minmax(220px, 1fr))</code></td><td>Tarjetas que colapsan solas en móvil.</td><td>Pasa de 3 columnas a 1 sin media queries.</td><td>Grid de features.</td></tr>
+        <tr><td><code>clamp(2rem, 6vw, 4rem)</code></td><td>Tipografía fluida entre un mínimo y un máximo.</td><td>Crece con la pantalla sin desbordarse.</td><td>Título del hero.</td></tr>
+        <tr><td><code>auto 1fr auto</code></td><td>Filas del grid: header, hero expandible y footer.</td><td>El hero ocupa todo el espacio sobrante.</td><td>Layout de la landing.</td></tr>
+        <tr><td><code>999px</code></td><td>Bordes de píldora.</td><td>CTA redondeado y amigable.</td><td>Botón "Comenzar".</td></tr>
+        <tr><td><code>translateY(-6px)</code></td><td>Elevación al hover de la tarjeta.</td><td>Sensación sutil de profundidad.</td><td>Micro-interacción de las cards.</td></tr>
+        <tr><td><code>var(--nav-h)</code></td><td>Altura del nav almacenada como token.</td><td>Padding del hero calculado con la variable.</td><td>Evitar tapar contenido bajo el nav fijo.</td></tr>
+        <tr><td><code>rgba(255,255,255,.6)</code></td><td>Texto secundario con opacidad.</td><td>Subtítulos suaves sin perder contraste.</td><td>Descripciones y cards.</td></tr>
+        <tr><td><code>blur(16px)</code></td><td>Intensidad del vidrio del nav.</td><td>Difumina 16px todo lo que pasa por detrás.</td><td>Navbar fija con glassmorphism.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="anchor-positioning.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Anchor Positioning</strong></span></a><a class="pag-link next" href="colores-modernos.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Colores CSS modernos</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

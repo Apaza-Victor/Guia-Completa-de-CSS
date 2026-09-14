@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Transiciones · UI: Interfaz, Efectos y CSS Moderno | CSS Master Guide</title>
+<meta name="description" content="Lección Transiciones del módulo UI: Interfaz, Efectos y CSS Moderno de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-window-restore"></i> UI: Interfaz, Efectos y CSS Moderno</a>
+  <span class="sep">/</span>
+  <span class="current">Transiciones</span>
+</nav>
+
+<section id="transiciones" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon amber"><i class="fa fa-film"></i></div>
+    <div style="flex:1"><div class="section-num">31 · Transiciones</div><h2 class="section-title">Transiciones CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~15 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('transiciones',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <div class="module-intro" data-aos="fade-up">
+  <div class="module-intro-head"><i class="fa fa-graduation-cap"></i> La clave de toda regla CSS: Selector · Propiedad · Valor</div>
+  <p>Cualquier línea de CSS se construye igual: un <strong>selector</strong> elige <em>a quién</em> se aplica el estilo (un elemento, una clase, un id…), una <strong>propiedad</strong> decide <em>qué</em> se cambia y un <strong>valor</strong> define <em>cómo</em> se ve el resultado. En <strong>UI: Interfaz, Efectos y CSS Moderno</strong> todo funciona así también: animas una propiedad (o varias) sobre un selector, y el navegador interpola los valores entre el estado inicial y el final.</p>
+  <div class="module-intro-grid">
+    <div class="module-intro-part"><span class="module-intro-name">1 · Selector</span><code class="module-intro-sel">p { }</code><small>Elige <em>a quién</em>: elemento, .clase, #id…</small></div>
+    <div class="module-intro-part"><span class="module-intro-name">2 · Propiedad</span><code class="module-intro-prop">color:</code><small>Decide <em>qué</em> se cambia: color, tamaño, posición…</small></div>
+    <div class="module-intro-part"><span class="module-intro-name">3 · Valor</span><code class="module-intro-val">#3b82f6</code><small>Define <em>cómo</em> se ve el resultado.</small></div>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span></div><pre><code class="language-css">p { color: #3b82f6; }  /* selector { propiedad: valor; } */</code></pre></div>
+</div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">transition: propiedad duración timing-function delay;  /* orden de los 4 valores */
+transition: all 0.3s ease;    /* transición completa y suave */
+transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);  /* con rebote elástico */
+transition: color 0.2s ease, background 0.3s ease-in-out;  /* dos propiedades a la vez */
+/* Timings: ease | linear | ease-in | ease-out | ease-in-out */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Anima el cambio de valor de una propiedad entre dos estados de un elemento.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>transition</code> con propiedad, duración, timing-function y delay, como en all 0.3s ease.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Suavizar cambios de estado como hover, foco o visibilidad.</dd>
+    </dl>
+  </div>
+  <div class="h2">Propiedades de transición al detalle</div>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">transition-property</code><div class="h3">Propiedad a animar</div><p style="font-size:.83rem;">Define qué propiedad CSS se interpolará durante la transición.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Selecciona una o varias propiedades cuyo cambio de valor será suavizado por el navegador. Si no se especifica, por defecto se transiciona <code>all</code> (todas las propiedades animables del elemento).</dd>
+        <dt>¿Cómo se usa?</dt><dd>Se escribe el nombre de la propiedad sin valor: <code>transition-property: color;</code> o varias separadas por coma.</dd>
+        <dt>Casos de uso</dt><dd>Transicionar solo <code>color</code> y <code>background-color</code> en un botón; transicionar solo <code>transform</code> para máxima performance; evitar transicionar propiedades caras como <code>width</code> o <code>height</code>.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">transition-duration</code><div class="h3">Duración</div><p style="font-size:.83rem;">Indica cuánto tiempo dura la transición entre dos estados.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Controla la velocidad percibida del cambio: valores bajos (0.1s–0.2s) son rápidos e imperceptibles; valores altos (0.5s–1s+) son lentos y llamativos.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Acepta segundos (<code>s</code>) o milisegundos (<code>ms</code>): <code>transition-duration: 0.3s;</code> Equivalencia: 300ms = 0.3s.</dd>
+        <dt>Casos de uso</dt><dd>0.15s–0.25s para hover de botones (rápido y natural); 0.3s–0.5s para apertura de modales; 0.6s+ para cambios decorativos que deben notarse.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">transition-timing-function</code><div class="h3">Curva de aceleración</div><p style="font-size:.83rem;">Define la aceleración de la interpolación: constante, suave o con rebote.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Controla la velocidad de la transición a lo largo del tiempo: no todos los fotogramas se mueven igual, la curva decide dónde acelera y dónde frena.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Con un keyword o una función: <code>transition-timing-function: ease-in-out;</code> Valores soportados: <code>ease</code>, <code>linear</code>, <code>ease-in</code>, <code>ease-out</code>, <code>ease-in-out</code>, <code>cubic-bezier()</code> y <code>steps()</code>.</dd>
+        <dt>Casos de uso</dt><dd><code>ease</code> (default) para movimientos naturales; <code>linear</code> para rotaciones constantes; <code>ease-in</code> para salidas aceleradas; <code>ease-out</code> para entradas que frenan; <code>cubic-bezier()</code> para rebotes personalizados; <code>steps()</code> para avances de fotograma a fotograma.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">transition-delay</code><div class="h3">Retraso</div><p style="font-size:.83rem;">Espera un tiempo antes de iniciar la transición tras detectar el cambio.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Retarda el inicio de la interpolación. Un valor negativo hace que la transición arranque <em>a mitad de camino</em>, como si ya hubiera empezado antes.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Acepta segundos o milisegundos: <code>transition-delay: 0.15s;</code></dd>
+        <dt>Casos de uso</dt><dd>Cadenas de transiciones escalonadas (cada hijo con delay creciente); esperar a que termine una animación previa; usar delay negativo para saltar directamente al estado intermedio.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">transition</code><div class="h3">Shorthand</div><p style="font-size:.83rem;">Combina las 4 sub-propiedades en una sola línea.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Permite declarar propiedad, duración, timing-function y delay en una sola regla. Reduce código y mejora la legibilidad.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Orden correcto: <code>transition: propiedad duración timing-function delay;</code> Si omites un valor se usa el default (<code>all 0s ease 0s</code>). La <code>transition-delay</code> siempre se escribe después de la duración.</dd>
+        <dt>Casos de uso</dt><dd><code>transition: all 0.3s ease;</code> para una transición completa; <code>transition: color 0.2s, transform 0.4s ease-out;</code> para tiempos distintos por propiedad.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Propiedades animables</code><div class="h3">¿Qué se puede animar?</div><p style="font-size:.83rem;">No todas las propiedades CSS aceptan interpolación.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>El navegador solo interpola propiedades con valores numéricos o unidades compatibles. Propiedades como <code>display</code>, <code>font-family</code> o <code>position</code> cambian de golpe, sin estados intermedios.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Para <code>display: none → block</code> usa el truco de <code>transition-behavior: allow-discrete</code> con <code>@starting-style</code> (ver más abajo). La mayoría de propiedades de layout <em>se pueden</em> transicionar, pero son costosas porque fuerzan reflow.</dd>
+        <dt>Casos de uso</dt><dd>Ideales: <code>color</code>, <code>opacity</code>, <code>transform</code>, <code>background-color</code>, <code>box-shadow</code>, <code>filter</code>. No animables: <code>display</code>, <code>font-family</code>, <code>z-index</code>, <code>position</code>; costosas pero posibles: <code>width</code>, <code>height</code>, <code>margin</code>, <code>padding</code>.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="demo-box"><div class="demo-label">Hover sobre cada botón</div>
+    <button class="trans-btn tb1">Scale</button><button class="trans-btn tb2">Radius</button><button class="trans-btn tb3">Shadow</button><button class="trans-btn tb4">Spacing</button><button class="trans-btn tb5">Opacity</button>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span>Solo <code>transform</code> y <code>opacity</code> se animan en el GPU sin reflow. Son las propiedades más performantes.</span></div>
+
+  <div class="h2">Las 5 curvas de timing</div>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">ease</code><div class="h3">Suave con aceleración (default)</div><p style="font-size:.83rem;">Arranca lento, acelera en medio y frena al final. El navegador lo aplica si no indicas timing-function.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>Efecto</dt><dd>Interpolación asimétrica: la curva Bézier por defecto es <code>cubic-bezier(0.25,0.1,0.25,1)</code>. Produce una transición natural y orgánica.</dd>
+        <dt>Casos de uso</dt><dd>Transiciones generales de interfaz: color, sombra, opacidad. Cuando no necesitas control fino y solo quieres algo "bonito".</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">linear</code><div class="h3">Velocidad constante</div><p style="font-size:.83rem;">Sin aceleración ni frenado: se mueve a la misma velocidad durante toda la transición.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>Efecto</dt><dd>Curva recta: <code>cubic-bezier(0,0,1,1)</code>. Cada milisegundo avanza la misma cantidad de pixeles o unidades.</dd>
+        <dt>Casos de uso</dt><dd>Barras de progreso, relojes, loaders mecánicos, progress indicators. Evítalo en hover de botones: se ve robótico.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">ease-in</code><div class="h3">Arranca lento, acelera</div><p style="font-size:.83rem;">Empieza casi detenido y llega a velocidad plena al final. Da sensación de arranque.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>Efecto</dt><dd>Primera mitad lenta, segunda mitad rápida. <code>cubic-bezier(0.42,0,1,1)</code>.</dd>
+        <dt>Casos de uso</dt><dd>Elementos que salen de pantalla (disappearing): el usuario percibe que el objeto se "aleja". Menús que se cierran hacia atrás.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">ease-out</code><div class="h3">Arranca rápido, frena</div><p style="font-size:.83rem;">Velocidad plena al inicio y frenado progresivo al final. El objeto "llega" con peso.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>Efecto</dt><dd>Primera mitad rápida, segunda mitad lenta. <code>cubic-bezier(0,0,0.58,1)</code>.</dd>
+        <dt>Casos de uso</dt><dd>Elementos que entran en pantalla (appearing): notificaciones que aparecen, tooltips, modales que se despliegan. Es la más usada para "entradas".</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">ease-in-out</code><div class="h3">Simétrico: lento – rápido – lento</div><p style="font-size:.83rem;">Arranca y termina despacio; la mitad de la transición es la más rápida. Equilibrado.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>Efecto</dt><dd>Simétrico: <code>cubic-bezier(0.42,0,0.58,1)</code>. No parece que nada se "escape" ni que llegue con impulso.</dd>
+        <dt>Casos de uso</dt><dd>Hover de botones, cambio de estado de íconos, animaciones de carga where the element stays on-screen the whole time.</dd>
+      </dl>
+    </div></div>
+  </div>
+
+  <div class="h2">Steps: estados sin interpolar</div>
+  <p style="font-size:.9rem;margin-bottom:.8rem;"><code>steps(n, jump)</code> divide la duración en <code>n</code> segmentos iguales y salta de un estado al siguiente sin interpolar valores intermedios. No hay transición suave: es un corte binario por fotograma.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">.typewriter {
+  width: 0;
+  overflow: hidden;
+  border-right: 2px solid var(--accent);
+  white-space: nowrap;
+  animation: typing 2s steps(20) forwards;
+}
+@keyframes typing {
+  to { width: 100%; }
+}
+
+.counter-digit {
+  display: inline-block;
+  animation: flip 0.6s steps(1) forwards;
+}
+/* jump-start: el primer corte ocurre al inicio del intervalo */
+/* jump-end:   el último corte ocurre al final (default)        */
+/* jump-both:  cortes al inicio Y al final                      */
+/* jump-none:  sin cortes en los extremos, solo interiores      */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Divide la duración en <code>n</code> pasos. Cada paso dura <code>duración / n</code>. Al final de cada paso el valor salta instantáneamente al siguiente valor del keyframe.</dd>
+      <dt>Casos de uso</dt><dd>Efecto máquina de escribir (1 carácter por paso), animación de sprites (frame-by-frame), contadores numéricos, relojes digitales.</dd>
+      <dt>Ojo:</dt><dd><code>steps(1)</code> sin jump equivale a un corte seco: el valor cambia de golpe en el instante que especifiques.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">Cubic-bezier: crea tu propia curva</div>
+  <p style="font-size:.9rem;margin-bottom:.8rem;"><code>cubic-bezier(x1, y1, x2, y2)</code> define los dos puntos de control de una curva Bézier cúbica. Los valores <code>x</code> (0–1) controlan el <em>cuándo</em>; los valores <code>y</code> (pueden salir de 0–1) controlan el <em>cuánto</em>.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* Curva suave personalizada */
+transition: transform .4s cubic-bezier(0.25, 0.1, 0.25, 1);
+
+/* Rebote (overshoot): y2 > 1 produce un efecto de "rebote" */
+.btn:hover {
+  transform: scale(1.05);
+  transition: transform .3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* Movimiento tipo "snap" rápido */
+.el.snap {
+  transition: opacity .2s cubic-bezier(0.4, 0, 0, 1);
+}
+
+/* Ramp-down: arranca a máxima velocidad y frena al final */
+.modal.show {
+  transition: transform .35s cubic-bezier(0, 0.7, 0.3, 1);
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Los puntos P1(0,0) y P4(1,1) están fijos. P2 = <code>(x1, y1)</code> y P3 = <code>(x2, y2)</code> definen la forma de la curva. Si <code>y</code> &gt; 1 o &lt; 0 el valor se "sale" del rango y produce overshoot o undershoot (rebote).</dd>
+      <dt>Cómo se usa?</dt><dd>Usa herramientas como <em>cubic-bezier.com</em> para visualizar la curva antes de copiar los valores. Aplica el resultado en <code>transition-timing-function</code> o <code>animation-timing-function</code>.</dd>
+      <dt>Casos de uso</dt><dd>Botones con rebote suave, modales con efecto "snap", entradas de elementos con overshoot sutil, loaders con ritmo particular.</dd>
+    </dl>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Consejo:</strong> en DevTools (Chrome/Firefox) puedes seleccionar un elemento y hacer clic en la mini-timing-curve que aparece junto a cada propiedad transition para ajustarla visualmente con el ratón.</span></div>
+
+  <div class="h2">Timing functions — Comparación visual</div>
+  <div class="glass-card" data-aos="fade-up">
+    <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:1rem;">Mueve el cursor sobre cada barra para ver la diferencia entre timing functions:</p>
+    <div style="display:flex;flex-direction:column;gap:.6rem;">
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <code style="font-size:.7rem;color:var(--text-muted);width:160px;flex-shrink:0;">ease (default)</code>
+        <div style="flex:1;height:12px;background:rgba(59,130,246,.15);border-radius:99px;overflow:hidden;cursor:pointer;position:relative;" onmouseenter="animBar(this,'ease')"><div style="height:100%;width:0%;background:var(--accent);border-radius:99px;transition:none;"></div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <code style="font-size:.7rem;color:var(--text-muted);width:160px;flex-shrink:0;">linear</code>
+        <div style="flex:1;height:12px;background:rgba(59,130,246,.15);border-radius:99px;overflow:hidden;cursor:pointer;" onmouseenter="animBar(this,'linear')"><div style="height:100%;width:0%;background:#06b6d4;border-radius:99px;transition:none;"></div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <code style="font-size:.7rem;color:var(--text-muted);width:160px;flex-shrink:0;">ease-in</code>
+        <div style="flex:1;height:12px;background:rgba(59,130,246,.15);border-radius:99px;overflow:hidden;cursor:pointer;" onmouseenter="animBar(this,'ease-in')"><div style="height:100%;width:0%;background:#10b981;border-radius:99px;transition:none;"></div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <code style="font-size:.7rem;color:var(--text-muted);width:160px;flex-shrink:0;">ease-out</code>
+        <div style="flex:1;height:12px;background:rgba(59,130,246,.15);border-radius:99px;overflow:hidden;cursor:pointer;" onmouseenter="animBar(this,'ease-out')"><div style="height:100%;width:0%;background:#f59e0b;border-radius:99px;transition:none;"></div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <code style="font-size:.7rem;color:var(--text-muted);width:160px;flex-shrink:0;">ease-in-out</code>
+        <div style="flex:1;height:12px;background:rgba(59,130,246,.15);border-radius:99px;overflow:hidden;cursor:pointer;" onmouseenter="animBar(this,'ease-in-out')"><div style="height:100%;width:0%;background:#ec4899;border-radius:99px;transition:none;"></div></div>
+      </div>
+      <div style="display:flex;align-items:center;gap:1rem;">
+        <code style="font-size:.7rem;color:var(--text-muted);width:160px;flex-shrink:0;">cubic-bezier (spring)</code>
+        <div style="flex:1;height:12px;background:rgba(59,130,246,.15);border-radius:99px;overflow:hidden;cursor:pointer;" onmouseenter="animBar(this,'cubic-bezier(0.34,1.56,0.64,1)')"><div style="height:100%;width:0%;background:#60a5fa;border-radius:99px;transition:none;"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="h2">Transiciones con display y @starting-style</div>
+  <p>Históricamente <code>display</code> no se animaba: el elemento aparecía o desaparecía de golpe. Con <code>transition-behavior: allow-discrete</code> y <code>@starting-style</code> puedes animar la aparición de menús, modales y popovers.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.menu {                       /* panel que se muestra y oculta */
+  transition: opacity .3s, transform .3s, display .3s allow-discrete;  /* permite animar display */
+  opacity: 0;                 /* arranca invisible */
+  transform: translateY(-8px); /* arranca un poco más arriba */
+}
+@starting-style {             /* estado previo de la aparición */
+  .menu { opacity: 0; transform: translateY(-8px); }  /* evita el parpadeo inicial */
+}
+.menu.open { display: block; opacity: 1; transform: none; }  /* estado final visible */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Anima la transición hacia y desde <code>display</code>:<code>none</code> en lugar de recortarla de golpe.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>transition-behavior</code>: <code>allow-discrete</code> (o "<code>allow-discrete</code>" como valor de <code>transition</code>) y la at-rule <code>@starting-style</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Despliegues suaves de menús, modales y popover sin librerías de animación.</dd>
+    </dl>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> esta técnica se combina muy bien con el popover nativo y <code>:top-layer</code> para tooltips y menús contextuales modernos.</span></div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> olvidar <code>transition-behavior: allow-discrete</code> hace que display siga saltando; y en navegadores sin soporte la propiedad se ignora y el despliegue vuelve a ser instantáneo (fallback correcto).</span></div>
+  <div class="h2">Disparadores de transiciones</div>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">:hover</code><div class="h3">Puntero encima</div><p style="font-size:.83rem;">El disparador más común para micro-interacciones.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>:hover</code> aplica un estado mientras el cursor está sobre el elemento. Con <code>transition</code> declarada en el estado base, el cambio se anima en lugar de saltar.</dd>
+        <dt>¿Cómo se usa?</dt><dd>La transición debe vivir en la regla base del elemento, no en el <code>:hover</code>. Si solo la escribes en el hover, la ida se anima pero la vuelta salta.</dd>
+        <dt>Casos de uso</dt><dd>Botones que elevan su sombra, tarjetas que escalan, enlaces con subrayado animado, iconos con color que cambia al pasar el cursor.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:focus / :focus-visible</code><div class="h3">Foco por teclado</div><p style="font-size:.83rem;">Feedback accesible al navegar con Tab.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>:focus</code> se activa al recibir foco (clic o teclado); <code>:focus-visible</code> solo cuando el foco llega por teclado. Transicionar el anillo hace la navegación más clara y agradable.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Transiciona <code>outline</code>, <code>box-shadow</code> o <code>border-color</code> en <code>:focus-visible</code> para cumplir el criterio WCAG 2.4.7 sin molestar al usar el ratón.</dd>
+        <dt>Casos de uso</dt><dd>Anillos de foco animados en formularios, menús y botones; resaltar suavemente el elemento activo en una navegación por teclado.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Clase toggle / JS</code><div class="h3">Cambio de clase</div><p style="font-size:.83rem;">JavaScript alterna una clase y la transición interpola.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Cuando JS añade o quita una clase (por ejemplo <code>.is-open</code>), el navegador detecta el cambio de estilos y, si hay <code>transition</code>, anima entre los dos estados.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Define el estado base y el estado de la clase toggle con valores distintos de una propiedad animable; la <code>transition</code> va en la regla base y la clase solo aporta los valores finales.</dd>
+        <dt>Casos de uso</dt><dd>Menús colapsables, modales, sidebars, acordeones, tabs y cualquier patrón con una clase <code>.open</code>/<code>.active</code> alternada desde JavaScript.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="h2">Accesibilidad: prefers-reduced-motion</div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Usuarios con vértigo o sensibilidad al movimiento */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;    /* casi instantáneo */
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;   /* un solo ciclo */
+  }
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Detecta la preferencia del sistema <em>Reducir movimiento</em> y reduce o elimina las transiciones para no marear al usuario (WCAG 2.3.3).</dd>
+      <dt>¿Cómo se usa?</dt><dd>Con la media query <code>prefers-reduced-motion</code> y valores casi nulos en lugar de <code>none</code>, para que el elemento no desaparezca ni salte de golpe.</dd>
+      <dt>Casos de uso</dt><dd>Cualquier sitio con transiciones: hover, menús, modales, acordeones. Es obligatorio considerarla cuando la UI depende del movimiento para comunicar estado.</dd>
+    </dl>
+  </div>
+  <div class="success-box"><i class="fa fa-check-circle"></i><span><strong>Buena práctica:</strong> usa <code>0.01ms</code> en vez de <code>none</code>: el resultado es igual de instantáneo al ojo, pero el navegador conserva el estado final y evita saltos de layout.</span></div>
+
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p>Una transición interpola el cambio de una propiedad entre dos estados, siempre que la propiedad sea animable. Con el shorthand <code>transition</code> declaras qué propiedad se anima, cuánto dura, con qué curva de aceleración (<code>timing-function</code>) y con qué retraso. La clave: la transición se declara en el estado base, no en el <code>:hover</code>.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.nav-link {
+  transition: color 0.2s ease, box-shadow 0.3s ease-out; /* dos propiedades, curvas distintas */
+}
+.nav-link:hover {
+  color: var(--accent);                     /* color animado en 0.2s */
+  box-shadow: 0 6px 12px rgba(0,0,0,.15);   /* sombra entra con 0.3s ease-out */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Suaviza la entrada del hover: el color cambia rápido y la sombra llega con frenado, cada una con su propio ritmo.</dd>
+      <dt>¿Qué se usa?</dt><dd>El shorthand <code>transition</code> (propiedad duración timing delay) y las curvas <code>ease</code>/<code>ease-out</code>; los disparadores <code>:hover</code> y <code>:focus</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Micro-interacciones profesionales en enlaces, botones y tarjetas sin JavaScript.</dd>
+    </dl>
+  </div>
+  <div class="demo-box">
+    <div class="demo-label">Pasa el cursor sobre cada enlace</div>
+    <div style="display:flex;gap:1.6rem;flex-wrap:wrap;">
+      <a href="#" style="text-decoration:none;color:var(--text-strong);border-bottom:2px solid transparent;transition:color .3s ease,border-color .3s ease;" onmouseover="this.style.color='var(--accent)';this.style.borderBottomColor='var(--accent)'" onmouseout="this.style.color='';this.style.borderBottomColor=''">Enlace animado</a>
+      <a href="#" style="text-decoration:none;color:var(--text-strong);display:inline-block;transition:transform .3s cubic-bezier(.34,1.56,.64,1);" onmouseover="this.style.transform='scale(1.15)'" onmouseout="this.style.transform=''">Entrada con rebote</a>
+    </div>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li>En el header declara <code>transition</code> en los <code>nav-link</code> para animar color, subrayado y fondo de los enlaces.</li>
+      <li>En tarjetas anima <code>transform</code> y <code>box-shadow</code> en hover: elevación y escala suaves sobre el GPU.</li>
+      <li>En botones usa <code>scale(0.96)</code> en <code>:active</code> y <code>ease-out</code> en la ida para un feedback táctil natural.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Declara la <code>transition</code> en la regla base; si la pones solo en el hover, la vuelta al reposo salta de golpe.</li>
+    <li>Anima propiedades baratas (transform, opacity, color) y evita width, height o margin que fuerzan reflow.</li>
+    <li>Usa <code>@media (prefers-reduced-motion: reduce)</code> con duraciones casi nulas (0.01ms) para accesibilidad.</li>
+    <li>Con <code>display: none</code> usa <code>transition-behavior: allow-discrete</code> y <code>@starting-style</code> para animar la aparición.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>transition-property</code></td><td>Elige qué propiedad CSS se interpolará durante la transición.</td><td><code>all, none, color, transform, opacity</code></td><td><code>transition-property: color;</code></td></tr>
+        <tr><td><code>transition-duration</code></td><td>Indica cuánto tiempo dura la transición entre dos estados.</td><td><code>0.3s, 300ms, 1.5s</code></td><td><code>transition-duration: 0.3s;</code></td></tr>
+        <tr><td><code>transition-timing-function</code></td><td>Define la aceleración de la interpolación: constante, suave o con rebote.</td><td><code>ease, linear, ease-in-out, cubic-bezier(), steps()</code></td><td><code>transition-timing-function: ease-out;</code></td></tr>
+        <tr><td><code>transition-delay</code></td><td>Espera un tiempo antes de iniciar la transición; el valor negativo arranca a mitad de camino.</td><td><code>0s, 0.15s, -0.5s</code></td><td><code>transition-delay: 0.15s;</code></td></tr>
+        <tr><td><code>transition</code></td><td>Shorthand que combina propiedad, duración, timing-function y delay en una sola línea.</td><td><code>propiedad duración timing delay</code></td><td><code>transition: all 0.3s ease;</code></td></tr>
+        <tr><td><code>transition-behavior</code></td><td>Permite animar propiedades no interpolables como <code>display</code>.</td><td><code>normal, allow-discrete</code></td><td><code>transition: display .3s allow-discrete;</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>:hover</code></td><td>Estado con el puntero encima; dispara la transición declarada en la regla base.</td><td>Pseudo-clase (0,1,0)</td><td><code>.btn:hover { transform: scale(1.05); }</code></td></tr>
+        <tr><td><code>:focus</code></td><td>Foco por clic o teclado; anima anillos y bordes.</td><td>Pseudo-clase (0,1,0)</td><td><code>input:focus { outline: 2px solid var(--accent); }</code></td></tr>
+        <tr><td><code>:focus-visible</code></td><td>Foco solo por teclado (cumple WCAG 2.4.7 sin molestar al ratón).</td><td>Pseudo-clase (0,1,0)</td><td><code>a:focus-visible { box-shadow: 0 0 0 3px var(--accent); }</code></td></tr>
+        <tr><td><code>.is-open</code> (clase toggle)</td><td>Clase que alterna JavaScript; el navegador interpola entre los dos estados.</td><td>Clase (0,1,0)</td><td><code>.menu.is-open { opacity: 1; }</code></td></tr>
+        <tr><td><code>@starting-style</code></td><td>At-rule que define el estado previo del elemento al aparecer (evita el parpadeo).</td><td>At-rule</td><td><code>@starting-style { .menu { opacity: 0; } }</code></td></tr>
+        <tr><td><code>@media (prefers-reduced-motion)</code></td><td>Reduce o elimina transiciones cuando el sistema pide menos movimiento (WCAG 2.3.3).</td><td>Media query</td><td><code>@media (prefers-reduced-motion: reduce) { * { transition-duration: 0.01ms; } }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>ease</code></td><td>Curva por defecto del navegador.</td><td>Arranca lenta, acelera al centro y frena al final; movimiento natural.</td><td>Transiciones generales de color, sombra y opacidad.</td></tr>
+        <tr><td><code>linear</code></td><td>Velocidad constante (<code>cubic-bezier(0,0,1,1)</code>).</td><td>Avanza la misma cantidad cada milisegundo.</td><td>Barras de progreso y loaders mecánicos.</td></tr>
+        <tr><td><code>ease-in</code></td><td>Arranca casi detenido y acelera hasta el final.</td><td>Da sensación de arranque o de elemento que se aleja.</td><td>Salidas de pantalla y cierres de menús.</td></tr>
+        <tr><td><code>ease-out</code></td><td>Arranca a toda velocidad y frena al final.</td><td>El objeto "llega" con peso.</td><td>Entradas de tooltips, modales y notificaciones.</td></tr>
+        <tr><td><code>ease-in-out</code></td><td>Simétrico: lento, rápido, lento.</td><td>Equilibrado, sin escapes bruscos.</td><td>Hover de botones y estados que permanecen.</td></tr>
+        <tr><td><code>cubic-bezier(x1, y1, x2, y2)</code></td><td>Curva personalizada con dos puntos de control.</td><td>Rebote (<code>y2</code> mayor que 1) o snap a medida.</td><td>Micro-interacciones con overshoot.</td></tr>
+        <tr><td><code>steps(n, jump)</code></td><td>Divide la duración en <code>n</code> saltos sin interpolar.</td><td>Corte binario por fotograma.</td><td>Máquina de escribir, sprites y contadores.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-pagination"><span></span><a class="pag-link next" href="transformaciones.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Transformaciones</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

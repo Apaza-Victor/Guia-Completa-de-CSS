@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Cajas, tarjetas y contenedores · Layout y Posicionamiento | CSS Master Guide</title>
+<meta name="description" content="Lección Cajas, tarjetas y contenedores del módulo Layout y Posicionamiento de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-th-large"></i> Layout y Posicionamiento</a>
+  <span class="sep">/</span>
+  <span class="current">Cajas, tarjetas y contenedores</span>
+</nav>
+
+<section id="cajas" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon cyan"><i class="fa fa-box-open"></i></div>
+    <div style="flex:1"><div class="section-num">19 · Cajas, tarjetas y contenedores</div><h2 class="section-title">Cajas, tarjetas y contenedores</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~25 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('cajas',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>Toda la web se construye con cajas. El <strong>contenedor</strong> limita el ancho de la página, la <strong>caja</strong> da forma visual a un contenido (fondo, borde, relleno y sombra) y la <strong>tarjeta</strong> es una caja con estructura interna reutilizable: imagen, título, texto y acción. En esta lección ves cómo aplicar el box model sobre estos tres patrones de la vida real y cómo centrarlos correctamente.</p>
+
+  <div class="h2">Contenedor vs caja vs tarjeta</div>
+  <p>Tres conceptos que se confunden a menudo y que conviene distinguir antes de escribir CSS:</p>
+  <ul>
+    <li><strong>Contenedor</strong> (<code>.container</code>): define el ancho máximo y centra el contenido de la página. No aporta decoración.</li>
+    <li><strong>Caja</strong> (<code>.box</code>): un elemento con <code>background</code>, <code>border</code>, <code>padding</code>, <code>border-radius</code> y opcionalmente <code>box-shadow</code>.</li>
+    <li><strong>Tarjeta</strong> (<code>.card</code>): una caja con estructura interna (cabecera, cuerpo, pie) pensada para listas y grids reutilizables.</li>
+  </ul>
+
+  <div class="h2">Patrón real 1 · Contenedor de página</div>
+  <p>El contenedor ancho y centrado se hace con <code>max-width</code> + <code>margin-inline: auto</code>. Al usar <code>max-width</code> (y no <code>width</code>) la caja encoge sola en pantallas pequeñas; el <code>padding-inline</code> con <code>clamp()</code> respeta márgenes cómodos en móvil.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.container {
+  max-width: 72rem;              /* 1152px */
+  margin-inline: auto;           /* centra horizontalmente */
+  padding-inline: clamp(1rem, 3vw, 2rem);  /* aire proporcional */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Limita el ancho del contenido y lo centra con márgenes automáticos iguales.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>max-width</code>, <code>margin-inline: auto</code> y <code>padding-inline</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Es la base de cualquier layout: todo lo que quieras "encajonado" dentro de la página se envuelve en un <code>.container</code>.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Resultado visual</div>
+  <div style="border:1px dashed var(--border);border-radius:10px;padding:.6rem .9rem;max-width:420px;margin-inline:auto;text-align:center;color:var(--text-muted);font-size:.85rem;">contenedor .container con max-width y centrado</div></div>
+
+  <div class="h2">Patrón real 2 · Caja básica (box model)</div>
+  <p>La caja es la aplicación directa del box model: <code>padding</code> da aire interno, <code>border-radius</code> suaviza las esquinas, <code>box-shadow</code> la eleva del fondo y <code>border</code> la delimita. Con <code>box-sizing: border-box</code> el <code>width: 100%</code> incluye borde y relleno, evitando desbordes.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.box {
+  box-sizing: border-box;        /* padding y borde dentro del ancho */
+  background: var(--bg-2);       /* fondo de la caja */
+  border: 1px solid var(--border);/* borde fino */
+  border-radius: 12px;           /* esquinas redondeadas */
+  padding: 1rem 1.25rem;         /* espacio interno vertical/horizontal */
+  box-shadow: 0 4px 14px rgba(0, 0, 0, .35);  /* elevación */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Convierte cualquier elemento en una caja visual con fondo, borde y aire interno.</dd>
+      <dt>¿Qué se usa?</dt><dd>box model, <code>border-radius</code>, <code>box-shadow</code> y <code>box-sizing</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Es el patrón único del que derivan paneles, mensajes, input groups y demás cajas de la interfaz.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Resultado visual</div>
+  <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:12px;padding:1rem 1.25rem;box-shadow:0 4px 14px rgba(0,0,0,.35);max-width:420px;">Una caja con fondo, borde, radius y sombra.</div></div>
+
+  <div class="h2">Patrón real 3 · Tarjeta completa (card)</div>
+  <p>La tarjeta combina contenedor y caja y añade <strong>estructura interna</strong>. El cuerpo agrupa el contenido y el pie lleva la acción; el <code>display:flex; flex-direction:column</code> apila las secciones y el <code>margin-top:auto</code> empuja la acción al fondo.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">HTML</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-markup">&lt;article class="card"&gt;
+  &lt;div class="card-media"&gt;&lt;img src="thumb.jpg" alt="Portada del artículo"&gt;&lt;/div&gt;
+  &lt;div class="card-body"&gt;
+    &lt;h3 class="card-title"&gt;Cómo hacer cajas con CSS&lt;/h3&gt;
+    &lt;p class="card-text"&gt;Aplica el box model sobre tarjetas reutilizables.&lt;/p&gt;
+  &lt;/div&gt;
+  &lt;div class="card-actions"&gt;&lt;a class="btn-ph btn-sm" href="#"&gt;Leer más&lt;/a&gt;&lt;/div&gt;
+&lt;/article&gt;</code></pre></div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.card {
+  display: flex; flex-direction: column;   /* secciones apiladas */
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 14px; overflow: hidden;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+.card:hover { transform: translateY(-4px); box-shadow: 0 12px 28px rgba(0,0,0,.35); }
+.card-media img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.card-body   { padding: 1.1rem 1.25rem; display: grid; gap: .4rem; flex: 1; }
+.card-actions{ padding: 0 1.25rem 1.2rem; margin-top: auto; }   /* acción al fondo */</code></pre></div>
+  <div class="demo-box"><div class="demo-label">Resultado visual</div>
+  <div style="max-width:340px;border:1px solid var(--border);border-radius:14px;overflow:hidden;background:var(--bg-2);">
+    <div style="height:110px;background:linear-gradient(135deg,var(--accent),var(--accent-2));"></div>
+    <div style="padding:1rem 1.25rem;"><strong style="display:block;">Cómo hacer cajas con CSS</strong><span style="font-size:.85rem;color:var(--text-muted);">Aplica el box model sobre tarjetas reutilizables.</span></div>
+    <div style="padding:0 1.25rem 1.15rem;"><span style="background:var(--accent);color:#fff;padding:.35rem .8rem;border-radius:8px;font-size:.8rem;">Leer más</span></div>
+  </div></div>
+
+  <div class="h2">Centrar una caja correctamente</div>
+  <p>Hay 3 sentidos distintos de "centrar" y cada uno tiene su técnica:</p>
+  <ul>
+    <li><strong>Horizontal</strong>: caja de ancho fijo → <code>margin-inline: auto</code>.</li>
+    <li><strong>En una línea</strong> (icono + texto): <code>display:inline-flex; align-items:center; gap</code>.</li>
+    <li><strong>Total</strong> (centro de la pantalla o de un panel): un contenedor Flex/Grid con <code>place-items: center</code> y <code>min-height</code>.</li>
+  </ul>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* 1 · Horizontal */
+.box { width: min(100%, 480px); margin-inline: auto; }
+
+/* 2 · En una línea */
+.btn-icon { display: inline-flex; align-items: center; gap: .5rem; }
+
+/* 3 · Total */
+.center-screen {
+  display: grid; place-items: center;   /* centra en ambos ejes */
+  min-height: 80vh;                     /* el área que se quiere centrar */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Cubre los 3 casos: ancho limitado, alineación inline y centro absoluto.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>margin-inline:auto</code>, <code>inline-flex + align-items</code> y <code>grid + place-items</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Elige la técnica según el contexto; el flex completa el trabajo en héroes y empty-states.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">Buenas prácticas y errores frecuentes</div>
+  <div class="card-grid cols-2" style="margin-top:1rem;">
+    <div class="glass-card"><strong class="h3">✅ Buenas prácticas</strong><ul style="margin-top:.5rem;"><li><code>box-sizing: border-box</code> global para anchos predecibles</li><li>Usar <code>clamp()</code> en paddings y anchos de contenedor</li><li>Tarjetas con <code>aspect-ratio</code> + <code>object-fit</code> para imágenes</li><li>Tokens CSS para fondo, borde, radius y sombra</li></ul></div>
+    <div class="glass-card"><strong class="h3">❌ Errores frecuentes</strong><ul style="margin-top:.5rem;"><li>Centrar con <code>text-align:center</code> y <code>margin:auto</code> mezclados sin criterio</li><li>Olvidar <code>overflow:hidden</code> en tarjetas con radius e imagen</li><li><code>width:100%</code> + padding sin border-box → desborde</li><li>Contenedores con ancho fijo que se desbordan en móvil</li></ul></div>
+  </div>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Propiedades, selectores y valores esenciales para contenedores, cajas y tarjetas:</p>
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>max-width</code></td><td>Ancho máximo del contenedor antes de recortar</td><td>longitud, <code>min()</code>, <code>clamp()</code></td><td><code>max-width:72rem</code></td></tr>
+        <tr><td><code>margin-inline</code></td><td>Márgenes laterales; con <code>auto</code> centra la caja</td><td>longitud, <code>auto</code></td><td><code>margin-inline:auto</code></td></tr>
+        <tr><td><code>padding</code></td><td>Aire interno de la caja; al sumarse al ancho en border-box se contiene</td><td>1-4 longitudes</td><td><code>padding:1rem 1.25rem</code></td></tr>
+        <tr><td><code>border-radius</code></td><td>Redondeo de esquinas de la tarjeta</td><td>longitud, <code>%</code></td><td><code>border-radius:14px</code></td></tr>
+        <tr><td><code>box-shadow</code></td><td>Elevación visual de la caja sobre el fondo</td><td>offset blur color / <code>inset</code></td><td><code>box-shadow:0 4px 14px rgba(0,0,0,.35)</code></td></tr>
+        <tr><td><code>place-items</code></td><td>Alias de <code>align-items</code> + <code>justify-items</code> para centrar en Grid</td><td><code>center</code>, <code>start</code>, <code>stretch</code></td><td><code>place-items:center</code></td></tr>
+        <tr><td><code>flex-direction</code></td><td>Eje principal de la tarjeta (columna) para apilar secciones</td><td><code>column</code>, <code>row</code></td><td><code>flex-direction:column</code></td></tr>
+        <tr><td><code>margin-top</code></td><td>Con <code>auto</code> empuja la acción de la tarjeta al fondo</td><td>longitud, <code>auto</code></td><td><code>margin-top:auto</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>.container</code></td><td>Clase reutilizable que envuelve y centra el contenido</td><td>Básico (0,1,0)</td><td><code>.container { max-width:72rem }</code></td></tr>
+        <tr><td><code>article.card</code></td><td>Elemento <code>article</code> con clase card: tarjeta semántica</td><td>Medio (0,1,1)</td><td><code>article.card { }</code></td></tr>
+        <tr><td><code>.card &gt; .card-body</code></td><td>Hijo directo: cuerpo de la tarjeta</td><td>Medio (0,1,0)</td><td><code>.card &gt; .card-body { }</code></td></tr>
+        <tr><td><code>.card-media img</code></td><td>Imagen dentro del bloque de medios</td><td>Básico (0,0,2)</td><td><code>.card-media img { object-fit:cover }</code></td></tr>
+        <tr><td><code>.card:hover</code></td><td>Estado hover de la tarjeta para elevarla</td><td>Básico (0,1,1)</td><td><code>.card:hover { transform:... }</code></td></tr>
+        <tr><td><code>:is(.card, .panel) &gt; .body</code></td><td>Selecciona el cuerpo de tarjeta o panel a la vez</td><td>Avanzado</td><td><code>:is(.card,.panel) &gt; .body { }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Valores clave</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>auto</code></td><td>Reparte el espacio libre por igual en los márgenes</td><td>Centra la caja dentro de su contenedor</td><td><code>margin-inline:auto</code></td></tr>
+        <tr><td><code>border-box</code></td><td>Modelo de caja donde el ancho incluye border y padding</td><td>Anchuras predecibles sin desbordes</td><td>Reset global y componentes</td></tr>
+        <tr><td><code>cover</code></td><td>Valor de <code>object-fit</code> que recorta sin deformar</td><td>Miniatura rectangular y nítida</td><td>Imágenes de tarjetas</td></tr>
+        <tr><td><code>clamp()</code></td><td>Función fluida con mínimo, preferido y máximo</td><td>Padding que crece con la pantalla</td><td><code>padding-inline:clamp(1rem,3vw,2rem)</code></td></tr>
+        <tr><td><code>center</code></td><td>Valor de alineación en Grid/Flex</td><td>Contenido centrado en el eje indicado</td><td><code>place-items:center</code></td></tr>
+        <tr><td><code>14px</code> (radius)</td><td>Radio pequeño de esquinas</td><td>Esquinas suaves tipo tarjeta</td><td>Cards y paneles</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quiz-box" data-quiz="cajas">
+    <div class="quiz-header"><i class="fa fa-lightbulb"></i> Comprueba lo aprendido · Cajas, tarjetas y contenedores</div>
+    <div class="quiz-question" data-id="q1"><p class="quiz-q">¿Cómo se centra horizontalmente un contenedor de ancho máximo?</p><label class="quiz-opt"><input type="radio" name="cajas-q1" value="a">Con <code>text-align:center</code>.<br></label><label class="quiz-opt"><input type="radio" name="cajas-q1" value="b">Con <code>margin-inline:auto</code> y <code>max-width</code>.<br></label><label class="quiz-opt"><input type="radio" name="cajas-q1" value="c">Con <code>width:100%</code>.<br></label></div>
+    <div class="quiz-question" data-id="q2"><p class="quiz-q">¿Qué efecto tiene <code>box-sizing: border-box</code>?</p><label class="quiz-opt"><input type="radio" name="cajas-q2" value="a">El ancho incluye padding y borde.<br></label><label class="quiz-opt"><input type="radio" name="cajas-q2" value="b">Elimina el padding del elemento.<br></label><label class="quiz-opt"><input type="radio" name="cajas-q2" value="c">Solo centra la caja.<br></label></div>
+    <div class="quiz-question" data-id="q3"><p class="quiz-q">¿Qué empuja la acción de una tarjeta al fondo?</p><label class="quiz-opt"><input type="radio" name="cajas-q3" value="a"><code>position:absolute; bottom:0</code>.<br></label><label class="quiz-opt"><input type="radio" name="cajas-q3" value="b"><code>margin-top:auto</code> en un contenedor flex en columna.<br></label><label class="quiz-opt"><input type="radio" name="cajas-q3" value="c"><code>padding-bottom:auto</code>.<br></label></div>
+    <div class="quiz-actions"><button class="btn-check-answers" onclick="checkQuiz('cajas')"><i class="fa fa-check"></i> Comprobar respuestas</button><button class="btn-reset-quiz" onclick="resetQuiz('cajas')"><i class="fa fa-rotate-left"></i> Resetear</button></div>
+    <div class="quiz-result" id="cajas-result" role="status" aria-live="polite"></div>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="headers-navbars.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Headers y Navbars</strong></span></a><a class="pag-link next" href="floats.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Floats & Clear</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

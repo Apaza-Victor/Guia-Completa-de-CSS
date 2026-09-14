@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Print CSS · Layout y Posicionamiento | CSS Master Guide</title>
+<meta name="description" content="Lección Print CSS del módulo Layout y Posicionamiento de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-th-large"></i> Layout y Posicionamiento</a>
+  <span class="sep">/</span>
+  <span class="current">Print CSS</span>
+</nav>
+
+<section id="print" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon amber"><i class="fa fa-print"></i></div>
+    <div style="flex:1"><div class="section-num">30 · Print CSS</div><h2 class="section-title">CSS para Impresión</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('print',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>Facturas, tickets, recibos y reportes PDF generados desde HTML necesitan reglas específicas para impresión, distintas de las de pantalla.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">@media print {
+  /* Ocultar elementos innecesarios al imprimir */
+  nav, footer, .no-print, button { display: none; } /* quita la interfaz en papel */
+
+  /* Forzar colores de fondo (algunos navegadores los omiten) */
+  * { print-color-adjust: exact; -webkit-print-color-adjust: exact; } /* conserva los fondos al imprimir */
+
+  /* Saltos de página controlados */
+  .pagina { page-break-after: always; } /* salto de página tras cada bloque */
+  h2, h3   { page-break-after: avoid; }   /* evita título huérfano */
+  table, img { page-break-inside: avoid; } /* evita partir tablas e imágenes */
+
+  /* Tamaño de página */
+  @page { size: A4; margin: 2cm; } /* papel A4 con márgenes de 2 cm */
+
+  /* Mostrar la URL de los links en el PDF */
+  a::after { content: " (" attr(href) ")"; font-size: .7em; } /* imprime la dirección tras cada enlace */
+
+  body { font-size: 12pt; color: #000; background: #fff; } /* texto legible sobre blanco */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Aplica reglas solo al imprimir o exportar a PDF: oculta la interfaz y controla saltos de página.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>@media</code> print, <code>display</code>: <code>none</code>, <code>page-break-after</code>/inside, <code>@page</code> y <code>print-color-adjust</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para que facturas, tickets y reportes salgan limpios y legibles en papel.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Vista previa simulada de impresión</div>
+    <div class="print-preview-frame">
+      <span class="no-print-tag"><i class="fa fa-eye-slash"></i> Este botón tiene class="no-print" — no aparecería al imprimir</span>
+      <h3 style="margin:.5rem 0;font-size:1rem;">Factura #00123</h3>
+      <p style="color:#475569;">Cliente: Empresa Demo S.A.<br>Fecha: 30/06/2026</p>
+      <table style="width:100%;border-collapse:collapse;margin-top:.8rem;font-size:.8rem;">
+        <tr style="border-bottom:1px solid #ccc;"><td style="padding:.4rem 0;">Producto A</td><td style="text-align:right;">$120.00</td></tr>
+        <tr style="border-bottom:1px solid #ccc;"><td style="padding:.4rem 0;">Producto B</td><td style="text-align:right;">$80.00</td></tr>
+      </table>
+    </div>
+  </div>
+<div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p><code>@media print</code> contiene las reglas que solo se aplican al imprimir o exportar a PDF: ocultar la interfaz, controlar los saltos de página y garantizar que colores e hipervínculos se vean bien en el papel.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">@media print {
+  nav, footer, .no-print { display: none; }     /* quita la interfaz en papel */
+  * { print-color-adjust: exact; }              /* conserva los fondos */
+
+  .factura { page-break-after: always; }        /* salto de página forzado */
+  table, img { page-break-inside: avoid; }      /* no parte tablas ni fotos */
+  h2, h3 { break-after: avoid; }                /* títulos no huérfanos */
+
+  @page { size: A4; margin: 2cm; }              /* tamaño de papel y márgenes */
+  a::after { content: " (" attr(href) ")"; }    /* URL de cada enlace */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Aplica sus reglas solo al imprimir o al guardar en PDF, dejando pantalla y papel con estilos distintos.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>@media print</code>, <code>display: none</code>, <code>page-break-*</code> (y su variante moderna <code>break-*</code>), <code>@page</code> y <code>print-color-adjust: exact</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para que facturas, tickets, recibos y reportes salgan limpios, legibles y sin desperdiciar tinta.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Vista previa simulada de impresión</div>
+    <div class="print-preview-frame">
+      <span class="no-print-tag"><i class="fa fa-eye-slash"></i> class="no-print" — no aparece al imprimir</span>
+      <h3 style="margin:.5rem 0;font-size:1rem;">Recibo #0099</h3>
+      <p style="color:#475569;">Este bloque usa page-break-inside: avoid para que tablas y encabezados no queden partidos entre páginas.</p>
+      <table style="width:100%;border-collapse:collapse;margin-top:.8rem;font-size:.8rem;">
+        <tr style="border-bottom:1px solid #ccc;"><td style="padding:.4rem 0;">Servicio</td><td style="text-align:right;">$45.00</td></tr>
+        <tr style="border-bottom:1px solid #ccc;"><td style="padding:.4rem 0;">Impuestos</td><td style="text-align:right;">$4.50</td></tr>
+      </table>
+    </div>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>Header/nav:</strong> oculta toda la interfaz (<code>nav</code>, <code>footer</code>, botones, <code>.no-print</code>) y deja solo el bloque imprimible.</li>
+      <li><strong>Cajas y tarjetas:</strong> aplica <code>page-break-inside: avoid</code> a tablas, facturas e imágenes para que no se partan entre páginas.</li>
+      <li><strong>Formularios y reportes:</strong> declara <code>@page { size: A4; margin: 2cm }</code> y añade <code>a::after</code> para mostrar las URLs en los PDF.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Prefiere <code>break-before</code>, <code>break-after</code> y <code>break-inside</code> (sintaxis moderna) sobre <code>page-break-*</code>, salvo en navegadores antiguos.</li>
+    <li>Usa <code>print-color-adjust: exact</code> solo donde el color importe (logos, resaltados); cada área de color cuesta tinta.</li>
+    <li>Error común: ocultar con <code>display: none</code> el formulario de pago o las columnas principales y olvidar que entonces el documento imprime vacío.</li>
+    <li>Prueba la salida con la vista previa de impresión de cada navegador: el soporte de <code>@page</code> y de los saltos varía entre motores.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>print-color-adjust</code></td><td>Conserva los colores de fondo y de primer plano al imprimir o exportar a PDF.</td><td><code>economy, exact</code></td><td><code>print-color-adjust: exact</code></td></tr>
+        <tr><td><code>break-before</code> / <code>break-after</code></td><td>Fuerza o evita un salto de página antes o después del elemento (sintaxis moderna).</td><td><code>auto, avoid, page, always, left, right</code></td><td><code>break-after: page</code></td></tr>
+        <tr><td><code>break-inside</code></td><td>Evita que el contenido de un elemento (tabla, imagen) se divida entre dos páginas.</td><td><code>auto, avoid</code></td><td><code>break-inside: avoid</code></td></tr>
+        <tr><td><code>page-break-after</code></td><td>Versión heredada (legacy) de <code>break-after</code> para forzar saltos.</td><td><code>auto, always, avoid, left, right</code></td><td><code>page-break-after: always</code></td></tr>
+        <tr><td><code>page-break-inside</code></td><td>Versión heredada de <code>break-inside</code>.</td><td><code>auto, avoid</code></td><td><code>page-break-inside: avoid</code></td></tr>
+        <tr><td><code>orphans</code></td><td>Mínimo de líneas de un párrafo que deben quedar al comienzo de una página.</td><td><code>2, 3</code></td><td><code>orphans: 3</code></td></tr>
+        <tr><td><code>widows</code></td><td>Mínimo de líneas que deben quedar al final de una página.</td><td><code>2, 3</code></td><td><code>widows: 2</code></td></tr>
+        <tr><td><code>size</code></td><td>Tamaño y orientación del papel, declarados dentro de <code>@page</code>.</td><td><code>A4, letter, landscape, portrait</code></td><td><code>@page { size: A4 portrait; }</code></td></tr>
+        <tr><td><code>margin</code></td><td>Márgenes de la caja de página, declarados dentro de <code>@page</code>.</td><td><code>2cm, 1in, 20mm</code></td><td><code>@page { margin: 2cm; }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>@media print</code></td><td>Regla condicional que solo aplica sus estilos al imprimir o exportar a PDF.</td><td>Regla at · media</td><td><code>@media print { nav { display: none; } }</code></td></tr>
+        <tr><td><code>@page</code></td><td>Define la caja de página: tamaño, margen y comportamiento de los saltos.</td><td>Regla at · página</td><td><code>@page { size: A4; margin: 2cm; }</code></td></tr>
+        <tr><td><code>@page :first</code></td><td>Selecciona la primera página del documento para personalizarla.</td><td>Nivel de página</td><td><code>@page :first { margin-top: 3cm; }</code></td></tr>
+        <tr><td><code>a::after</code></td><td>Pseudo-elemento que en impresión muestra la URL del enlace tras el texto.</td><td>Pseudo-elemento · (0,0,1)</td><td><code>a::after { content: " (" attr(href) ")"; }</code></td></tr>
+        <tr><td><code>nav, footer, .no-print</code></td><td>Lista de elementos de interfaz que se ocultan para dejar solo el contenido.</td><td>Lista de selectores</td><td><code>nav, footer, .no-print { display: none; }</code></td></tr>
+        <tr><td><code>h2, h3</code></td><td>Encabezados que no deben quedar huérfanos al pie de una página.</td><td>Lista de elementos · (0,0,1)</td><td><code>h2, h3 { break-after: avoid; }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>always</code></td><td>Salto de página forzado (legacy de <code>page-break-*</code>).</td><td>Cada bloque empieza en una página nueva.</td><td>Facturas y secciones que no deben solaparse.</td></tr>
+        <tr><td><code>avoid</code></td><td>Pide al navegador no partir el elemento entre páginas.</td><td>El bloque se mueve entero a la siguiente página.</td><td>Tablas, imágenes y bloques con encabezado.</td></tr>
+        <tr><td><code>page</code></td><td>Salto a un tipo de página concreto (sintaxis moderna de <code>break-*</code>).</td><td>Genera un salto explícito antes o después.</td><td>Preferible sobre <code>always</code> en CSS nuevo.</td></tr>
+        <tr><td><code>left</code> / <code>right</code></td><td>Dirige el salto a una página impar o par.</td><td>Alinea el contenido a la cara correcta.</td><td>Documentos a dos caras y libros.</td></tr>
+        <tr><td><code>auto</code></td><td>Respeta el flujo natural de paginado.</td><td>El navegador decide dónde partir.</td><td>Valor por defecto; se reinstaura si hace falta.</td></tr>
+        <tr><td><code>A4</code> / <code>letter</code></td><td>Tamaños de papel estándar en <code>@page { size: ... }</code>.</td><td>Define las dimensiones de la página impresa.</td><td>Documentos universales o por región.</td></tr>
+        <tr><td><code>landscape</code> / <code>portrait</code></td><td>Orientación de la página en <code>size</code>.</td><td>Rota el lienzo según la naturaleza del contenido.</td><td>Tablas anchas en apaisado, informes en vertical.</td></tr>
+        <tr><td><code>exact</code></td><td>Valor de <code>print-color-adjust</code> para conservar fondos.</td><td>Fuerza a imprimir los colores de fondo.</td><td>Logotipos y resaltados que deben verse.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="container-queries.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Container Queries</strong></span></a><span></span></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

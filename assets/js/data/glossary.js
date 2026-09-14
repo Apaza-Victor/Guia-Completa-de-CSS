@@ -1,0 +1,105 @@
+/* ══════════════════════════════════════
+   CSS MASTER GUIDE · GLOSSARY DATA
+   Términos y categorías del glosario.
+══════════════════════════════════════ */
+
+// ── GLOSARIO CSS ──────────────────────────
+const GLOSSARY = [
+  // Básico
+  {t:'CSS',c:'Básico',d:'Cascading Style Sheets: lenguaje que define la presentación visual de documentos HTML.'},
+  {t:'Cascada',c:'Básico',d:'Algoritmo que resuelve qué regla gana cuando varias afectan al mismo elemento (origen, capas, especificidad, orden).'},
+  {t:'Regla CSS',c:'Básico',d:'Unidad básica formada por selector y bloque de declaraciones entre llaves.'},
+  {t:'Declaración',c:'Básico',d:'Pareja propiedad: valor dentro de una regla, terminada en punto y coma.'},
+  {t:'Propiedad',c:'Básico',d:'Aspecto modificable de un elemento (color, margin, display…).'},
+  {t:'Valor',c:'Básico',d:'Dato que se asigna a una propiedad (rojo, 16px, flex…).'},
+  {t:'At-rule',c:'Básico',d:'Instrucción que empieza con @ (como @media, @layer, @font-face).'},
+  {t:'Especificidad',c:'Básico',d:'Peso que determina qué regla gana: id > clase/atributo > etiqueta.'},
+  {t:'Heredación',c:'Básico',d:'Propiedades como color o font modifican a los descendientes si no las sobrescriben.'},
+  {t:'!important',c:'Básico',d:'Modificador que eleva una declaración por encima de la especificidad (úsalo con moderación).'},
+  {t:'Box Model',c:'Básico',d:'Modelo de caja: content, padding, border y margin definen el tamaño y espaciado de todo elemento.'},
+  {t:'User Agent',c:'Básico',d:'Hoja de estilos por defecto que aplica el navegador (a la que los resets igualan).'},
+  {t:'Reset',c:'Básico',d:'Hoja de estilos que elimina los defaults del navegador para partir de cero.'},
+  // Selectores
+  {t:'Selector',c:'Selectores',d:'Patrón que indica a qué elementos se aplica una regla.'},
+  {t:'Clase',c:'Selectores',d:'Selector .nombre que agrupa elementos reutilizables.'},
+  {t:'ID',c:'Selectores',d:'Selector #nombre único en la página; especificidad muy alta.'},
+  {t:'Universal',c:'Selectores',d:'Selector * que alcanza a todos los elementos.'},
+  {t:'Pseudo-clase',c:'Selectores',d:'Estado del elemento (:hover, :focus, :nth-child…).'},
+  {t:'Pseudo-elemento',c:'Selectores',d:'Parte del elemento (::before, ::after, ::selection…).'},
+  {t:'Combinador',c:'Selectores',d:'Conector entre selectores: descendente (espacio), hijo (>), hermano (+ o ~).'},
+  {t:'Atributo',c:'Selectores',d:'Selector [attr=valor] que apunta a elementos según sus atributos.'},
+  {t:'Ampersand (&)',c:'Selectores',d:'Símbolo que referencia al selector padre en nesting.'},
+  // Layout
+  {t:'Display',c:'Layout',d:'Propiedad que define cómo se genera la caja: block, inline, flex, grid, none…'},
+  {t:'Block',c:'Layout',d:'Caja apilada verticalmente que ocupa todo el ancho disponible.'},
+  {t:'Inline',c:'Layout',d:'Caja en línea dentro del texto; ignora width/height y margenes verticales.'},
+  {t:'Flexbox',c:'Layout',d:'Sistema de layout unidimensional con dirección de fila o columna.'},
+  {t:'Grid',c:'Layout',d:'Sistema de layout bidimensional con filas y columnas explícitas.'},
+  {t:'Gap',c:'Layout',d:'Espacio entre elementos hijo (soporta filas y columnas en grid/flex).'},
+  {t:'Position',c:'Layout',d:'Propiedad que controla el posicionamiento: static, relative, absolute, fixed, sticky.'},
+  {t:'Z-index',c:'Layout',d:'Orden de apilamiento de elementos que se superponen.'},
+  {t:'Subgrid',c:'Layout',d:'Grid anidado que hereda las pistas del grid padre (grid-template: subgrid).'},
+  {t:'Aspect-ratio',c:'Layout',d:'Propiedad que fija la proporción de un elemento sin depender del contenido.'},
+  {t:'Containment',c:'Layout',d:'Técnica que aísla el render de un subárbol (contain: layout paint style size).'},
+  {t:'Container',c:'Layout',d:'Elemento con container-type desde el que responden las container queries.'},
+  // Color
+  {t:'Hex',c:'Color',d:'Color en hexadecimal: #ff8800 (rojo, verde, azul).'},
+  {t:'RGB / RGBA',c:'Color',d:'Color por canales rojo-verde-azul; RGBA añade canal alpha de transparencia.'},
+  {t:'HSL / HSLA',c:'Color',d:'Color por tono-saturación-luminosidad, más intuitivo para variantes.'},
+  {t:'Opacidad',c:'Color',d:'Transparencia del elemento completo con opacity (0 a 1).'},
+  {t:'Gradiente',c:'Color',d:'Transición de colores con linear-gradient(), radial-gradient() o conic-gradient().'},
+  {t:'color-mix()',c:'Color',d:'Función que mezcla dos colores en un espacio de color específico.'},
+  {t:'currentColor',c:'Color',d:'Palabra clave que toma el valor de la propiedad color del elemento.'},
+  // Tipografía
+  {t:'Font-family',c:'Tipografía',d:'Pila de tipografías que decide la fuente a usar con fallbacks.'},
+  {t:'Font-weight',c:'Tipografía',d:'Grosor del texto: normal (400), bold (700) o valores 100–900.'},
+  {t:'Line-height',c:'Tipografía',d:'Altura de línea: sin unidad hereda proporción (1.5 ≈ 150%).'},
+  {t:'Letter-spacing',c:'Tipografía',d:'Espaciado entre letras (tracking) en unidades de longitud.'},
+  {t:'@font-face',c:'Tipografía',d:'At-rule que registra una fuente personalizada y su ruta.'},
+  {t:'Fuente variable',c:'Tipografía',d:'Fuente con ejes interpolables (peso, ancho, inclinación) en un solo archivo.'},
+  {t:'text-wrap',c:'Tipografía',d:'Control del salto de línea: balance equilibra los renglones, pretty optimiza párrafos.'},
+  // Unidades
+  {t:'px',c:'Unidades',d:'Píxel absoluto: mínimo controlable y predecible.'},
+  {t:'rem',c:'Unidades',d:'Relativa al font-size de la raíz (16px por defecto).'},
+  {t:'em',c:'Unidades',d:'Relativa al font-size del elemento (se compone en cascada).'},
+  {t:'%',c:'Unidades',d:'Relativa al contenedor padre o a la propiedad correspondiente.'},
+  {t:'vw / vh',c:'Unidades',d:'Porcentaje del viewport: 1vw = 1% del ancho, 1vh = 1% del alto.'},
+  {t:'fr',c:'Unidades',d:'Fracción del espacio restante en CSS Grid.'},
+  {t:'ch',c:'Unidades',d:'Ancho del carácter "0" de la fuente; ideal para medir texto.'},
+  {t:'cqi / cqb',c:'Unidades',d:'Unidades relativas al container query (inline o block del contenedor).'},
+  // Efectos
+  {t:'Transition',c:'Efectos',d:'Transición suave entre dos estados de una propiedad.'},
+  {t:'Animation',c:'Efectos',d:'Secuencia de fotogramas definida con @keyframes.'},
+  {t:'@keyframes',c:'Efectos',d:'At-rule que declara los pasos (from/to o porcentajes) de una animación.'},
+  {t:'Transform',c:'Efectos',d:'Función de transformación: translate, rotate, scale, skew, perspective.'},
+  {t:'Filter',c:'Efectos',d:'Efectos visuales: blur, brightness, contrast, grayscale, drop-shadow…'},
+  {t:'Backdrop-filter',c:'Efectos',d:'Filtro aplicado sobre lo que está detrás del elemento (glassmorphism).'},
+  {t:'Clip-path',c:'Efectos',d:'Recorte del elemento con formas (circle, polygon, path…).'},
+  {t:'Mask',c:'Efectos',d:'Transparencia del elemento mediante una imagen o gradiente.'},
+  {t:'Box-shadow',c:'Efectos',d:'Sombra exterior (o interior) de una caja.'},
+  {t:'cubic-bezier',c:'Efectos',d:'Curva que define la velocidad de una transición o animación.'},
+  // Moderno
+  {t:'Variable CSS',c:'Moderno',d:'Custom property --nombre que se reutiliza con var() (global en :root).'},
+  {t:'var()',c:'Moderno',d:'Función que lee una custom property con fallback opcional.'},
+  {t:'@property',c:'Moderno',d:'Registro de custom properties tipadas para poder animarlas.'},
+  {t:'Nesting',c:'Moderno',d:'Anidación nativa de selectores sin preprocesadores.'},
+  {t:'@layer',c:'Moderno',d:'Capas de cascada que ordenan la prioridad del CSS por nivel.'},
+  {t:'Logical Properties',c:'Moderno',d:'Propiedades físicas/abstractas (margin-inline, padding-block) que respetan el modo de escritura.'},
+  {t:'calc()',c:'Moderno',d:'Operaciones aritméticas entre unidades distintas.'},
+  {t:'clamp()',c:'Moderno',d:'Valor fluido acotado: clamp(min, preferido, max).'},
+  {t:'min() / max()',c:'Moderno',d:'Eligen el menor o mayor de varios valores declarados.'},
+  {t:'Content-visibility',c:'Moderno',d:'Optimización que difiere el render del contenido fuera de pantalla.'},
+  // Responsive
+  {t:'Media Query',c:'Responsive',d:'Consulta @media que aplica estilos según viewport, orientación, preferencias…'},
+  {t:'Breakpoint',c:'Responsive',d:'Punto donde cambia el layout según el ancho de pantalla.'},
+  {t:'Mobile First',c:'Responsive',d:'Estrategia que diseña para móvil y escala con min-width.'},
+  {t:'Container Query',c:'Responsive',d:'Consulta @container que responde al tamaño del contenedor, no de la pantalla.'},
+  {t:'Viewport',c:'Responsive',d:'Área visible del navegador; el meta viewport la configura en móviles.'},
+  {t:'Print CSS',c:'Responsive',d:'Estilos @media print para que la página se imprima bien.'},
+  {t:'Accesibilidad',c:'Responsive',d:'Práctica que garantiza el uso por todas las personas: contraste, focus, aria y prefers-*. '},
+];
+
+const GLOSS_CATS = {
+  'Básico':'#3b82f6','Selectores':'#06b6d4','Layout':'#0ea5e9','Color':'#ec4899',
+  'Tipografía':'#f59e0b','Unidades':'#10b981','Efectos':'#f43f5e','Moderno':'#60a5fa','Responsive':'#14b8a6',
+};

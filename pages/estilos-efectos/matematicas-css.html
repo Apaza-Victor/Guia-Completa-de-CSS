@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Matemáticas CSS avanzadas · UI: Interfaz, Efectos y CSS Moderno | CSS Master Guide</title>
+<meta name="description" content="Lección Matemáticas CSS avanzadas del módulo UI: Interfaz, Efectos y CSS Moderno de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-window-restore"></i> UI: Interfaz, Efectos y CSS Moderno</a>
+  <span class="sep">/</span>
+  <span class="current">Matemáticas CSS avanzadas</span>
+</nav>
+
+<section id="matematicas" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon violet"><i class="fa fa-calculator"></i></div>
+    <div style="flex:1"><div class="section-num">66 · Matemáticas CSS avanzadas</div><h2 class="section-title">round(), mod(), rem() y funciones trigonométricas</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~8 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('matematicas',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>Más allá de <code>calc()</code>, <code>min()</code> y <code>max()</code>, CSS ofrece funciones para <strong>redondear</strong>, calcular <strong>módulo y resto</strong>, y un conjunto <strong>trigonométrico</strong> y <strong>exponencial</strong> completo. Son ideales para layouts fluidos, sombras dinámicas y patrones generados sin JavaScript.</p>
+
+  <div class="h2">round(), mod() y rem(): números exactos</div>
+  <p>Controlan el resultado de una operación: <code>round()</code> lo redondea al mayor/menor múltiplo de un paso, y <code>mod()</code>/<code>rem()</code> devuelven el resto de una división (la diferencia: <code>mod</code> conserva el signo del divisor, <code>rem</code> el del dividendo).</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.grid-scroll { width: round(92vw, 2px); }        /* 92vw redondeado a múltiplo de 2px */
+.cards      { gap: clamp(8px, 2vw, 24px); }      /* fluido con límites */
+.item       { order: mod(var(--i), 4); }                   /* desfase cíclico por índice 0-3 */
+.stripes    { background: repeating-linear-gradient(90deg,
+              #fff 0 round(10px, 2px), #eee round(10px, 2px) calc(round(10px, 2px) * 2)); }
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd><code>round(valor, paso)</code> aproxima a un múltiplo; <code>mod(valor1, valor2)</code> y <code>rem(valor1, valor2)</code> dan el resto exacto con signo.</dd>
+      <dt>¿Qué se usa?</dt><dd>Estrategia <code>round(nearest|up|down|to-zero)</code>: <code>round(nearest, x, s)</code>, <code>round(up, x, s)</code>…</dd>
+      <dt>¿Para qué sirve?</dt><dd>Anclar tamaños a una cuadrícula, alinear patrones repetibles y distribuir elementos sin saltos extraños.</dd>
+    </dl>
+  </div>
+
+  <div class="demo-box" data-aos="fade-up">
+    <div class="demo-label">round() en acción: la barra se alinea a múltiplos de 16px</div>
+    <div style="display:grid;gap:.8rem;">
+      <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.8rem;">
+        <small style="color:var(--text-muted);">width: 100% → 74%</small>
+        <div style="height:22px;border-radius:6px;width:74%;background:linear-gradient(90deg,#3b82f6,#06b6d4);"></div>
+      </div>
+      <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.8rem;">
+        <small style="color:var(--text-muted);">width: round(74%, 16px) → se ancla a la rejilla</small>
+        <div style="height:22px;border-radius:6px;width:74%;width:round(74%, 16px);background:linear-gradient(90deg,#6366f1,#a855f7);"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="h2">Trigonometría: sin(), cos(), tan(), atan2()</div>
+  <p>Las funciones trigonométricas operan en grados o radianes y devuelven <code>&lt;length&gt;</code>/<code>&lt;number&gt;</code>: combínalas con <code>offset-path</code>, <code>translate()</code> y variables para mover puntos, rotar capas o dibujar ruedas de colores.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">:root { --ang: 40deg; }
+.punto {
+  /* orbita un punto a 120px del centro usando el ángulo */
+  transform: translate(calc(cos(var(--ang)) * 120px), calc(sin(var(--ang)) * 120px));
+}
+.flecha { rotate: calc(atan2(var(--dy), var(--dx))); }  /* apunta hacia el vector */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd><code>sin()</code>, <code>cos()</code>, <code>tan()</code> calculan razones trigonométricas; <code>asin()</code>/<code>acos()</code>/<code>atan()</code>/<code>atan2()</code> sus inversas.</dd>
+      <dt>¿Qué se usa?</dt><dd>Argumentos en grados (<code>deg</code>), radianes (<code>rad</code>) o giros (<code>turn</code>).</dd>
+      <dt>¿Para qué sirve?</dt><dd>Órbitas, punteros, patrones radiales y layouts que giran alrededor de un punto.</dd>
+    </dl>
+  </div>
+
+  <div class="demo-box" data-aos="fade-up">
+    <div class="demo-label">12 puntos orbitando: posicionamiento con sin() y cos()</div>
+    <div style="position:relative;height:190px;border-radius:var(--radius-sm);background:var(--bg-2);border:1px solid var(--border);display:grid;place-items:center;">
+      <div style="position:relative;width:150px;height:150px;">
+        <div style="position:absolute;inset:0;border-radius:50%;border:1px dashed var(--border);"></div>
+        <div style="position:absolute;top:50%;left:50%;width:10px;height:10px;border-radius:50%;background:var(--accent);transform:translate(-50%,-50%);"></div>
+        <div style="position:absolute;top:50%;left:50%;width:14px;height:14px;border-radius:50%;background:#f43f5e;transform:translate(-50%,-50%) translate(calc(cos(0deg)*65px), calc(sin(0deg)*65px));"></div>
+        <div style="position:absolute;top:50%;left:50%;width:14px;height:14px;border-radius:50%;background:#f59e0b;transform:translate(-50%,-50%) translate(calc(cos(45deg)*65px), calc(sin(45deg)*65px));"></div>
+        <div style="position:absolute;top:50%;left:50%;width:14px;height:14px;border-radius:50%;background:#22c55e;transform:translate(-50%,-50%) translate(calc(cos(90deg)*65px), calc(sin(90deg)*65px));"></div>
+        <div style="position:absolute;top:50%;left:50%;width:14px;height:14px;border-radius:50%;background:#06b6d4;transform:translate(-50%,-50%) translate(calc(cos(135deg)*65px), calc(sin(135deg)*65px));"></div>
+        <div style="position:absolute;top:50%;left:50%;width:14px;height:14px;border-radius:50%;background:#a855f7;transform:translate(-50%,-50%) translate(calc(cos(180deg)*65px), calc(sin(180deg)*65px));"></div>
+        <div style="position:absolute;top:50%;left:50%;width:14px;height:14px;border-radius:50%;background:#ec4899;transform:translate(-50%,-50%) translate(calc(cos(225deg)*65px), calc(sin(225deg)*65px));"></div>
+        <div style="position:absolute;top:50%;left:50%;width:14px;height:14px;border-radius:50%;background:#facc15;transform:translate(-50%,-50%) translate(calc(cos(270deg)*65px), calc(sin(270deg)*65px));"></div>
+        <div style="position:absolute;top:50%;left:50%;width:14px;height:14px;border-radius:50%;background:#34d399;transform:translate(-50%,-50%) translate(calc(cos(315deg)*65px), calc(sin(315deg)*65px));"></div>
+      </div>
+    </div>
+    <p style="font-size:.78rem;color:var(--text-muted);margin-top:.6rem;">Cada punto se coloca con <code>translate(calc(cos(θ)*r), calc(sin(θ)*r))</code> sobre el centro.</p>
+  </div>
+
+  <div class="h2">Exponenciales y raíces: exp(), log(), pow(), sqrt(), hypot()</div>
+  <p>El kit matemático se completa con logaritmos (ideales para detalles tipográficos elegantes), potencias y el cómputo de la <em>hipotenusa</em> a partir de dos catetos.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.zoom  { transform: scale(pow(1.1, var(--paso))); }   /* escala ergonómica 1.1^n */
+.dist  { width: hypot(var(--dx), var(--dy)); }         /* distancia raíz de cuadrado */
+.ease  { font-size: calc(10px * exp(var(--k))); }      /* crecimiento exponencial */
+.scale { height: calc(20px * sqrt(var(--n))); }        /* proporción cuadrática */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd><code>pow(a,b)</code>=a^b, <code>sqrt(a)</code>, <code>exp(x)</code>=e^x, <code>log(x [,base])</code> y <code>hypot(a,b,...)</code>=raíz de la suma de cuadrados.</dd>
+      <dt>¿Qué se usa?</dt><dd>Todas devuelven <code>&lt;number&gt;</code> o <code>&lt;length&gt;</code> según los argumentos y se combinan dentro de <code>calc()</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Escalas atómicas, jerarquías tipográficas y cálculo de distancias en layouts dinámicos.</dd>
+    </dl>
+  </div>
+
+  <div class="demo-box" data-aos="fade-up">
+    <div class="demo-label">Tipografía fluida con clamp(): nunca menor de 1.1rem ni mayor de 3.2rem</div>
+    <div style="display:grid;gap:.5rem;text-align:center;">
+      <div style="font-size:clamp(1.1rem, 2vw + .8rem, 3.2rem);font-weight:800;background:linear-gradient(90deg,var(--accent),var(--accent-2));-webkit-background-clip:text;background-clip:text;color:transparent;">Título fluido</div>
+      <div style="font-size:clamp(1.1rem, 2vw + .8rem, 3.2rem);font-weight:800">Clamp: fijo el mínimo, el ideal y el máximo</div>
+      <small style="color:var(--text-muted);">Redimensiona la ventana: el texto crece <code>2vw</code> por cada punto del viewport hasta tocar los límites.</small>
+    </div>
+  </div>
+
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> Limita el uso de estas funciones dentro de <code>@supports (round(1px, 1px))</code>, <code>@supports (sin(1deg))</code>… y aporta un fallback plano. Además, son animables si viven dentro de <code>--*</code> custom properties registradas con <code>@property</code>.</span></div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> Dividir por cero (<code>mod(0, 0)</code>) invalida la declaración; recuerda que <code>calc()</code> también exige espacio en los operadores <code>+</code> y <code>-</code>. Y no apliques CSS exóticas sin comprobar soporte: un bloque inválido se descarta entero y puede romper el layout base.</span></div>
+
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p>Las funciones matemáticas de CSS convierten valores planos en <strong>cálculos vivos</strong> que el navegador resuelve al renderizar. <code>round(valor, paso)</code> ancla un tamaño a una rejilla de medida (base de los sistemas de diseño) y <code>clamp()</code> da tipografía fluida con límites: son las dos funciones clave para alinear y escalar sin JavaScript.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Anclar a la rejilla del diseño (paso 16px) */
+.progress { width: round(92%, 16px); }  /* 92% redondeado al múltiplo de 16px más cercano */
+
+/* Tipografía fluida con mínimo y máximo */
+h2 { font-size: clamp(1.5rem, 3vw + .5rem, 2.5rem); }  /* entre 24px y 40px */
+
+/* Barra de repetición alineada a la misma rejilla */
+.stripes { background:
+  repeating-linear-gradient(90deg, #3b82f6 0 round(10px, 2px), #06b6d4 round(10px, 2px) calc(round(10px, 2px) * 2));
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd><code>round(valor, paso)</code> aproxima un valor al múltiplo más cercano de otro, y <code>clamp()</code> elige un valor intermedio entre dos límites; ambas devuelven un valor usable en cualquier propiedad numérica.</dd>
+      <dt>¿Qué se usa?</dt><dd>La estrategia <code>round(nearest|up|down|to-zero, valor, paso)</code> y la tríada <code>clamp(mín, ideal, máx)</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Mantener medidas coherentes con la cuadrícula del diseño, tipografías responsive y patrones repetibles perfectamente alineados.</dd>
+    </dl>
+  </div>
+  <div class="demo-box">
+    <div class="demo-label">round() en vivo: la barra se ajusta a múltiplos de 16px</div>
+    <div style="display:grid;gap:.8rem;">
+      <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.8rem;">
+        <small style="color:var(--text-muted);">width: 74% (valor suelto)</small>
+        <div style="height:20px;border-radius:6px;width:74%;background:linear-gradient(90deg,#3b82f6,#06b6d4);"></div>
+      </div>
+      <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:.8rem;">
+        <small style="color:var(--text-muted);">width: round(74%, 16px) (anclada a la rejilla)</small>
+        <div style="height:20px;border-radius:6px;width:74%;width:round(74%, 16px);background:linear-gradient(90deg,#6366f1,#a855f7);"></div>
+      </div>
+    </div>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>En el header o nav:</strong> usa <code>clamp()</code> para el tamaño de la marca y de los enlaces, y <code>round()</code> para alinear los paddings del menú a la cuadrícula.</li>
+      <li><strong>En cajas y tarjetas:</strong> anchos de tarjetas, progresos y offsets alineados con <code>round()</code> a un paso común (4, 8 o 16px) para que todo "encaje" visualmente.</li>
+      <li><strong>En el hero y botones:</strong> titulares y CTAs fluidos con <code>clamp()</code>, y sombras o posiciones con <code>round()</code> para que la composición respete la retícula en móvil y desktop.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Para combinaciones críticas (<code>round()</code>, <code>sin()</code>…), declara un fallback plano y protege la regla con <code>@supports</code>: un bloque inválido se descarta entero.</li>
+    <li>Si usas <code>calc()</code>, deja espacios obligatorios en <code>+</code> y <code>-</code> (no en <code>*</code>/<code>/</code>) o la declaración queda inválida.</li>
+    <li>Evita dividir entre cero con <code>mod()</code>/<code>rem()</code>; el resultado invalida toda la propiedad.</li>
+    <li>Estas funciones son animables si viven en custom properties registradas con <code>@property</code>; no intentes animar la llamada directa.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>width</code></td><td>Ancho del elemento; se ancla a múltiplos de una rejilla con <code>round()</code>.</td><td><code>round(92vw, 2px)</code>, <code>clamp()</code></td><td><code>width: round(92vw, 2px)</code></td></tr>
+        <tr><td><code>height</code></td><td>Alto calculado con proporciones cuadráticas (<code>sqrt()</code>).</td><td><code>calc(20px * sqrt(var(--n)))</code></td><td><code>height: calc(20px * sqrt(var(--n)))</code></td></tr>
+        <tr><td><code>gap</code></td><td>Separación fluida entre elementos del grid o flexbox.</td><td><code>clamp(8px, 2vw, 24px)</code></td><td><code>gap: clamp(8px, 2vw, 24px)</code></td></tr>
+        <tr><td><code>order</code></td><td>Orden de los ítems del grid; se puede desfasar con <code>mod()</code>.</td><td><code>mod(var(--i), 4)</code></td><td><code>order: mod(var(--i), 4)</code></td></tr>
+        <tr><td><code>transform</code></td><td>Deformaciones y movimiento; recibe <code>translate()</code> calculado con trigonometría.</td><td><code>translate(calc(cos(θ) * r), calc(sin(θ) * r))</code></td><td><code>transform: translate(calc(cos(40deg) * 120px), calc(sin(40deg) * 120px))</code></td></tr>
+        <tr><td><code>rotate</code></td><td>Rotación del elemento; apunta hacia un vector con <code>atan2()</code>.</td><td><code>calc(atan2(var(--dy), var(--dx)))</code></td><td><code>rotate: calc(atan2(var(--dy), var(--dx)))</code></td></tr>
+        <tr><td><code>scale</code></td><td>Escala del elemento con potencias encadenadas (<code>pow()</code>).</td><td><code>pow(1.1, var(--paso))</code></td><td><code>transform: scale(pow(1.1, var(--paso)))</code></td></tr>
+        <tr><td><code>font-size</code></td><td>Tamaño de letra fluido o de crecimiento exponencial.</td><td><code>clamp()</code>, <code>calc(10px * exp(var(--k)))</code></td><td><code>font-size: calc(10px * exp(var(--k)))</code></td></tr>
+        <tr><td><code>background</code></td><td>Fondos con patrones alineados a pasos exactos usando <code>round()</code>.</td><td><code>repeating-linear-gradient(90deg, ... round(10px, 2px))</code></td><td><code>background: repeating-linear-gradient(90deg, #fff 0 round(10px, 2px), #eee…)</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>:root</code></td><td>Pseudo-clase raíz donde se declaran los ángulos y variables auxiliares.</td><td>Máxima (0,1,0)</td><td><code>:root { --ang: 40deg }</code></td></tr>
+        <tr><td><code>.grid-scroll</code></td><td>Clase que usa <code>round()</code> para anclar el ancho a la rejilla.</td><td>Media (0,1,0)</td><td><code>.grid-scroll { width: round(92vw, 2px) }</code></td></tr>
+        <tr><td><code>.item</code></td><td>Ítem del grid cuyo orden se desfasa con <code>mod()</code>.</td><td>Media (0,1,0)</td><td><code>.item { order: mod(var(--i), 4) }</code></td></tr>
+        <tr><td><code>.punto</code></td><td>Clase que orbita un punto con <code>cos()</code> y <code>sin()</code>.</td><td>Media (0,1,0)</td><td><code>.punto { transform: translate(calc(cos(var(--ang)) * 120px), ...) }</code></td></tr>
+        <tr><td><code>.flecha</code></td><td>Clase que orienta un elemento hacia un vector con <code>atan2()</code>.</td><td>Media (0,1,0)</td><td><code>.flecha { rotate: calc(atan2(var(--dy), var(--dx))) }</code></td></tr>
+        <tr><td><code>@supports (round(1px, 1px))</code></td><td>Consulta que protege el uso de estas funciones ante navegadores antiguos.</td><td>Regla @, no selectora</td><td><code>@supports (round(1px, 1px)) { ... }</code></td></tr>
+        <tr><td><code>@property</code></td><td>Regla que registra variables numéricas para poder animar los resultados.</td><td>Regla @, no selectora</td><td><code>@property --i { syntax: "&lt;integer&gt;" }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>round()</code></td><td>Redondeo a un múltiplo.</td><td>Ajusta un valor al múltiplo más próximo de un paso dado.</td><td>Anclar medidas a una cuadrícula de 8 o 16 px.</td></tr>
+        <tr><td><code>mod()</code></td><td>Resto de la división.</td><td>Devuelve el resto conservando el signo del divisor.</td><td>Desfases cíclicos como órdenes de 0 a 3.</td></tr>
+        <tr><td><code>rem()</code></td><td>Resto de la división.</td><td>Idéntica al módulo pero conserva el signo del dividendo.</td><td>Aritmética donde el signo del resultado debe coincidir con el primer valor.</td></tr>
+        <tr><td><code>sin()</code></td><td>Seno trigonométrico.</td><td>Calcula la componente vertical de un ángulo.</td><td>Órbitas circulares junto a <code>cos()</code>.</td></tr>
+        <tr><td><code>cos()</code></td><td>Coseno trigonométrico.</td><td>Calcula la componente horizontal de un ángulo.</td><td>Posicionar puntos sobre una circunferencia.</td></tr>
+        <tr><td><code>tan()</code></td><td>Tangente trigonométrica.</td><td>Razón seno/coseno de un ángulo.</td><td>Pendientes y ángulos derivados de variables.</td></tr>
+        <tr><td><code>atan2()</code></td><td>Arcotangente de dos argumentos.</td><td>Devuelve el ángulo a partir de dos catetos.</td><td>Apunta un elemento hacia un punto o vector.</td></tr>
+        <tr><td><code>pow()</code></td><td>Potencia.</td><td>Eleva una base a un exponente (a^b).</td><td>Escalas geométricas tipo <code>1.1^n</code>.</td></tr>
+        <tr><td><code>sqrt()</code></td><td>Raíz cuadrada.</td><td>Inversa de la potencia al cuadrado.</td><td>Proporciones cuadradas y áreas.</td></tr>
+        <tr><td><code>exp()</code></td><td>Exponencial de base e.</td><td>Calcula e^x; crecimientos continuos.</td><td>Curvas tipográficas y easing suaves.</td></tr>
+        <tr><td><code>hypot()</code></td><td>Hipotenusa.</td><td>Raíz de la suma de cuadrados de todos sus argumentos.</td><td>Calcular distancias entre dos puntos.</td></tr>
+        <tr><td><code>abs()</code></td><td>Valor absoluto.</td><td>Devuelve la magnitud, siempre positiva.</td><td>Normalizar desviaciones y diferencias.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quiz-box" data-quiz="matematicas"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Matemáticas CSS</span><span class="quiz-score-badge" id="qscore-matematicas">0/3</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-matematicas"></div></div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="compatibilidad.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Compatibilidad y @supports</strong></span></a><span></span></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

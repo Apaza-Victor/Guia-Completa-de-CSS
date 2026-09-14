@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Accesibilidad CSS · UI: Interfaz, Efectos y CSS Moderno | CSS Master Guide</title>
+<meta name="description" content="Lección Accesibilidad CSS del módulo UI: Interfaz, Efectos y CSS Moderno de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-window-restore"></i> UI: Interfaz, Efectos y CSS Moderno</a>
+  <span class="sep">/</span>
+  <span class="current">Accesibilidad CSS</span>
+</nav>
+
+<section id="accesibilidad" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon teal"><i class="fa fa-universal-access"></i></div>
+    <div style="flex:1"><div class="section-num">55 · Accesibilidad</div><h2 class="section-title">Accesibilidad CSS: foco, contraste y movimiento</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('accesibilidad',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>El CSS también es accesibilidad: un foco visible para navegar por teclado, contrastes que cumplan AA/AAA, respeto a las preferencias de movimiento y contraste del usuario, y texto bien oculto para lectores de pantalla. Pequeños detalles que abren tu web a mucha más gente.</p>
+
+  <div class="h2">Estilos de foco</div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">:focus-visible {          /* solo cuando el foco viene del teclado */
+  outline: 3px solid #3b82f6; /* anillo visible en azul */
+  outline-offset: 2px;    /* separa el anillo del borde */
+}                         /* cierre */
+:focus:not(:focus-visible) { /* foco de raton: se rebaja el anillo */
+  outline: none;          /* sin anillo en clics de raton */
+}                         /* cierre */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Muestra un anillo grueso al navegar con teclado y lo omite al usar ratón.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>:focus-visible</code> y <code>:focus:not(:focus-visible)</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Dar pista visual en teclado sin ensuciar los clics; nunca eliminar el foco por completo.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">Texto visualmente oculto</div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.sr-only {               /* clase para lectores de pantalla */
+  position: absolute;    /* saca el texto del flujo normal */
+  width: 1px;            /* ancho minimo */
+  height: 1px;           /* alto minimo */
+  overflow: hidden;      /* evita que el texto se desborde */
+  clip: rect(0 0 0 0);   /* recorte clasico compatible */
+  clip-path: inset(50%); /* recorte moderno equivalente */
+  white-space: nowrap;   /* evita saltos que rompan el recorte */
+}                        /* cierre */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Esconde visualmente el texto, pero los lectores de pantalla lo leen.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>position</code>, <code>clip</code>, <code>clip-path</code> y <code>overflow</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Traducir etiquetas o instrucciones que solo existen para lectores de pantalla.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">prefers-reduced-motion y prefers-contrast</div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">@media (prefers-reduced-motion: reduce) { /* usuario pide menos movimiento */
+  * {                        /* toda la pagina */
+    animation: none;         /* fuera animaciones */
+    transition: none;        /* fuera transiciones */
+  }                          /* cierre */
+}                            /* cierre media query */
+@media (prefers-contrast: more) { /* usuario pide mas contraste */
+  .btn {                     /* botones del sitio */
+    border: 2px solid #000;  /* borde negro bien marcado */
+  }                          /* cierre */
+}                            /* cierre media query */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Reacciona a las preferencias del sistema operativo del usuario.</dd>
+      <dt>¿Qué se usa?</dt><dd>Las media queries <code>prefers-reduced-motion</code> y <code>prefers-contrast</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Reducir mareos y mejorar legibilidad para quien lo necesita.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">Tipografía legible</div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">body {                /* estilos base del texto */
+  font-size: 1rem;    /* rem, escala segun el navegador */
+  line-height: 1.5;   /* altura de linea comoda para leer */
+}                     /* cierre */
+h2 {                  /* titulos de seccion */
+  letter-spacing: normal; /* espaciado flexible, no fijo */
+  text-wrap: balance; /* equilibra las lineas del titulo */
+}                     /* cierre */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Texto que respeta el zoom del usuario y se lee con comodidad.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>rem</code>, <code>line-height</code>, <code>letter-spacing</code> y <code>text-wrap</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Contraste tipográfico sólido y títulos que no dejan huecos raros.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">Demo</div>
+  <div class="demo-box">
+    <div class="demo-label">El anillo de foco (Tab para probarlo)</div>
+    <div class="focus-demo">
+      <a href="#intro" class="focus-ring">Enlace demo</a>
+      <button class="focus-ring">Botón demo</button>
+    </div>
+    <p style="font-size:.72rem;color:var(--text-muted);margin-top:.6rem;">Pulsa <kbd>Tab</kbd> o <kbd>Mayús + Tab</kbd> y observa el anillo azul; con un clic de ratón no aparece. Eso es <code>:focus-visible</code> en acción.</p>
+  </div>
+
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> prueba siempre con <kbd>Tab</kbd> y <kbd>Enter</kbd> que toda la página sea navegable. El audit de Lighthouse y la extensión axe detectan contraste, foco y ARIA de forma gratuita.</span></div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> <code>outline: none</code> sin alternativa rompe la navegación por teclado (criterio WCAG 2.4.7). Y ocultar texto con <code>display: none</code> lo elimina también para lectores de pantalla: usa <code>.sr-only</code>.</span></div>
+
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p>La accesibilidad en CSS se juega en tres frentes: un <strong>foco visible</strong> para quien navega por teclado, un <strong>texto oculto</strong> (<code>.sr-only</code>) que solo leen los lectores de pantalla, y el <strong>respeto a las preferencias</strong> del usuario (<code>prefers-reduced-motion</code> y <code>prefers-contrast</code>). <code>:focus-visible</code> muestra el anillo solo cuando el foco llega desde el teclado.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">:focus-visible {               /* solo cuando el foco viene del teclado */
+  outline: 3px solid #3b82f6;  /* anillo grueso y visible */
+  outline-offset: 2px;         /* separa el anillo del borde */
+}
+.sr-only {                     /* invisible a la vista, presente para el lector */
+  position: absolute;
+  width: 1px; height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);       /* recorte moderno */
+  white-space: nowrap;         /* evita saltos que rompan el recorte */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Distingue el foco del teclado del clic de ratón y oculta texto del ojo sin quitarlo del árbol de accesibilidad.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>:focus-visible</code> con <code>outline</code>, y la clase <code>.sr-only</code> con <code>clip-path</code> y <code>white-space</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Que cualquier persona navegue por teclado y que los lectores de pantalla lean etiquetas que no se ven.</dd>
+    </dl>
+  </div>
+  <div class="demo-box" data-aos="fade-up">
+    <div class="demo-label">El anillo de foco y el texto invisible (Tab para probarlo)</div>
+    <div class="focus-demo">
+      <button class="focus-ring">Enviar formulario</button>
+      <span class="sr-only">Envío del formulario de contacto</span>
+    </div>
+    <p style="font-size:.72rem;color:var(--text-muted);margin-top:.6rem;">Pulsa <kbd>Tab</kbd> y verás el anillo azul; el texto <code>.sr-only</code> no se ve pero sí lo lee el lector de pantalla.</p>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>Header/nav:</strong> el enlace de "Saltar al contenido" está oculto y solo se hace visible con <code>:focus-visible</code> al pulsar Tab.</li>
+      <li><strong>Tarjetas/contenedores:</strong> añade un título <code>.sr-only</code> a secciones decorativas para que el lector de pantalla anuncie su función.</li>
+      <li><strong>Botones y formularios:</strong> mantén el anillo <code>outline</code> en campos y botones, y usa etiquetas <code>.sr-only</code> cuando el diseño no deja espacio para la label.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Nunca uses <code>outline: none</code> sin una alternativa visible: rompe el criterio WCAG 2.4.7.</li>
+    <li>No ocultes con <code>display: none</code> lo que deban leer los lectores de pantalla: usa <code>.sr-only</code>.</li>
+    <li>Escribe los tamaños en <code>rem</code> para que el texto escale con el zoom del usuario.</li>
+    <li>Comprueba el contraste (AA 4.5:1) y respeta <code>prefers-reduced-motion</code> y <code>prefers-contrast</code> con media queries.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>outline</code></td><td>Dibuja el anillo de foco que hace visible la navegación por teclado.</td><td><code>2px solid #3b82f6</code>, <code>none</code></td><td><code>outline: 3px solid #3b82f6</code></td></tr>
+        <tr><td><code>outline-offset</code></td><td>Separa el anillo de foco del borde del elemento.</td><td><code>0</code>, <code>2px</code>, <code>auto</code></td><td><code>outline-offset: 2px</code></td></tr>
+        <tr><td><code>clip</code></td><td>Recorte clásico que oculta el texto al ojo pero lo deja para lectores de pantalla.</td><td><code>rect(0 0 0 0)</code>, <code>auto</code></td><td><code>clip: rect(0 0 0 0)</code></td></tr>
+        <tr><td><code>clip-path</code></td><td>Recorte moderno equivalente a <code>clip</code> para la clase <code>.sr-only</code>.</td><td><code>inset(50%)</code>, <code>circle()</code></td><td><code>clip-path: inset(50%)</code></td></tr>
+        <tr><td><code>position</code></td><td>Saca el texto oculto del flujo normal para que no ocupe espacio.</td><td><code>absolute</code>, <code>relative</code>, <code>fixed</code></td><td><code>position: absolute</code></td></tr>
+        <tr><td><code>font-size</code></td><td>Tamaño del texto escalable con la preferencia del usuario.</td><td><code>1rem</code>, <code>16px</code></td><td><code>font-size: 1rem</code></td></tr>
+        <tr><td><code>line-height</code></td><td>Altura de línea cómoda para leer párrafos largos.</td><td><code>1.5</code>, <code>normal</code></td><td><code>line-height: 1.5</code></td></tr>
+        <tr><td><code>text-wrap</code></td><td>Equilibra las líneas de los títulos y evita huecos incómodos.</td><td><code>balance</code>, <code>pretty</code>, <code>normal</code></td><td><code>text-wrap: balance</code></td></tr>
+        <tr><td><code>letter-spacing</code></td><td>Espaciado entre letras; en títulos se mantiene flexible.</td><td><code>normal</code>, <code>0.02em</code></td><td><code>letter-spacing: normal</code></td></tr>
+        <tr><td><code>animation</code>/<code>transition</code></td><td>Se desactivan cuando el usuario pide menos movimiento.</td><td><code>none</code>, <code>.01ms</code></td><td><code>animation: none</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>:focus-visible</code></td><td>Elemento enfocado desde el teclado: ahí sí se muestra el anillo.</td><td>Pseudo-clase · (0,1,0)</td><td><code>:focus-visible { outline: 3px solid #3b82f6 }</code></td></tr>
+        <tr><td><code>:focus:not(:focus-visible)</code></td><td>Foco que viene del ratón: se rebaja el anillo, sin eliminar el foco.</td><td>Pseudo-clases combinadas</td><td><code>:focus:not(:focus-visible) { outline: none }</code></td></tr>
+        <tr><td><code>.sr-only</code></td><td>Clase que oculta texto visualmente pero lo mantiene para lectores de pantalla.</td><td>Clase · (0,1,0)</td><td><code>.sr-only { clip-path: inset(50%) }</code></td></tr>
+        <tr><td><code>@media (prefers-reduced-motion: reduce)</code></td><td>Regla condicional activa cuando el usuario reduce el movimiento del sistema.</td><td>Media query · sin especificidad</td><td><code>@media (prefers-reduced-motion: reduce) { * { animation: none } }</code></td></tr>
+        <tr><td><code>@media (prefers-contrast: more)</code></td><td>Regla que refuerza el contraste cuando el usuario lo pide.</td><td>Media query · sin especificidad</td><td><code>@media (prefers-contrast: more) { .btn { border: 2px solid #000 } }</code></td></tr>
+        <tr><td><code>h2</code></td><td>Selector de elemento para títulos legibles y equilibrados.</td><td>Elemento · (0,0,1)</td><td><code>h2 { text-wrap: balance }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>reduce</code></td><td>Valor de <code>prefers-reduced-motion</code>.</td><td>Activa los estilos sin movimiento.</td><td>Cuando el usuario pide menos animación.</td></tr>
+        <tr><td><code>more</code></td><td>Valor de <code>prefers-contrast</code>.</td><td>Refuerza bordes y contraste.</td><td>Cuando el usuario necesita más contraste.</td></tr>
+        <tr><td><code>solid</code></td><td>Estilo de línea del anillo de foco.</td><td>Anillo continuo y visible.</td><td>En el <code>outline</code> de <code>:focus-visible</code>.</td></tr>
+        <tr><td><code>rect(0 0 0 0)</code></td><td>Recorte clásico de <code>clip</code>.</td><td>No pinta ningún rectángulo: oculta la caja.</td><td>Texto <code>.sr-only</code> en navegadores antiguos.</td></tr>
+        <tr><td><code>inset(50%)</code></td><td>Recorte moderno de <code>clip-path</code>.</td><td>Oculta el elemento recortándolo por dentro.</td><td>Equivalente moderno de <code>clip</code>.</td></tr>
+        <tr><td><code>nowrap</code></td><td>Valor de <code>white-space</code>.</td><td>Evita saltos de línea que rompan el recorte.</td><td>Dentro de la clase <code>.sr-only</code>.</td></tr>
+        <tr><td><code>1rem</code></td><td>Tamaño base de fuente relativo al usuario.</td><td>Escala con el tamaño raíz y el zoom.</td><td><code>font-size</code> del <code>body</code>.</td></tr>
+        <tr><td><code>1.5</code></td><td>Factor de <code>line-height</code>.</td><td>Interlineado cómodo que ayuda a la lectura.</td><td>Texto de párrafo.</td></tr>
+        <tr><td><code>balance</code></td><td>Algoritmo de <code>text-wrap</code>.</td><td>Reparte las palabras en líneas equilibradas.</td><td>Títulos y encabezados.</td></tr>
+        <tr><td><code>none</code></td><td>Valor que anula una propiedad.</td><td>Sin anillo ni animación.</td><td>Solo junto a una alternativa accesible.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quiz-box" data-quiz="accesibilidad"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Accesibilidad</span><span class="quiz-score-badge" id="qscore-accesibilidad">0/2</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-accesibilidad"></div></div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="interaccion-touch.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>overscroll & touch</strong></span></a><a class="pag-link next" href="formularios.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Formularios</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

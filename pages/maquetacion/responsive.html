@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Diseño Responsive · Layout y Posicionamiento | CSS Master Guide</title>
+<meta name="description" content="Lección Diseño Responsive del módulo Layout y Posicionamiento de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-th-large"></i> Layout y Posicionamiento</a>
+  <span class="sep">/</span>
+  <span class="current">Diseño Responsive</span>
+</nav>
+
+<section id="responsive" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon emerald"><i class="fa fa-mobile-screen"></i></div>
+    <div style="flex:1"><div class="section-num">27 · Responsive</div><h2 class="section-title">Diseño Responsive</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~15 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('responsive',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Mobile First (recomendado) */
+.grid { display: block; }   /* base móvil: una sola columna */
+@media (min-width: 768px) {
+  .grid { display: grid; grid-template-columns: repeat(2,1fr); }   /* dos columnas en tablets */
+}                              /* cierra la media query */
+@media (min-width: 1024px) {
+  .grid { grid-template-columns: repeat(3,1fr); }   /* tres columnas en escritorio */
+}                              /* cierra la media query */
+@media (prefers-color-scheme: dark) { ... }   /* detecta la preferencia de tema oscuro */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; }   /* desactiva animaciones si el usuario lo pide */
+}                              /* cierra la media query */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Adapta el layout por tamaño de pantalla y preferencias del usuario.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>@media</code> con min-width y las consultas <code>color-scheme</code> y reduced-motion.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Priorizar el móvil y ampliar columnas según el ancho del viewport.</dd>
+    </dl>
+  </div>
+  <div style="overflow-x:auto;" data-aos="fade-up">
+    <table class="bp-table">
+      <thead><tr><th>Nombre</th><th>Breakpoint</th><th>Dispositivo</th><th>Bootstrap 5</th></tr></thead>
+      <tbody>
+        <tr><td>xs</td><td>&lt; 576px</td><td>Móvil pequeño</td><td><code>col-</code></td></tr>
+        <tr><td>sm</td><td>≥ 576px</td><td>Móvil grande</td><td><code>col-sm-</code></td></tr>
+        <tr><td>md</td><td>≥ 768px</td><td>Tablet</td><td><code>col-md-</code></td></tr>
+        <tr><td>lg</td><td>≥ 992px</td><td>Laptop</td><td><code>col-lg-</code></td></tr>
+        <tr><td>xl</td><td>≥ 1200px</td><td>Desktop</td><td><code>col-xl-</code></td></tr>
+        <tr><td>xxl</td><td>≥ 1400px</td><td>Pantalla grande</td><td><code>col-xxl-</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h2">Estrategia mobile-first (y por qué conviene)</div>
+  <p style="font-size:.85rem;">Escribe primero el CSS <strong>base</strong> para móvil (una columna, fuentes pequeñas) y solo añade reglas <em>dentro</em> de <code>@media (min-width: …)</code> cuando el espacio lo permita. Ventajas: menos CSS pendiente, mejor rendimiento en móvil (lo más común en la web), y nunca "rompes hacia abajo".</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.tarjeta { display: block; }              /* base: apilado */
+@media (min-width: 640px) { .tarjeta { display: grid; grid-template-columns: 120px 1fr; } }   /* a partir de 640px */
+@media (min-width: 900px) { .tarjeta { grid-template-columns: 160px 1fr auto; } }            /* más espacio = más columnas */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Escalar el mismo componente desde lo mínimo hacia lo grande, añadiendo complejidad solo cuando hay espacio.</dd>
+      <dt>¿Cómo y cuándo se usa?</dt><dd>Elige breakpoints por <strong>contenido</strong> (cuando las tarjetas se aprietan, cuando un párrafo se vuelve difícil de leer), no por aparatos concretos.</dd>
+      <dt>Casos de uso</dt><dd>Rejillas que pasan de 1 a 2 a 3 columnas, navbars que colapsan a hamburguesa, tablas que se rediseñan en tarjetas.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">Media features: no todo es el ancho</div>
+  <p style="font-size:.85rem;">Además de <code>width</code>, los media queries escuchan preferencias del usuario y capacidades del dispositivo, clave para accesibilidad y buen rendimiento:</p>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">prefers-color-scheme</code><div class="h3">Tema claro/oscuro del sistema</div><p style="font-size:.83rem;">Detecta la preferencia del SO.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Aplica el bloque si el usuario tiene el tema oscuro (<code>dark</code>) o claro (<code>light</code>) en su sistema.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Define tokens en <code>:root</code> por tema: los mismos componentes, otros valores.</dd>
+        <dt>Casos de uso</dt><dd>Temas automáticos, imágenes de fondo distintas por tema, sombras y opacidades ajustadas.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">prefers-reduced-motion</code><div class="h3">Menos movimiento</div><p style="font-size:.83rem;">Respeta la preferencia del usuario.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Si el usuario pidió reducir animaciones, desactiva o suaviza el movimiento.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Base: animar; en <code>@media (prefers-reduced-motion: reduce)</code>: bajar duración, <code>animation: none</code> en decorativos, mantener la accesibilidad de contenido.</dd>
+        <dt>Casos de uso</dt><dd>Ocultar parpadeos y desplazamientos, solo movimiento de lo funcional (progress bars, spinners sutiles).</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">(hover: hover), (pointer: fine)</code><div class="h3">Capacidad de input</div><p style="font-size:.83rem;">¿Tiene ratón y cursor preciso?</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>(hover: hover)</code>: hay hover real; <code>(pointer: fine)</code>: puntero preciso (no táctil). Sirve para decidir interacciones que dependen de hover.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Menús que se abren al volar SOLO si hay hover; en táctil se sustituyen por toque.</dd>
+        <dt>Casos de uso</dt><dd>Dropdowns, tooltips, estilos hover sutiles solo en escritorio, tamaños de target táctiles mínimos.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">@media print</code><div class="h3">Impresión</div><p style="font-size:.83rem;">Hoja de estilo para papel/PDF.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Aplica reglas solo al imprimir o guardar en PDF: ocultar nav, quitar fondos oscuros, mostrar URL de enlaces.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Es una media query más: <code>@media print { .nav { display: none } a[href]:after { content: " (" attr(href) ")" } }</code>.</dd>
+        <dt>Casos de uso</dt><dd>Docs e informes, curriculums con calidad de imprenta, ahorro de tinta (fondo blanco).</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">max-width: 100% (imágenes)</code><div class="h3">Imágenes fluidas</div><p style="font-size:.83rem;">que nunca revienten el layout.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>img { max-width: 100%; height: auto }</code> hace que la imagen se encoja hasta su contenedor manteniendo proporción.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Base global obligatoria en cualquier reset responsive; para dar varias resoluciones usa <code>srcset</code>/<code>sizes</code> o <code>&lt;picture&gt;</code>.</dd>
+        <dt>Casos de uso</dt><dd>Fotos de artículos, banners, avatares; evita el desborde horizontal en móvil.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">clamp() tipografía fluida</code><div class="h3">Texto que respira solo</div><p style="font-size:.83rem;">Título fluido sin media queries.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>font-size: clamp(1.5rem, 1rem + 1.5vw, 3rem)</code> crece con el viewport entre un mínimo y un máximo.</dd>
+        <dt>¿Cómo se usa?</dt><dd>En títulos de sección; combina con rem para no depender del 100% del zoom del navegador.</dd>
+        <dt>Casos de uso</dt><dd>Héroes, titulares, métricas grandes; elimina decenas de @media solo para cambiar tamaños.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="h2">Simulador de viewport</div>
+  <div class="glass-card" data-aos="zoom-in">
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.8rem;">
+      <button onclick="setViewport(320,'📱 320px')" class="trans-btn" style="background:var(--accent);padding:.4rem .8rem;font-size:.75rem;">📱 320px</button>
+      <button onclick="setViewport(576,'📱 576px')" class="trans-btn" style="background:#06b6d4;padding:.4rem .8rem;font-size:.75rem;">📱 576px</button>
+      <button onclick="setViewport(768,'📟 768px')" class="trans-btn" style="background:#10b981;padding:.4rem .8rem;font-size:.75rem;">📟 768px</button>
+      <button onclick="setViewport(1024,'💻 1024px')" class="trans-btn" style="background:#f59e0b;padding:.4rem .8rem;font-size:.75rem;">💻 1024px</button>
+      <button onclick="setViewport('100%','🖥 Full')" class="trans-btn" style="background:#60a5fa;padding:.4rem .8rem;font-size:.75rem;">🖥 Full</button>
+    </div>
+    <div style="overflow-x:auto;"><div id="viewport-sim" style="width:100%;border:2px solid var(--border);border-radius:var(--radius-sm);overflow:hidden;transition:width .4s ease;min-height:110px;background:var(--bg-2);padding:1rem;">
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:.5rem;">
+        <div style="background:linear-gradient(135deg,var(--accent),var(--accent-alt));color:#fff;padding:.6rem;border-radius:6px;text-align:center;font-size:.72rem;font-weight:700;">Col 1</div>
+        <div style="background:linear-gradient(135deg,#06b6d4,#3b82f6);color:#fff;padding:.6rem;border-radius:6px;text-align:center;font-size:.72rem;font-weight:700;">Col 2</div>
+        <div style="background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff;padding:.6rem;border-radius:6px;text-align:center;font-size:.72rem;font-weight:700;">Col 3</div>
+        <div style="background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;padding:.6rem;border-radius:6px;text-align:center;font-size:.72rem;font-weight:700;">Col 4</div>
+      </div>
+      <p id="vp-label" style="text-align:center;color:var(--text-muted);margin-top:.6rem;font-size:.72rem;" aria-live="polite">🖥 Full width</p>
+    </div></div>
+  </div>
+  
+  <div class="h2">Container Queries — El futuro del responsive</div>
+  <p style="font-size:.88rem;">A diferencia de las media queries (basadas en el <em>viewport</em>), las container queries responden al <em>tamaño del contenedor padre</em>. Ideal para componentes reutilizables.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* 1. Declarar el contenedor */
+.card-wrapper {
+  container-type: inline-size;   /* el contenedor responde a su ancho */
+  container-name: card;  /* opcional */
+}                              /* cierra la regla .card-wrapper */
+
+/* 2. Consultar su tamaño */
+@container (min-width: 400px) {
+  .card { display: flex; gap: 1rem; }   /* a 400px los hijos van en fila */
+  .card img { width: 120px; }   /* limita el ancho de la imagen */
+}                              /* cierra la consulta */
+
+/* Sintaxis con nombre */
+@container card (min-width: 600px) {
+  .card-title { font-size: 1.5rem; }   /* título mayor en contenedores anchos */
+}                              /* cierra la consulta */
+
+/* Container Query Units */
+.elemento {
+  font-size: 4cqi;   /* 4% del inline-size del contenedor */
+  width: 50cqb;      /* 50% del block-size */
+}                              /* cierra la regla .elemento */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Adapta el contenido al ancho de su contenedor padre real.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>container-type</code>, <code>container-name</code>, <code>@container</code> y las unidades cqi y cqb.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Hacer componentes reutilizables independientes del viewport.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Arrastra el borde derecho para ver Container Query en acción:</div>
+    <div class="cq-demo">
+      <div class="cq-inner" id="cq-inner">
+        Redimensiona este contenedor — el texto y padding cambian cuando supera 400px
+      </div>
+    </div>
+  </div>
+  <div class="info-box"><i class="fa fa-circle-info"></i><span><strong>Soporte:</strong> Container Queries tienen soporte completo en todos los navegadores modernos desde Chrome 105, Safari 16, Firefox 110 (2022-2023). Ya puedes usarlas en producción.</span></div>
+<div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p>El diseño responsive adapta un mismo layout al ancho disponible. La estrategia <em>mobile-first</em> escribe primero el CSS base para móvil y solo añade ajustes dentro de <code>@media (min-width: …)</code> cuando hay espacio: así el sitio "nunca se rompe hacia abajo".</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Base móvil: todo apilado */
+.tarjetas { display: block; }   /* una sola columna por defecto */
+.img { display: block; max-width: 100%; height: auto; }   /* imagen fluida */
+
+/* Tablet y escritorio: sumar columnas */
+@media (min-width: 640px) {
+  .tarjetas { display: grid; grid-template-columns: repeat(2, 1fr); }
+}
+@media (min-width: 1024px) {
+  .tarjetas { grid-template-columns: repeat(3, 1fr); }   /* más espacio, más columnas */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Escala el mismo componente desde lo mínimo hacia lo grande añadiendo complejidad solo cuando el viewport lo permite.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>@media (min-width: …)</code> con breakpoints elegidos por contenido, más <code>max-width: 100%</code> y <code>height: auto</code> para las imágenes.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Priorizar el móvil (el caso más común en la web) y evitar reglas "para deshacer" estilos en pantallas pequeñas.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Demo: la misma cuadrícula se reorganiza sola</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(80px,1fr));gap:.5rem;">
+      <div style="background:linear-gradient(135deg,var(--accent),var(--accent-alt));color:#fff;padding:.6rem;border-radius:6px;text-align:center;font-size:.72rem;font-weight:700;">Col 1</div>
+      <div style="background:linear-gradient(135deg,#06b6d4,#3b82f6);color:#fff;padding:.6rem;border-radius:6px;text-align:center;font-size:.72rem;font-weight:700;">Col 2</div>
+      <div style="background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff;padding:.6rem;border-radius:6px;text-align:center;font-size:.72rem;font-weight:700;">Col 3</div>
+      <div style="background:linear-gradient(135deg,#f59e0b,#ef4444);color:#fff;padding:.6rem;border-radius:6px;text-align:center;font-size:.72rem;font-weight:700;">Col 4</div>
+    </div>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>Header/nav:</strong> conviértelo en barra compacta con <code>@media (min-width: 992px)</code> y deja el botón de hamburguesa como base móvil.</li>
+      <li><strong>Cajas y tarjetas:</strong> usa <code>grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))</code> para que las tarjetas se reorganicen solas sin breakpoints.</li>
+      <li><strong>Héroes y formularios:</strong> aplica <code>font-size: clamp(1.5rem, 1rem + 1.5vw, 3rem)</code> en títulos y <code>min-width: 0</code> en los campos para que nunca desborden.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Elige los breakpoints por contenido (cuando el layout se aprieta o el texto se vuelve ilegible), no por una lista fija de dispositivos.</li>
+    <li>Aprovecha las demás media features: <code>prefers-color-scheme</code>, <code>prefers-reduced-motion</code> y <code>(pointer: fine)</code> para accesibilidad.</li>
+    <li>Error común: abusar de <code>max-width</code> (desktop-first), que obliga a "deshacer" estilos en móvil y genera reglas de más.</li>
+    <li>Verifica que las reglas base de fuera de las media queries funcionen sin ellas: los estilos móviles no deben depender de un ancho mínimo.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>@media (min-width)</code></td><td>Media query que aplica el bloque a partir de un ancho (mobile-first).</td><td><code>min-width: 768px</code></td><td><code>@media (min-width: 768px) { ... }</code></td></tr>
+        <tr><td><code>@media (max-width)</code></td><td>Media query que aplica el bloque hasta un ancho (desktop-first).</td><td><code>max-width: 767px</code></td><td><code>@media (max-width: 767px) { ... }</code></td></tr>
+        <tr><td><code>@media (prefers-color-scheme)</code></td><td>Consulta la preferencia de tema claro u oscuro del sistema.</td><td><code>light, dark</code></td><td><code>@media (prefers-color-scheme: dark) { ... }</code></td></tr>
+        <tr><td><code>@media (prefers-reduced-motion)</code></td><td>Respeta la petición del usuario de menos movimiento y animación.</td><td><code>reduce, no-preference</code></td><td><code>@media (prefers-reduced-motion: reduce) { ... }</code></td></tr>
+        <tr><td><code>@media (hover: hover)</code></td><td>Detecta si el dispositivo admite hover real, propio del puntero.</td><td><code>hover, none</code></td><td><code>@media (hover: hover) { .menu:hover { ... } }</code></td></tr>
+        <tr><td><code>@media print</code></td><td>Aplica reglas solo al imprimir o al generar un PDF.</td><td>Impresión</td><td><code>@media print { nav { display: none } }</code></td></tr>
+        <tr><td><code>container-type</code></td><td>Declara el elemento como contenedor consultable por container queries.</td><td><code>inline-size, size, normal</code></td><td><code>container-type: inline-size</code></td></tr>
+        <tr><td><code>container-name</code></td><td>Da un nombre al contenedor para consultarlo de forma específica.</td><td>Identificador</td><td><code>container-name: card</code></td></tr>
+        <tr><td><code>@container</code></td><td>Consulta el tamaño del contenedor padre en vez del viewport.</td><td><code>(min-width: 400px)</code>…</td><td><code>@container (min-width: 400px) { ... }</code></td></tr>
+        <tr><td><code>clamp()</code></td><td>Función que fija un valor fluido entre un mínimo y un máximo.</td><td><code>clamp(min, preferido, max)</code></td><td><code>font-size: clamp(1.5rem, 1rem + 1.5vw, 3rem)</code></td></tr>
+        <tr><td><code>max-width</code></td><td>Limita el ancho máximo; con <code>100%</code> convierte las imágenes en fluidas.</td><td><code>&lt;length&gt;, %, none</code></td><td><code>img { max-width: 100% }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>img</code></td><td>Elemento al que se aplica el patrón de imagen fluida global.</td><td>Baja · (0,0,1)</td><td><code>img { max-width: 100%; height: auto }</code></td></tr>
+        <tr><td><code>.grid</code></td><td>Clase base: <code>block</code> en móvil que gana columnas en media queries.</td><td>Media · (0,1,0)</td><td><code>@media (min-width: 768px) { .grid { display: grid } }</code></td></tr>
+        <tr><td><code>.tarjeta</code></td><td>Clase del ejemplo mobile-first que añade columnas según el espacio.</td><td>Media · (0,1,0)</td><td><code>@media (min-width: 640px) { .tarjeta { grid-template-columns: 120px 1fr } }</code></td></tr>
+        <tr><td><code>*</code></td><td>Universal: en <code>prefers-reduced-motion</code> apaga las animaciones del sitio completo.</td><td>Global · (0,0,0)</td><td><code>@media (prefers-reduced-motion: reduce) { * { animation: none } }</code></td></tr>
+        <tr><td><code>[data-theme]</code></td><td>Atributo de la raíz del sitio que guarda el tema activo y sus tokens.</td><td>Media · (0,1,0)</td><td><code>[data-theme="dark"] { --bg: #0b1220 }</code></td></tr>
+        <tr><td><code>:root</code></td><td>Pseudo-clase de la raíz donde se declaran las variables por tema.</td><td>Media · (0,1,0)</td><td><code>:root { --accent: #3b82f6 }</code></td></tr>
+        <tr><td><code>.card-wrapper</code></td><td>Clase contenedora declarada con <code>container-type</code> para consultas.</td><td>Media · (0,1,0)</td><td><code>.card-wrapper { container-type: inline-size }</code></td></tr>
+        <tr><td><code>a[href]::after</code></td><td>En <code>@media print</code>, muestra la URL de cada enlace junto al texto.</td><td>Media · (0,1,2)</td><td><code>a[href]::after { content: " (" attr(href) ")" }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>min-width: 768px</code></td><td>Umbral de escalada: el bloque aplica a partir de 768px.</td><td>Mobile-first: añade columnas al crecer el viewport.</td><td>Breakpoints de subida progresiva.</td></tr>
+        <tr><td><code>max-width: 767px</code></td><td>Umbral de bajada: el bloque aplica hasta 767px.</td><td>Desktop-first: degrada el layout hacia el móvil.</td><td>Breakpoints de bajada y ajustes finos.</td></tr>
+        <tr><td><code>prefers-color-scheme: dark</code></td><td>Dispara las variantes oscuras cuando el sistema las solicita.</td><td>Tema oscuro automático y accesible.</td><td>Temas que siguen al SO.</td></tr>
+        <tr><td><code>prefers-reduced-motion: reduce</code></td><td>Suaviza o elimina animaciones para usuarios sensibles al movimiento.</td><td>Menos movimiento, mismo contenido.</td><td>Animaciones decorativas prescindibles.</td></tr>
+        <tr><td><code>clamp(1.5rem, 1rem + 1.5vw, 3rem)</code></td><td>Tipografía fluida entre un mínimo y un máximo según el viewport.</td><td>Títulos que respiran solos sin media queries.</td><td>Héroes, titulares y métricas grandes.</td></tr>
+        <tr><td><code>100%</code></td><td>Tope de <code>max-width</code> en imágenes: nunca superan su contenedor.</td><td>Imágenes fluidas sin desborde horizontal.</td><td>Fotos de artículos y banners.</td></tr>
+        <tr><td><code>auto</code> (height)</td><td>En imágenes mantiene la proporción al cambiar el ancho.</td><td>Escalado sin deformar la relación de aspecto.</td><td><code>img { height: auto }</code> en el reset.</td></tr>
+        <tr><td><code>container-type: inline-size</code></td><td>Declara un contenedor consultable por su ancho.</td><td>Activa la base de las container queries.</td><td>Componentes reutilizables.</td></tr>
+        <tr><td><code>4cqi</code></td><td>Unidad de container query: 4% del inline-size del contenedor.</td><td>Tamaños proporcionales al contenedor, no al viewport.</td><td>Tipografía y medidas internas del componente.</td></tr>
+      </tbody>
+    </table>
+  </div>
+<div class="quiz-box" data-quiz="responsive"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Responsive</span><span class="quiz-score-badge" id="qscore-responsive">0/3</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-responsive"></div></div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="contain.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Contain & Content-visibility</strong></span></a><a class="pag-link next" href="imagenes-responsive.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Imágenes responsive</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

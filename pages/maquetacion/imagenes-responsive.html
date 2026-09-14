@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Imágenes responsive · Layout y Posicionamiento | CSS Master Guide</title>
+<meta name="description" content="Lección Imágenes responsive del módulo Layout y Posicionamiento de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-th-large"></i> Layout y Posicionamiento</a>
+  <span class="sep">/</span>
+  <span class="current">Imágenes responsive</span>
+</nav>
+
+<section id="imagenes" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon emerald"><i class="fa fa-images"></i></div>
+    <div style="flex:1"><div class="section-num">28 · Imágenes Responsive</div><h2 class="section-title">Imágenes responsive: picture, srcset y sizes</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('imagenes',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+
+  <p>Las imágenes suelen ser el activo más pesado de una página. Con <code>srcset</code>, <code>sizes</code> y <code>picture</code> el navegador elige la fotografía exacta que necesita según la pantalla y el contexto: no es magia, es una negociación entre el HTML y el navegador.</p>
+
+  <div class="h2">srcset por densidad y por ancho</div>
+  <p>Dos estrategias conviven en <code>srcset</code>: preparar versiones por densidad (<code>1x</code>, <code>2x</code>) para pantallas retina, o por ancho real en píxeles (<code>480w</code>, <code>800w</code>...) combinado con <code>sizes</code>.</p>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">HTML</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-markup">&lt;img srcset="foto-1x.jpg 1x, foto-2x.jpg 2x" /* densidades 1x y retina 2x */
+  src="foto-1x.jpg" alt="Paisaje"&gt; /* respaldo para navegadores sin srcset */
+
+&lt;img srcset="foto-480w.jpg 480w, foto-800w.jpg 800w, /* anchos en pixeles */
+       foto-1200w.jpg 1200w" /* el navegador elige cuál descargar */
+  sizes="(max-width: 640px) 100vw, 50vw" /* el ancho útil que ocupará */
+  src="foto-800w.jpg" alt="Paisaje"&gt; /* fallback universal */</code></pre></div>
+
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Ofrece al navegador varias versiones de la misma imagen para que elija la más adecuada según la pantalla y el ancho disponible.</dd>
+      <dt>¿Qué se usa?</dt><dd>Los atributos <code>srcset</code> (densidades <code>1x</code>/<code>2x</code> o anchos <code>480w</code>...) y <code>sizes</code> (cuánto ocupará la imagen en pantalla).</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para descargar menos datos en móviles y mantener la nitidez en pantallas retina.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">picture para art direction y formatos modernos</div>
+  <p>Cuando la página necesita recortes distintos según el tamaño de pantalla (art direction) o quiere servir formatos modernos como webp, <code>picture</code> aporta condiciones que un simple <code>img</code> no tiene.</p>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">HTML</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-markup">&lt;picture&gt; /* agrupa las fuentes candidatas de la imagen */
+  &lt;source media="(min-width: 900px)" srcset="landscape.jpg"&gt; /* art direction */
+  &lt;source type="image/webp" srcset="foto.webp"&gt; /* formato moderno y ligero */
+  &lt;img src="foto.jpg" alt="Paisaje"&gt; /* respaldo obligatorio */
+&lt;/picture&gt; /* cierra el contenedor picture */</code></pre></div>
+
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Sirve imágenes distintas según una media query o la preferencia de formato del navegador.</dd>
+      <dt>¿Qué se usa?</dt><dd>El elemento <code>picture</code> con varios <code>source</code> (<code>media</code>, <code>type</code>, <code>srcset</code>) y un <code>img</code> de respaldo, siempre presente.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para art direction (recortes distintos por pantalla) y para formatos modernos como webp o avif sin romper compatibilidad.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">Imágenes fluidas en CSS</div>
+  <p>El HTML decide qué archivo bajar; el CSS controla cómo se muestra. Con dos líneas la imagen se vuelve fluida, y con <code>object-fit</code> llena cajas de cualquier forma sin deformarse.</p>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">img { /* todas las imágenes del documento */
+  max-width: 100%; /* nunca salen del ancho de su contenedor */
+  height: auto; /* mantienen la proporción al encogerse */
+} /* cierra el bloque */
+
+.cover { /* clase para llenar por completo el área del padre */
+  width: 100%; /* ocupa el ancho total disponible */
+  height: 100%; /* ocupa el alto total disponible */
+  object-fit: cover; /* recorta sin deformar la imagen */
+} /* cierra el bloque */</code></pre></div>
+
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Evita que las imágenes desborden su contenedor y, al llenar una caja, las recorta sin deformarlas.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>max-width</code> con <code>height: auto</code> y <code>object-fit: cover</code> sobre un contenedor con dimensiones definidas.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para que las imágenes sean fluidas en cualquier pantalla manteniendo su proporción y su aspecto.</dd>
+    </dl>
+  </div>
+
+  <div class="demo-box"><div class="demo-label">Responsive por densidad y art direction</div>
+    <div class="img-demo">
+      <figure>
+        <div class="css-swatch" style="background:linear-gradient(135deg,#38bdf8,#2563eb);height:120px;border-radius:.6rem"></div>
+        <figcaption>480w · 1x</figcaption>
+      </figure>
+      <figure>
+        <div class="css-swatch" style="background:linear-gradient(135deg,#34d399,#059669);height:120px;border-radius:.6rem"></div>
+        <figcaption>800w · 2x</figcaption>
+      </figure>
+      <figure>
+        <div class="css-swatch" style="background:linear-gradient(135deg,#fbbf24,#d97706);height:120px;border-radius:.6rem"></div>
+        <figcaption>1200w · art direction</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> añade <code>loading="lazy"</code> y <code>decoding="async"</code> a las imágenes que están debajo del pliegue; la primera imagen visible (la del LCP) nunca debe ser lazy.</span></div>
+
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> anunciar anchos en <code>srcset</code> que no existen en el archivo real (ofrecer <code>1200w</code> con una foto de 800 px termina en descargas rotas) y no ocultar imágenes con <code>display: none</code> para "hacerlas responsive": usa <code>picture</code>.</span></div>
+
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p>Una imagen responsive entrega al navegador varias versiones de la misma foto para que descargue la que mejor encaja. <code>srcset</code> lista esas versiones y <code>sizes</code> dice cuánto ocupará la imagen; <code>picture</code> añade recortes por pantalla (art direction) y formatos modernos.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">HTML</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-markup">&lt;img srcset="hero-480w.jpg 480w, hero-800w.jpg 800w" /* versiones por ancho real */
+  sizes="(max-width: 640px) 100vw, 50vw" /* cuánto ocupará en pantalla */
+  src="hero-800w.jpg" alt="Hero"&gt; /* respaldo universal */
+
+&lt;picture&gt; /* art direction: un recorte por contexto */
+  &lt;source media="(min-width: 900px)" srcset="hero-wide.jpg"&gt;
+  &lt;source type="image/avif" srcset="hero.avif"&gt; /* formato moderno */
+  &lt;img src="hero.jpg" alt="Hero"&gt; /* respaldo, igual que en img normal */
+&lt;/picture&gt;</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>El navegador negocia la descarga: elige el ancho correcto con <code>srcset</code>/<code>sizes</code> y el recorte o formato con los <code>source</code> de <code>picture</code>.</dd>
+      <dt>¿Qué se usa?</dt><dd>Los atributos <code>srcset</code> (con descriptores <code>w</code>) y <code>sizes</code>, y el elemento <code>picture</code> con <code>source</code> (media y type) más un <code>img</code> de respaldo obligatorio.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para descargar menos datos en móviles, mantener nitidez en retina y servir webp o avif sin romper navegadores antiguos.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Demo: versiones que el navegador puede elegir</div>
+    <div class="img-demo">
+      <figure>
+        <div class="css-swatch" style="background:linear-gradient(135deg,#38bdf8,#2563eb);height:120px;border-radius:.6rem"></div>
+        <figcaption>480w · se usa en móvil</figcaption>
+      </figure>
+      <figure>
+        <div class="css-swatch" style="background:linear-gradient(135deg,#34d399,#059669);height:120px;border-radius:.6rem"></div>
+        <figcaption>800w · tablet y desktop</figcaption>
+      </figure>
+      <figure>
+        <div class="css-swatch" style="background:linear-gradient(135deg,#fbbf24,#d97706);height:120px;border-radius:.6rem"></div>
+        <figcaption>1200w · art direction</figcaption>
+      </figure>
+    </div>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>Header/nav:</strong> sirve el logo con <code>srcset="logo.png 1x, logo@2x.png 2x"</code> para que en pantallas retina use la versión nítida.</li>
+      <li><strong>Cajas y tarjetas:</strong> usa <code>sizes="(max-width: 600px) 100vw, 33vw"</code> con <code>srcset</code> por ancho en las miniaturas del grid.</li>
+      <li><strong>Héroes y formularios:</strong> envuelve el banner principal en <code>picture</code> para servir un recorte móvil vertical y otro desktop panorámico.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Mantén la coherencia entre los descriptores <code>w</code> y el archivo real: anunciar <code>1200w</code> con una imagen de 800 px degrada la carga.</li>
+    <li>Añade <code>loading="lazy"</code> y <code>decoding="async"</code> solo a las imágenes bajo el pliegue; la del LCP nunca debe ser lazy.</li>
+    <li>No ocultes las imágenes con <code>display: none</code> para "hacerlas responsive": se siguen descargando; usa <code>picture</code>.</li>
+    <li>En <code>picture</code> coloca siempre el <code>img</code> al final con <code>src</code> y <code>alt</code>: es el respaldo universal.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>max-width</code></td><td>Ancho máximo: la imagen nunca desborda el ancho de su contenedor.</td><td><code>100%, 480px, 50vw</code></td><td><code>max-width: 100%</code></td></tr>
+        <tr><td><code>width</code></td><td>Ancho de la caja de la imagen; fija el área que <code>object-fit</code> rellenará.</td><td><code>100%, 200px, clamp()</code></td><td><code>width: 100%</code></td></tr>
+        <tr><td><code>height</code></td><td>Alto de la caja de la imagen; con <code>auto</code> mantiene la proporción.</td><td><code>auto, 100%, 240px</code></td><td><code>height: auto</code></td></tr>
+        <tr><td><code>object-fit</code></td><td>Cómo encaja la foto dentro de su caja sin deformar la imagen.</td><td><code>fill, cover, contain, none, scale-down</code></td><td><code>object-fit: cover</code></td></tr>
+        <tr><td><code>object-position</code></td><td>Punto de anclaje dentro de la caja cuando la imagen recorta con <code>cover</code>.</td><td><code>center, top, left, %</code></td><td><code>object-position: center top</code></td></tr>
+        <tr><td><code>display</code></td><td>Quita el espacio de línea inferior que dejan las imágenes inline.</td><td><code>block, inline-block</code></td><td><code>img { display: block }</code></td></tr>
+        <tr><td><code>background-image</code></td><td>Alternativa: usar la foto como fondo junto a <code>background-size</code>.</td><td><code>url()</code></td><td><code>background-size: cover</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>img</code></td><td>Selector de tipo: todas las imágenes del documento, base de las reglas fluidas.</td><td>Baja (0,0,1)</td><td><code>img { max-width: 100%; height: auto }</code></td></tr>
+        <tr><td><code>picture</code></td><td>Contenedor HTML que agrupa <code>source</code> y <code>img</code> de respaldo.</td><td>Elemento contenedor</td><td><code>&lt;picture&gt; ... &lt;/picture&gt;</code></td></tr>
+        <tr><td><code>picture img</code></td><td>Descendiente: el <code>img</code> final que se muestra siempre como respaldo.</td><td>Baja (0,0,2)</td><td><code>picture img { width: 100% }</code></td></tr>
+        <tr><td><code>source</code></td><td>Elemento que propone versiones con <code>media</code> o <code>type</code>; el navegador elige.</td><td>Elemento candidato</td><td><code>&lt;source type="image/webp" srcset="foto.webp"&gt;</code></td></tr>
+        <tr><td><code>figure</code></td><td>Selector que envuelve imagen y leyenda en la demo de art direction.</td><td>Baja (0,0,1)</td><td><code>figure { margin: 0 }</code></td></tr>
+        <tr><td><code>figcaption</code></td><td>Leyenda de la figura: describe qué versión se está mostrando.</td><td>Baja (0,0,1)</td><td><code>figcaption { font-size: .8rem }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>cover</code></td><td>Valor de <code>object-fit</code>.</td><td>Llena la caja entera recortando los bordes, sin deformar.</td><td>Miniaturas, avatares y cabeceras con ratio fijo.</td></tr>
+        <tr><td><code>contain</code></td><td>Valor de <code>object-fit</code>.</td><td>Muestra la imagen completa dentro de la caja, con bandas vacías.</td><td>Previsualizaciones donde la foto completa importa.</td></tr>
+        <tr><td><code>fill</code></td><td>Valor de <code>object-fit</code>.</td><td>Estira la imagen para ocupar la caja, deformándola si el ratio cambia.</td><td>Gráficos de datos donde el contenido debe ocupar todo.</td></tr>
+        <tr><td><code>none</code></td><td>Valor de <code>object-fit</code>.</td><td>Usa el tamaño natural de la imagen, ignorando el recorte automático.</td><td>Imágenes con dimensiones que no conviene tocar.</td></tr>
+        <tr><td><code>1x / 2x</code></td><td>Descriptor de densidad en <code>srcset</code>.</td><td>Sirve una versión para pantallas normales y otra para retina.</td><td>Iconos y fotos con una sola resolución por pantalla.</td></tr>
+        <tr><td><code>480w / 800w</code></td><td>Descriptor de ancho en <code>srcset</code>.</td><td>Informa del ancho real en píxeles para que el navegador elija.</td><td>Fotos responsive con el ancho correcto en cada pantalla.</td></tr>
+        <tr><td><code>100vw / 50vw</code></td><td>Descriptor de <code>sizes</code>.</td><td>Indica cuánto ocupará la imagen: todo el viewport o la mitad.</td><td>Combinado siempre con <code>srcset</code> por ancho.</td></tr>
+        <tr><td><code>image/webp</code></td><td>Valor de <code>type</code> en <code>source</code>.</td><td>Ofrece un formato moderno solo si el navegador lo soporta.</td><td>Servir webp o avif sin romper navegadores antiguos.</td></tr>
+        <tr><td><code>lazy</code></td><td>Valor de <code>loading</code>.</td><td>Retrasa la descarga hasta que la imagen se acerca al viewport.</td><td>Imágenes bajo el pliegue; jamás la del LCP.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+<div class="quiz-box" data-quiz="imagenes"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Imágenes Responsive</span><span class="quiz-score-badge" id="qscore-imagenes">0/2</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-imagenes"></div></div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="responsive.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Diseño Responsive</strong></span></a><a class="pag-link next" href="container-queries.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Container Queries</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

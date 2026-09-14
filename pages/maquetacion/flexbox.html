@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Flexbox · Layout y Posicionamiento | CSS Master Guide</title>
+<meta name="description" content="Lección Flexbox del módulo Layout y Posicionamiento de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-th-large"></i> Layout y Posicionamiento</a>
+  <span class="sep">/</span>
+  <span class="current">Flexbox</span>
+</nav>
+
+<section id="flexbox" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon violet"><i class="fa fa-arrows-left-right"></i></div>
+    <div style="flex:1"><div class="section-num">21 · Flexbox</div><h2 class="section-title">CSS Flexbox</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~17 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('flexbox',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.container {
+  display: flex;                     /* activa flexbox en el contenedor */
+  flex-direction: row | column | row-reverse | column-reverse;  /* dirección principal */
+  justify-content: flex-start | center | flex-end
+                 | space-between | space-around | space-evenly;  /* distribución en el eje principal */
+  align-items: stretch | flex-start | center | flex-end | baseline;  /* alineación en el eje cruzado */
+  flex-wrap: nowrap | wrap | wrap-reverse;  /* permite que los ítems salten de línea */
+  gap: 1rem;                         /* espacio entre los ítems */
+}
+.item {
+  flex: 1;              /* flex-grow shrink basis */
+  flex-grow: 2;
+  order: -1;            /* orden visual */
+  align-self: center;   /* alineación individual */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Activa flexbox en el contenedor y distribuye los ítems en el eje principal y el cruzado.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>display</code>: <code>flex</code>, <code>justify-content</code>, <code>align-items</code>, <code>flex-direction</code>, <code>flex-wrap</code> y <code>gap</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Construir filas y columnas flexibles que se adaptan al espacio disponible.</dd>
+    </dl>
+  </div>
+  <div class="h2">Dos ejes, dos direcciones de control</div>
+  <p style="font-size:.85rem;">Flexbox piensa en <strong>un solo eje a la vez</strong>. El eje principal lo fija <code>flex-direction</code> (filas o columnas) y sobre él actúan <code>justify-content</code> y <code>flex</code>; el eje cruzado es perpendicular y de él se encargan <code>align-items</code> y <code>align-self</code>.</p>
+  <div class="demo-box" data-aos="fade-up">
+    <div class="demo-label"><i class="fa fa-arrows-up-down-left-right"></i> Eje principal y cruzado en <code>flex-direction: row</code></div>
+    <svg viewBox="0 0 760 200" style="width:100%;height:auto;font-family:Poppins,sans-serif;" role="img" aria-label="Diagrama de ejes de flexbox">
+      <rect x="20" y="30" width="720" height="120" rx="12" fill="rgba(59,130,246,.08)" stroke="#3b82f6" stroke-dasharray="6 4"/>
+      <rect x="60" y="65" width="150" height="50" rx="8" fill="rgba(59,130,246,.25)" stroke="#60a5fa"/>
+      <text x="135" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#93c5fd">1</text>
+      <rect x="300" y="65" width="150" height="50" rx="8" fill="rgba(59,130,246,.25)" stroke="#60a5fa"/>
+      <text x="375" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#93c5fd">2</text>
+      <rect x="540" y="65" width="150" height="50" rx="8" fill="rgba(59,130,246,.25)" stroke="#60a5fa"/>
+      <text x="615" y="95" text-anchor="middle" font-size="14" font-weight="700" fill="#93c5fd">3</text>
+      <line x1="40" y1="178" x2="720" y2="178" stroke="#10b981" stroke-width="2" marker-end="url(#arrowGreen)"/>
+      <text x="380" y="196" text-anchor="middle" font-size="12" font-weight="700" fill="#10b981">EJE PRINCIPAL → justify-content · flex · gap</text>
+      <line x1="745" y1="30" x2="745" y2="150" stroke="#f59e0b" stroke-width="2" marker-end="url(#arrowAmber)"/>
+      <text x="740" y="18" text-anchor="middle" font-size="12" font-weight="700" fill="#f59e0b">EJE CRUZADO</text>
+      <text x="736" y="162" text-anchor="end" font-size="11" fill="#fbbf24">align-items · align-self · align-content</text>
+      <defs>
+        <marker id="arrowGreen" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#10b981"/></marker>
+        <marker id="arrowAmber" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 z" fill="#f59e0b"/></marker>
+      </defs>
+    </svg>
+  </div>
+
+  <div class="h2">Propiedades del contenedor, una a una</div>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">flex-direction</code><div class="h3">Dirección del eje principal</div><p style="font-size:.83rem;"><code>row</code> (default) o <code>column</code>.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Elige cómo viaja el eje principal: <code>row</code> los apila en horizontal y <code>column</code> en vertical. Los sufijos <code>-reverse</code> invierten el arranque visual.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Decide primero si tu caja es una "fila" o una "columna"; todo lo demás (justify, order) cambia de significado según esto.</dd>
+        <dt>Casos de uso</dt><dd>Navbars en <code>row</code>, listas apiladas en <code>column</code>, tarjetas verticales, <code>column-reverse</code> para feeds con lo más nuevo arriba.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">justify-content</code><div class="h3">Reparto en el eje principal</div><p style="font-size:.83rem;"><code>flex-start</code>, <code>center</code>, <code>space-between</code>…</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Distribuye los ítems a lo largo del eje principal cuando sobra espacio: agrupar (<code>flex-start/center/flex-end</code>) o separar (<code>space-between/around/evenly</code>).</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>space-between</code> pega los extremos a los bordes; <code>space-evenly</code> reparte igual alrededor de cada ítem; <code>center</code> centra el grupo completo.</dd>
+        <dt>Casos de uso</dt><dd>Menús con logo a un lado y acciones al otro, botones de tarjeta separados, centrar una toolbar.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">align-items</code><div class="h3">Alineación en el eje cruzado</div><p style="font-size:.83rem;">Cómo se colocan los ítems verticalmente (en row).</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Alinea los ítems respecto al lado perpendicular: <code>stretch</code> (default) los estira; <code>center</code> los centra; <code>baseline</code> alinea por línea base del texto.</dd>
+        <dt>¿Cómo se usa?</dt><dd>En una navbar: <code>align-items: center</code> verticaliza iconos y texto; con alturas distintas, <code>stretch</code> los iguala.</dd>
+        <dt>Casos de uso</dt><dd>Centrado vertical de botones en un header, tarjetas de altura variable, iconos alineados con la línea de texto.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">flex-wrap + gap</code><div class="h3">Salto de línea y separación</div><p style="font-size:.83rem;">Permite que los ítems ocupen varias líneas.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Con <code>wrap</code> los ítems saltan a nueva línea cuando no caben; <code>gap</code> define la separación uniforme EN AMBOS ejes (ya no <code>margin</code> en cada hijo).</dd>
+        <dt>¿Cómo se usa?</dt><dd>Activa <code>wrap</code> + <code>gap</code> para chips o etiquetas que se reordenan solas; <code>align-content</code> reparte las filas sobrantes cuando hay <code>wrap</code>.</dd>
+        <dt>Casos de uso</dt><dd>Nubes de tags, galerías de miniaturas, acciones de tarjeta que fluyen al ancho del contenedor.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">flex: grow shrink basis</code><div class="h3">Crecimiento del ítem</div><p style="font-size:.83rem;">Quién crece, quién encoge y cuánto pesa.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>flex-grow</code> reparte el sobrante entre los que crecen; <code>flex-shrink</code> decide quién encoge cuando falta; <code>flex-basis</code> es el tamaño de partida. <code>flex: 1</code> ≡ <code>1 1 0%</code>.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>flex: 1</code> hace que un hijo absorba todo el espacio libre; distintos <code>grow</code> (2 y 1) reparten 2:1; <code>auto</code> en basis respeta el contenido.</dd>
+        <dt>Casos de uso</dt><dd>Main que empuja el footer, columnas que crecen según proporción, inputs que llenan su fila.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">order · align-self</code><div class="h3">Reordenar y alinear por ítem</div><p style="font-size:.83rem;">Excepciones visuales sin tocar el HTML.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hacen?</dt><dd><code>order</code> cambia el orden visual (default 0, los menores van antes); <code>align-self</code> sobrescribe <code>align-items</code> SOLO para un ítem concreto.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>order: -1</code> trae un ítem al principio (por ejemplo el buscador primero en móvil); <code>align-self: stretch</code> alarga una tarjeta distinta.</dd>
+        <dt>Casos de uso</dt><dd>Reordenar CTA en móvil, destacar una tarjeta con altura distinta, mover un avatar a la derecha.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="h2">Simulador Flexbox</div>
+  <div class="glass-card" data-aos="zoom-in">
+    <div class="row g-2 mb-3">
+      <div class="col-6 col-md-3"><div class="sim-control"><label for="flex-dir">flex-direction</label><select id="flex-dir" onchange="updateFlex()"><option>row</option><option>column</option><option>row-reverse</option><option>column-reverse</option></select></div></div>
+      <div class="col-6 col-md-3"><div class="sim-control"><label for="flex-jc">justify-content</label><select id="flex-jc" onchange="updateFlex()"><option>flex-start</option><option>center</option><option>flex-end</option><option>space-between</option><option>space-around</option><option>space-evenly</option></select></div></div>
+      <div class="col-6 col-md-3"><div class="sim-control"><label for="flex-ai">align-items</label><select id="flex-ai" onchange="updateFlex()"><option>stretch</option><option>flex-start</option><option>center</option><option>flex-end</option><option>baseline</option></select></div></div>
+      <div class="col-6 col-md-3"><div class="sim-control"><label for="flex-fw">flex-wrap</label><select id="flex-fw" onchange="updateFlex()"><option>nowrap</option><option>wrap</option><option>wrap-reverse</option></select></div></div>
+    </div>
+    <div class="flex-sim-container" id="flex-container"><div class="flex-item">1</div><div class="flex-item">2</div><div class="flex-item">3</div></div>
+    <pre id="flex-code-display" style="margin-top:.8rem;font-size:.73rem;font-family:var(--font-mono);color:var(--text-muted);background:none;padding:0;"></pre>
+  </div>
+  
+  <div class="h2">Flexbox vs Grid — ¿Cuándo usar cada uno?</div>
+  <div class="compare-strip" data-aos="fade-up">
+    <div class="compare-col left">
+      <h4>🧭 Usa Flexbox cuando…</h4>
+      <ul>
+        <li>Layout en <strong>una dimensión</strong> (fila O columna)</li>
+        <li>Distribuir espacio entre items dinámicamente</li>
+        <li>Centrar elementos vertical y horizontalmente</li>
+        <li>Navbars, botones, cards en fila, menús</li>
+        <li>Los items tienen tamaños variables</li>
+        <li>Necesitas <code>order</code> visual sin cambiar DOM</li>
+      </ul>
+    </div>
+    <div class="compare-col right">
+      <h4>🗂 Usa Grid cuando…</h4>
+      <ul>
+        <li>Layout en <strong>dos dimensiones</strong> (filas Y columnas)</li>
+        <li>Diseño de página completo (header, sidebar, main)</li>
+        <li>Posicionamiento explícito en celdas</li>
+        <li>Galerías, dashboards, layouts tipo revista</li>
+        <li>Items que deben alinearse en columnas Y filas</li>
+        <li>Necesitas <code>grid-template-areas</code> nombradas</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Regla simple:</strong> si solo piensas en filas <em>o</em> columnas → Flexbox. Si piensas en filas <em>y</em> columnas al mismo tiempo → Grid. Y pueden usarse juntos: Grid para el layout general, Flex para los componentes internos.</span></div>
+<div class="h2">Patrones clásicos: centrado y footer pegajoso</div>
+  <p>Con un par de líneas de Flexbox resuelves los centrados y los footers que antes requerían tablas o márgenes negativos.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">body {                        /* contenedor altura completa */
+  display: flex;               /* activa el modo flex */
+  flex-direction: column;      /* apila hijos en vertical */
+  min-height: 100dvh;          /* siempre cubre el viewport */
+}
+main { flex: 1; }               /* main crece y empuja el footer hacia abajo */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Pega el footer al fondo aunque el contenido sea corto, y centra contenido en su área.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>display</code>: <code>flex</code>, <code>flex-direction</code>: <code>column</code>, <code>min-height</code>: <code>100dvh</code> y <code>flex</code>: 1 sobre el main.</dd>
+      <dt>¿Para qué sirve?</dt><dd>El "<code>sticky</code> footer" y los centros absolutos con solo dos o tres propiedades.</dd>
+    </dl>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.centrado {                   /* contenedor de 400x300 */
+  display: grid;               /* grid en un solo eje es igual de simple */
+  place-items: center;         /* centra en ambos ejes a la vez */
+}
+.flex { display: flex; align-items: center; justify-content: center; }  /* variante flex */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Centra un elemento hijo perfectamente en su contenedor, en horizontal y vertical.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>place-items</code>: <code>center</code> (<code>grid</code>) o la pareja <code>align-items</code> + <code>justify-content</code> (<code>flex</code>).</dd>
+      <dt>¿Para qué sirve?</dt><dd>Reemplaza los antiguos hacks de <code>margin</code>: <code>auto</code> y <code>line-height</code> para centrar cajas.</dd>
+    </dl>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> para mover un único item en flexbox aplica <code>margin-left: auto</code> (o <code>margin-inline-start: auto</code>) y empuja al resto hacia el otro extremo.</span></div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> centrar con <code>justify-content</code> falla si los items ocupan todo el ancho (con flex-direction: row); en esos casos usa <code>margin: auto</code> o <code>text-align</code>.</span></div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p><strong>justify-content: space-between</strong> reparte los ítems en el eje principal dejando los extremos pegados a los bordes: es la base de casi toda navbar (logo a un lado, acciones al otro). Añade <code>align-items: center</code> para verticalizarlos y <code>gap</code> para que la separación no dependa de márgenes en cada hijo.</p>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Cabecera: logo a un extremo y acciones al otro */
+.site-header {
+  display: flex;                 /* activa el modo flex */
+  align-items: center;           /* centra verticalmente */
+  justify-content: space-between; /* extremos tocando los bordes */
+  gap: 1rem;                     /* separación mínima entre grupos */
+}
+
+/* El contenido crece y empuja el footer hacia abajo */
+.main { flex: 1; }               /* grow: 1  shrink: 1  basis: 0% */</code></pre></div>
+
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Mueve el logo a un extremo y las acciones al otro repartiendo el espacio sobrante entre ellos, y deja que el main crezca para pegar el footer.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>display: flex</code>, <code>align-items: center</code>, <code>justify-content: space-between</code>, <code>gap</code> y el shorthand <code>flex: 1</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Construir cabeceras y columnas equilibradas sin márgenes mágicos ni <code>position</code>.</dd>
+    </dl>
+  </div>
+
+  <div class="demo-box"><div class="demo-label">Navbar con space-between y align-items: center</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:1rem;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:.7rem 1rem;font-size:.82rem;">
+      <strong style="color:var(--accent);">Logo</strong>
+      <span style="display:flex;gap:.75rem;color:var(--text-muted);">Inicio · Guía · Recursos</span>
+    </div>
+    <p style="font-size:.75rem;color:var(--text-muted);margin-top:.5rem;">El logo queda a la izquierda, las acciones a la derecha y el centro se reparte solo.</p>
+  </div>
+
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>Header / nav:</strong> <code>space-between</code> + <code>align-items: center</code> separa marca y menú; los grupos internos de enlaces se separan con <code>gap</code>.</li>
+      <li><strong>Tarjetas y contenedores:</strong> pie de tarjeta con autor a un lado y acciones al otro, o filas de chips que fluyen con <code>flex-wrap</code>.</li>
+      <li><strong>Héroes y botones:</strong> centra acciones con <code>justify-content: center</code> + <code>align-items: center</code>, o alinea un CTA al final con <code>flex-end</code>.</li>
+    </ul>
+  </div>
+
+  <ul>
+    <li><strong>Buenas prácticas:</strong> usa <code>gap</code> en vez de <code>margin</code> por hijo; evita así huecos dobles en los bordes y en los saltos de línea.</li>
+    <li><strong>Buenas prácticas:</strong> recuerda que <code>justify-content</code> solo actúa en el eje principal; el cruzado es cosa de <code>align-items</code>.</li>
+    <li><strong>Error típico:</strong> <code>space-between</code> no separa ítems que ocupan todo el ancho (con <code>flex: 1</code> en todos); decide si repartes o creces.</li>
+    <li><strong>Error típico:</strong> querer reordenar con <code>order</code> y olvidar que el foco y el orden del DOM siguen siendo los del HTML (accesibilidad).</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>display</code></td><td>Activa el modo flexbox en el contenedor y en sus hijos directos.</td><td><code>flex, inline-flex</code></td><td><code>display: flex</code></td></tr>
+        <tr><td><code>flex-direction</code></td><td>Fija el eje principal: fila o columna, con sus versiones inversas.</td><td><code>row, column, row-reverse, column-reverse</code></td><td><code>flex-direction: column</code></td></tr>
+        <tr><td><code>flex-wrap</code></td><td>Permite que los ítems salten de línea cuando no caben.</td><td><code>nowrap, wrap, wrap-reverse</code></td><td><code>flex-wrap: wrap</code></td></tr>
+        <tr><td><code>justify-content</code></td><td>Distribuye los ítems en el eje principal cuando sobra espacio.</td><td><code>flex-start, center, flex-end, space-between, space-around, space-evenly</code></td><td><code>justify-content: space-between</code></td></tr>
+        <tr><td><code>align-items</code></td><td>Alinea los ítems en el eje cruzado de la fila o columna.</td><td><code>stretch, flex-start, center, flex-end, baseline</code></td><td><code>align-items: center</code></td></tr>
+        <tr><td><code>align-self</code></td><td>Sobrescribe <code>align-items</code> solo para un ítem concreto.</td><td>Igual que <code>align-items</code></td><td><code>align-self: stretch</code></td></tr>
+        <tr><td><code>align-content</code></td><td>Reparte las líneas sobrantes cuando hay varias con <code>flex-wrap</code>.</td><td><code>flex-start, center, space-between…</code></td><td><code>align-content: space-evenly</code></td></tr>
+        <tr><td><code>flex-grow</code></td><td>Proporción del espacio sobrante que absorbe cada ítem.</td><td>Número (default <code>0</code>)</td><td><code>flex-grow: 2</code></td></tr>
+        <tr><td><code>flex-shrink</code></td><td>Cuánto se encoge un ítem cuando falta espacio.</td><td>Número (default <code>1</code>)</td><td><code>flex-shrink: 0</code></td></tr>
+        <tr><td><code>flex</code></td><td>Shorthand de <code>flex-grow flex-shrink flex-basis</code> en una línea.</td><td><code>1</code>, <code>1 1 0%</code>, <code>0 0 auto</code></td><td><code>flex: 1</code></td></tr>
+        <tr><td><code>gap</code></td><td>Separación uniforme entre los ítems en ambos ejes.</td><td><code>&lt;length&gt;, %</code></td><td><code>gap: 1rem</code></td></tr>
+        <tr><td><code>order</code></td><td>Cambia el orden visual de un ítem sin tocar el HTML.</td><td>Entero (default <code>0</code>)</td><td><code>order: -1</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>.container</code></td><td>Clase contenedor donde se activa flexbox y sus propiedades de eje.</td><td>Media · (0,1,0)</td><td><code>.container { display: flex }</code></td></tr>
+        <tr><td><code>.item</code></td><td>Clase ítem donde actúan <code>flex</code>, <code>order</code> y <code>align-self</code>.</td><td>Media · (0,1,0)</td><td><code>.item { flex: 1 }</code></td></tr>
+        <tr><td><code>.item:nth-child(2)</code></td><td>Pseudoclase para dar un crecimiento o reordenamiento distinto a un ítem.</td><td>Media · (0,2,0)</td><td><code>.item:nth-child(2) { flex-grow: 2 }</code></td></tr>
+        <tr><td><code>.nav a</code></td><td>Enlaces de navegación que actúan como ítems flex de la barra.</td><td>Media · (0,1,1)</td><td><code>.nav { display: flex; gap: 1rem }</code></td></tr>
+        <tr><td><code>main</code></td><td>Elemento que con <code>flex: 1</code> crece y empuja el footer hacia abajo.</td><td>Baja · (0,0,1)</td><td><code>main { flex: 1 }</code></td></tr>
+        <tr><td><code>.card &gt; .card-body</code></td><td>Hijo directo que se ordena o alinea dentro de la tarjeta vertical.</td><td>Media · (0,2,0)</td><td><code>.card { display: flex; flex-direction: column }</code></td></tr>
+        <tr><td><code>body</code></td><td>Se vuelve contenedor flex column para lograr el footer pegajoso.</td><td>Baja · (0,0,1)</td><td><code>body { display: flex; flex-direction: column }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>row</code></td><td>Eje principal horizontal: los ítems viajan en fila (default).</td><td>Alineación horizontal de los ítems.</td><td>Navbars y botoneras en línea.</td></tr>
+        <tr><td><code>column</code></td><td>Eje principal vertical: los ítems se apilan en columna.</td><td>Apilar secciones en vertical.</td><td>Layouts de página y listas.</td></tr>
+        <tr><td><code>space-between</code></td><td>Reparte los ítems con los extremos pegados a los bordes del contenedor.</td><td>Huecos iguales entre ítems, bordes limpios.</td><td>Menús con logo a un lado y acciones al otro.</td></tr>
+        <tr><td><code>space-evenly</code></td><td>Reparte el espacio igual alrededor de cada ítem, extremos incluidos.</td><td>Reparto muy equilibrado en el eje.</td><td>Toolbars y filas de acciones.</td></tr>
+        <tr><td><code>center</code></td><td>Centra el grupo completo en el eje indicado.</td><td>Grupo de ítems centrado.</td><td>Centrar acciones o columnas.</td></tr>
+        <tr><td><code>stretch</code></td><td>Estira los ítems en el eje cruzado hasta igualar sus alturas (default).</td><td>Tarjetas de altura uniforme.</td><td><code>align-items: stretch</code> por defecto.</td></tr>
+        <tr><td><code>baseline</code></td><td>Alinea los ítems por la línea base de su texto, no por su caja.</td><td>Mezcla de texto e iconos alineados.</td><td>Headers con título y fecha de tamaños distintos.</td></tr>
+        <tr><td><code>wrap</code></td><td>Permite saltos de línea cuando se acaba el espacio disponible.</td><td>Los ítems fluyen a varias líneas.</td><td>Nubes de chips, tags y miniaturas.</td></tr>
+        <tr><td><code>flex: 1</code></td><td>Shorthand <code>1 1 0%</code>: el ítem crece para absorber el espacio sobrante.</td><td>Columnas iguales o main que empuja el footer.</td><td>Sidebars fijos y centrado por crecimiento.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="quiz-box" data-quiz="flexbox"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Flexbox</span><span class="quiz-score-badge" id="qscore-flexbox">0/3</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-flexbox"></div></div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="floats.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Floats & Clear</strong></span></a><a class="pag-link next" href="grid.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>CSS Grid</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

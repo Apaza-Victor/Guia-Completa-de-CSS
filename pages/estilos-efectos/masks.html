@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Máscaras y clip-path · UI: Interfaz, Efectos y CSS Moderno | CSS Master Guide</title>
+<meta name="description" content="Lección Máscaras y clip-path del módulo UI: Interfaz, Efectos y CSS Moderno de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-window-restore"></i> UI: Interfaz, Efectos y CSS Moderno</a>
+  <span class="sep">/</span>
+  <span class="current">Máscaras y clip-path</span>
+</nav>
+
+<section id="masks" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon rose"><i class="fa fa-mask"></i></div>
+    <div style="flex:1"><div class="section-num">38 · Máscaras</div><h2 class="section-title">Máscaras y clip-path: recorta cualquier elemento</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('masks',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p><code>clip-path</code> recorta el elemento con una forma (mejor rendimiento, no lo dibuja fuera). <code>mask-image</code> define la transparencia del elemento usando otra imagen o un gradiente, permitiendo desvanecidos suaves y recortes con bordes difuminados.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Recorte geométrico */
+.avatar { clip-path: circle(50%); }            /* avatar recortado en círculo */
+.card   { clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%); }   /* tarjeta con borde en diagonal */
+
+/* Desvanecido con gradiente */
+.fade-out {
+  mask-image: linear-gradient(to bottom, black 60%, transparent);   /* degradado como máscara */
+}
+
+/* Máscara con imagen y alpha */
+.logo-mask {
+  -webkit-mask-image: url(hat.svg);            /* prefijo para WebKit */
+          mask-image: url(hat.svg);            /* máscara desde imagen */
+  mask-repeat: no-repeat;                      /* sin repeticiones */
+  mask-position: center;                       /* máscara centrada */
+  mask-size: contain;                          /* ajustada a la caja */
+}
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Recorta el elemento con una forma geométrica o una máscara de transparencia.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>clip-path</code> con <code>circle</code>/<code>polygon</code> y <code>mask-image</code> con imágenes o gradientes.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Avatares circulares, tarjetas con formas y desvanecidos sin imágenes.</dd>
+    </dl>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> Los gradientes cuentan como "imágenes" para <code>mask-image</code>: usa <code>black</code> para las zonas opacas y <code>transparent</code> para lo invisible. Funciona en cualquier elemento, no solo en imágenes.</span></div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Compatibilidad:</strong> <code>mask-*</code> necesita el prefijo <code>-webkit-</code> en algunos navegadores. Escribe siempre ambas versiones y comprueba en <em>caniuse</em> las propiedades que vayas a usar.</span></div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p><code>clip-path</code> recorta el elemento con una forma geométrica (<code>circle()</code>, <code>polygon()</code>) de forma ligera, y <code>mask-image</code> define su transparencia con otra imagen o un gradiente, permitiendo desvanecidos suaves y formas orgánicas. La regla de oro de las máscaras: <code>black</code> es opaco y <code>transparent</code> es invisible.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Avatar circular y tarjeta con esquina recortada */
+.avatar { clip-path: circle(50%); }                    /* recorte geométrico puro */
+.card {
+  clip-path: polygon(0 0, 100% 0, 100% 86%, 0 100%);  /* esquina inferior en diagonal */
+}
+
+/* Desvanecido inferior: el degradado gobierna la opacidad */
+.banner {
+  mask-image: linear-gradient(to bottom, black 60%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent); /* prefijo WebKit */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd><code>clip-path</code> corta el dibujo del elemento con una forma; <code>mask-image</code> decide píxel a píxel cuánto se ve usando los canales de una imagen o gradiente.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>clip-path</code> con <code>circle()</code>/<code>polygon()</code> y <code>mask-image</code> con <code>linear-gradient()</code>, más el prefijo <code>-webkit-</code> donde haga falta.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Avatares redondos, tarjetas con formas y desvanecidos de secciones sin necesidad de imágenes recortadas en un editor.</dd>
+    </dl>
+  </div>
+  <div class="demo-box">
+    <div class="demo-label">Avatar circular y desvanecido inferior aplicados</div>
+    <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;">
+      <div style="width:110px;height:110px;clip-path:circle(50%);background:linear-gradient(135deg,#3b82f6,#a855f7);display:grid;place-items:center;color:#fff;font-weight:800;">Foto</div>
+      <div style="flex:1 1 220px;min-height:90px;background:linear-gradient(90deg,#06b6d4,#6366f1);-webkit-mask-image:linear-gradient(to bottom,black 50%,transparent);mask-image:linear-gradient(to bottom,black 50%,transparent);"></div>
+    </div>
+    <p style="font-size:.78rem;color:var(--text-muted);margin-top:.6rem;">La caja azul se desvanece hacia abajo: en la zona <code>transparent</code> del degradado ya no se ve.</p>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>En el header o nav:</strong> recorta el logo o banner con <code>polygon()</code> para dar un ángulo a la cabecera y aplica un desvanecido inferior al hero.</li>
+      <li><strong>En cajas y tarjetas:</strong> avatares circulares con <code>clip-path: circle(50%)</code> y tarjetas con esquinas diagonales, sin perder la interactividad del elemento.</li>
+      <li><strong>En botones y galerías:</strong> imágenes que se desvanecen con <code>mask-image</code> y formas de botón recortadas con <code>clip-path</code> para romper el rectángulo estándar.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Escribe siempre la versión con prefijo <code>-webkit-mask-image</code> junto a la estándar; varios navegadores exigen el prefijo para las máscaras.</li>
+    <li><code>clip-path</code> recorta solo el dibujo: el área recortada sigue ocupando su caja (no fuerza flujos), así que planifica el layout alrededor de la forma visible.</li>
+    <li>En los gradientes de máscara, recuerda que <code>black</code> muestra y <code>transparent</code> oculta; al revés de lo que uno intuye.</li>
+    <li>Comprueba la interactividad: un botón recortado con <code>clip-path</code> conserva su área de clic rectangular; acota el uso si el área visible no coincide con la clickeable.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>mask-image</code></td><td>Define la máscara de transparencia: una imagen o un gradiente.</td><td><code>url(...)</code>, <code>linear-gradient(...)</code>, <code>none</code></td><td><code>mask-image: linear-gradient(to bottom, black, transparent)</code></td></tr>
+        <tr><td><code>mask-size</code></td><td>Tamaño de la imagen de máscara dentro de la caja.</td><td><code>contain, cover, px, %</code></td><td><code>mask-size: contain</code></td></tr>
+        <tr><td><code>mask-position</code></td><td>Posición de la máscara dentro del elemento.</td><td><code>center, top, left, px, %</code></td><td><code>mask-position: center</code></td></tr>
+        <tr><td><code>mask-repeat</code></td><td>Repetición de la imagen de máscara.</td><td><code>no-repeat, repeat, repeat-x, repeat-y</code></td><td><code>mask-repeat: no-repeat</code></td></tr>
+        <tr><td><code>mask-clip</code></td><td>Área a la que se recorta el efecto de la máscara.</td><td><code>border-box, padding-box, content-box</code></td><td><code>mask-clip: padding-box</code></td></tr>
+        <tr><td><code>mask-composite</code></td><td>Cómo se combinan varias capas de máscara entre sí.</td><td><code>add, subtract, intersect, exclude</code></td><td><code>mask-composite: exclude</code></td></tr>
+        <tr><td><code>-webkit-mask-image</code></td><td>Versión con prefijo WebKit de <code>mask-image</code> para mayor soporte.</td><td>Iguales a los de la propiedad estándar</td><td><code>-webkit-mask-image: url(hat.svg)</code></td></tr>
+        <tr><td><code>clip-path</code></td><td>Recorta el elemento con una forma geométrica (más ligera que una máscara).</td><td><code>circle(), polygon(), inset(), path()</code></td><td><code>clip-path: circle(50%)</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>.avatar</code></td><td>Clase de la foto de perfil recortada en círculo con <code>clip-path</code>.</td><td>Media (0,1,0)</td><td><code>.avatar { clip-path: circle(50%) }</code></td></tr>
+        <tr><td><code>.card</code></td><td>Tarjeta con un borde diagonal fabricado con <code>polygon()</code>.</td><td>Media (0,1,0)</td><td><code>.card { clip-path: polygon(0 0, 100% 0, 100% 80%, 0 100%) }</code></td></tr>
+        <tr><td><code>.fade-out</code></td><td>Clase del desvanecido: aplica un gradiente como máscara.</td><td>Media (0,1,0)</td><td><code>.fade-out { mask-image: linear-gradient(...) }</code></td></tr>
+        <tr><td><code>.logo-mask</code></td><td>Clase que usa una imagen SVG como máscara del logo.</td><td>Media (0,1,0)</td><td><code>.logo-mask { mask-image: url(hat.svg) }</code></td></tr>
+        <tr><td><code>@supports</code></td><td>Consulta que aplica máscaras solo si el navegador las soporta.</td><td>Regla @, no selectora</td><td><code>@supports (mask-image: url(#m)) { ... }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>circle(50%)</code></td><td>Forma circular de <code>clip-path</code>.</td><td>Recorta el elemento en un círculo perfecto centrado.</td><td>Avatares, insignias y logos redondos.</td></tr>
+        <tr><td><code>polygon()</code></td><td>Forma poligonal de <code>clip-path</code>.</td><td>Recorta con tantos vértices como pares de coordenadas se den.</td><td>Tarjetas anguladas, banners y ondas dibujadas a mano.</td></tr>
+        <tr><td><code>linear-gradient(...)</code></td><td>Máscara desde un degradado.</td><td>Las zonas <code>black</code> quedan opacas y <code>transparent</code> se vuelven invisibles.</td><td>Desvanecidos suaves en imágenes y secciones.</td></tr>
+        <tr><td><code>url(hat.svg)</code></td><td>Máscara desde un archivo de imagen.</td><td>Usa el canal alpha del SVG para ocultar y mostrar zonas.</td><td>Recortes con forma concreta que no son geométricas simples.</td></tr>
+        <tr><td><code>contain</code></td><td>Valor de <code>mask-size</code>.</td><td>Escala la máscara completa dentro de la caja sin recortarla.</td><td>Mantener la forma íntegra de la máscara.</td></tr>
+        <tr><td><code>no-repeat</code></td><td>Valor de <code>mask-repeat</code>.</td><td>Dibuja la máscara una sola vez, sin mosaicos.</td><td>Máscaras de logo y formas únicas.</td></tr>
+        <tr><td><code>center</code></td><td>Valor de <code>mask-position</code>.</td><td>Centra la máscara en el elemento.</td><td>Disposición por defecto al aplicar iconos de marca.</td></tr>
+        <tr><td><code>exclude</code></td><td>Operador de <code>mask-composite</code>.</td><td>Muestra la zona salvo donde las capas se solapan.</td><td>Anillos y siluetas combinadas con varias capas.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="filtros.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Filtros CSS</strong></span></a><a class="pag-link next" href="shapes.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>CSS Shapes</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Modo oscuro · UI: Interfaz, Efectos y CSS Moderno | CSS Master Guide</title>
+<meta name="description" content="Lección Modo oscuro del módulo UI: Interfaz, Efectos y CSS Moderno de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-window-restore"></i> UI: Interfaz, Efectos y CSS Moderno</a>
+  <span class="sep">/</span>
+  <span class="current">Modo oscuro</span>
+</nav>
+
+<section id="darkmode" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon violet"><i class="fa fa-circle-half-stroke"></i></div>
+    <div style="flex:1"><div class="section-num">43 · Modo Oscuro</div><h2 class="section-title">Modo oscuro nativo: color-scheme y light-dark()</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('darkmode',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+
+  <p>Tres estrategias conviven en el CSS moderno: (1) la media query <code>prefers-color-scheme</code>, que detecta el tema del sistema, (2) la función <code>light-dark()</code> combinada con <code>color-scheme</code>, y (3) el atributo <code>data-theme</code> con custom properties, que es justo el enfoque que usa esta misma web.</p>
+
+  <div class="h2">Preferencia del sistema</div>
+
+  <p>La forma más simple: el navegador pregunta al sistema operativo y tú cambias variables. Un solo archivo CSS, cero JavaScript.</p>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Detecta el tema del sistema operativo automáticamente */
+@media (prefers-color-scheme: dark) { /* si el sistema es oscuro */
+  :root { --bg: #0f1117; --text: #e2e8f0; } /* variables oscuras */
+} /* fin de la consulta oscura */
+@media (prefers-color-scheme: light) { /* si el sistema es claro */
+  :root { --bg: #ffffff; --text: #0f172a; } /* variables claras */
+} /* fin de la consulta clara */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Escucha la preferencia del dispositivo y reasigna las variables de color en cada caso.</dd>
+      <dt>¿Qué se usa?</dt><dd>La media query <code>prefers-color-scheme</code> con los valores <code>dark</code> y <code>light</code> sobre <code>:root</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Ofrecer tema oscuro o claro de forma automática, sin que el usuario tenga que tocar nada.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">color-scheme y light-dark()</div>
+
+  <p>La pareja moderna: <code>color-scheme</code> le dice al navegador qué temas admites y <code>light-dark()</code> elige el color adecuado en cada capa, sin ninguna media query.</p>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Documento que admite tema claro y oscuro */
+:root { color-scheme: light dark; } /* navegador pinta los controles */
+/* light-dark() elige cada color según el tema activo */
+.card { /* contenedor con dos aspectos automáticos */
+  background: light-dark(#fff, #1e293b); /* fondo claro u oscuro */
+  color: light-dark(#0f172a, #e2e8f0); /* texto según el tema */
+} /* fin de la tarjeta */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Declara soporte para ambos temas y deja que <code>light-dark()</code> decida el color de cada propiedad.</dd>
+      <dt>¿Qué se usa?</dt><dd>La propiedad <code>color-scheme</code> y la función <code>light-dark()</code> con dos colores: primero el claro y después el oscuro.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Simplifica el tema al máximo. Además, <code>color-scheme</code> también adapta scrollbars, checkboxes nativos y formularios.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">data-theme con variables</div>
+
+  <p>El enfoque con selector de tema: un atributo en el HTML activa las variables y un botón en JavaScript guarda la elección en <code>localStorage</code>.</p>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* El atributo data-theme activa las variables oscuras */
+html[data-theme="dark"] { /* selector por atributo */
+  --bg: #0f1117; /* fondo oscuro de la página */
+  --text: #e2e8f0; /* texto claro sobre ese fondo */
+} /* fin de las variables oscuras */
+/* Activación y guardado del tema (idioma JavaScript) */
+// document.documentElement.dataset.theme = 'dark';
+// localStorage.setItem('theme', 'dark');</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Aplica un set de variables cuando el atributo <code>data-theme</code> vale <code>dark</code> y permite cambiarlo desde JavaScript.</dd>
+      <dt>¿Qué se usa?</dt><dd>Un selector por atributo <code>html[data-theme="dark"]</code> y, en JS, <code>dataset.theme</code> más <code>localStorage</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Dar al usuario un botón que cambie el tema y recordar su elección en la próxima visita.</dd>
+    </dl>
+  </div>
+
+  <div class="demo-box">
+    <div class="demo-label">light-dark() sin tocar el HTML</div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;">
+      <div class="dm-demo" style="flex:1 1 240px;color-scheme:dark">
+        <span class="dm-scheme dark">oscuro forzado</span>
+        <div style="background:light-dark(#e2e8f0,#0b1220);color:light-dark(#0f172a,#e2e8f0);border-radius:10px;padding:14px;">
+          <p>El mismo CSS produce este fondo con color-scheme oscuro.</p>
+          <code>background: light-dark(#e2e8f0, #0b1220);</code>
+        </div>
+      </div>
+      <div class="dm-demo" style="flex:1 1 240px;color-scheme:light">
+        <span class="dm-scheme light">claro forzado</span>
+        <div style="background:light-dark(#e2e8f0,#0b1220);color:light-dark(#0f172a,#e2e8f0);border-radius:10px;padding:14px;">
+          <p>El mismo valor, pero el navegador elige la variante clara.</p>
+          <code>color: light-dark(#0f172a, #e2e8f0);</code>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> Declara <code>&lt;meta name="color-scheme" content="light dark"&gt;</code> en el head para que el navegador pinte el fondo correcto mientras carga la página y no haya parpadeo de tema (FOUC).</span></div>
+
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> <code>light-dark()</code> necesita un navegador reciente; sin fallback los fondos pueden quedar sin definir. Declara siempre <code>color-scheme</code> y, si es necesario, deja variables de respaldo.</span></div>
+
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p>La pareja <code>color-scheme</code> + <code>light-dark()</code> es el "modo oscuro automático": la primera declara en <code>:root</code> que el documento admite ambos temas, y la segunda elige el color adecuado en cada propiedad según el tema activo. Sin media queries y sin duplicar reglas, el navegador decide si toca el valor claro o el oscuro.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* El documento admite tema claro y oscuro */
+:root { color-scheme: light dark; }
+
+/* Un solo color = dos apariencias según el tema activo */
+.card {
+  background: light-dark(#ffffff, #1e293b);  /* primero el claro, luego el oscuro */
+  color: light-dark(#0f172a, #e2e8f0);
+  border-color: light-dark(#e2e8f0, #334155);
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd><code>color-scheme: light dark</code> informa al navegador de que aceptas los dos temas; <code>light-dark()</code> resuelve su primer argumento en tema claro y el segundo en tema oscuro.</dd>
+      <dt>¿Qué se usa?</dt><dd>La propiedad <code>color-scheme</code> en <code>:root</code> y la función <code>light-dark(claro, oscuro)</code> en cualquier propiedad de color.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Tener un sitio con tema claro y oscuro nacido de una sola declaración, y de paso scrollbars, checkboxes y formularios nativos adaptados.</dd>
+    </dl>
+  </div>
+  <div class="demo-box">
+    <div class="demo-label">La misma regla light-dark() en los dos temas forzados</div>
+    <div style="display:flex;flex-wrap:wrap;gap:14px;">
+      <div style="flex:1 1 230px;color-scheme:dark">
+        <small style="color:var(--text-muted);">color-scheme: dark</small>
+        <div style="background:light-dark(#ffffff,#1e293b);color:light-dark(#0f172a,#e2e8f0);border-radius:10px;padding:12px;border:1px solid light-dark(#e2e8f0,#334155);">Elige el segundo valor: variante oscura.</div>
+      </div>
+      <div style="flex:1 1 230px;color-scheme:light">
+        <small style="color:var(--text-muted);">color-scheme: light</small>
+        <div style="background:light-dark(#ffffff,#1e293b);color:light-dark(#0f172a,#e2e8f0);border-radius:10px;padding:12px;border:1px solid light-dark(#e2e8f0,#334155);">Elige el primer valor: variante clara.</div>
+      </div>
+    </div>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>En el header o nav:</strong> da a la barra un fondo y borde con <code>light-dark()</code> y declara <code>color-scheme: light dark</code> para que el botón de tema use la variante correcta al instante.</li>
+      <li><strong>En cajas y tarjetas:</strong> fondos, textos y bordes de componentes con una sola <code>light-dark()</code> mantienen el contraste en ambos temas sin tocar cada clase.</li>
+      <li><strong>En formularios y botones:</strong> <code>color-scheme</code> adapta inputs, checkboxes y scrollbars; los bordes <code>:valid</code>/<code>:invalid</code> también pueden volverse <code>light-dark()</code>.</li>
+    </ul>
+  </div>
+  <ul>
+    <li><code>light-dark()</code> exige que el documento declare <code>color-scheme</code>; sin esa línea los valores no se resuelven según el tema.</li>
+    <li>En navegadores antiguos no existe <code>light-dark()</code> y la declaración se descarta entera: deja siempre un color de respaldo antes de la regla.</li>
+    <li>El argumento claro va primero y el oscuro después; invertirlos rompe silenciosamente el diseño en uno de los temas.</li>
+    <li>Si además ofreces switch manual, combina esto con <code>html[data-theme]</code> y variables; no mezcles sistemas en el mismo componente.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>color-scheme</code></td><td>Declara qué temas admite el documento y cómo pinta los controles nativos.</td><td><code>light, dark, light dark</code></td><td><code>color-scheme: light dark</code></td></tr>
+        <tr><td><code>background</code></td><td>Fondo del elemento; se elige según el tema con <code>light-dark()</code>.</td><td><code>light-dark(#fff, #1e293b)</code></td><td><code>background: light-dark(#fff, #1e293b)</code></td></tr>
+        <tr><td><code>color</code></td><td>Color del texto; también se adapta con <code>light-dark()</code>.</td><td><code>light-dark(#0f172a, #e2e8f0)</code></td><td><code>color: light-dark(#0f172a, #e2e8f0)</code></td></tr>
+        <tr><td><code>--bg</code></td><td>Variable de fondo (custom property) reasignada por cada tema.</td><td><code>#0f1117</code> (dark), <code>#ffffff</code> (light)</td><td><code>:root { --bg: #0f1117 }</code></td></tr>
+        <tr><td><code>--text</code></td><td>Variable de texto (custom property) reasignada por cada tema.</td><td><code>#e2e8f0</code> (dark), <code>#0f172a</code> (light)</td><td><code>:root { --text: #e2e8f0 }</code></td></tr>
+        <tr><td><code>border-color</code></td><td>Bordes que también pueden responder a <code>light-dark()</code>.</td><td><code>light-dark(#cbd5e1, #334155)</code></td><td><code>border-color: light-dark(#cbd5e1, #334155)</code></td></tr>
+        <tr><td><code>box-shadow</code></td><td>Sombra de caja, útil para profundidad distinta en cada tema.</td><td>Cualquier sombra válida</td><td><code>box-shadow: 0 1px 3px rgb(0 0 0 / .2)</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>@media (prefers-color-scheme: dark)</code></td><td>Consulta que se cumple cuando el sistema operativo usa el tema oscuro.</td><td>Regla @, no selectora</td><td><code>@media (prefers-color-scheme: dark) { :root { --bg: #0f1117 } }</code></td></tr>
+        <tr><td><code>@media (prefers-color-scheme: light)</code></td><td>Consulta que se cumple cuando el sistema operativo usa el tema claro.</td><td>Regla @, no selectora</td><td><code>@media (prefers-color-scheme: light) { :root { --bg: #fff } }</code></td></tr>
+        <tr><td><code>:root</code></td><td>Pseudo-clase raíz donde se definen y reasignan las variables de tema.</td><td>Máxima (0,1,0)</td><td><code>:root { color-scheme: light dark }</code></td></tr>
+        <tr><td><code>html[data-theme="dark"]</code></td><td>Selector por atributo del enfoque con botón: activa las variables oscuras.</td><td>Media (0,1,0)</td><td><code>html[data-theme="dark"] { --bg: #0f1117 }</code></td></tr>
+        <tr><td><code>.card</code></td><td>Componente que usa <code>light-dark()</code> sin media queries.</td><td>Media (0,1,0)</td><td><code>.card { background: light-dark(#fff, #1e293b) }</code></td></tr>
+        <tr><td><code>meta[name="theme-color"]</code></td><td>Etiqueta del head que colorea la barra del navegador en móviles.</td><td>Fuera del CSS (HTML)</td><td><code>&lt;meta name="theme-color" content="#0f1117"&gt;</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>light dark</code></td><td>Combinación de <code>color-scheme</code>.</td><td>Le dice al navegador que el documento admite ambos temas.</td><td>Base de cualquier sitio con modo oscuro.</td></tr>
+        <tr><td><code>dark</code></td><td>Valor de <code>prefers-color-scheme</code>.</td><td>Activa el bloque de variables del tema oscuro.</td><td>Cuando el sistema operativo está en oscuro.</td></tr>
+        <tr><td><code>light</code></td><td>Valor de <code>prefers-color-scheme</code>.</td><td>Activa el bloque de variables del tema claro.</td><td>Cuando el sistema operativo está en claro.</td></tr>
+        <tr><td><code>light-dark(claro, oscuro)</code></td><td>Función de color.</td><td>Devuelve el primer color si el tema es claro y el segundo si es oscuro.</td><td>Colores puntuales sin escribir media queries.</td></tr>
+        <tr><td><code>dark</code> (data-theme)</td><td>Valor de la elección del usuario.</td><td>El selector <code>html[data-theme="dark"]</code> aplica las variables oscuras.</td><td>Enfoque con botón y recuerdo en <code>localStorage</code>.</td></tr>
+        <tr><td><code>#0f1117 / #ffffff</code></td><td>Valores de ejemplo para <code>--bg</code>.</td><td>Fondos oscuro y claro del tema.</td><td>Definir la paleta base de cada modo.</td></tr>
+        <tr><td><code>#e2e8f0 / #0f172a</code></td><td>Valores de ejemplo para <code>--text</code>.</td><td>Textos claro y oscuro legibles sobre cada fondo.</td><td>Contraste base del tema.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+<div class="quiz-box" data-quiz="darkmode"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Modo Oscuro</span><span class="quiz-score-badge" id="qscore-darkmode">0/2</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-darkmode"></div></div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="variables.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Variables CSS</strong></span></a><a class="pag-link next" href="pseudo-clases.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Pseudo-clases</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

@@ -9,12 +9,24 @@
 <meta name="color-scheme" content="light dark"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
-<link rel="stylesheet" href="../../assets/css/styles.css"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
 <link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
 </head>
 <body data-depth="../../">
@@ -42,9 +54,9 @@
       
     <li><a href="../../index.html">Inicio</a></li>
     <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
-    <li><a href="../../pages/lecciones/index.html">Lecciones</a></li>
-    <li><a href="../../pages/layout/index.html">Layout</a></li>
-    <li><a href="../../pages/ui/index.html">UI</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
     <li><a href="../../pages/glosario.html">Glosario</a></li>
     <li><a href="../../pages/recursos.html">Recursos</a></li>
     </ul>
@@ -70,9 +82,9 @@
     </div>
     <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
     <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
-    <a href="../../pages/lecciones/index.html" class="mobile-link"><i class="fa fa-list-check fa-fw"></i>Todas las lecciones</a>
-    <a href="../../pages/layout/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Layout</a>
-    <a href="../../pages/ui/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>UI</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
     <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
     <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
   </div>
@@ -93,7 +105,7 @@
 <section id="unidades" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon"><i class="fa fa-ruler"></i></div>
-    <div style="flex:1"><div class="section-num">07 · Unidades CSS</div><h2 class="section-title">Unidades de Medida</h2><div class="section-meta"><span class="level-badge lb-basic">Básico</span><span class="read-time"><i class="fa fa-clock"></i> ~7 min</span></div></div>
+    <div style="flex:1"><div class="section-num">07 · Unidades CSS</div><h2 class="section-title">Unidades de Medida</h2><div class="section-meta"><span class="level-badge lb-basic">Básico</span><span class="read-time"><i class="fa fa-clock"></i> ~13 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('unidades',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
   <p>Elegir la unidad correcta es clave para layouts flexibles y tipografía accesible. CSS tiene unidades absolutas, relativas al padre, relativas al root y relativas al viewport.</p>
@@ -130,6 +142,92 @@ turn               /* vueltas completas (1turn = 360deg) */</code></pre></div>
       <dt>¿Para qué sirve?</dt><dd>Para elegir la unidad correcta y lograr layouts flexibles y tipografía accesible.</dd>
     </dl>
   </div>
+  <div class="h2">Unidad por unidad: qué significa y cuándo usarla</div>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">px</code><div class="h3">Píxel</div><p style="font-size:.83rem;">Absoluta. 1px ≈ 1 punto de pantalla.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es?</dt><dd>Unidad fija independiente de la fuente base. En pantallas de alta densidad el navegador la escala para mantener tamaño físico coherente.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Para lo que debe ser nítido y exacto a cualquier tamaño de fuente: bordes (<code>1px solid</code>), sombras difuminadas, <code>radius</code> pequeños, dimensiones de iconos.</dd>
+        <dt>Casos de uso</dt><dd>Bordes, glows, breakpoints de diseño, medidas de UI fijas que el usuario no escala con su configuración de fuente.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">rem</code><div class="h3">Root em</div><p style="font-size:.83rem;">Relativa al tamaño de la raíz (html).</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es?</dt><dd><code>1rem</code> = el <code>font-size</code> de <code>&lt;html&gt;</code> (16px por defecto). Cambia si el usuario amplía el texto del navegador o defines <code>html { font-size }</code>.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Amen para tipografía y para cualquier dimensión "interna" de componentes: padding, margin, gap, width. Escala todo el sitio subiendo una sola línea.</dd>
+        <dt>Casos de uso</dt><dd>Tipografía accesible, paddings consistentes, componentes que respetan la preferencia de tamaño de fuente del usuario.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">em</code><div class="h3">Em</div><p style="font-size:.83rem;">Relativa al font-size del elemento actual.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es?</dt><dd><code>1em</code> = el <code>font-size</code> heredado donde se usa. En <code>font-size</code> se calcula contra el padre; en padding/margin, contra el propio font-size del elemento.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Útil cuando un elemento debe ser <strong>proporcional a su propio texto</strong> (un ícono que escala con su etiqueta, un padding que acompaña al tamaño de letra). Riesgo: se anida compuesto.</dd>
+        <dt>Casos de uso</dt><dd>Buttons con padding que crecen con su fuente, íconos <code>width: 1em</code>, <code>border-radius: .5em</code> en botones.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">%</code><div class="h3">Porcentaje</div><p style="font-size:.83rem;">Relativa al contenedor (padre).</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es?</dt><dd>Referencia según contexto: ancho contra el padre, altura contra el padre (si está definida), margins/paddings siempre contra el <strong>ancho</strong> del padre.</dd>
+        <dt>¿Cómo se usa?</dt><dd>La base de los layouts fluidos (columnas, imágenes, SVG) y de alternar tamaños entre estados (una barra que llena el 80%).</dd>
+        <dt>Casos de uso</dt><dd>Columnas Grid/Flex, imágenes que se adaptan, barras de progreso con <code>width: calc(% - x)</code>, avatares redondos con <code>aspect-ratio</code>.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">vw / vh / dvh</code><div class="h3">Viewport</div><p style="font-size:.83rem;">Relativas a la ventana del navegador.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué son?</dt><dd><code>1vw</code> = 1% del ancho del viewport; <code>1vh</code> = 1% de la altura. <code>svh/lvh/dvh</code> distinguen small/large/dynamic (el clásico problema del <code>100vh</code> en móvil con barra del navegador).</dd>
+        <dt>¿Cómo se usan?</dt><dd><code>100dvh</code> para secciones a pantalla completa real; <code>vw</code> para tipografía fluida dentro de <code>clamp()</code> y elementos que deben seguir la pantalla.</dd>
+        <dt>Casos de uso</dt><dd>Hero a pantalla completa (<code>min-height: 100dvh</code>), fuente fluida <code>clamp(1rem, 1vw + 1rem, 1.5rem)</code>, overlays centrados.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">cqi / cqw</code><div class="h3">Contenedor</div><p style="font-size:.83rem;">Relativas al tamaño de un contenedor.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué son?</dt><dd><code>1cqi</code> = 1% del tamaño inline de un contenedor con <code>container-type</code>; <code>cqw/cqh</code> (2023+) equivalencias de width/height. La unidad para tipografía y layout "dentro" de tarjetas o widgets.</dd>
+        <dt>¿Cómo se usan?</dt><dd>El padre declara <code>container-type: inline-size</code> y los hijos usan <code>cqi</code>, el componente se escala al ancho real que le toca.</dd>
+        <dt>Casos de uso</dt><dd>Tarjetas que muestran más o menos texto según hueco, tipografía que reacciona al panel donde está, thumbs de listas.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">ch / ex</code><div class="h3">Tipográficas</div><p style="font-size:.83rem;">Basadas en glifos ("0" y "x").</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué son?</dt><dd><code>ch</code> = ancho del carácter "0"; <code>ex</code> = altura de la "x" minúscula. Funcionan con la fuente de la propiedad heredada.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>ch</code> es la medida natural del texto: <code>max-width: 65ch</code> limita la línea a ~65 caracteres (medida cómoda de lectura).</dd>
+        <dt>Casos de uso</dt><dd>Ancho de lectura de párrafos, <code>text-overflow</code> controlado, inputs tipo código (<code>width: 20ch</code>).</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">deg · turn · s</code><div class="h3">Ángulo y tiempo</div><p style="font-size:.83rem;">Para transformaciones, giros y duración.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué son?</dt><dd><code>deg</code> (grados), <code>rad</code>, <code>grad</code>, <code>turn</code> (1 vuelta = 360° / 2π rad) y tiempo en <code>s</code>/<code>ms</code>.</dd>
+        <dt>¿Cómo se usan?</dt><dd>Ángulos en <code>transform: rotate()</code>, <code>conic-gradient()</code>, <code>linear-gradient(45deg)</code>; tiempo en <code>transition-duration</code> y <code>animation-duration</code>.</dd>
+        <dt>Casos de uso</dt><dd>Girar iconos 90°, spinner con vueltas (<code>1turn</code>), transiciones de 150–400ms, gradientes diagonales.</dd>
+      </dl>
+    </div></div>
+  </div>
+
+  <div class="h2">Reglas de uso rápido (decisiones en segundos)</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Quieres…</th><th>Usa</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><td>Tipografía y espacios que respeten el tamaño de fuente del usuario</td><td><code>rem</code></td><td>Sigue a <code>html</code>; 1 cambio adapta todo el sitio</td></tr>
+        <tr><td>Dimensión proporcional al texto del propio elemento</td><td><code>em</code></td><td>Íconos, botones y bordes que crecen con su etiqueta</td></tr>
+        <tr><td>Layout que fluye en cualquier ancho</td><td><code>%</code> + <code>fr</code></td><td>Se adapta al contenedor real, no a un número fijo</td></tr>
+        <tr><td>Sección a pantalla completa (móvil incluido)</td><td><code>100dvh</code></td><td>Evita el desborde del clásico <code>100vh</code> en iOS/Android</td></tr>
+        <tr><td>Línea de texto cómoda de leer</td><td><code>max-width: 65ch</code></td><td>Mide por "caracteres", no por píxeles</td></tr>
+        <tr><td>Borde, sombra o glow nítido</td><td><code>px</code></td><td>Exacto e independiente de la fuente</td></tr>
+        <tr><td>Componente que reacciona a su propio hueco</td><td><code>cqi</code></td><td>Container queries: el widget escala con su contenedor</td></tr>
+        <tr><td>Tipografía fluida sin media queries</td><td><code>clamp()</code> con <code>vw</code></td><td><code>clamp(1rem, 1vw + 0.75rem, 1.5rem)</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> en <code>clamp()</code> escribe primero el mínimo, luego el valor preferido (con <code>vw</code> o <code>cqi</code>) y por último el máximo: <code>font-size: clamp(1rem, 2vw + 0.5rem, 2.25rem)</code>.</span></div>
+
   <div class="h2">Interactividad: Visualiza cada unidad</div>
   <div class="glass-card" data-aos="fade-up">
     <div style="display:flex;flex-wrap:wrap;gap:1rem;margin-bottom:1rem;">
@@ -161,10 +259,96 @@ turn               /* vueltas completas (1turn = 360deg) */</code></pre></div>
   </div>
   <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>100vh en iOS</strong> incluye la barra de direcciones y se siente más grande de lo esperado. Usa <code>100dvh</code> (dynamic viewport height) para la altura real visible.</span></div>
   <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> usar <code>em</code> para paddings en un contenedor cuyo font-size cambia. Los paddings se descontrolan. Usa <code>rem</code> para consistencia.</span></div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p>Cada unidad responde a una referencia distinta: <code>rem</code> sigue al root (la base accesible), <code>em</code> sigue al propio elemento, <code>%</code> al contenedor y <code>dvh</code> al viewport real. Elegir la referencia correcta es lo que hace que un diseño escale o se rompa.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">html { font-size: 16px; }            /* base de todos los rem */
+body { font-size: 1rem; }            /* sigue al root del documento */
+.card { padding: 1.5rem; }           /* espacio que escala con la fuente */
+.btn { padding: .6em 1.2em; }        /* proporcional al texto del botón */
+.hero { min-height: 100dvh; }        /* altura visible real en móvil */
+p { max-width: 65ch; }               /* líneas de lectura de ~65 caracteres */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Combina unidades según la referencia que cada medida necesita: root, elemento, contenedor, viewport y texto.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>rem</code>, <code>em</code>, <code>dvh</code> y <code>ch</code> para los casos de uso más habituales de un sitio.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Tipografía accesible, secciones a pantalla completa en móvil y líneas de lectura cómodas sin depender de píxeles fijos.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Resultado visual</div>
+    <div style="background:var(--bg-2);border:1px solid var(--border);border-radius:.6rem;padding:1.5rem;">
+      <div style="font-size:1rem;color:var(--text);">Texto base en <strong>1rem</strong> con padding del contenedor en <strong>1.5rem</strong></div>
+      <div style="padding:.6em 1.2em;margin-top:.6rem;background:#3b82f6;color:#fff;border-radius:.4rem;width:fit-content;font-size:.9rem;">Botón con <strong>em</strong></div>
+    </div>
+  </div>
+  <div class="glass-card"><strong class="h3">Cómo aplicarlo en un proyecto real</strong><ul style="margin-top:.5rem;">
+    <li>En el <strong>HEADER</strong> y el hero: <code>min-height: 100dvh</code> ocupa toda la pantalla en móvil y un <code>clamp()</code> con <code>vw</code> hace fluido el titular sin media queries.</li>
+    <li>En <strong>CAJAS</strong> y tarjetas: paddings y gaps en <code>rem</code> para consistencia, y columnas fluidas con <code>%</code> o <code>fr</code> dentro de grid.</li>
+    <li>En <strong>BOTONES</strong> y formularios: <code>padding</code> en <code>em</code> para que el botón crezca con su propia fuente, y <code>width: 20ch</code> en campos de código.</li>
+  </ul></div>
+  <ul style="margin:.6rem 0 0 1.2rem;">
+    <li>Usa <code>rem</code> para tipografía y espacios globales; reserva <code>px</code> para bordes, sombras e iconos nítidos.</li>
+    <li>Cuidado con el <code>em</code> anidado: se multiplica en cada nivel de anidación y los paddings se descontrolan.</li>
+    <li>Prefiere <code>100dvh</code> (u <code>svh</code>) a <code>100vh</code> en secciones a pantalla completa con la barra del navegador móvil visible.</li>
+    <li>Mide las líneas de lectura con <code>ch</code> (<code>max-width: 65ch</code>) en lugar de píxeles.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>font-size</code></td><td>Tamaño de la letra; el destino principal de <code>rem</code> y <code>em</code>.</td><td><code>1rem</code>, <code>16px</code>, <code>clamp(…)</code></td><td><code>font-size: 2rem</code></td></tr>
+        <tr><td><code>width</code></td><td>Ancho del elemento.</td><td><code>50%</code>, <code>20ch</code>, <code>100vw</code></td><td><code>width: 50%</code></td></tr>
+        <tr><td><code>height</code></td><td>Alto del elemento.</td><td><code>100dvh</code>, <code>50%</code>, <code>4em</code></td><td><code>height: 100dvh</code></td></tr>
+        <tr><td><code>max-width</code></td><td>Ancho máximo; la medida de lectura usa <code>ch</code>.</td><td><code>65ch</code>, <code>800px</code></td><td><code>max-width: 65ch</code></td></tr>
+        <tr><td><code>min-height</code></td><td>Altura mínima; clave en héroes a pantalla completa.</td><td><code>100vh</code>, <code>100dvh</code></td><td><code>min-height: 100dvh</code></td></tr>
+        <tr><td><code>padding</code></td><td>Espacio interior de la caja.</td><td><code>1rem</code>, <code>1.5em</code>, <code>5%</code></td><td><code>padding: 1rem</code></td></tr>
+        <tr><td><code>margin</code></td><td>Espacio exterior de la caja.</td><td><code>0</code>, <code>auto</code>, <code>16px</code></td><td><code>margin: 0</code></td></tr>
+        <tr><td><code>gap</code></td><td>Espacio entre ítems de flex o grid.</td><td><code>1rem</code>, <code>clamp(8px, 2vw, 24px)</code></td><td><code>gap: 1rem</code></td></tr>
+        <tr><td><code>border-radius</code></td><td>Radio de las esquinas.</td><td><code>8px</code>, <code>.5em</code>, <code>50%</code></td><td><code>border-radius: .5em</code></td></tr>
+        <tr><td><code>transition-duration</code></td><td>Duración de una transición en segundos o milisegundos.</td><td><code>150ms</code>, <code>.3s</code></td><td><code>transition-duration: 300ms</code></td></tr>
+        <tr><td><code>transform</code></td><td>Transforma el elemento; consume ángulos en <code>rotate()</code>.</td><td><code>rotate(45deg)</code>, <code>turn</code>, <code>translateY(-8px)</code></td><td><code>transform: rotate(45deg)</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>html { }</code></td><td>Elemento raíz; su <code>font-size</code> define la base de <code>rem</code>.</td><td>(0,0,1)</td><td><code>html { font-size: 16px }</code></td></tr>
+        <tr><td><code>:root { }</code></td><td>El mismo elemento raíz; preferido para definir tokens.</td><td>(0,1,0)</td><td><code>:root { --unit-base: 1rem }</code></td></tr>
+        <tr><td><code>.hero { }</code></td><td>Clase para secciones a pantalla completa.</td><td>(0,1,0)</td><td><code>.hero { min-height: 100dvh }</code></td></tr>
+        <tr><td><code>p { }</code></td><td>Párrafos con línea de lectura cómoda.</td><td>(0,0,1)</td><td><code>p { max-width: 65ch }</code></td></tr>
+        <tr><td><code>input { }</code></td><td>Campos cuyo ancho se mide por caracteres.</td><td>(0,0,1)</td><td><code>input { width: 20ch }</code></td></tr>
+        <tr><td><code>.widget { }</code></td><td>Componente declarado como contenedor para usar <code>cqi</code>.</td><td>(0,1,0)</td><td><code>.widget { container-type: inline-size }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>px</code></td><td>Píxel absoluto.</td><td>Medida exacta e independiente de la fuente.</td><td>Bordes, sombras, glows e iconos.</td></tr>
+        <tr><td><code>rem</code></td><td>Relativa al root.</td><td>Escala todo el sitio si cambia el <code>font-size</code> de <code>&lt;html&gt;</code>.</td><td>Tipografía y espacios globales.</td></tr>
+        <tr><td><code>em</code></td><td>Relativa al elemento actual.</td><td>Dimensiones proporcionales al propio texto.</td><td>Paddings de botones e iconos <code>1em</code>.</td></tr>
+        <tr><td><code>%</code></td><td>Relativa al padre.</td><td>Anchos que se adaptan al contenedor real.</td><td>Columnas e imágenes fluidas.</td></tr>
+        <tr><td><code>vw / vh</code></td><td>Relativas al viewport.</td><td>1% del ancho o el alto visible del navegador.</td><td>Héroes y tipografía fluida dentro de <code>clamp()</code>.</td></tr>
+        <tr><td><code>dvh</code></td><td>Dynamic viewport height.</td><td>Altura visible real en móvil, sin barra del navegador.</td><td><code>min-height: 100dvh</code> en lugar de <code>100vh</code>.</td></tr>
+        <tr><td><code>cqi</code></td><td>Container query inline size.</td><td>Escala según el tamaño del propio contenedor.</td><td>Widgets y tarjetas reutilizados en varios huecos.</td></tr>
+        <tr><td><code>ch</code></td><td>Ancho del glifo «0».</td><td>Mide el texto por caracteres, no por píxeles.</td><td><code>max-width: 65ch</code> para lectura cómoda.</td></tr>
+        <tr><td><code>clamp(1rem, 2vw + 0.5rem, 2rem)</code></td><td>Función de rango.</td><td>Fija mínimo, valor preferido y máximo.</td><td>Tipografía fluida que nunca se sale de rango.</td></tr>
+      </tbody>
+    </table>
+  </div>
   <div class="quiz-box" data-quiz="unidades"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Unidades CSS</span><span class="quiz-score-badge" id="qscore-unidades">0/3</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-unidades"></div></div>
 </section>
 
-<div class="section-pagination"><a class="pag-link prev" href="reset.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Reset & Normalize</strong></span></a><a class="pag-link next" href="../lecciones/font-face.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>@font-face</strong></span><i class="fa fa-arrow-right"></i></a></div>
+<div class="section-pagination"><a class="pag-link prev" href="reset.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Reset & Normalize</strong></span></a><a class="pag-link next" href="font-face.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>@font-face</strong></span><i class="fa fa-arrow-right"></i></a></div>
 
 </main>
 </div><!-- /page-wrapper -->
@@ -191,12 +375,12 @@ turn               /* vueltas completas (1turn = 360deg) */</code></pre></div>
       </ul>
     </div>
     <div>
-      <div class="footer-title">Layout y Efectos</div>
+      <div class="footer-title">Maquetación y efectos</div>
       <ul class="footer-links">
-        <li><a href="../../pages/layout/flexbox.html">Flexbox</a></li>
-        <li><a href="../../pages/layout/grid.html">CSS Grid</a></li>
-        <li><a href="../../pages/ui/animaciones.html">Animaciones</a></li>
-        <li><a href="../../pages/ui/filtros.html">Filtros CSS</a></li>
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
       </ul>
     </div>
     <div>
@@ -212,7 +396,7 @@ turn               /* vueltas completas (1turn = 360deg) */</code></pre></div>
       <div class="footer-title">Cierre de la guía</div>
       <ul class="footer-links">
         <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
-        <li><a href="../../pages/ui/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
         <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
       </ul>
     </div>
@@ -224,12 +408,24 @@ turn               /* vueltas completas (1turn = 360deg) */</code></pre></div>
 <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
 
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
 <script src="../../assets/js/main.js"></script>
 
 </body>

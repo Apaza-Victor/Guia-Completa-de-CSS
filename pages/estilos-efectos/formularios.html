@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Formularios · UI: Interfaz, Efectos y CSS Moderno | CSS Master Guide</title>
+<meta name="description" content="Lección Formularios del módulo UI: Interfaz, Efectos y CSS Moderno de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-window-restore"></i> UI: Interfaz, Efectos y CSS Moderno</a>
+  <span class="sep">/</span>
+  <span class="current">Formularios</span>
+</nav>
+
+<section id="formularios" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon emerald"><i class="fa fa-square-check"></i></div>
+    <div style="flex:1"><div class="section-num">56 · Formularios</div><h2 class="section-title">Estilizado de Formularios</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~14 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('formularios',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>Los formularios son elementos nativos del navegador con estilos por defecto difíciles de personalizar. CSS moderno facilita mucho esta tarea.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Quitar estilos nativos del navegador */
+input, select, textarea, button {   /* agrupa los controles de formulario */
+  appearance: none;        /* elimina el estilo del SO */
+  -webkit-appearance: none;   /* prefijo para Safari y navegadores antiguos */
+}   /* cierra la regla de controles */
+
+/* Color de acento nativo (checkbox, radio, range) */
+input[type="checkbox"],   /* apunta a las casillas de verificación */
+input[type="radio"] { accent-color: #3b82f6; }   /* tiñe el control nativo con un color */
+
+/* Estados de validación */
+input:focus     { outline: 2px solid #3b82f6; outline-offset: 2px; }   /* foco visible para teclado */
+input:valid     { border-color: #10b981; }   /* verde cuando el valor es correcto */
+input:invalid   { border-color: #ef4444; }   /* rojo si el formato no es válido */
+input:required  { border-left: 3px solid #f59e0b; }   /* marca el campo como obligatorio */
+input:disabled  { opacity: .5; cursor: not-allowed; }   /* muestra el control inactivo */
+input:read-only { background: #f1f5f9; }   /* fondo gris si solo se lee */
+input:placeholder-shown { font-style: italic; }   /* cursiva mientras se ve el placeholder */
+input:in-range  { border-color: #10b981; }   /* valor dentro del rango permitido */
+input:out-of-range { border-color: #ef4444; }   /* avisa si el valor se sale del rango */
+
+/* Select personalizado con flecha custom */
+select {   /* abre la regla del desplegable */
+  appearance: none;   /* quita la flecha nativa del select */
+  background-image: url("data:image/svg+xml,...");   /* usa una flecha propia de fondo */
+  background-position: right .7rem center;   /* coloca la flecha a la derecha */
+  background-repeat: no-repeat;   /* evita que la flecha se repita */
+  padding-right: 2rem;   /* reserva espacio para la flecha */
+}   /* cierra la regla del select */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Quita el aspecto nativo de los controles y los personaliza.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>appearance</code>: <code>none</code>, <code>accent-color</code> y pseudo-clases de estado como <code>:valid</code> o <code>:disabled</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Consigue formularios a juego con tu diseño sin sacrificar los estados de validación.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">Elementos y estados al detalle</div>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">appearance</code><div class="h3">Apariencia nativa</div><p style="font-size:.83rem;">Elimina o conserva el estilo del sistema operativo.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>appearance: none</code> retira el rendering nativo del navegador y del sistema operativo para que puedas estilizar el control desde cero. <code>appearance: auto</code> (default) conserva el aspecto del SO.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>input, select, textarea { appearance: none; -webkit-appearance: none; }</code> — el prefijo <code>-webkit-</code> sigue siendo necesario para Safari y navegadores antiguos.</dd>
+        <dt>Casos de uso</dt><dd>Crear checkboxes, radios, selects y ranges a medida; quitar bordes y sombras nativos de los inputs; personalizar botones de formulario para integrarlos con el tema del sitio.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:focus-visible</code><div class="h3">Anillo de foco accesible</div><p style="font-size:.83rem;">Muestra el anillo solo con navegación por teclado.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Aplica estilos solo cuando el foco llega por teclado (Tab), no por clic del ratón. Cumple el criterio WCAG 2.4.7 de foco visible sin mostrar anillos molestos al hacer clic.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>input:focus-visible { outline: 2px solid #3b82f6; outline-offset: 2px; border-color: #3b82f6; }</code></dd>
+        <dt>Casos de uso</dt><dd>Campos de formulario, botones, menús y enlaces: cualquier elemento interactivo necesita un foco visible para usuarios de teclado y lectores de pantalla.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:valid / :invalid</code><div class="h3">Validación visual</div><p style="font-size:.83rem;">Pinta los bordes según la validez del campo.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>:valid</code> coincide cuando el valor cumple las restricciones del tipo (<code>type="email"</code>, <code>pattern="..."</code>, <code>min</code>/<code>max</code>). <code>:invalid</code> cuando no las cumple.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>input:valid { border-color: #10b981; }</code> y <code>input:invalid { border-color: #ef4444; }</code> — recuerda que <code>:invalid</code> también marca un campo <code>required</code> vacío.</dd>
+        <dt>Casos de uso</dt><dd>Feedback visual en tiempo real de formularios; indicar campo correcto o incorrecto; guiar al usuario sin escribir JavaScript.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:required / :optional</code><div class="h3">Campos obligatorios</div><p style="font-size:.83rem;">Distingue requeridos de opcionales.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>:required</code> coincide con los inputs que tienen el atributo <code>required</code>; <code>:optional</code> con todos los demás.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>input:required { border-left: 3px solid #f59e0b; }</code> y <code>input:optional { border-left: 3px solid transparent; }</code> — así solo se ve la marca en los obligatorios.</dd>
+        <dt>Casos de uso</dt><dd>Marcar visualmente los campos obligatorios de un formulario de registro; sustituir el asterisco <code>*</code> por un elemento visual CSS.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:out-of-range / :in-range</code><div class="h3">Rango numérico</div><p style="font-size:.83rem;">Avisa cuando el valor se sale del rango permitido.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>:out-of-range</code> coincide cuando el valor supera <code>min</code> o <code>max</code>; <code>:in-range</code> cuando está dentro de los límites.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>input:out-of-range { border-color: #ef4444; background: #fef2f2; }</code> y <code>input:in-range { border-color: #10b981; }</code></dd>
+        <dt>Casos de uso</dt><dd>Cantidades, precios, edades y cualquier campo numérico con límites donde el usuario pueda equivocarse fácilmente e incluso darle <code>type="number"</code>.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">::placeholder</code><div class="h3">Texto guía</div><p style="font-size:.83rem;">Estiliza el texto de ayuda del input.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>El pseudo-elemento <code>::placeholder</code> permite cambiar color, opacidad, tamaño y fuente del texto que aparece mientras el campo está vacío.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>input::placeholder { color: #94a3b8; font-style: italic; opacity: 1; }</code> — en navegadores Firefox el placeholder por defecto solo usa <code>opacity</code>, por eso conviene fijarla en <code>1</code>.</dd>
+        <dt>Casos de uso</dt><dd>Placeholder más claro u oscuro según el tema; placeholder con ícono (combinado con <code>background-image</code>); cambiar el color del placeholder cuando el campo recibe foco.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">select / option</code><div class="h3">Desplegables</div><p style="font-size:.83rem;">Personaliza el select nativo y su opción seleccionada.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>appearance: none</code> elimina la flecha nativa del <code>&lt;select&gt;</code>; luego usas <code>background-image</code> para dibujar una flecha propia. <code>option:checked</code> estiliza la opción seleccionada.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>select { appearance: none; background: url("data:image/svg+xml,...") no-repeat right 1rem center; padding-right: 2rem; }</code></dd>
+        <dt>Casos de uso</dt><dd>Selects a juego con la identidad del diseño; menús de país, plan o categoría; cebras en las opciones para mejorar la legibilidad de listas largas.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">input[type="range"]</code><div class="h3">Controles deslizantes</div><p style="font-size:.83rem;">Personaliza la barra y el pulgar del slider.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>accent-color</code> tiñe la barra y el pulgar nativos con un solo color. Para un control total, usa <code>::-webkit-slider-thumb</code> y <code>::-webkit-slider-runnable-track</code>.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>input[type="range"] { accent-color: #3b82f6; }</code> es la forma simple; con <code>appearance: none</code> puedes reconstruirlo por completo (track + thumb).</dd>
+        <dt>Casos de uso</dt><dd>Selectores de volumen y brillo, filtros de precio en tiendas, controles de reproducción, cualquier valor numérico continuo.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">input[type="file"]</code><div class="h3">Subir archivos</div><p style="font-size:.83rem;">El input file se estiliza ocultándolo y mostrando un label.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>El input de archivos es casi imposible de estilizar directamente. El truco consiste en ocultarlo con <code>opacity: 0; position: absolute;</code> y estilizar un <code>&lt;label&gt;</code> etiquetado para abrirlo.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>.file-label { display: inline-block; padding: .6rem 1.2rem; background: var(--accent); color: #fff; border-radius: 6px; cursor: pointer; }</code> El <code>&lt;label&gt;</code> debe tener el atributo <code>for</code> apuntando al input.</dd>
+        <dt>Casos de uso</dt><dd>Botones "Subir archivo" a medida, zonas de arrastrar y soltar, previews de imagen antes de enviar.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:disabled / :read-only</code><div class="h3">Estados inactivos</div><p style="font-size:.83rem;">Feedback visual para campos no editables.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>:disabled</code> aplica a campos bloqueados con el atributo <code>disabled</code> (no se pueden enfocar ni enviar). <code>:read-only</code> aplica a campos con <code>readonly</code> (se ven, se seleccionan, pero no se editan y sí se envían).</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>input:disabled { opacity: .5; cursor: not-allowed; background: #f1f5f9; }</code></dd>
+        <dt>Casos de uso</dt><dd>Campos condicionales (ej. detalles "Otro" solo si se eligió esa opción); IDs o códigos generados que solo se leen; formulario bloqueado mientras envía la petición.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:autofill</code><div class="h3">Autocompletado del navegador</div><p style="font-size:.83rem;">Estiliza los campos rellenados automáticamente.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Los navegadores pintan de amarillo el fondo de los campos autocompletados. <code>:autofill</code> permite sobrescribir ese estilo por defecto.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>input:autofill { background-color: var(--bg-2); color: var(--text); box-shadow: 0 0 0 2px var(--accent) inset; }</code> — el <code>box-shadow</code> inset es un truco clásico porque algunos navegadores ignoran el <code>background-color</code>.</dd>
+        <dt>Casos de uso</dt><dd>Mantener la coherencia visual del formulario cuando el navegador auto-rellena email, nombre o contraseña; evitar el amarillo que rompe temas oscuros.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Alineación con Grid</code><div class="h3">Formularios modernos</div><p style="font-size:.83rem;">Distribuye labels e inputs con CSS Grid.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>CSS Grid alinea labels e inputs en columnas consistentes con huecos uniformes, sin floats ni tablas. Es la forma moderna de maquetar formularios.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>form { display: grid; gap: 1rem; }</code> y en pantallas anchas dos columnas: <code>@media (min-width: 480px) { form { grid-template-columns: 120px 1fr; } }</code></dd>
+        <dt>Casos de uso</dt><dd>Formularios de registro, contacto y configuración; grids responsivos que pasan de una columna (móvil) a dos (escritorio); filas con etiqueta + campo + mensaje de error alineados.</dd>
+      </dl>
+    </div></div>
+  </div>
+
+  <div class="h2">Demo: validación en vivo</div>
+  <div class="form-demo-grid" data-aos="fade-up">
+    <div class="form-demo-card">
+      <label for="demo-email">Email (prueba a escribir mal)</label>
+      <input class="styled-input" type="email" id="demo-email" placeholder="tu@email.com" required/>
+      <div class="validation-msg"><i class="fa fa-circle-xmark"></i> Formato de email inválido</div>
+      <div class="validation-msg ok-msg"><i class="fa fa-circle-check"></i> Email válido ✓</div>
+    </div>
+    <div class="form-demo-card">
+      <label for="demo-range">Range con accent-color</label>
+      <input type="range" id="demo-range" min="0" max="100" value="50" style="width:100%;accent-color:var(--accent);"/>
+    </div>
+    <div class="form-demo-card">
+      <label>Checkboxes &amp; Radios</label>
+      <div class="custom-checkbox-row"><input type="checkbox" id="cb1" checked/><span>Opción A</span></div>
+      <div class="custom-checkbox-row"><input type="checkbox" id="cb2"/><span>Opción B</span></div>
+      <div class="custom-checkbox-row"><input type="radio" name="demo-radio" id="rd1" checked/><span>Radio 1</span></div>
+      <div class="custom-checkbox-row"><input type="radio" name="demo-radio" id="rd2"/><span>Radio 2</span></div>
+    </div>
+    <div class="form-demo-card">
+      <label for="demo-disabled">Input deshabilitado</label>
+      <input class="styled-input" type="text" id="demo-disabled" value="No editable" disabled/>
+    </div>
+  </div>
+  <div class="h2">Estados de validación con :user-valid</div>
+  <p><code>:valid</code> e <code>:invalid</code> se evalúan desde el primer render — un campo vacío con <code>required</code> ya nace "inválido". <code>:user-valid</code> y <code>:user-invalid</code> solo se activan después de interactuar con el control, evitando errores prematuros.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">input:user-invalid { border-color: #ef4444; }      /* error solo tras escribir mal */
+input:user-valid  { border-color: #10b981; }       /* acierto tras escribir bien */
+input:user-invalid + .msg { display: block; }       /* muestra el mensaje al fallar */
+input:placeholder-shown { border-color: var(--border); }  /* vacío y sin tocar: neutro */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Conecta el estado de validación del formulario con estilos visuales en el momento justo.</dd>
+      <dt>¿Qué se usa?</dt><dd>Las pseudo-clases <code>:user-valid</code> / <code>:user-invalid</code>, <code>:placeholder-shown</code> y un mensaje de ayuda hermano.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Feedback de error y acierto sin JavaScript, sin marcar campes vacíos recién cargados.</dd>
+    </dl>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">input[type="checkbox"] { appearance: none; width: 20px; height: 20px; border: 2px solid #94a3b8; border-radius: 5px; }  /* control a medida */
+input[type="checkbox"]:checked { background: var(--accent); border-color: var(--accent); }  /* relleno al marcar */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Dibuja un checkbox propio partiendo de <code>appearance</code>: <code>none</code> y estilos en <code>:checked</code>.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>appearance</code>: <code>none</code>, dimensiones, borde y <code>border-radius</code> sobre el input; el estado <code>:checked</code> lo rellena.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Integrar el control con la identidad visual manteniendo su semántica y accesibilidad nativas.</dd>
+    </dl>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> combina <code>accent-color</code> con <code>appearance: auto</code> para teñir range, checkbox y radio nativos con un solo color sin reconstruirlos.</span></div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> comunicar un error solo con el color del borde: contrasta con lectores de pantalla añadiendo un icono, texto de ayuda o <code>aria-invalid</code>.</span></div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><code>accent-color</code> tiñe checkboxes, radios y range nativos con un solo color, sin necesidad de recrear el control desde cero.</span></div>
+  <div class="h2">Casos completos: checkbox y switch personalizados</div>
+  <p style="font-size:.85rem;">La técnica para controles a medida: ocultas el input real (con <code>opacity: 0</code>, NO <code>display: none</code>, para mantenerlo navegable y leíble por lectores de pantalla) y dibujas el control con un <code>&lt;span&gt;</code> hermano estilizado con <code>::before</code>/<code>::after</code>. El estado <code>:checked</code> dispara el cambio visual.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ===== CHECKBOX PERSONALIZADO ===== */
+.sw-cb {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: .6rem;
+  cursor: pointer;
+  user-select: none;
+}
+.sw-cb input {
+  position: absolute;
+  opacity: 0;          /* oculto visualmente pero enfocable */
+  width: 0; height: 0;
+}
+.sw-box {              /* la "caja" que verá el usuario */
+  width: 22px; height: 22px;
+  border: 2px solid #94a3b8;
+  border-radius: 6px;
+  background: transparent;
+  transition: background .2s, border-color .2s;
+}
+.sw-box::after {       /* el checkmark: girado y escalado a 0 = invisible */
+  content: "";
+  position: absolute;
+  left: 5px; top: 2px;
+  width: 10px; height: 5px;
+  border-left: 2px solid #fff;
+  border-bottom: 2px solid #fff;
+  transform: rotate(-45deg) scale(0);
+  transition: transform .2s ease-out;
+}
+.sw-cb input:checked + .sw-box {
+  background: #3b82f6;
+  border-color: #3b82f6;
+}
+.sw-cb input:checked + .sw-box::after {
+  transform: rotate(-45deg) scale(1);   /* el checkmark aparece */
+}
+
+/* ===== SWITCH (TOGGLE) PERSONALIZADO ===== */
+.sw-tg { position: relative; display: inline-flex; align-items: center; gap: .6rem; cursor: pointer; user-select: none; }
+.sw-tg input { position: absolute; opacity: 0; width: 0; height: 0; }
+.sw-track {   /* la pista del switch */
+  width: 44px; height: 24px;
+  background: #cbd5e1;
+  border-radius: 99px;
+  transition: background .3s;
+}
+.sw-track::after {   /* el "thumb" (círculo) que se desliza */
+  content: "";
+  position: absolute;
+  left: 3px; top: 3px;
+  width: 18px; height: 18px;
+  background: #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 3px rgba(0,0,0,.25);
+  transition: transform .3s ease;
+}
+.sw-tg input:checked + .sw-track { background: #3b82f6; }
+.sw-tg input:checked + .sw-track::after { transform: translateX(20px); }
+
+/* Foco accesible para ambos controles */
+.sw-cb input:focus-visible + .sw-box,
+.sw-tg input:focus-visible + .sw-track {
+  outline: 2px solid #3b82f6;
+  outline-offset: 2px;
+}</code></pre></div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">HTML</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-markup">&lt;!-- Checkbox personalizado: label + input + span visual --&gt;
+&lt;label class="sw-cb"&gt;
+  &lt;input type="checkbox" checked/&gt;
+  &lt;span class="sw-box"&gt;&lt;/span&gt;
+  Acepto los términos
+&lt;/label&gt;
+
+&lt;!-- Switch personalizado --&gt;
+&lt;label class="sw-tg"&gt;
+  &lt;input type="checkbox"/&gt;
+  &lt;span class="sw-track"&gt;&lt;/span&gt;
+  Activar modo oscuro
+&lt;/label&gt;</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Construye un checkbox y un switch 100% personalizados usando el <code>&lt;span&gt;</code> hermano como lienzo y sus pseudo-elementos como caja y check/thumb. El input real queda oculto pero funcional.</dd>
+      <dt>¿Cómo se usa?</dt><dd>Escribe el CSS, estructura el HTML con <code>&lt;label&gt;</code> → <code>&lt;input&gt;</code> → <code>&lt;span&gt;</code> y ajusta colores, tamaños y el desplazamiento del switch (<code>translateX</code>) a tus dimensiones.</dd>
+      <dt>Casos de uso</dt><dd>Formularios de registro y configuración, toggles de tema claro/oscuro, checkboxes de términos y condiciones, switches de notificaciones y preferencias.</dd>
+    </dl>
+  </div>
+  <div class="success-box"><i class="fa fa-check-circle"></i><span><strong>Buena práctica:</strong> oculta el input con <code>opacity: 0</code> y no con <code>display: none</code>: así sigue recibiendo foco de teclado y los lectores de pantalla lo anuncian. El <code>&lt;label&gt;</code> envolvente hace que clicar el texto también alterna el control.</span></div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p><code>:user-valid</code> y <code>:user-invalid</code> son la evolución de <code>:valid</code>/<code>:invalid</code>: solo se activan después de que la persona interactúa con el campo, evitando pintar de rojo un formulario recién cargado. Combinadas con <code>accent-color</code> consigues validación visual y controles a juego con la marca sin una línea de JavaScript.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Error y acierto visibles solo tras interactuar */
+input:user-invalid  { border-color: #ef4444; }   /* formato erróneo */
+input:user-valid    { border-color: #10b981; }   /* formato correcto */
+input:user-invalid + .msg { display: block; }    /* muestra el mensaje */
+
+/* Estados neutros y controles tintados con la marca */
+input:placeholder-shown { border-color: var(--border); }  /* vacío y sin tocar */
+input[type="checkbox"]  { accent-color: var(--accent); }  /* control teñido */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Pinta el borde según la validez solo después de la interacción y muestra un mensaje hermano cuando el campo falla.</dd>
+      <dt>¿Qué se usa?</dt><dd>Las pseudo-clases <code>:user-valid</code> / <code>:user-invalid</code>, <code>:placeholder-shown</code>, el combinador <code>+</code> y <code>accent-color</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Feedback oportuno de errores sin JavaScript y sin marcar campos vacíos en la primera carga.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Validación sin JavaScript: escribe mal y sal del campo</div>
+    <label for="demo-user-valid" style="font-size:.72rem;font-weight:700;color:var(--text-muted);display:block;margin-bottom:.35rem;">Email</label>
+    <input class="styled-input" type="email" id="demo-user-valid" placeholder="tu@email.com" required style="width:min(340px,100%);"/>
+    <p style="font-size:.73rem;color:var(--text-muted);margin-top:.4rem;">El borde solo cambia tras tu interacción: neutro al cargar, verde o rojo según el formato.</p>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>HEADER/nav:</strong> en el buscador, estiliza <code>:focus-visible</code> y muestra el foco de teclado en el campo.</li>
+      <li><strong>CAJAS/TARJETAS:</strong> agrupa cada label + campo + mensaje en una tarjeta con CSS Grid para alinear las filas de formularios anchos.</li>
+      <li><strong>FORMULARIOS:</strong> usa <code>:user-invalid</code> para mensajes de error, <code>:required</code> para los obligatorios y <code>accent-color</code> en checkboxes y radios.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Combina <code>:user-invalid</code> con <code>:placeholder-shown</code> para que un campo vacío y sin tocar permanezca neutro.</li>
+    <li>No uses el color del borde como única señal: acompaña con icono o mensaje de texto por accesibilidad.</li>
+    <li>Para ocultar el input de archivo o los checkboxes a medida usa <code>opacity: 0</code> y no <code>display: none</code>: se mantienen enfocables.</li>
+    <li>Teñir los controles nativos con <code>accent-color</code> es más ligero y accesible que reconstruirlos con <code>appearance: none</code>.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>appearance</code></td><td>Controla el rendering nativo del sistema operativo.</td><td><code>none, auto</code></td><td><code>appearance: none;</code></td></tr>
+        <tr><td><code>accent-color</code></td><td>Tiñe checkbox, radio y range nativos con un solo color.</td><td>cualquier <code>&lt;color&gt;</code></td><td><code>accent-color: #3b82f6;</code></td></tr>
+        <tr><td><code>caret-color</code></td><td>Cambia el color del cursor de texto (caret).</td><td><code>&lt;color&gt;, auto</code></td><td><code>caret-color: var(--accent);</code></td></tr>
+        <tr><td><code>outline / outline-offset</code></td><td>Anillo de foco visible para navegación por teclado.</td><td><code>2px solid #3b82f6</code> / <code>2px</code></td><td><code>outline: 2px solid #3b82f6;</code></td></tr>
+        <tr><td><code>padding</code></td><td>Reserva espacio interior; clave para colocar la flecha del select.</td><td><code>0.75rem 1rem</code>, <code>right: 2rem</code></td><td><code>padding-right: 2rem;</code></td></tr>
+        <tr><td><code>background-image</code></td><td>Dibuja la flecha propia del select tras quitar la nativa.</td><td><code>url("data:image/svg+xml,...")</code></td><td><code>background: url(...) no-repeat right 1rem center;</code></td></tr>
+        <tr><td><code>border-color</code></td><td>Pinta los bordes según el estado de validación.</td><td><code>#10b981</code> (válido), <code>#ef4444</code> (inválido)</td><td><code>input:valid { border-color: #10b981; }</code></td></tr>
+        <tr><td><code>cursor</code></td><td>Feedback visual de estados deshabilitados.</td><td><code>not-allowed, pointer</code></td><td><code>input:disabled { cursor: not-allowed; }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>:focus / :focus-visible</code></td><td>Foco por clic o teclado / foco solo por teclado.</td><td>Pseudo-clase (0,1,0)</td><td><code>input:focus-visible { outline: 2px solid var(--accent); }</code></td></tr>
+        <tr><td><code>:valid / :invalid</code></td><td>Cumple / incumple las reglas del tipo de input (<code>email</code>, <code>pattern</code>, <code>min</code>...).</td><td>Pseudo-clase de estado</td><td><code>input:invalid { border-color: #ef4444; }</code></td></tr>
+        <tr><td><code>:user-valid / :user-invalid</code></td><td>Validación visible solo después de interactuar con el campo.</td><td>Pseudo-clase (CSS de 2023)</td><td><code>input:user-invalid { border-color: #ef4444; }</code></td></tr>
+        <tr><td><code>:required / :optional</code></td><td>Campos obligatorios / opcionales.</td><td>Pseudo-clase (0,1,0)</td><td><code>input:required { border-left: 3px solid #f59e0b; }</code></td></tr>
+        <tr><td><code>:checked</code></td><td>Checkbox o radio marcado, junto a su <code>label</code> o hermano.</td><td>Pseudo-clase (0,1,0)</td><td><code>input:checked + .sw-box { background: #3b82f6; }</code></td></tr>
+        <tr><td><code>:disabled / :read-only</code></td><td>Campo bloqueado / solo lectura.</td><td>Pseudo-clase (0,1,0)</td><td><code>input:disabled { opacity: 0.5; }</code></td></tr>
+        <tr><td><code>:placeholder-shown</code></td><td>Activo mientras el placeholder es lo único visible.</td><td>Pseudo-clase (0,1,0)</td><td><code>input:placeholder-shown { font-style: italic; }</code></td></tr>
+        <tr><td><code>:autofill</code></td><td>Campos rellenados automáticamente por el navegador.</td><td>Pseudo-clase (0,1,0)</td><td><code>input:autofill { box-shadow: 0 0 0 1000px #fff inset; }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>appearance: none</code></td><td>Elimina el estilo nativo del control.</td><td>El control queda en blanco y listo para estilizar.</td><td>Checkbox, select y range a medida.</td></tr>
+        <tr><td><code>accent-color: #3b82f6</code></td><td>Color de acento nativo del control.</td><td>Tiñe checkbox, radio y range sin reconstruirlos.</td><td>Formularios que deben ir a juego con la marca.</td></tr>
+        <tr><td><td><code>outline: 2px solid</code></td><td>Anillo de foco por teclado.</td><td>Resalta el foco sin depender del ratón.</td><td>Cumplir WCAG 2.4.7.</td></tr>
+        <tr><td><code>opacity: 0.5 + cursor: not-allowed</code></td><td>Refuerzan el estado deshabilitado.</td><td>Apaga el aspecto visual y prohíbe la interacción.</td><td>Campos bloqueados hasta completar otra acción.</td></tr>
+        <tr><td><code>font-style: italic</code> (en <code>::placeholder</code>)</td><td>Distingue el placeholder del valor real.</td><td>Texto guía en cursiva.</td><td>Formularios con pistas visuales.</td></tr>
+        <tr><td><code>background-position: right 1rem center</code></td><td>Ubica la flecha dibujada en el select.</td><td>La flecha queda pegada al borde derecho.</td><td>Menús desplegables a medida.</td></tr>
+        <tr><td><code>grid-template-columns: 120px 1fr</code></td><td>Formulario en dos columnas.</td><td>Labels alineados con los inputs.</td><td>Pantallas anchas (media query).</td></tr>
+        <tr><td><code>opacity: 0 + position: absolute</code> (input file)</td><td>Oculta el input de archivo sin deshabilitarlo.</td><td>Sigue enfocable y navegable por teclado.</td><td>Botones "Subir archivo" personalizados.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="accesibilidad.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Accesibilidad CSS</strong></span></a><a class="pag-link next" href="counters.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>CSS Counters</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

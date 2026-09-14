@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Variables CSS · UI: Interfaz, Efectos y CSS Moderno | CSS Master Guide</title>
+<meta name="description" content="Lección Variables CSS del módulo UI: Interfaz, Efectos y CSS Moderno de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-window-restore"></i> UI: Interfaz, Efectos y CSS Moderno</a>
+  <span class="sep">/</span>
+  <span class="current">Variables CSS</span>
+</nav>
+
+<section id="variables" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon cyan"><i class="fa fa-sliders"></i></div>
+    <div style="flex:1"><div class="section-num">42 · Variables CSS</div><h2 class="section-title">Custom Properties</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~14 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('variables',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">:root {
+  --primary:   #3b82f6;   /* color principal del sitio */
+  --secondary: #06b6d4;   /* color secundario */
+  --radius:    12px;   /* esquinas redondeadas estándar */
+  --font:      'Poppins', sans-serif;   /* fuente base del documento */
+}                              /* cierra la definición de variables */
+.boton {
+  background: var(--primary);   /* usa el color de la variable */
+  border-radius: var(--radius);   /* aplica el radio desde la variable */
+  color: var(--fallback, red); /* fallback */
+}                              /* cierra la regla .boton */
+/* Tema oscuro / claro */
+[data-theme="dark"]  { --bg: #0f1117; --text: #e2e8f0; }   /* variables para tema oscuro */
+[data-theme="light"] { --bg: #f0f4ff; --text: #1e293b; }   /* variables para tema claro */
+/* Modificar desde JS */
+document.documentElement.style.setProperty('--primary', '#ff0000');   /* cambia el acento en vivo */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Define valores reutilizables con <code>--nombre</code> y los aplica con <code>var()</code>.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>:root</code>, <code>var()</code>, setProperty y selectores por atributo <code>data-theme</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Mantener paletas y medidas centralizadas y cambiarlas en caliente.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">Conceptos fundamentales al detalle</div>
+  <p style="font-size:.85rem;">Las Custom Properties (variables CSS) son la base de los sistemas de diseño modernos. Cada concepto, explicado con su propósito, su uso y sus casos prácticos.</p>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">--nombre</code><div class="h3">Definición de variable</div><p style="font-size:.83rem;">Declara una variable con un nombre que empieza por <code>--</code>.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">:root {
+  --primary: #3b82f6;
+  --spacing-unit: 0.5rem;
+  --font-size-lg: clamp(1.2rem, 2vw, 2rem);
+}</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Declara un valor reutilizable. El navegador lo almacena y lo pone a disposición de todos los descendientes del elemento donde se declara.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Se define dentro de un selector (típicamente <code>:root</code>). El nombre admite letras, números, guiones y guiones bajos. El valor puede ser cualquier tipo: color, medida, cadena, etc.</dd>
+        <dt>Casos de uso</dt><dd>Paletas centralizadas, sistemas de espaciado, tamaños de fuente, breakpoints y tokens de diseño reutilizables.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">var()</code><div class="h3">Uso de la variable</div><p style="font-size:.83rem;">Sustituye el valor de la variable donde se invoca.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">.btn {
+  background: var(--primary);
+  padding: var(--spacing-unit) 1.5rem;
+  font-size: var(--font-size-lg);
+}</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Reemplaza <code>var(--nombre)</code> por el valor computado de la variable. Si no existe, se aplica su fallback o el valor heredado.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Se escribe como literal en cualquier propiedad: <code>background</code>, <code>margin</code>, <code>font-family</code>, etc. Funciona también dentro de <code>calc()</code> y de otras funciones.</dd>
+        <dt>Casos de uso</dt><dd>Aplicar colores de paleta, espaciado consistente, reutilizar velocidades de animación y mantener coherencia visual.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">var(--n, fallback)</code><div class="h3">Valor por defecto</div><p style="font-size:.83rem;">Usa un valor alternativo cuando la variable no está definida.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">color: var(--text, #1e293b);   /* fallback si --text no existe */
+background: var(--bg-card, white);
+padding: var(--pad, 1rem 2rem);</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>El segundo argumento de <code>var()</code> es el fallback: se usa cuando la variable no existe o tiene un valor inválido para esa propiedad.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Se separa con coma: <code>var(--nombre, valor-por-defecto)</code>. El fallback puede contener espacios y cualquier valor CSS válido, incluida otra <code>var()</code>.</dd>
+        <dt>Casos de uso</dt><dd>Defensas ante variables no definidas, valores por defecto en componentes reutilizables, migración desde variables de preprocesador.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:root</code><div class="h3">Variables globales</div><p style="font-size:.83rem;">El selector <code>:root</code> apunta a <code>&lt;html&gt;</code>, el ancestro de todo el documento.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">:root {
+  --accent: #3b82f6;
+  --radius: 12px;
+  --font: 'Poppins', sans-serif;
+}</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Al declararse en <code>:root</code>, las variables quedan disponibles en toda la página porque todos los elementos son descendientes de <code>&lt;html&gt;</code>.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Declara ahí los tokens globales (colores, fuentes, radios, sombras). Luego se heredan y pueden sobrescribirse a nivel local en cualquier hijo.</dd>
+        <dt>Casos de uso</dt><dd>Temas claro/oscuro, identidad visual única, tokens de marca centralizados en un solo lugar.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Scope / Herencia</code><div class="h3">Alcance y cascada</div><p style="font-size:.83rem;">Las variables se heredan en cascada como cualquier propiedad.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">:root { --color: blue; }
+.sidebar { --color: red; }        /* sobrescribe solo ahí */
+.sidebar a { color: var(--color); } /* hereda rojo */
+main { color: var(--color); }        /* hereda azul */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Las variables se heredan en cascada: un valor definido en <code>:root</code> está disponible en toda la página, pero puede sobrescribirse en cualquier descendiente.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Define lo global en <code>:root</code>, luego sobrescribe en selectores más específicos (<code>.card { --card-bg: white; }</code>). Cada hijo resuelve <code>var()</code> con el valor del ancestro más cercano que la defina.</dd>
+        <dt>Casos de uso</dt><dd>Sistemas de temas, overrides por sección, componentes con variantes de color, namespaces de diseño localizados.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">Invalid at computed-value</code><div class="h3">Cuando falla var()</div><p style="font-size:.83rem;">Si la variable no existe y no hay fallback, la regla se invalida.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">/* Si --text-color NO está definida: */
+.el { color: var(--text-color); }
+/* la propiedad se invalida → el navegador usa el valor heredado */
+</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Cuando <code>var()</code> apunta a una variable inexistente y no tiene fallback, la propiedad se considera <strong>inválida a nivel de valor computado</strong> y el navegador la ignora, usando el valor heredado o inicial.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Evítalo incluyendo siempre un fallback (<code>var(--x, default)</code>) o asegurando que la variable exista en el alcance. Ojo: si la variable contiene un valor del tipo incorrecto (un string donde se espera un color), la propiedad también se invalida.</dd>
+        <dt>Casos de uso</dt><dd>Proteger componentes reutilizados fuera de su contexto, defensa ante errores de tipeo, componentes portables con valores por defecto.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">@property</code><div class="h3">Registro tipado</div><p style="font-size:.83rem;">Registra un tipo para la variable y habilita su animación.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">@property --hue {
+  syntax: "&lt;angle&gt;";
+  inherits: false;
+  initial-value: 0deg;
+}
+.box { --hue: 120deg; transition: --hue 0.5s; }</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Define el <strong>tipo de valor</strong>, la <strong>herencia</strong> y el <strong>valor inicial</strong> de una custom property. Sin <code>@property</code>, las variables se tratan como cadenas genéricas y no se pueden animar.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>syntax</code> acepta tipos como <code>"&lt;color&gt;"</code>, <code>"&lt;length&gt;"</code>, <code>"&lt;number&gt;"</code>, <code>"&lt;angle&gt;"</code>, <code>"&lt;percentage&gt;"</code> o <code>"*"</code> (cualquiera). <code>inherits</code> controla si se hereda; <code>initial-value</code> es el valor por defecto.</dd>
+        <dt>Casos de uso</dt><dd>Animar un color de degradado, transiciones del ángulo de un gradiente, animar números dentro de <code>calc()</code>, variables numéricas interpolables.</dd>
+      </dl>
+    </div></div>
+  </div>
+
+  <div class="h2">Sistema de temas con data-theme</div>
+  <p style="font-size:.85rem;">Este sitio usa exactamente este patrón: el atributo <code>data-theme</code> en <code>&lt;html&gt;</code> controla si el tema es claro u oscuro, y las variables CSS se reasignan según el valor de ese atributo.</p>
+
+  <svg viewBox="0 0 760 240" style="width:100%;height:auto;" role="img" aria-label="Diagrama de cascada de variables CSS: :root define tokens, data-theme los sobrescribe y los elementos los heredan">
+    <rect x="0" y="0" width="760" height="240" rx="14" fill="rgba(6,182,212,.06)" stroke="#06b6d4" stroke-width="1"/>
+    <text x="380" y="30" text-anchor="middle" font-size="15" font-weight="700" fill="#06b6d4">Cascada de Variables CSS</text>
+    <rect x="40" y="50" width="200" height="50" rx="10" fill="rgba(59,130,246,.15)" stroke="#3b82f6"/>
+    <text x="140" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="#3b82f6">:root { --bg: #fff }</text>
+    <rect x="280" y="50" width="200" height="50" rx="10" fill="rgba(245,158,11,.15)" stroke="#f59e0b"/>
+    <text x="380" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="#f59e0b">[data-theme="dark"]</text>
+    <rect x="520" y="50" width="200" height="50" rx="10" fill="rgba(16,185,129,.15)" stroke="#10b981"/>
+    <text x="620" y="80" text-anchor="middle" font-size="13" font-weight="600" fill="#10b981">.card { --bg: ... }</text>
+    <line x1="240" y1="75" x2="280" y2="75" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+    <line x1="480" y1="75" x2="520" y2="75" stroke="#94a3b8" stroke-width="1.5" marker-end="url(#arrow-gray)"/>
+    <rect x="140" y="130" width="480" height="45" rx="10" fill="rgba(148,163,184,.1)" stroke="#64748b" stroke-dasharray="5 4"/>
+    <text x="380" y="158" text-anchor="middle" font-size="12" fill="#94a3b8">El elemento hereda el valor más cercano en su cadena de ancestros</text>
+    <text x="380" y="195" text-anchor="middle" font-size="13" font-weight="600" fill="#06b6d4">Resultado: el navegador usa el --bg más cercano al elemento</text>
+    <defs>
+      <marker id="arrow-gray" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto"><path d="M 0 0 L 10 5 L 0 10 z" fill="#94a3b8"/></marker>
+    </defs>
+  </svg>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* 1. Tokens globales en :root */
+:root {
+  --bg-primary: #ffffff;
+  --text-primary: #1e293b;
+  --accent: #3b82f6;
+  --shadow: 0 2px 8px rgba(0,0,0,.08);
+  --radius: 12px;
+}
+
+/* 2. Tema oscuro: sobrescribe solo lo que cambia */
+[data-theme="dark"] {
+  --bg-primary: #0f1117;
+  --text-primary: #e2e8f0;
+  --shadow: 0 2px 8px rgba(0,0,0,.4);
+}
+
+/* 3. Los elementos usan var() */
+body { background: var(--bg-primary); color: var(--text-primary); }
+.card { background: var(--bg-primary); box-shadow: var(--shadow); border-radius: var(--radius); }</code></pre></div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">JavaScript</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-javascript">/* Alternar tema desde JS */
+const html = document.documentElement;
+const actual = html.getAttribute("data-theme");
+html.setAttribute("data-theme", actual === "dark" ? "light" : "dark");
+
+/* Cambiar un color en vivo */
+html.style.setProperty("--accent", "#10b981");</code></pre></div>
+  <div class="success-box"><i class="fa fa-check-circle"></i><span><strong>Buena práctica:</strong> Solo sobrescribe en <code>[data-theme]</code> las variables que <strong>cambian</strong> entre temas (fondo, texto, sombras). El resto se hereda de <code>:root</code>, lo que mantiene el CSS ligero y mantenible.</span></div>
+
+  <div class="h2">Cambiar acento del sitio</div>
+  <div class="glass-card" data-aos="zoom-in">
+    <div class="vars-palette">
+      <div class="var-swatch" style="background:#3b82f6;" onclick="setThemeColor('#3b82f6','#60a5fa')" role="button" tabindex="0">Índigo</div>
+      <div class="var-swatch" style="background:#06b6d4;" onclick="setThemeColor('#06b6d4','#67e8f9')" role="button" tabindex="0">Cyan</div>
+      <div class="var-swatch" style="background:#10b981;" onclick="setThemeColor('#10b981','#6ee7b7')" role="button" tabindex="0">Esmeralda</div>
+      <div class="var-swatch" style="background:#f59e0b;" onclick="setThemeColor('#f59e0b','#fcd34d')" role="button" tabindex="0">Ámbar</div>
+      <div class="var-swatch" style="background:#ec4899;" onclick="setThemeColor('#ec4899','#f9a8d4')" role="button" tabindex="0">Rosa</div>
+      <div class="var-swatch" style="background:#60a5fa;" onclick="setThemeColor('#60a5fa','#c4b5fd')" role="button" tabindex="0">Violeta</div>
+    </div>
+    <p style="font-size:.78rem;color:var(--text-muted);margin:.5rem 0 0;">Haz clic para cambiar el acento de todo el sitio con <code>setProperty()</code>.</p>
+  </div>
+  
+  <div class="h2">Patrones avanzados con Variables CSS</div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ── Patrón 1: Sistema de spacing ── */
+:root {
+  --space-1: 0.25rem;   /* 4px */
+  --space-2: 0.5rem;    /* 8px */
+  --space-4: 1rem;      /* 16px */
+  --space-8: 2rem;      /* 32px */
+  --space-16: 4rem;     /* 64px */
+}                              /* cierra el sistema de spacing */
+
+/* ── Patrón 2: Tokens semánticos ── */
+:root {
+  /* Primitivos */
+  --blue-500: #3b82f6;   /* color base sin significado */
+  --blue-300: #60a5fa;   /* variante clara del color */
+  /* Semánticos */
+  --color-primary: var(--blue-500);   /* nombre semántico de uso general */
+  --color-primary-hover: var(--blue-300);   /* tono para el estado hover */
+}                              /* cierra la regla :root */
+
+/* ── Patrón 3: Variables en cálculos ── */
+:root { --columns: 3; }   /* establece el número de columnas */
+.grid-item {
+  width: calc(100% / var(--columns) - 1rem);   /* calcula el ancho con la variable */
+}                              /* cierra la regla .grid-item */
+
+/* ── Patrón 4: Variables en animaciones ── */
+:root { --anim-speed: 0.3s; }   /* velocidad base de animación */
+.btn { transition: all var(--anim-speed) ease; }   /* usa la variable en la transición */
+/* Slow mode para depurar */
+.debug { --anim-speed: 3s; }   /* sobreescribe la velocidad en modo debug */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Usa variables para organizar espaciados, colores y cálculos.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>--space-*</code>, tokens semánticos, <code>var()</code> con <code>calc()</code> y <code>--anim-speed</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Crear sistemas de diseño coherentes y fáciles de modificar.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p>Una Custom Property (variable CSS) es un valor reutilizable que se declara con un nombre que empieza por <code>--</code> y se consume con la función <code>var()</code>. Sirve para centralizar colores, medidas y radios en un solo lugar, de modo que cambiar un valor actualice toda la interfaz sin buscarlo por cada archivo.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">:root {
+  --accent: #3b82f6;            /* token primario de marca */
+  --radius-lg: 16px;            /* radio para cajas destacadas */
+  --space-md: 1rem;             /* espaciado base reutilizable */
+}
+.card {
+  border: 1px solid var(--accent, #3b82f6);  /* fallback por si no existe */
+  border-radius: var(--radius-lg);           /* usa el radio del token */
+  padding: var(--space-md);                  /* respeta el ritmo vertical */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Declara <code>--accent</code>, <code>--radius-lg</code> y <code>--space-md</code> en <code>:root</code> y los aplica en <code>.card</code> con <code>var()</code>, incluyendo un fallback que protege si el token no existe.</dd>
+      <dt>¿Qué se usa?</dt><dd>El selector <code>:root</code>, los nombres <code>--nombre</code> y la función <code>var(--nombre, fallback)</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Mantener paleta, radios y espaciados centralizados; editar un solo valor cambia toda la página.</dd>
+    </dl>
+  </div>
+  <div class="demo-box">
+    <div class="demo-label">Una tarjeta sostenida por variables</div>
+    <div style="background:var(--bg-card,#111827);border:1px solid var(--accent);border-radius:var(--radius-lg,16px);padding:1.2rem 1.4rem;max-width:320px;">
+      <div style="font-weight:800;color:var(--text-strong);">Hola, soy un componente</div>
+      <p style="font-size:.8rem;color:var(--text-muted);margin:.4rem 0 0;">Mi borde, mi radio y mi padding salen de <code>var()</code>: cambia el token en <code>:root</code> y me verás distinto.</p>
+    </div>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li>En el <code>&lt;nav&gt;</code>/header define tokens de color de marca y aplícalos al enlace activo con <code>var(--accent)</code>.</li>
+      <li>En tarjetas y contenedores usa <code>var(--radius)</code> y <code>var(--shadow)</code> para que todas compartan el mismo estilo.</li>
+      <li>En botones usa <code>var(--space-*)</code> para el padding y un token semántico <code>--color-primary</code> para el fondo y su hover.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Declara los tokens en <code>:root</code> y sobrescribelos solo donde cambian, nunca los dupliques por componente.</li>
+    <li>Dale siempre un fallback (<code>var(--x, default)</code>) a variables que puedan llegar indefinidas.</li>
+    <li>Evita nombres crípticos: <code>--color-primary-hover</code> comunica más que <code>--azul2</code>.</li>
+    <li>No intentes aplicar un valor inválido para la propiedad: la regla se invalida y el navegador usa el valor heredado.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>--nombre</code></td><td>Define una custom property reutilizable en cualquier contexto.</td><td>cualquier valor CSS (color, tamaño, cadena)</td><td><code>--primary: #3b82f6;</code></td></tr>
+        <tr><td><code>var(...)</code></td><td>Sustituye el valor de la variable donde se invoca.</td><td><code>var(--nombre)</code></td><td><code>color: var(--primary);</code></td></tr>
+        <tr><td><code>var(--n, fallback)</code></td><td>Usa el segundo argumento si la variable no existe o no es válida.</td><td>valor-por-defecto</td><td><code>background: var(--bg-card, white);</code></td></tr>
+        <tr><td><code>calc() + var()</code></td><td>Combina variables dentro de operaciones aritméticas.</td><td>suma, resta, división y semejanza de unidades</td><td><code>width: calc(100% / var(--columns));</code></td></tr>
+        <tr><td><code>@property</code></td><td>Registra tipo, herencia y valor inicial de una variable.</td><td><code>syntax, inherits, initial-value</code></td><td><code>@property --rotation { ... }</code></td></tr>
+        <tr><td><code>syntax</code></td><td>Descriptor que fija el tipo de dato de la propiedad registrada.</td><td><code>&lt;color&gt;, &lt;length&gt;, &lt;number&gt;</code></td><td><code>syntax: "&lt;angle&gt;";</code></td></tr>
+        <tr><td><code>inherits</code></td><td>Descriptor que controla si la propiedad se hereda.</td><td><code>true, false</code></td><td><code>inherits: false;</code></td></tr>
+        <tr><td><code>initial-value</code></td><td>Descriptor con el valor por defecto de la propiedad registrada.</td><td>depende de <code>syntax</code></td><td><code>initial-value: 0deg;</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>:root</code></td><td>La raíz del documento (<code>&lt;html&gt;</code>): alcance global de los tokens.</td><td>Pseudo-clase (0,1,0)</td><td><code>:root { --accent: #3b82f6; }</code></td></tr>
+        <tr><td><code>html[data-theme="dark"]</code></td><td>Tema oscuro: sobrescribe las variables globales.</td><td>Atributo + etiqueta (0,1,1)</td><td><code>html[data-theme="dark"] { --bg: #0f1117; }</code></td></tr>
+        <tr><td><code>html[data-theme="light"]</code></td><td>Tema claro: vuelve a asignar los tokens de color.</td><td>Atributo + etiqueta (0,1,1)</td><td><code>html[data-theme="light"] { --text: #1e293b; }</code></td></tr>
+        <tr><td><code>.sidebar</code></td><td>Alcance local: sobrescribe variables solo dentro del selector.</td><td>Clase (0,1,0)</td><td><code>.sidebar { --link-color: #ef4444; }</code></td></tr>
+        <tr><td><code>.card</code></td><td>Componente con tokens propios reutilizables.</td><td>Clase (0,1,0)</td><td><code>.card { --card-bg: #ffffff; }</code></td></tr>
+        <tr><td><code>.debug</code></td><td>Modo depuración que ajusta variables en vivo para probar.</td><td>Clase (0,1,0)</td><td><code>.debug { --anim-speed: 3s; }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>&lt;color&gt;</code></td><td>Tipo color permitido por <code>syntax</code>.</td><td>Permite animar o transicionar colores registrados.</td><td>Degradados y temas animados.</td></tr>
+        <tr><td><code>&lt;length&gt;</code></td><td>Tipo longitud (<code>px</code>, <code>rem</code>, <code>em</code>).</td><td>Interpola medidas de forma continua.</td><td>Tamaños y espaciados animados.</td></tr>
+        <tr><td><code>&lt;number&gt;</code></td><td>Tipo numérico sin unidad.</td><td>Interpola valores numéricos.</td><td>Cuentas, sliders y cálculos.</td></tr>
+        <tr><td><code>&lt;angle&gt;</code></td><td>Tipo ángulo (<code>deg</code>, <code>turn</code>, <code>rad</code>).</td><td>Rota el valor de forma animable.</td><td>Rotación de gradientes e iconos.</td></tr>
+        <tr><td><code>&lt;percentage&gt;</code></td><td>Tipo porcentaje.</td><td>Interpola como proporción del contenedor.</td><td>Barras de progreso y posiciones.</td></tr>
+        <tr><td><code>*</code></td><td>Acepta cualquier tipo de valor.</td><td>Sin restricción de tipo en la sintaxis.</td><td>Variables genéricas sin tipado.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quiz-box" data-quiz="variables">
+    <div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Variables CSS</span><span class="quiz-score-badge" id="qscore-variables">0/3</span><i class="fa fa-chevron-down quiz-chevron"></i></div>
+    <div class="quiz-body" id="qbody-variables"></div>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="scroll-snap.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Scroll Snap</strong></span></a><a class="pag-link next" href="modo-oscuro.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Modo oscuro</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Pseudo-clases · UI: Interfaz, Efectos y CSS Moderno | CSS Master Guide</title>
+<meta name="description" content="Lección Pseudo-clases del módulo UI: Interfaz, Efectos y CSS Moderno de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-window-restore"></i> UI: Interfaz, Efectos y CSS Moderno</a>
+  <span class="sep">/</span>
+  <span class="current">Pseudo-clases</span>
+</nav>
+
+<section id="pseudoclases" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon violet"><i class="fa fa-colon"></i></div>
+    <div style="flex:1"><div class="section-num">44 · Pseudo-clases &amp; Pseudo-elementos</div><h2 class="section-title">Pseudo-clases</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~14 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('pseudoclases',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <div class="tab-nav" role="tablist">
+    <button class="tab-btn active" role="tab" onclick="switchTab(this,'pc-t1')">:pseudo-clases</button>
+    <button class="tab-btn" role="tab" onclick="switchTab(this,'pc-t2')">::pseudo-elementos</button>
+  </div>
+  <div id="pc-t1" class="tab-panel active">
+    <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">a:hover   { color: #3b82f6; }   /* cambia el color al pasar el cursor */
+a:focus   { outline: 2px solid #3b82f6; }   /* resalta al enfocar con teclado */
+a:visited { color: #60a5fa; }   /* estilo de los enlaces ya visitados */
+li:first-child  { font-weight: 700; }   /* engorda el primer hijo */
+li:last-child   { border-bottom: none; }   /* quita el borde al último hijo */
+li:nth-child(2n){ background: rgba(59,130,246,.06); }   /* fondo sutil en los hijos pares */
+li:not(.excluido){ display: block; }   /* aplica a todos menos la clase excluida */
+input:checked   { accent-color: #3b82f6; }   /* color del checkbox marcado */
+input:valid     { border-color: #10b981; }   /* borde verde si el valor es válido */
+input:focus-visible { outline: 2px solid #3b82f6; }   /* solo visible al navegar con teclado */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Estiliza elementos según su estado, posición o interacción.</dd>
+        <dt>¿Qué se usa?</dt><dd><code>:hover</code>, <code>:focus</code>, <code>:visited</code>, <code>:nth-child</code>, <code>:not</code>, <code>:checked</code>, <code>:valid</code>.</dd>
+        <dt>¿Para qué sirve?</dt><dd>Dar feedback visual y estilos contextuales sin añadir clases.</dd>
+      </dl>
+    </div>
+    <div class="demo-box"><div class="demo-label">Demo :nth-child, :first-child, :last-child, :hover</div>
+      <ul class="pseudo-list">
+        <li>Primer hijo (:first-child) — borde azul</li>
+        <li>Segundo hijo (:nth-child(2n)) — fondo sutil</li>
+        <li>Tercer hijo — hover desplaza a la derecha</li>
+        <li>Cuarto hijo (:nth-child(2n)) — fondo sutil</li>
+        <li>Último hijo (:last-child) — borde cyan</li>
+      </ul>
+    </div>
+  </div>
+  <div id="pc-t2" class="tab-panel">
+    <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.btn::before { content: "→ "; color: var(--accent); }   /* inserta una flecha antes del botón */
+.btn::after  { content: ""; position: absolute; inset: 0; }   /* capa absoluta tras el botón */
+::placeholder { color: #94a3b8; font-style: italic; }   /* estiliza el texto de marcador */
+::selection   { background: #3b82f6; color: white; }   /* colorea el texto seleccionado */
+p::first-letter {
+  font-size: 3rem; float: left; line-height: 1;   /* letra capital grande y flotante */
+  margin-right: .2rem; color: var(--accent); font-weight: 900;   /* separación, color y grosor */
+}                              /* cierra la regla de la letra capital */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Inserta y estiliza contenido extra o partes concretas del elemento.</dd>
+        <dt>¿Qué se usa?</dt><dd><code>::before</code>, <code>::after</code>, <code>::placeholder</code>, <code>::selection</code> y <code>::first-letter</code>.</dd>
+        <dt>¿Para qué sirve?</dt><dd>Decoración y estilos tipográficos sin añadir markup HTML.</dd>
+      </dl>
+    </div>
+    <div class="demo-box"><div class="demo-label">Demo ::before (cita) y ::first-letter</div>
+      <div class="quote-demo">"El diseño no es cómo se ve, es cómo funciona." — Steve Jobs</div>
+      <p style="margin-top:1.2rem;font-size:.88rem;"><span style="font-size:2.5rem;float:left;line-height:1;margin-right:.2rem;color:var(--accent);font-weight:900;font-family:Georgia,serif;">S</span>elecciona cualquier texto de esta página y verás el efecto <code>::selection</code> con el color de acento.</p>
+    </div>
+  </div>
+  
+  <div class="h2">Selectores modernos (CSS 2023–2026)</div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* :is() — agrupa selectores, hereda la mayor especificidad */
+:is(h1, h2, h3, h4) { color: var(--accent); }   /* estiliza varios encabezados a la vez */
+:is(.card, .panel):hover { transform: translateY(-4px); }   /* hover compartido en ambos */
+
+/* :where() — igual que :is() pero con especificidad 0 */
+:where(p, li, dd) { line-height: 1.7; }   /* ajuste de lectura sin especificidad */
+/* Útil en resets: no interfiere con estilos posteriores */
+
+/* :has() — selector de padre (revolucionario) */
+.card:has(img) { padding: 0; }        /* card que contiene imagen pierde padding */
+.form:has(:invalid) { border: red; }  /* alerta si hay campos inválidos */
+li:has(+ li) { border-bottom: 1px solid; } /* li seguido por otro recibe borde */
+nav:has(> ul > li:nth-child(5)) { }  /* nav con al menos cinco items */
+
+/* :not() con múltiples argumentos */
+a:not(.btn, .nav-link) { color: var(--accent); }   /* excluye clases especiales */
+
+/* :nth-child() con selector (CSS 2023) */
+li:nth-child(2n of .highlighted) { background: yellow; }   /* pares solo entre resaltados */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Selecciona por combinación, negación o relación padre-hijo.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>:is()</code>, <code>:where()</code>, <code>:has()</code>, <code>:not()</code> y nth-child con filtro.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Simplificar selectores largos y aplicar lógica a componentes.</dd>
+    </dl>
+  </div>
+  <div class="success-box"><i class="fa fa-check-circle"></i><span><strong>:has() es el selector más solicitado de la historia de CSS.</strong> Permite seleccionar un elemento padre basándose en su contenido. Soporte en todos los navegadores modernos desde 2023.</span></div>
+
+  <div class="h2">Pseudo-clases de formulario, al detalle</div>
+  <p style="font-size:.85rem;">Son las que convierten un <code>&lt;form&gt;</code> estático en una <strong>interfaz con estado</strong>: el navegador conoce el estado de cada control (marcado, obligatorio, inválido) y las pseudo-clases lo exponen al CSS. Solo necesitas escribir la etiqueta o atributo en HTML: los estilos reaccionan solos, sin una línea de JavaScript.</p>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">:checked / :disabled / :required</code><div class="h3">Estados de control</div><p style="font-size:.83rem;">Marcado, bloqueado u obligatorio: el trío de base para inputs.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>:checked</code> coincide con un checkbox o radio que el usuario ha marcado; <code>:disabled</code> con controles que no pueden editarse ni recibir foco; <code>:required</code> con los campos marcados obligatorios en el HTML.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Con el combinador <code>+</code> alcanzas la <code>label</code> que sigue al input (perfecto para switches y tabs); con <code>~</code> alcanzas a todos los hermanos posteriores. <code>:disabled</code> suele combinarse con <code>opacity</code> y <code>cursor: not-allowed</code>.</dd>
+        <dt>Casos de uso</dt><dd>Switch de tema o de ajustes hecho con un checkbox, pestañas accionadas por radios, enlace "Siguiente" atenuado mientras un campo obligatorio sigue vacío, campo bloqueado tras lojear como invitado.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:valid / :invalid / :user-invalid</code><div class="h3">Validación nativa</div><p style="font-size:.83rem;">El navegador valida por ti y el CSS lo pinta.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Sin escribir JS, el navegador aplica <code>:valid</code> cuando el valor respeta <code>type</code>, <code>required</code> o <code>pattern</code>, e <code>:invalid</code> cuando no. <code>:user-invalid</code> (2023) solo se activa después de que el usuario interactuó realmente con el campo y lo dejó mal.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Da un <code>border-color</code> verde/rojo, suma un icono con <code>::after</code> o combina con <code>form:has(:invalid)</code> para alertar a nivel de formulario. Prefiere <code>:user-invalid</code> a <code>:invalid</code> para no castigar al usuario mientras escribe.</dd>
+        <dt>Casos de uso</dt><dd>Nube de registro con bordes que cambian al validar, mensaje "el email ya existe" pintado desde el atributo <code>pattern</code>, formulario completo que se resalta si queda un campo erróneo.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:placeholder-shown</code><div class="h3">Campo vacío visible</div><p style="font-size:.83rem;">Se activa mientras el placeholder es lo único que se ve.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Coincide con el input <strong>mientras no hay valor escrito</strong>, es decir, mientras el placeholder está en pantalla. En cuanto el usuario teclea algo, deja de coincidir.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Es el "gemelo lógico" de <code>::placeholder</code>: la clase deja de aplicar al escribir. Se combina con <code>+ label</code> para mover la etiqueta hacia arriba y crear un <em>floating label</em> solo con CSS.</dd>
+        <dt>Casos de uso</dt><dd>Etiquetas que se desplazan y encogen como placeholders modernos, ocultar un icono de búsqueda cuando el usuario ya tecleó, animar el borde del campo al primer carácter.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Interruptor (switch) solo con :checked + el hermano + */
+input[type="checkbox"].switch { position: absolute; opacity: 0; }
+input.switch + label { width: 52px; height: 28px; border-radius: 99px; background: #334155; display: inline-block; position: relative; transition: background .3s; cursor: pointer; }
+input.switch + label::after { content: ""; position: absolute; top: 3px; left: 3px; width: 22px; height: 22px; border-radius: 50%; background: white; transition: left .3s; } /* bolita que se desplaza */
+input.switch:checked + label { background: #3b82f6; } /* pista azul al activar */
+input.switch:checked + label::after { left: 27px; } /* la bolita viaja a la derecha */
+
+/* Validación de un formulario sin una línea de JS */
+input:user-invalid { border-color: #ef4444; box-shadow: 0 0 0 3px rgba(239,68,68,.15); }
+input:user-invalid ~ .msg-error { display: block; } /* solo muestra el error tras interactuar */
+input:valid { border-color: #10b981; }
+form:has(&gt; input:user-invalid) { animation: sacudir .3s; } /* el formulario entero avisa */</code></pre></div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip de diseño:</strong> para marcar un campo como obligatorio, no escribas el asterisco en el HTML (es contenido accesible, debe ir en la <code>label</code>): añádelo con CSS <code>input:required + label::after { content: " *"; color: #ef4444; }</code>. La interfaz comunica lo obligatorio sin un <code>&lt;span&gt;</code> extra.</span></div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Cuidado con el orden:</strong> <code>:invalid</code> también coincide con campos vacíos y obligatorios recién cargados. Si no quieres estados de error desde el inicio, usa <code>:user-invalid</code> (o un <code>:not(:placeholder-shown):invalid</code> clásico).</span></div>
+
+  <div class="h2">Pseudo-clases de posición, al detalle</div>
+  <p style="font-size:.85rem;">Permiten maquetar <strong>patrones repetitivos</strong> —zebras, espaciados, destacar el primero o el último— sin añadir clases. El navegador cuenta los hermanos y tu CSS elige el número exacto.</p>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">:nth-child(n)</code><div class="h3">Enésimo hijo</div><p style="font-size:.83rem;">El número exacto o la fórmula posicional.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Selecciona al hijo número <code>n</code> de su padre contando <strong>todos</strong> los hermanos, o aplica una fórmula <code>an+b</code>, <code>odd</code>/<code>even</code>. <code>:nth-of-type</code> hace lo mismo pero contando solo los hermanos de la misma etiqueta: un <code>p:nth-of-type(2)</code> ignora los h3 que haya en medio.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>odd</code>/<code>even</code> alternan filas; <code>2n+1</code> es idéntico a <code>odd</code>; <code>n+4</code> selecciona "del cuarto en adelante"; <code>-n+3</code> "los tres primeros". Combínalo con <code>of .clase</code> para contar solo entre los que cumplen un selector.</dd>
+        <dt>Casos de uso</dt><dd>Filas alternadas de tablas y listas, añadir el separador a cada tarjeta menos a la última (<code>:not(:last-child)</code>), ocultar <code>n+4</code> en una grid responsive, marcar el 1º, 3º y 5º elemento de un timeline.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:first-child / :last-child</code><div class="h3">Primero y último</div><p style="font-size:.83rem;">Los extremos de la lista, siempre que existan.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Coinciden con el primero y el último hermano real. Ojo: <code>:first-child</code> exige que el elemento además <strong>sea</strong> el primer hijo; si una lista empieza con otra etiqueta, falla silenciosamente.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Para quitar bordes o redondeos en los extremos (esquinas del primero y del último en una barra de pestañas) y para sesgar el espaciado: el último item de una lista no necesita <code>margin-bottom</code>.</dd>
+        <dt>Casos de uso</dt><dd>Quitar el divisor inferior del último ítem, redondear solo la primera y la última tarjeta de un carrusel, resaltar el primer párrafo de un artículo (lead).</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:only-child</code><div class="h3">Hijo único</div><p style="font-size:.83rem;">El elemento cuando no tiene hermanos.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Equivale a <code>:first-child:last-child</code>: coincide solo cuando el elemento es el <strong>único</strong> hijo de su padre.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Para dar un trato distinto a un contenedor según venga "solo" o acompañado: si la barra de herramientas solo tiene un botón, que ocupe todo el ancho.</dd>
+        <dt>Casos de uso</dt><dd>Mensaje "sin resultados" centrado a pantalla completa, botón que se expande cuando queda solo en la toolbar, imagen que se vuelve portada de ancho completo si no hay texto a su lado.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Valores de nth-child: odd/even, an+b y atajos */
+tbody tr:nth-child(odd)   { background: rgba(59,130,246,.05); }   /* filas impares */
+tbody tr:nth-child(even)  { background: rgba(59,130,246,.02); }   /* filas pares */
+tbody tr:nth-child(3n)    { border-bottom: 2px solid #3b82f6; }  /* cada 3 filas */
+tbody tr:nth-child(-n+3)  { font-weight: 700; }                  /* el podio: 3 primeras */
+.card:not(:last-child)    { margin-bottom: 1rem; }               /* separación solo entre tarjetas */
+li:nth-child(2n of .destacado) { box-shadow: 0 0 0 2px #f59e0b; }  /* pares SOLO entre destacados */</code></pre></div>
+
+  <div class="h2">Pseudo-clases de navegación, al detalle</div>
+  <p style="font-size:.85rem;">Estas reaccionan al <strong>curso de la interacción</strong>: dónde está el foco del teclado, a qué fragmento apunta la URL o, en navegación por voz, qué parte se está leyendo. Construyen la accesibilidad y los menús sin JavaScript.</p>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">:focus-within</code><div class="h3">Padre con el foco</div><p style="font-size:.83rem;">Se activa si el elemento O cualquiera de sus descendientes tiene foco.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Coincide con un contenedor cuando <em>él</em> o cualquier hijo suyo recibe foco. Es la versión "hacia dentro, por el foco" de <code>:has()</code>, pero exclusiva para el estado de foco.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Al envolver un campo con su etiqueta y su icono, <code>.campo:focus-within</code> ilumina el contenedor entero con un borde o sombra; también abre menús desplegables <code>nav:focus-within .submenu</code> que se cierran al pulsar fuera.</dd>
+        <dt>Casos de uso</dt><dd>Fila de tabla resaltada al enfocar cualquiera de sus enlaces, navbar que muestra el submenú del item enfocado por teclado, box de búsqueda con glow cuando el input interior recibe foco.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:target</code><div class="h3">Destino de la URL</div><p style="font-size:.83rem;">El elemento cuyo id está en el fragmento <code>#…</code>.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Cuando la URL termina en <code>#seccion</code>, el elemento con ese id pasa a coincidir con <code>:target</code> y recibe los estilos; al cambiar de fragmento, cambia de elemento.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Da un anillo o fondo al bloque aterrizado por la navegación y, con <code>:target { display: block }</code>, muestra/oculta paneles: cada <code>a[href="#..."]</code> funciona como botón de acordeón o pestaña sin JS (el historial del navegador ya guarda el estado).</dd>
+        <dt>Casos de uso</dt><dd>Índice de contenidos que "ilumina" la sección activa al hacer clic, acordeones solo CSS por pestaña, FAQ que expande la pregunta elegida desde el enlace.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:current</code><div class="h3">Leyendo en voz</div><p style="font-size:.83rem;">El elemento que se está leyendo (speech).</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Coincide con el elemento que el motor de <strong>lectura por voz</strong> está pronunciando (también su forma <code>:current()</code> con argumentos). Permite dar un resaltado visual síncrono con la narración.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Estiliza el párrafo o la línea que se está leyendo para que el usuario siga la lectura con la vista: se aplica igual que cualquier clase de estado, <code>:current { background: … }</code>, y el navegador la alterna durante la narración.</dd>
+        <dt>Casos de uso</dt><dd>"Karaoke" de audio-libros o subtítulos, resaltar la frase en curso en lectores de pantalla, guía de lectura para personas con TDAH.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Campo con brillo en todo su contenedor al enfocar */
+.campo { border: 1px solid var(--border); border-radius: 10px; padding: .8rem; transition: box-shadow .25s, border-color .25s; }
+.campo:focus-within { border-color: #3b82f6; box-shadow: 0 0 0 4px rgba(59,130,246,.15); } /* ilumina label + input + icono */
+
+/* Acordeón solo con :target — cada enlace abre su panel y cierra el otro */
+.panel { display: none; }
+.panel:target { display: block; animation: fadeUp .3s ease; } /* solo el bloque aterrizado */
+.panel:target ~ .panel { display: none; } /* el resto queda cerrado */
+
+/* Menú desplegable que se abre con teclado */
+nav:focus-within .submenu { opacity: 1; visibility: visible; }</code></pre></div>
+  <div class="success-box"><i class="fa fa-check-circle"></i><span><strong>Buena práctica:</strong> <code>:focus-within</code> es el aliado de quien navega con teclado: cuando cualquier enlace o campo dentro de un contenedor recibe foco, el contenedor "responde" y el usuario sabe dónde está (WCAG 2.4.7).</span></div>
+
+  <div class="h2">Pseudo-clases de tematización y estado, al detalle</div>
+  <p style="font-size:.85rem;">Cierran el círculo del CSS moderno: declarar <strong>tokens</strong> en la raíz, reaccionar a <strong>contenido ausente</strong> y adaptarse al <strong>idioma</strong> del documento.</p>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">:root</code><div class="h3">Raíz del tema</div><p style="font-size:.83rem;">Donde se declaran las variables globales.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Coincide con el elemento <code>&lt;html&gt;</code>, la raíz del documento. Como es el ancestro de todo, las variables declaradas ahí son <strong>globales</strong> y heredables.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Declara los design tokens —colores, radios, sombras, tipografías— en <code>:root</code> y consúmelos con <code>var()</code> en cualquier regla. Para el tema oscuro, anida un segundo bloque bajo <code>html[data-theme="dark"]</code> o <code>@media (prefers-color-scheme: dark)</code>.</dd>
+        <dt>Casos de uso</dt><dd>Paleta única del producto, cambiar el acento global con una variable, soportar tema claro/oscuro con un atributo en <code>html</code>, mantener consistencia entre 100 componentes con un solo cambio.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:empty</code><div class="h3">Estado vacío</div><p style="font-size:.83rem;">Elementos sin hijos ni contenido.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Coincide con un elemento <strong>sin hijos</strong>: ni etiquetas, ni texto (ni siquiera un espacio o un comentario cuentan como "vacíos").</dd>
+        <dt>¿Cómo se usa?</dt><dd>Usa <code>div:empty::after</code> con <code>content</code> para dibujar un placeholder cuando una lista viene vacía, o <code>.caja:empty { display: none }</code> para ocultar contenedores sobrantes.</dd>
+        <dt>Casos de uso</dt><dd>Avatar que muestra su inicial si no hay foto, lista de resultados que enseña "No hay resultados" cuando llega sin items, ocultar separadores huérfanos generados por el CMS.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">:lang()</code><div class="h3">Idioma del contenido</div><p style="font-size:.83rem;">Adapta el diseño al idioma del texto.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Coincide con elementos escritos en un idioma, según el atributo <code>lang</code> declarado por ti o heredado del ancestro, no según el idioma del navegador.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Revisa el <code>lang</code> del documento o etiqueta, y diferencia tipografía, comillas (<code>quotes</code>) o dirección con <code>:lang(en)</code>, <code>:lang(ar)</code>… Se combina con <code>attr()</code> en <code>content</code> cuando quieras texto localizado.</dd>
+        <dt>Casos de uso</dt><dd>Comillas «y» en español vs “y” en inglés ligadas al <code>lang</code>, tipografía con más peso para caracteres latinos, sitio multi-idioma que ajusta tamaños y dirección <code>rtl</code> sin tocar cada página.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Tokens del tema en la raíz + variables que cambian por tema */
+:root { --bg: #ffffff; --text: #0f172a; --accent: #3b82f6; --radius: 12px; }
+html[data-theme="dark"] { --bg: #0f172a; --text: #e2e8f0; } /* basta con cambiar el atributo en html */
+
+/* Lista vacía = placeholder decorativo */
+div.listado:empty::after { content: "📭 Todavía no hay elementos"; color: #94a3b8; display: block; padding: 2rem; text-align: center; }
+
+/* Comillas que respetan el idioma del documento */
+:lang(es) { quotes: "«" "»" "“" "”"; }
+:lang(en) { quotes: "“" "”" "‘" "’"; }
+q { quotes: none; } /* o se heredan del lang del ancestro */</code></pre></div>
+  <div class="success-box"><i class="fa fa-check-circle"></i><span><strong>Buena práctica:</strong> agrupa las pseudo-clases por <em>qué estado representan</em>: interacción (<code>:hover</code>, <code>:focus</code>, <code>:checked</code>), estructura (<code>:nth-*</code>), documento (<code>:root</code>, <code>:target</code>) e idioma (<code>:lang</code>). Ordenarlas así hace que tu CSS cuente la misma historia que la interfaz.</span></div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p>Una pseudo-clase selecciona un elemento según su <strong>estado</strong> (bajo el cursor, focalizado, marcado) o su <strong>posición</strong> entre hermanos, sin tocar el HTML. La más potente del CSS reciente es <code>:has()</code>: elige a un padre porque contiene cierto descendiente, habilitando lógica tipo "tarjeta con imagen" o "formulario con un campo inválido".</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* :has() decide según lo que hay dentro del padre */
+.card:has(img) { padding: 0; }          /* la tarjeta con foto pierde su relleno */
+.form:has(input:user-invalid) { border-color: #ef4444; }  /* alerta sin JS */
+
+/* :checked + el hijo siguiente + → switch solo CSS */
+input.switch { position: absolute; opacity: 0; }   /* oculta el checkbox, que sigue activo */
+input.switch + label { background: #334155; }       /* pista del switch apagado */
+input.switch:checked + label { background: #3b82f6; } /* pista encendida */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Estiliza elementos por estado o relación de contenido. <code>:has()</code> sube la mirada al padre; <code>:checked</code> alcanza al hermano <code>&lt;label&gt;</code> y pinta el switch sin JavaScript.</dd>
+      <dt>¿Qué se usa?</dt><dd>El selector relacional <code>:has()</code>, la pseudo-clase de estado <code>:checked</code> y el combinador <code>+</code> para llegar al hermano siguiente.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Aplicar lógica de componentes (variantes según contenido) y construir controles tipo switch o pestañas solo con CSS.</dd>
+    </dl>
+  </div>
+  <div class="demo-box">
+    <div class="demo-label">Estados :checked pintados por el propio selector</div>
+    <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;">
+      <div style="width:56px;height:30px;border-radius:99px;background:#3b82f6;position:relative;"><span style="position:absolute;top:4px;left:30px;width:22px;height:22px;border-radius:50%;background:#fff;"></span></div>
+      <div style="width:56px;height:30px;border-radius:99px;background:#334155;position:relative;"><span style="position:absolute;top:4px;left:4px;width:22px;height:22px;border-radius:50%;background:#fff;"></span></div>
+      <span style="font-size:.78rem;color:var(--text-muted);">El checkbox queda oculto (<code>opacity: 0</code>) y su estado se ve en la pista: azul = <code>:checked</code>.</span>
+    </div>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>En el header o nav:</strong> marca el enlace activo con <code>.nav a[aria-current]</code> o resalta el item del menú que contiene el desplegable usando <code>li:has(.submenu)</code>.</li>
+      <li><strong>En cajas y tarjetas:</strong> variantes de tarjeta según su contenido (<code>.card:has(img)</code> sin padding) y filas alternadas con <code>:nth-child</code> sin clases extra.</li>
+      <li><strong>En formularios y botones:</strong> campo obligatorio resaltado con <code>:required</code>, error solo tras interactuar con <code>:user-invalid</code> y switches hechos con <code>:checked + label</code>.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Usa <code>:user-invalid</code> en vez de <code>:invalid</code> para no marcar en rojo un formulario recién cargado.</li>
+    <li><code>:has()</code> puede ser caro si el selector interior es grande; limita su uso a componentes concretos y evita anidarlo.</li>
+    <li>Recuerda que <code>:first-child</code> falla si el elemento no es el primer hijo real (tipo la etiqueta); prefiere <code>:first-of-type</code> cuando mezcles etiquetas.</li>
+    <li>Respalda estados importantes con atributos accesibles (<code>aria-current</code>, <code>disabled</code>) y no dejes el foco de teclado sin <code>:focus-visible</code>.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>outline</code></td><td>Anillo de foco visible en las pseudo-clases de interacción.</td><td><code>2px solid var(--accent)</code></td><td><code>a:focus { outline: 2px solid var(--accent); }</code></td></tr>
+        <tr><td><code>color</code></td><td>Feedback visual en <code>:hover</code>, <code>:focus</code> y estados de enlace.</td><td><code>#3b82f6</code></td><td><code>a:hover { color: #3b82f6; }</code></td></tr>
+        <tr><td><code>background</code></td><td>Marca filas alternas (<code>:nth-child</code>) o estados activos.</td><td><code>rgba(59,130,246,.06)</code></td><td><code>li:nth-child(2n) { background: var(--bg-2); }</code></td></tr>
+        <tr><td><code>border-color</code></td><td>Señala validación o extremos de listas.</td><td><code>#10b981, #ef4444, transparent</code></td><td><code>li:last-child { border-bottom: none; }</code></td></tr>
+        <tr><td><code>accent-color</code></td><td>Color del control marcado con <code>:checked</code>.</td><td><code>#3b82f6</code></td><td><code>input:checked { accent-color: #3b82f6; }</code></td></tr>
+        <tr><td><code>opacity / cursor</code></td><td>Estados deshabilitados con <code>:disabled</code>.</td><td><code>0.5</code>, <code>not-allowed</code></td><td><code>input:disabled { opacity: 0.5; }</code></td></tr>
+        <tr><td><code>content</code></td><td>Contenido virtual; obligatoria en <code>::before/::after</code> (asterisco de required).</td><td><code>" *", "→"</code></td><td><code>input:required + label::after { content: " *"; }</code></td></tr>
+        <tr><td><code>box-shadow</code></td><td>Glows de foco y de contenedores con <code>:focus-within</code>.</td><td><code>0 0 0 4px rgba(59,130,246,.15)</code></td><td><code>.campo:focus-within { box-shadow: 0 0 0 4px rgba(59,130,246,.15); }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>:hover</code></td><td>Estado bajo el cursor.</td><td>Pseudo-clase (0,1,0)</td><td><code>a:hover { color: var(--accent); }</code></td></tr>
+        <tr><td><code>:focus / :focus-visible</code></td><td>Foco por clic o teclado / foco solo por teclado.</td><td>Pseudo-clase (0,1,0)</td><td><code>a:focus-visible { outline: 2px solid var(--accent); }</code></td></tr>
+        <tr><td><code>:active</code></td><td>Estado de pulsación.</td><td>Pseudo-clase (0,1,0)</td><td><code>.btn:active { transform: scale(0.95); }</code></td></tr>
+        <tr><td><code>:nth-child(an+b)</code></td><td>Enésimo hijo según una fórmula.</td><td>Pseudo-clase (0,1,0)</td><td><code>li:nth-child(2n) { background: var(--bg-2); }</code></td></tr>
+        <tr><td><code>:not(selector)</code></td><td>Niega uno o varios selectores.</td><td>Pseudo-clase negativa</td><td><code>a:not(.btn, .nav-link) { text-decoration: underline; }</code></td></tr>
+        <tr><td><code>:is(selector)</code></td><td>Agrupa selectores y toma la mayor especificidad.</td><td>Pseudo-clase (toma la más alta)</td><td><code>:is(h1, h2, h3) { line-height: 1.2; }</code></td></tr>
+        <tr><td><code>:where(selector)</code></td><td>Agrupa selectores con especificidad cero.</td><td>Pseudo-clase (siempre 0)</td><td><code>:where(p, li, dd) { line-height: 1.7; }</code></td></tr>
+        <tr><td><code>:has(selector)</code></td><td>Selecciona el padre según el contenido de sus descendientes.</td><td>Pseudo-clase relacional</td><td><code>.card:has(img) { padding: 0; }</code></td></tr>
+        <tr><td><code>:root</code></td><td>La raíz del documento (<code>html</code>), donde viven los tokens.</td><td>Pseudo-clase (0,1,0)</td><td><code>:root { --accent: #3b82f6; }</code></td></tr>
+        <tr><td><code>:empty</code></td><td>Elementos sin hijos ni contenido.</td><td>Pseudo-clase (0,1,0)</td><td><code>div.listado:empty { display: none; }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>odd / even</code></td><td>Filas impares / pares.</td><td>Cebra en tablas y listas.</td><td><code>tbody tr:nth-child(odd)</code></td></tr>
+        <tr><td><code>2n</code></td><td>Cada 2 hijos de forma consecutiva.</td><td>Alternancia equivalente a <code>even</code>.</td><td><code>li:nth-child(2n)</code></td></tr>
+        <tr><td><code>n+4</code></td><td>"Del cuarto hijo en adelante".</td><td>Reduce el número de elementos visibles.</td><td>Grids responsive que colapsan columnas.</td></tr>
+        <tr><td><code>-n+3</code></td><td>"Los tres primeros hijos" (podio).</td><td>Destaca un top N de la lista.</td><td><code>li:nth-child(-n+3)</code></td></tr>
+        <tr><td><code>2n of .clase</code></td><td>Cuenta solo entre los hijos que cumplen un selector.</td><td>Filtra antes de numerar las posiciones.</td><td><code>li:nth-child(2n of .destacado)</code></td></tr>
+        <tr><td><code>:is(.card, .panel)</code></td><td>Varias reglas agrupadas en un solo selector.</td><td>Menos código y más mantenible.</td><td><code>:is(.card, .panel):hover</code></td></tr>
+        <tr><td><code>:where(p, li, dd)</code></td><td>Igual que <code>:is</code> pero sin sumar especificidad.</td><td>No rompe resets ni estilos base.</td><td>Resets y capas semánticas globales.</td></tr>
+        <tr><td><code>.card:has(img)</code></td><td>Lógica tipo "si el contenedor contiene...".</td><td>Habilita selectores de elementos padre.</td><td>Componentes que cambian según su contenido.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="modo-oscuro.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Modo oscuro</strong></span></a><a class="pag-link next" href="pseudo-elementos.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Pseudo-elementos</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

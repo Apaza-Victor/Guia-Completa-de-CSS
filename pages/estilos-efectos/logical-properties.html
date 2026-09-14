@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Logical Properties · UI: Interfaz, Efectos y CSS Moderno | CSS Master Guide</title>
+<meta name="description" content="Lección Logical Properties del módulo UI: Interfaz, Efectos y CSS Moderno de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-window-restore"></i> UI: Interfaz, Efectos y CSS Moderno</a>
+  <span class="sep">/</span>
+  <span class="current">Logical Properties</span>
+</nav>
+
+<section id="logical" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon violet"><i class="fa fa-arrows-left-right-to-line"></i></div>
+    <div style="flex:1"><div class="section-num">53 · Logical Properties</div><h2 class="section-title">Propiedades Lógicas</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('logical',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>Las propiedades físicas (<code>margin-left</code>, <code>top</code>) asumen que el texto va de izquierda a derecha. Las propiedades lógicas se adaptan automáticamente a idiomas RTL (árabe, hebreo) o modos de escritura verticales.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Físicas (asumen LTR) → Lógicas (se adaptan) */
+margin-left    →  margin-inline-start /* inicio de línea según el idioma */
+margin-right   →  margin-inline-end /* final de línea según el idioma */
+padding-top    →  padding-block-start /* separación al inicio del bloque */
+padding-bottom →  padding-block-end /* separación al final del bloque */
+width          →  inline-size /* tamaño en el eje de la línea */
+height         →  block-size /* tamaño en el eje del bloque */
+top/bottom     →  inset-block-start / inset-block-end /* desplazamiento vertical lógico */
+left/right     →  inset-inline-start / inset-inline-end /* desplazamiento horizontal lógico */
+
+/* Shorthand */
+margin-inline: 1rem;   /* left + right (o start+end según idioma) */
+padding-block: 2rem;   /* top + bottom */
+
+/* Cambiar dirección de escritura */
+.contenedor-arabe { direction: rtl; } /* activa lectura de derecha a izquierda */
+.texto-vertical   { writing-mode: vertical-rl; } /* texto vertical de arriba abajo */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Adapta márgenes, rellenos y tamaños al sentido de escritura (LTR o RTL) en lugar de asumir izquierda-derecha.</dd>
+      <dt>¿Qué se usa?</dt><dd>margin-inline, padding-block, inset-inline y los pares lógicos como inline-size y block-size.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para que un mismo CSS funcione en idiomas RTL y modos de escritura verticales.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Comparación: LTR vs RTL con la misma propiedad lógica</div>
+    <div class="logical-demo">
+      <div class="logical-box"><div style="font-size:.7rem;color:var(--text-muted);margin-bottom:.5rem;font-weight:700;">LTR (normal)</div><div class="logical-inner">padding-inline-start: 1.5rem</div></div>
+      <div class="logical-box rtl-demo"><div style="font-size:.7rem;color:var(--text-muted);margin-bottom:.5rem;font-weight:700;direction:ltr;">RTL (direction: rtl)</div><div class="logical-inner">نفس الخاصية</div></div>
+    </div>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Buena práctica moderna:</strong> usa propiedades lógicas por defecto en proyectos nuevos. Si tu sitio nunca soportará RTL, las físicas siguen siendo válidas, pero lógicas es el estándar recomendado en 2026.</span></div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p>Las propiedades lógicas sustituyen a las coordenadas físicas (<code>left</code>, <code>right</code>, <code>top</code>, <code>bottom</code>) por ejes inspirados en la escritura: <code>inline</code> sigue el sentido de la línea y <code>block</code> avanza perpendicular a ella. Al usar «start» y «end» en lugar de «left» y «right», el navegador invierte los valores automáticamente cuando el documento se lee de derecha a izquierda (<code>RTL</code>).</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Insignia anclada al inicio del texto, sin importar el idioma */
+.tarjeta        { position: relative; }        /* contexto de posición */
+.tarjeta .badge {
+  position: absolute;
+  inset-inline-start: 1rem;   /* izquierda en LTR, derecha en RTL */
+  inset-block-start:  1rem;   /* arriba en horizontal, lateral en vertical */
+}
+
+/* Márgenes y rellenos que se adaptan al sentido de escritura */
+.nav-link  { margin-inline: 1rem; }    /* separación lateral lógica */
+.mensaje   { padding-block: 1rem; }    /* respiro superior e inferior */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Posiciona la insignia con <code>inset-block-start</code> e <code>inset-inline-start</code> mapeando los ejes al idioma, y aplica márgenes lógicos con <code>margin-inline</code>.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>inset-inline-start</code>, <code>inset-block-start</code> y los atajos <code>margin-inline</code> y <code>padding-block</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Un único CSS funciona en LTR, RTL y escritura vertical sin sobrescribir cada lado a mano.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Posición lógica: la misma regla en LTR y RTL</div>
+    <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+      <div style="flex:1;min-width:170px;position:relative;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:2.2rem 1rem 1rem;font-size:.78rem;color:var(--text-muted);">LTR
+        <span style="position:absolute;inset-inline-start:1rem;inset-block-start:1rem;background:var(--accent);color:#fff;border-radius:99px;padding:.15rem .6rem;font-size:.62rem;font-weight:700;">1</span>
+      </div>
+      <div style="flex:1;min-width:170px;position:relative;direction:rtl;background:var(--bg-2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:2.2rem 1rem 1rem;font-size:.78rem;color:var(--text-muted);">RTL
+        <span style="position:absolute;inset-inline-start:1rem;inset-block-start:1rem;background:var(--accent);color:#fff;border-radius:99px;padding:.15rem .6rem;font-size:.62rem;font-weight:700;">1</span>
+      </div>
+    </div>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>HEADER/nav:</strong> reemplaza <code>padding-left/padding-right</code> por <code>padding-inline</code> en el contenedor del menú; al traducir a árabe el menú se reacomoda solo.</li>
+      <li><strong>CAJAS/TARJETAS:</strong> usa <code>border-inline-start</code> para el acento lateral de las tarjetas y <code>padding-block</code> para el aire vertical.</li>
+      <li><strong>BOTONES:</strong> separa el icono del texto con <code>margin-inline-end</code>; en RTL el icono pasa solo al lado opuesto.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Empieza por los ejes <code>inline</code>/<code>block</code> en márgenes, rellenos y bordes; reserva los <code>inset-*</code> para elementos posicionados.</li>
+    <li>No mezcles lógicas y físicas sin motivo: un <code>margin-left</code> junto a <code>inline-size</code> rompe el mapeo en RTL.</li>
+    <li>Prueba el resultado con <code>&lt;html dir="rtl"&gt;</code> o <code>direction: rtl</code> en una vista previa antes de dar por cerrada la tarea.</li>
+    <li>Confirma el soporte de <code>inset-inline</code> en caniuse si tu público usa navegadores antiguos.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>margin-inline</code></td><td>Reemplaza a <code>margin-left</code> + <code>margin-right</code> según el sentido de línea.</td><td><code>1rem</code> (atajo), <code>start end</code></td><td><code>margin-inline: 1rem</code></td></tr>
+        <tr><td><code>margin-block</code></td><td>Reemplaza a <code>margin-top</code> + <code>margin-bottom</code> en el eje del bloque.</td><td><code>1rem</code> (atajo)</td><td><code>margin-block: 1rem</code></td></tr>
+        <tr><td><code>padding-block</code></td><td>Atajo del relleno vertical lógico (arriba + abajo).</td><td><code>2rem</code> (atajo)</td><td><code>padding-block: 2rem</code></td></tr>
+        <tr><td><code>padding-inline</code></td><td>Atajo del relleno horizontal lógico (inicio + fin de línea).</td><td><code>1.5rem</code> (atajo)</td><td><code>padding-inline: 1.5rem</code></td></tr>
+        <tr><td><code>inset-inline-start</code></td><td>Reemplaza <code>left</code> en LTR y <code>right</code> en RTL para desplazamientos.</td><td><code>0, 1rem, auto</code></td><td><code>inset-inline-start: 0</code></td></tr>
+        <tr><td><code>inset-inline-end</code></td><td>Reemplaza <code>right</code> en LTR y <code>left</code> en RTL.</td><td><code>0, 1rem, auto</code></td><td><code>inset-inline-end: 1rem</code></td></tr>
+        <tr><td><code>inset-block-start</code></td><td>Reemplaza a <code>top</code>; con <code>writing-mode</code> vertical se convierte en el lateral.</td><td><code>0, auto</code></td><td><code>inset-block-start: 0</code></td></tr>
+        <tr><td><code>inset-block-end</code></td><td>Reemplaza a <code>bottom</code> en el eje del bloque.</td><td><code>0, auto</code></td><td><code>inset-block-end: 0</code></td></tr>
+        <tr><td><code>inline-size</code></td><td>Reemplaza a <code>width</code>: tamaño a lo largo de la línea.</td><td><code>50%, 300px</code></td><td><code>inline-size: 50%</code></td></tr>
+        <tr><td><code>block-size</code></td><td>Reemplaza a <code>height</code>: tamaño perpendicular a la línea.</td><td><code>auto, 100%</code></td><td><code>block-size: 100%</code></td></tr>
+        <tr><td><code>border-inline-start</code></td><td>Borde al inicio de línea (<code>border-left</code> equivalente).</td><td><code>1px solid</code></td><td><code>border-inline-start: 2px solid teal</code></td></tr>
+        <tr><td><code>text-align</code></td><td>Acepta <code>start</code>/<code>end</code> para alinear según la dirección del texto.</td><td><code>start, end, center, justify</code></td><td><code>text-align: start</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>:dir(rtl)</code></td><td>Pseudo-clase que selecciona elementos en un idioma de derecha a izquierda.</td><td>Media (0,1,0)</td><td><code>:dir(rtl) { margin-inline: 0 }</code></td></tr>
+        <tr><td><code>html[dir="rtl"]</code></td><td>Selector por atributo que detecta la dirección declarada en el documento.</td><td>Media (0,1,0)</td><td><code>html[dir="rtl"] .menu { inset-inline-end: 0 }</code></td></tr>
+        <tr><td><code>.contenedor-arabe</code></td><td>Clase que activa <code>direction: rtl</code> para activar el mapeo lógico.</td><td>Media (0,1,0)</td><td><code>.contenedor-arabe { direction: rtl }</code></td></tr>
+        <tr><td><code>.texto-vertical</code></td><td>Clase que activa <code>writing-mode: vertical-rl</code> para escritura vertical.</td><td>Media (0,1,0)</td><td><code>.texto-vertical { writing-mode: vertical-rl }</code></td></tr>
+        <tr><td><code>*</code></td><td>Selector universal para aplicar propiedades lógicas base a todo el documento.</td><td>Cero (0,0,0)</td><td><code>* { margin-inline: 0 }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>inline-start</code></td><td>Extremo inicial del eje de la línea.</td><td>En LTR equivale a izquierda; en RTL, a derecha.</td><td>Márgenes, bordes y desplazamientos que deben invertirse.</td></tr>
+        <tr><td><code>inline-end</code></td><td>Extremo final del eje de la línea.</td><td>En LTR equivale a derecha; en RTL, a izquierda.</td><td>Simétrico del inicio; cierres y colillas de texto.</td></tr>
+        <tr><td><code>block-start</code></td><td>Inicio del eje del bloque.</td><td>Equivale a arriba en horizontal; varía en escritura vertical.</td><td>Rellenos y topes superior/inferior lógicos.</td></tr>
+        <tr><td><code>block-end</code></td><td>Final del eje del bloque.</td><td>Equivale a abajo en horizontal.</td><td>Pies de caja y márgenes inferiores coherentes.</td></tr>
+        <tr><td><code>rtl</code></td><td>Valor de <code>direction</code>.</td><td>Activa la lectura de derecha a izquierda y el mapeo lógico inverso.</td><td>Árabe, hebreo y persa.</td></tr>
+        <tr><td><code>vertical-rl</code></td><td>Valor de <code>writing-mode</code>.</td><td>Escribe en columnas verticales que avanzan de derecha a izquierda.</td><td>Chino, japonés y coreano tradicionales.</td></tr>
+        <tr><td><code>start</code></td><td>Valor de <code>text-align</code>.</td><td>Alinea al inicio de línea según el idioma (izquierda en LTR).</td><td>Reemplazo semántico de <code>left</code>/<code>right</code>.</td></tr>
+        <tr><td><code>center</code></td><td>Valor compartido por las propiedades lógicas.</td><td>Centra en el eje sin depender de la dirección.</td><td>Textos, fondos y referencias que no varían con el idioma.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="at-property.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>@property (Houdini)</strong></span></a><a class="pag-link next" href="interaccion-touch.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>overscroll & touch</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

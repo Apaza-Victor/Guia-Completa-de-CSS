@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>@layer (Cascade Layers) · UI: Interfaz, Efectos y CSS Moderno | CSS Master Guide</title>
+<meta name="description" content="Lección @layer (Cascade Layers) del módulo UI: Interfaz, Efectos y CSS Moderno de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-window-restore"></i> UI: Interfaz, Efectos y CSS Moderno</a>
+  <span class="sep">/</span>
+  <span class="current">@layer (Cascade Layers)</span>
+</nav>
+
+<section id="layers" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon emerald"><i class="fa fa-timeline"></i></div>
+    <div style="flex:1"><div class="section-num">48 · @layer</div><h2 class="section-title">@layer: capas en la cascada</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('layers',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>Las <strong>capas en cascada</strong> (<code>@layer</code>) organizan el CSS por prioridad explícita, sin depender de la especificidad. Es la solución definitiva a luchar contra librerías de terceros con <code>!important</code> repetido.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Orden de prioridad: reset &lt; base &lt; componentes &lt; utilidades */
+@layer reset, base, components, utilities;   /* de menor a mayor prioridad */
+
+/* Especificidad elevada PERO dentro de la capa 'components' */
+@layer components {
+  .btn { padding: 1rem; }            /* gana al base */
+}
+
+@layer utilities {
+  .text-center { text-align: center; } /* gana a components */
+}
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Organiza el CSS en capas con prioridad explícita por orden.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>@layer</code> con el orden reset, base, components y utilities.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Sabes qué gana sin depender de la especificidad ni de <code>!important</code>.</dd>
+    </dl>
+  </div>
+  <p>Reglas de orden: las capas declaradas <strong>antes</strong> pierden contra las de después (aquí <code>utilities</code> gana a <code>components</code>), y el estilo <strong>sin capa</strong> siempre gana a cualquier capa. Todo el CSS se procesa como si viviera en una capa implícita colocada al final.</p>
+  <div class="info-box"><i class="fa fa-circle-info"></i><span><strong>Atención con !important:</strong> dentro de capas, <code>!important</code> invierte el orden: gana la capa declarada primero. Es coherente con la lógica de reversa que ya tenía en el nivel de origen.</span></div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> Para importar una librería dentro del orden correcto usa <code>@import url("bootstrap.css") layer(vendor);</code> — y cambia el orden de prioridad sin tocar sus estilos.</span></div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p><code>@layer</code> organiza el CSS por prioridad explícita: declaras el orden de capas una sola vez y colocas cada regla en su capa, de modo que gana la capa de más a la derecha sin importar la especificidad. Es la manera de dejar de pelear con librerías de terceros y de evitar el <code>!important</code> repetido.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Orden global: reset, base, componentes y utilidades */
+@layer reset, base, components, utilities;
+
+@layer base {                /* estilos de etiquetas */
+  a { color: #3b82f6; }      /* enlace base en azul */
+}
+@layer components {          /* piezas de la interfaz */
+  .nav a { color: #0f1117; } /* .nav a es más específico: aun así pierde */
+}
+@layer utilities {           /* última capa: la que gana */
+  .u-link-dark { color: #0f1117; } /* gana a components por orden, no por especificidad */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Declara un orden de capas: cada capa que viene después puede sobrescribir a las anteriores.</dd>
+      <dt>¿Qué se usa?</dt><dd>La lista <code>@layer reset, base, components, utilities;</code> y bloques <code>@layer nombre { ... }</code> para agrupar reglas.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Saber quién gana sin calcular especificidad ni recurrir a <code>!important</code>.</dd>
+    </dl>
+  </div>
+  <div class="demo-box" data-aos="fade-up">
+    <div class="demo-label">Orden de victoria: las capas de la derecha mandan</div>
+    <div class="card-grid cols-3">
+      <div class="glass-card"><strong style="font-size:.8rem;">reset</strong><p style="font-size:.78rem;">Pierde con todas.</p></div>
+      <div class="glass-card"><strong style="font-size:.8rem;">base</strong><p style="font-size:.78rem;">Gana a reset.</p></div>
+      <div class="glass-card"><strong style="font-size:.8rem;">components</strong><p style="font-size:.78rem;">Gana a base.</p></div>
+      <div class="glass-card"><strong style="font-size:.8rem;">utilities</strong><p style="font-size:.78rem;">Gana a todo.</p></div>
+    </div>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>Header/nav:</strong> importa tu librería de componentes dentro de <code>layer(vendor)</code> y coloca después una capa <code>components</code> con los ajustes de enlaces y menús.</li>
+      <li><strong>Tarjetas/contenedores:</strong> el estilo de cada pieza vive en <code>components</code>; los retoques puntuales van en <code>utilities</code>, que nunca necesita pelear por especificidad.</li>
+      <li><strong>Botones y formularios:</strong> el reset en la primera capa, la base de <code>input</code> y <code>button</code> en <code>base</code> y los estados hover en <code>components</code>.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Declara el orden completo al principio del archivo; reordenar capas a mitad del proyecto confunde la cascada.</li>
+    <li>El estilo escrito fuera de cualquier <code>@layer</code> gana a todas las capas: mantenlo solo para overrides reales.</li>
+    <li>Recuerda que dentro de capas <code>!important</code> invierte el orden: gana la capa declarada primero.</li>
+    <li>Envuelve hojas de terceros con <code>@import url(...) layer(vendor)</code> para colocarlas bajo tu control.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>@layer orden…</code></td><td>Declara el orden de capas de menor a mayor prioridad.</td><td><code>reset, base, components, utilities</code></td><td><code>@layer reset, base, components, utilities</code></td></tr>
+        <tr><td><code>@layer nombre { … }</code></td><td>Abre un bloque de reglas dentro de una capa.</td><td>Cualquier regla CSS</td><td><code>@layer components { .btn { padding: 1rem } }</code></td></tr>
+        <tr><td><code>@import … layer(vendor)</code></td><td>Importa una librería dentro de una capa con prioridad controlada.</td><td><code>url()</code>, <code>layer(vendor)</code></td><td><code>@import url("bootstrap.css") layer(vendor)</code></td></tr>
+        <tr><td><code>!important</code></td><td>Dentro de capas invierte el orden: gana la primera.</td><td><code>!important</code></td><td><code>color: red !important</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>.btn</code></td><td>Clase de componente dentro de la capa <code>components</code>.</td><td>Capa components · gana a base</td><td><code>.btn { padding: 1rem }</code></td></tr>
+        <tr><td><code>.text-center</code></td><td>Clase de utilidad dentro de la capa <code>utilities</code>.</td><td>Capa utilities · gana a components</td><td><code>.text-center { text-align: center }</code></td></tr>
+        <tr><td>Selector sin capa</td><td>Regla escrita fuera de cualquier <code>@layer</code>.</td><td>Capa implícita final · gana a todo</td><td><code>.hero { margin: 0 auto }</code></td></tr>
+        <tr><td><code>@import … layer(vendor)</code></td><td>Importación que mete una hoja externa en su propia capa.</td><td>Capa vendor · antes que components</td><td><code>@import url("bootstrap.css") layer(vendor)</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>reset</code></td><td>Primera capa: normalización de estilos.</td><td>Menor prioridad.</td><td>Resets y normalizadores.</td></tr>
+        <tr><td><code>base</code></td><td>Capa de estilos de etiquetas.</td><td>Baja prioridad.</td><td><code>a</code>, <code>ul</code>, <code>button</code> base.</td></tr>
+        <tr><td><code>components</code></td><td>Capa de piezas concretas.</td><td>Prioridad media: gana a base.</td><td>Botones, tarjetas, menús.</td></tr>
+        <tr><td><code>utilities</code></td><td>Capa de clases de un solo propósito.</td><td>Prioridad máxima entre capas.</td><td><code>.text-center</code>, <code>.u-mt-2</code>.</td></tr>
+        <tr><td><code>layer(vendor)</code></td><td>Función que envuelve una hoja externa en una capa.</td><td>Prioridad única para la librería.</td><td><code>@import bootstrap layer(vendor)</code>.</td></tr>
+        <tr><td><code>!important</code></td><td>Con capas, invierte el orden de prioridad.</td><td>Gana la capa declarada antes.</td><td>Emergencias puntuales.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quiz-box" data-quiz="layers"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · @layer</span><span class="quiz-score-badge" id="qscore-layers">0/2</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-layers"></div></div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="errores.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Errores comunes</strong></span></a><a class="pag-link next" href="nesting.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>CSS Nesting</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Animaciones · UI: Interfaz, Efectos y CSS Moderno | CSS Master Guide</title>
+<meta name="description" content="Lección Animaciones del módulo UI: Interfaz, Efectos y CSS Moderno de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-window-restore"></i> UI: Interfaz, Efectos y CSS Moderno</a>
+  <span class="sep">/</span>
+  <span class="current">Animaciones</span>
+</nav>
+
+<section id="animaciones" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon"><i class="fa fa-wand-magic-sparkles"></i></div>
+    <div style="flex:1"><div class="section-num">33 · Animaciones</div><h2 class="section-title">Animaciones CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~15 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('animaciones',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">@keyframes slideUp {
+  from { opacity: 0; transform: translateY(30px); }   /* estado inicial: oculto y abajo */
+  to   { opacity: 1; transform: translateY(0); }   /* estado final: visible en su lugar */
+}                              /* cierra el keyframes */
+.elemento {
+  animation: slideUp 0.6s ease-out forwards;   /* nombre, duración y tipo de curva */
+  animation-iteration-count: infinite;   /* repite la animación sin fin */
+  animation-direction: alternate;   /* alterna el sentido en cada ciclo */
+  animation-fill-mode: forwards;   /* conserva el estado final al terminar */
+  animation-play-state: running | paused;   /* pausa o reanuda la animación */
+}                              /* cierra la regla .elemento */
+/* Accesibilidad */
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }   /* desactiva todo si el usuario lo pide */
+}                              /* cierra la media query */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Elimina transiciones para respetar preferencias del sistema.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>@media</code> y <code>prefers-reduced-motion</code> con <code>animation</code> <code>none</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Mejorar la accesibilidad y evitar molestias por movimiento.</dd>
+    </dl>
+  </div>
+  <div class="h2">Propiedades de animación al detalle</div>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">@keyframes</code><div class="h3">Definición de fotogramas</div><p style="font-size:.83rem;">Declara los estados por los que pasa la animación.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Crea el "guion" de la animación: una colección de fotogramas clave marcados con <code>from</code>/<code>to</code> o porcentajes. El navegador interpola automáticamente los valores entre fotograma y fotograma.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>from</code> equivale a <code>0%</code> y <code>to</code> a <code>100%</code>. Para más de dos estados usa porcentajes: <code>0% { ... } 50% { ... } 100% { ... }</code>. El nombre debe ser único y sin espacios.</dd>
+        <dt>Casos de uso</dt><dd><code>from/to</code> para dos estados simples (aparecer, rotar); porcentajes para animaciones complejas con puntos intermedios: un logo que respira, un loader circular, un fondo que cambia de color.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">animation-name</code><div class="h3">Nombre</div><p style="font-size:.83rem;">Vincula el elemento con su bloque @keyframes.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Indica qué bloque <code>@keyframes</code> debe ejecutar el elemento. El valor <code>none</code> (default) no aplica ninguna animación.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>animation-name: slideUp;</code> — el nombre debe coincidir exactamente con el <code>@keyframes</code> y no lleva comillas ni puntos. Opcionalmente se puede especificar la <code>@media</code> para la que se definió con sufijo: <code>slideUp.md</code>.</dd>
+        <dt>Casos de uso</dt><dd>Reutilizar la misma animación en varios elementos con distintas duraciones o delays; separar la definición de la ejecución.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">animation-duration</code><div class="h3">Duración</div><p style="font-size:.83rem;">Tiempo que tarda en completarse un ciclo.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Controla la velocidad total de cada ciclo de la animación. A diferencia de las transiciones, es el tiempo que tarda en recorrer todos los keyframes una vez.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>animation-duration: 2s;</code> o en milisegundos <code>animation-duration: 1500ms;</code> El valor con <code>s</code> es más legible para duraciones largas.</dd>
+        <dt>Casos de uso</dt><dd>0.5s para micro-animaciones (pulse, shake); 2s–4s para loaders; 10s+ para fondos decorativos lentos que no deben distraer.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">animation-timing-function</code><div class="h3">Curva de aceleración</div><p style="font-size:.83rem;">Igual que en transiciones, pero aplicada a cada ciclo.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Define cómo varía la velocidad dentro de cada ciclo. Si se escribе dentro de un keyframe concreto, solo afecta a la transición entre ese keyframe y el siguiente.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>animation-timing-function: ease-in-out;</code> Acepta los mismos valores que la versión de transiciones: <code>ease</code>, <code>linear</code>, <code>ease-in</code>, <code>ease-out</code>, <code>ease-in-out</code>, <code>cubic-bezier()</code>, <code>steps()</code>.</dd>
+        <dt>Casos de uso</dt><dd><code>linear</code> para rotaciones constantes de loaders; <code>ease-in-out</code> para respiraciones naturales; <code>steps(8)</code> para efecto de máquina de escribir o rayos de faro.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">animation-delay</code><div class="h3">Retraso</div><p style="font-size:.83rem;">Espera un tiempo antes de ejecutar el primer ciclo.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Retarda el comienzo de la animación. Un valor negativo (<code>-0.5s</code>) hace que arranque a mitad del primer ciclo, como si ya hubiera estado ejecutándose.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>animation-delay: 0.5s;</code> En el shorthand, el delay se escribe SIEMPRE después de la duración.</dd>
+        <dt>Casos de uso</dt><dd>Cadenas de animaciones escalonadas (efecto dominó); entrada de tarjetas una tras otra; delay negativo para sincronizar elementos que deben moverse a la vez.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">animation-iteration-count</code><div class="h3">Repeticiones</div><p style="font-size:.83rem;">Cuántas veces se ejecuta la animación.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Controla el número de ciclos completos. El valor <code>infinite</code> crea un bucle infinito hasta que se elimina el elemento o se pausa.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>animation-iteration-count: 3;</code> para tres ciclos; <code>animation-iteration-count: infinite;</code> para bucles. Acepta decimales: <code>2.5</code> corta la animación a la mitad del tercer ciclo.</dd>
+        <dt>Casos de uso</dt><dd><code>1</code> para animaciones de entrada; <code>infinite</code> para loaders, respiraciones y pulsos permanentes; <code>2</code>–<code>3</code> para repeticiones cortas sin bucle eterno.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">animation-direction</code><div class="h3">Dirección</div><p style="font-size:.83rem;">Define si la animación va, vuelve o alterna el sentido.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Controla la dirección de cada ciclo a lo largo de los keyframes.</dd>
+        <dt>Valores</dt><dd><code>normal</code> — siempre de 0% a 100%. <code>reverse</code> — siempre de 100% a 0% (la cronología se invierte). <code>alternate</code> — un ciclo de ida (0→100) y el siguiente de vuelta (100→0). <code>alternate-reverse</code> — un ciclo de vuelta y el siguiente de ida.</dd>
+        <dt>Casos de uso</dt><dd><code>alternate</code> es ideal para respiraciones, pulsos y balanceos naturales porque elimina el "salto" entre el final y el inicio del siguiente ciclo; <code>reverse</code> para efectos de rebobinado.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">animation-fill-mode</code><div class="h3">Relleno</div><p style="font-size:.83rem;">Qué pasa con los estilos antes y después de la animación.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Decide si los valores del primer o último keyframe se aplican fuera del tiempo de ejecución.</dd>
+        <dt>Valores</dt><dd><code>none</code> — no toca los estilos fuera del ciclo. <code>forwards</code> — conserva el estado final (100%) tras terminar. <code>backwards</code> — aplica el estado inicial (0%) durante el delay previo. <code>both</code> — combina <code>forwards</code> + <code>backwards</code>.</dd>
+        <dt>Casos de uso</dt><dd><code>forwards</code> para elementos que aparecen y deben quedarse visibles; <code>backwards</code> para ocultar un elemento mientras espera su delay; <code>both</code> para entradas escalonadas con delay; <code>none</code> para animaciones que reinician al estado base.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">animation-play-state</code><div class="h3">Reproducción</div><p style="font-size:.83rem;">Pausa o reanuda la animación en cualquier momento.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>running</code> (default) ejecuta la animación; <code>paused</code> la congela en el fotograma actual. Al volver a <code>running</code>, continúa exactamente donde se quedó.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>animation-play-state: paused;</code> — suele activarse con <code>:hover</code> o añadiendo/quitando una clase desde JavaScript.</dd>
+        <dt>Casos de uso</dt><dd>Pausar un carrusel automático al pasar el cursor; congelar un loader; controlar stop/play de animaciones con JS bajo demanda.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">animation</code><div class="h3">Shorthand</div><p style="font-size:.83rem;">Combina todas las sub-propiedades en una sola regla.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Permite escribir nombre, duración, timing, delay, iteración, dirección, fill-mode y play-state en una sola línea.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>animation: nombre duración timing-function delay iteración dirección fill-mode;</code> El orden se reconoce por posición; por eso el delay debe ir siempre después de la duración.</dd>
+        <dt>Casos de uso</dt><dd><code>animation: slideUp 0.6s ease-out forwards;</code> — una entrada suave y persistente; <code>animation: spin 2s linear infinite;</code> — un loader que gira sin parar.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="demo-box"><div class="demo-label">Animaciones en vivo</div>
+    <div class="anim-grid">
+      <div><div class="anim-box a-spin"><i class="fa fa-gear"></i></div><div class="anim-label">spinColor</div></div>
+      <div><div class="anim-box a-bounce"><i class="fa fa-circle"></i></div><div class="anim-label">bounce</div></div>
+      <div><div class="anim-box a-heart"><i class="fa fa-heart"></i></div><div class="anim-label">heartbeat</div></div>
+      <div><div class="anim-box a-wave"><i class="fa fa-hand"></i></div><div class="anim-label">wave</div></div>
+      <div><div class="anim-box a-blink"><i class="fa fa-star"></i></div><div class="anim-label">blink</div></div>
+    </div>
+  </div>
+  
+  <div class="h2">Tabla de valores de animation</div>
+  <div style="overflow-x:auto;">
+    <table class="perf-table">
+      <thead><tr><th>Sub-propiedad</th><th>Valores</th><th>Default</th></tr></thead>
+      <tbody>
+        <tr><td><code>animation-name</code></td><td>nombre del @keyframes</td><td>none</td></tr>
+        <tr><td><code>animation-duration</code></td><td>0.5s | 500ms</td><td>0s</td></tr>
+        <tr><td><code>animation-timing-function</code></td><td>ease | linear | cubic-bezier()</td><td>ease</td></tr>
+        <tr><td><code>animation-delay</code></td><td>0.2s | -0.5s (negativo = arrancar a medias)</td><td>0s</td></tr>
+        <tr><td><code>animation-iteration-count</code></td><td>1 | 3 | infinite</td><td>1</td></tr>
+        <tr><td><code>animation-direction</code></td><td>normal | reverse | alternate | alternate-reverse</td><td>normal</td></tr>
+        <tr><td><code>animation-fill-mode</code></td><td>none | forwards | backwards | both</td><td>none</td></tr>
+        <tr><td><code>animation-play-state</code></td><td>running | paused</td><td>running</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <button class="anim-pause-btn" id="anim-pause-btn" onclick="toggleAnimPause()"><i class="fa fa-pause"></i> Pausar todas las animaciones</button>
+<div class="h2">Editor de animación en vivo</div>
+  <div class="live-editor-wrap">
+    <div class="le-header"><span class="le-title"><i class="fa fa-bolt"></i> Crea tu propia animación</span><button class="le-run-btn" onclick="runEditor('le-anim')"><i class="fa fa-play"></i> Ejecutar</button></div>
+    <div class="le-body">
+      <div><div class="le-col-label">Código</div><textarea class="le-textarea" id="le-anim-code" spellcheck="false"><style>
+  body { display:flex;align-items:center;justify-content:center;min-height:150px;margin:0;background:#0f1117; }
+  @keyframes myAnim {
+    0%   { transform:rotate(0deg) scale(1); background:#3b82f6; }
+    50%  { transform:rotate(180deg) scale(1.5); background:#06b6d4; }
+    100% { transform:rotate(360deg) scale(1); background:#3b82f6; }
+  }
+  .box { width:60px;height:60px;border-radius:12px;background:#3b82f6;animation:myAnim 2s ease-in-out infinite; }
+</style>
+<div class="box"></div></textarea></div>
+      <div><div class="le-col-label">Vista previa</div><iframe id="le-anim-preview" title="Vista previa animación" style="width:100%;min-height:200px;border:none;background:#0f1117;"></iframe></div>
+    </div>
+  </div>
+  <div class="h2">Transición vs Animación: la diferencia clave</div>
+  <p style="font-size:.85rem;">La <strong>transición</strong> interpola entre <em>dos</em> estados cuando algo cambia (hover, foco, clase). La <strong>animación</strong> recorre varios keyframes de forma autónoma, con su propia repetición, dirección y efectos de relleno.</p>
+  <div class="demo-box" data-aos="fade-up">
+    <div class="demo-label"><i class="fa fa-diagram-project"></i> Un tramo (transition) frente a varios tramos (animation)</div>
+    <svg viewBox="0 0 760 240" style="width:100%;height:auto;font-family:Poppins,sans-serif;" role="img" aria-label="Diagrama: la transición interpola un solo tramo de A a B con una curva de suavizado; la animación recorre varios keyframes (0%, 25%, 50%, 75%, 100%) de forma autónoma">
+      <text x="380" y="26" text-anchor="middle" font-size="14" font-weight="700" fill="#3b82f6">Transition · interpola A → B (curva ease)</text>
+      <rect x="40" y="40" width="680" height="62" rx="12" fill="rgba(59,130,246,.08)" stroke="#3b82f6" stroke-dasharray="5 4"/>
+      <circle cx="90" cy="71" r="8" fill="#3b82f6"/>
+      <text x="90" y="92" text-anchor="middle" font-size="11" fill="#94a3b8">A · inicio</text>
+      <circle cx="670" cy="71" r="8" fill="#f59e0b"/>
+      <text x="670" y="92" text-anchor="middle" font-size="11" fill="#94a3b8">B · fin</text>
+      <path d="M 90 71 C 260 42, 500 100, 670 71" fill="none" stroke="#06b6d4" stroke-width="3"/>
+      <text x="380" y="152" text-anchor="middle" font-size="14" font-weight="700" fill="#10b981">Animation · keyframes en 0%, 25%, 50%, 75%, 100%</text>
+      <rect x="40" y="166" width="680" height="58" rx="12" fill="rgba(16,185,129,.08)" stroke="#10b981" stroke-dasharray="5 4"/>
+      <path d="M 90 195 H 235 H 380 H 525 H 670" fill="none" stroke="#06b6d4" stroke-width="3"/>
+      <circle cx="90" cy="195" r="7" fill="#3b82f6"/><text x="90" y="214" text-anchor="middle" font-size="11" fill="#94a3b8">0%</text>
+      <circle cx="235" cy="195" r="7" fill="#06b6d4"/><text x="235" y="214" text-anchor="middle" font-size="11" fill="#94a3b8">25%</text>
+      <circle cx="380" cy="195" r="7" fill="#10b981"/><text x="380" y="214" text-anchor="middle" font-size="11" fill="#94a3b8">50%</text>
+      <circle cx="525" cy="195" r="7" fill="#f59e0b"/><text x="525" y="214" text-anchor="middle" font-size="11" fill="#94a3b8">75%</text>
+      <circle cx="670" cy="195" r="7" fill="#f59e0b"/><text x="670" y="214" text-anchor="middle" font-size="11" fill="#94a3b8">100%</text>
+    </svg>
+  </div>
+  <div class="h2">Fill-mode: la confusión clásica explicada</div>
+  <p style="font-size:.85rem;">Es la propiedad que más dudas genera en las animaciones CSS porque actúa <strong>fuera</strong> del tiempo de ejecución. Recuerda las dos "ventanas": <em>antes</em> del inicio (durante el delay) y <em>después</em> de terminar el último ciclo.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">@keyframes popIn {
+  0%   { transform: scale(0.5); opacity: 0; }   /* aparece desde pequeño y transparente */
+  100% { transform: scale(1);   opacity: 1; }   /* termina a tamaño normal y visible */
+}
+
+/* none (default): termina y vuelve al estilo base del CSS */
+.btn-a { animation: popIn 0.4s ease-out; }
+
+/* forwards: conserva el estado 100% tras acabar — el botón SE QUEDA visible */
+.btn-b { animation: popIn 0.4s ease-out forwards; }
+
+/* backwards: durante el delay aplica el estado 0% — espera "oculto" antes de arrancar */
+.btn-c { animation: popIn 0.4s ease-out 1.2s backwards; }
+
+/* both: backwards + forwards — espera oculto Y se queda visible al terminar */
+.btn-d { animation: popIn 0.4s ease-out 0.6s both; }</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd><code>none</code> solo aplica los keyframes durante el ciclo; <code>backwards</code> también los aplica durante el delay previo; <code>forwards</code> los mantiene tras el último ciclo; <code>both</code> es la combinación de ambos.</dd>
+      <dt>¿Cómo se usa?</dt><dd>Para entradas que deben quedarse visibles usa <code>forwards</code>. Para animaciones con delay donde el elemento debe esperar oculto, usa <code>backwards</code>. Para las dos cosas a la vez, <code>both</code>.</dd>
+      <dt>Casos de uso</dt><dd><code>forwards</code>: tarjetas que entran con un fade-up y permanecen; <code>backwards</code>: animaciones escalonadas donde el primer elemento espera su turno oculto; <code>both</code>: misma entrada escalonada pero que además conserva su estado final.</dd>
+    </dl>
+  </div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> olvidar <code>forwards</code> en una animación de entrada hace que el elemento se "parpadee" y vuelva a su estado original al terminar, rompiendo la ilusión de que desapareció o nunca entró.</span></div>
+  <div class="h2">De 0 a animación: mini-tutorial (botón con "pulse")</div>
+  <p style="font-size:.85rem;">Primer paso: define los keyframes. Segundo: aplícalos al elemento. Tercero: controla repetición y por último añade accesibilidad. Aquí el ejemplo completo de un botón que pulsa suavemente, animando solo <code>transform</code> y <code>box-shadow</code> (propiedades baratas para el GPU):</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Paso 1 — el "guion" de la animación */
+@keyframes pulse {
+  0%   { transform: scale(1);     box-shadow: 0 0 0 0 rgba(59,130,246,.5); }
+  50%  { transform: scale(1.05);  box-shadow: 0 0 0 10px rgba(59,130,246,0); }
+  100% { transform: scale(1);     box-shadow: 0 0 0 0 rgba(59,130,246,0); }
+}
+
+/* Paso 2 — aplica la animación (shorthand) */
+.btn-pulse {
+  padding: .75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  background: #3b82f6;
+  color: #fff;
+  font-size: 1rem;
+  animation: pulse 1.5s ease-in-out infinite;
+}
+
+/* Paso 3 — respeta preferencias de movimiento */
+@media (prefers-reduced-motion: reduce) {
+  .btn-pulse { animation: none; }
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>El botón escala ligeramente y emite un anillo que se expande y se desvanece, ideal para "llamar la atención" sobre una acción principal.</dd>
+      <dt>¿Cómo se usa?</dt><dd>El shorthand <code>animation: pulse 1.5s ease-in-out infinite</code> equivale a <code>animation-name: pulse</code>, <code>animation-duration: 1.5s</code>, <code>animation-timing-function: ease-in-out</code> e <code>animation-iteration-count: infinite</code>.</dd>
+      <dt>Casos de uso</dt><dd>Botones de "Comprar ahora", CTAs de llamada a la acción, badges de notificación, indicadores de "en vivo" que parpadean suavemente.</dd>
+    </dl>
+  </div>
+  <div class="h2">Cuidado con los bucles infinitos</div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Rendimiento:</strong> <code>animation-iteration-count: infinite</code> mantiene la GPU ocupada de forma constante. Anima solo <code>transform</code> y <code>opacity</code>; animar <code>width</code>, <code>height</code>, <code>margin</code> o <code>top</code> dispara reflow en cada fotograma y provoca saltos.</span></div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* BUENO: solo transform y opacity — corren en el compositor, sin reflow */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* MALO: dimensiones de layout — reflow en cada fotograma del bucle */
+@keyframes shaky {
+  to { width: 200px; height: 200px; }   /* obliga al navegador a recalcular la posición de TODO */
+}</code></pre></div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> si un bucle infinito cambia el layout, convierte el elemento a <code>position: absolute</code> o <code>fixed</code> para que no arrastre al resto del documento.</span></div>
+
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p><code>@keyframes</code> define el "guion" de la animación y el shorthand <code>animation</code> lo ejecuta: nombre, duración, curva, delay, iteración, dirección y relleno en una sola línea. El valor <code>forwards</code> en <code>fill-mode</code> es clave en las entradas: conserva el último keyframe (<code>to</code>) para que el elemento se quede visible al terminar.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">@keyframes aparecer {              /* el guion de dos fotogramas */
+  from { opacity: 0; transform: translateY(12px); } /* oculta y desplazada */
+  to   { opacity: 1; transform: translateY(0); }    /* lista en su sitio */
+}
+.tarjeta {
+  animation: aparecer 0.5s ease-out forwards; /* entrada que se queda visible */
+  transition: transform 0.2s ease;            /* hover independiente */
+}
+.tarjeta:hover { transform: translateY(-4px); }  /* micro-interaccion */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Declara los estados con <code>@keyframes</code> y los aplica con el shorthand; <code>forwards</code> mantiene el estado final tras el último ciclo.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>@keyframes nombre</code> y <code>animation: nombre duración curva delay iteración dirección relleno</code>, más <code>transition</code> para los estados hover.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Entradas de tarjetas, loaders y micro-interacciones fluidas animando solo <code>transform</code> y <code>opacity</code>.</dd>
+    </dl>
+  </div>
+  <div class="demo-box" data-aos="fade-up">
+    <div class="demo-label">Por qué forwards: qué pasa al terminar la animación</div>
+    <div class="card-grid cols-2">
+      <div class="glass-card"><p style="font-size:.83rem;"><code>animation: aparecer 0.5s ease-out</code> — al terminar, el elemento vuelve a su estado CSS original: vuelve a quedar oculto.</p></div>
+      <div class="glass-card"><p style="font-size:.83rem;"><code>animation: aparecer 0.5s ease-out forwards</code> — conserva <code>to { opacity: 1 }</code> y se queda visible.</p></div>
+    </div>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>Header/nav:</strong> el menú desplegado entra con <code>animation: fadeDown 0.25s ease-out both</code> (espera oculto durante el delay y conserva el final).</li>
+      <li><strong>Tarjetas/contenedores:</strong> escala la entrada de una rejilla con <code>animation-delay</code> creciente por índice y <code>both</code> para no destellar.</li>
+      <li><strong>Botones y héroes:</strong> anima un pulso de CTA con <code>animation: pulse 1.5s ease-in-out infinite</code>, animando solo <code>transform</code> y <code>box-shadow</code>.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Anima preferentemente <code>transform</code> y <code>opacity</code>; <code>width</code>, <code>height</code>, <code>margin</code> y <code>top</code> obligan a reflow en cada fotograma.</li>
+    <li>En el shorthand el delay va siempre después de la duración; un delay negativo (<code>-0.3s</code>) arranca a mitad del ciclo.</li>
+    <li>Olvidar <code>forwards</code> en una entrada hace que el elemento parpadee al volver a su estado base.</li>
+    <li>Envuelve en <code>@media (prefers-reduced-motion: reduce)</code> para desactivar animaciones cuando el usuario lo pida.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>@keyframes nombre</code></td><td>Declara el "guion" de la animación con <code>from</code>/<code>to</code> o porcentajes.</td><td><code>from</code>/<code>to</code> o <code>0%</code>...<code>100%</code></td><td><code>@keyframes slideUp { from {...} to {...} }</code></td></tr>
+        <tr><td><code>animation-name</code></td><td>Vincula el elemento con su bloque <code>@keyframes</code>.</td><td><code>nombre-del-keyframes, none</code></td><td><code>animation-name: slideUp;</code></td></tr>
+        <tr><td><code>animation-duration</code></td><td>Tiempo que tarda en completarse un ciclo.</td><td><code>0.6s, 1500ms</code></td><td><code>animation-duration: 0.6s;</code></td></tr>
+        <tr><td><code>animation-timing-function</code></td><td>Curva de aceleración de cada ciclo.</td><td><code>ease, linear, cubic-bezier(), steps()</code></td><td><code>animation-timing-function: ease-out;</code></td></tr>
+        <tr><td><code>animation-delay</code></td><td>Espera antes del primer ciclo; el negativo arranca a medias.</td><td><code>0.5s, -0.4s</code></td><td><code>animation-delay: 0.5s;</code></td></tr>
+        <tr><td><code>animation-iteration-count</code></td><td>Número de ciclos de la animación.</td><td><code>1, 3, 2.5, infinite</code></td><td><code>animation-iteration-count: infinite;</code></td></tr>
+        <tr><td><code>animation-direction</code></td><td>Sentido en que se ejecutan los ciclos.</td><td><code>normal, reverse, alternate, alternate-reverse</code></td><td><code>animation-direction: alternate;</code></td></tr>
+        <tr><td><code>animation-fill-mode</code></td><td>Estilos que se aplican fuera del tiempo de ejecución.</td><td><code>none, forwards, backwards, both</code></td><td><code>animation-fill-mode: forwards;</code></td></tr>
+        <tr><td><code>animation-play-state</code></td><td>Pausa o reanuda la animación.</td><td><code>running, paused</code></td><td><code>animation-play-state: paused;</code></td></tr>
+        <tr><td><code>animation</code></td><td>Shorthand de todas las sub-propiedades anteriores.</td><td><code>nombre duración timing delay iteración dirección fill-mode</code></td><td><code>animation: spin 2s linear infinite;</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>.elemento</code> (regla)</td><td>Elemento que ejecuta la animación mediante <code>animation</code> o <code>animation-name</code>.</td><td>Clase (0,1,0)</td><td><code>.elemento { animation: slideUp 0.6s ease-out forwards; }</code></td></tr>
+        <tr><td><code>:hover</code></td><td>Pausa o cambia la animación al pasar el cursor.</td><td>Pseudo-clase (0,1,0)</td><td><code>.card:hover { animation-play-state: paused; }</code></td></tr>
+        <tr><td><code>::before / ::after</code></td><td>Pseudo-elementos que también admiten animaciones propias.</td><td>Pseudo-elemento (0,1,0)</td><td><code>.loader::after { animation: spin 1s linear infinite; }</code></td></tr>
+        <tr><td><code>@keyframes nombre</code></td><td>No es un selector: es la at-rule que define los fotogramas.</td><td>At-rule</td><td><code>@keyframes pulse { 0% {...} 50% {...} }</code></td></tr>
+        <tr><td><code>@media (prefers-reduced-motion)</code></td><td>Desactiva animaciones por accesibilidad (WCAG 2.3.3).</td><td>Media query</td><td><code>@media (prefers-reduced-motion: reduce) { * { animation: none; } }</code></td></tr>
+        <tr><td><code>:focus-visible</code></td><td>Mantiene el feedback animado sin molestar al usuario de ratón.</td><td>Pseudo-clase (0,1,0)</td><td><code>.btn:focus-visible { animation: ring 0.3s; }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>forwards</code></td><td>Conserva el estado del último keyframe (<code>100%</code>) tras terminar.</td><td>El elemento se queda donde lo dejó la animación.</td><td>Entradas que deben permanecer visibles.</td></tr>
+        <tr><td><code>backwards</code></td><td>Aplica el estado <code>0%</code> durante el delay previo.</td><td>El elemento espera "oculto" antes de arrancar.</td><td>Animaciones escalonadas con delay.</td></tr>
+        <tr><td><code>both</code></td><td>Combina <code>forwards</code> y <code>backwards</code>.</td><td>Espera oculto y además conserva el estado final.</td><td>Entradas escalonadas persistentes.</td></tr>
+        <tr><td><code>alternate</code></td><td>Alterna ida y vuelta entre <code>0%</code> y <code>100%</code>.</td><td>Elimina el salto brusco entre final y reinicio.</td><td>Respiraciones, pulsos y balanceos.</td></tr>
+        <tr><td><code>reverse</code></td><td>Ejecuta los keyframes del <code>100%</code> al <code>0%</code>.</td><td>La cronología de la animación se invierte.</td><td>Efectos de rebobinado.</td></tr>
+        <tr><td><code>infinite</code></td><td>Bucle infinito hasta pausar o eliminar el elemento.</td><td>La animación nunca termina sola.</td><td>Loaders e indicadores "en vivo".</td></tr>
+        <tr><td><code>paused</code></td><td>Congela la animación en el fotograma actual.</td><td>Al reanudar, continúa justo donde quedó.</td><td>Pausar carruseles o loaders al hacer hover.</td></tr>
+        <tr><td><code>steps(1)</code></td><td>Un solo corte seco sin interpolación.</td><td>Cambio instantáneo entre estados.</td><td>Sprites y contadores digitales.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="transformaciones.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Transformaciones</strong></span></a><a class="pag-link next" href="sombras.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Sombras</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

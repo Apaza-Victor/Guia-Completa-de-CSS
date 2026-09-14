@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Layout y Posicionamiento · CSS Master Guide</title>
+<meta name="description" content="Estructura visual de la página: box model, display, posición, Flexbox, Grid, Subgrid, multi-columna, aspect-ratio, contención y diseño responsive."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<section class="content-section module-landing" id="mod-maquetacion">
+  <div class="section-header" data-aos="fade-up">
+    <div class="section-icon" style="background:linear-gradient(135deg,#06b6d4,#3b82f6);"><i class="fa fa-th-large"></i></div>
+    <div style="flex:1">
+      <div class="section-num">Módulo II</div>
+      <h2 class="section-title">Layout y Posicionamiento</h2>
+      <div class="section-meta">
+        <span class="level-badge lb-basic" style="background:rgba(16,185,129,.15);color:#10b981;">16 lecciones</span>
+        <span class="read-time"><i class="fa fa-clock"></i> ~171 min</span>
+      </div>
+    </div>
+    <a href="../../index.html" class="mark-done-btn" style="text-decoration:none;"><i class="fa fa-home"></i> Inicio</a>
+  </div>
+  <p>Estructura visual de la página: box model, display, posición, Flexbox, Grid, Subgrid, multi-columna, aspect-ratio, contención y diseño responsive.</p>
+  <div class="module-intro" data-aos="fade-up">
+  <div class="module-intro-head"><i class="fa fa-graduation-cap"></i> La clave de toda regla CSS: Selector · Propiedad · Valor</div>
+  <p>Cualquier línea de CSS se construye igual: un <strong>selector</strong> elige <em>a quién</em> se aplica el estilo (un elemento, una clase, un id…), una <strong>propiedad</strong> decide <em>qué</em> se cambia y un <strong>valor</strong> define <em>cómo</em> se ve el resultado. En <strong>Layout y Posicionamiento</strong> cada ejemplo usa exactamente esta misma anatomía: primero eliges a qué apunta el estilo (selector), después qué se cambia (propiedad) y finalmente cómo se ve (valor).</p>
+  <div class="module-intro-grid">
+    <div class="module-intro-part"><span class="module-intro-name">1 · Selector</span><code class="module-intro-sel">p { }</code><small>Elige <em>a quién</em>: elemento, .clase, #id…</small></div>
+    <div class="module-intro-part"><span class="module-intro-name">2 · Propiedad</span><code class="module-intro-prop">color:</code><small>Decide <em>qué</em> se cambia: color, tamaño, posición…</small></div>
+    <div class="module-intro-part"><span class="module-intro-name">3 · Valor</span><code class="module-intro-val">#3b82f6</code><small>Define <em>cómo</em> se ve el resultado.</small></div>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span></div><pre><code class="language-css">p { color: #3b82f6; }  /* selector { propiedad: valor; } */</code></pre></div>
+</div>
+  <div class="card-grid cols-2 module-card-grid" data-aos="fade-up">
+    <a class="glass-card module-lesson-card" href="box-model.html">
+  <span class="ml-icon" aria-hidden="true"><i class="fa fa-box"></i></span>
+  <span class="ml-body">
+    <span class="ml-title">Box Model</span>
+    <span class="ml-desc">Cualquier línea de CSS se construye igual: un selector elige a quién se aplica el estilo (un elemento,…</span>
+    <span class="ml-meta">
+      <span class="ml-num">15</span>
+      <span class="level-badge lb-basic">Básico</span>
+    </span>
+  </span>
+  <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+</a>
+    <a class="glass-card module-lesson-card" href="display.html">
+  <span class="ml-icon" aria-hidden="true"><i class="fa fa-table-cells"></i></span>
+  <span class="ml-body">
+    <span class="ml-title">Display</span>
+    <span class="ml-desc">display decide cómo participa un elemento en el layout: block, inline, inline-block, flex, grid o none.</span>
+    <span class="ml-meta">
+      <span class="ml-num">16</span>
+      <span class="level-badge lb-basic">Básico</span>
+    </span>
+  </span>
+  <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+</a>
+    <a class="glass-card module-lesson-card" href="position.html">
+  <span class="ml-icon" aria-hidden="true"><i class="fa fa-location-dot"></i></span>
+  <span class="ml-body">
+    <span class="ml-title">Posicionamiento</span>
+    <span class="ml-desc">Se desplaza desde su sitio real.</span>
+    <span class="ml-meta">
+      <span class="ml-num">17</span>
+      <span class="level-badge lb-mid">Medio</span>
+    </span>
+  </span>
+  <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+</a>
+    <a class="glass-card module-lesson-card" href="headers-navbars.html">
+  <span class="ml-icon" aria-hidden="true"><i class="fa fa-bars"></i></span>
+  <span class="ml-body">
+    <span class="ml-title">Headers y Navbars</span>
+    <span class="ml-desc">El header es la zona superior de la página y la navbar (o nav) es su sistema de navegación interior. Au…</span>
+    <span class="ml-meta">
+      <span class="ml-num">18</span>
+      <span class="level-badge lb-mid">Medio</span>
+    </span>
+  </span>
+  <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+</a>
+    <a class="glass-card module-lesson-card" href="cajas-contenedores.html">
+  <span class="ml-icon" aria-hidden="true"><i class="fa fa-box-open"></i></span>
+  <span class="ml-body">
+    <span class="ml-title">Cajas, tarjetas y contenedores</span>
+    <span class="ml-desc">Toda la web se construye con cajas. El contenedor limita el ancho de la página, la caja da forma visual…</span>
+    <span class="ml-meta">
+      <span class="ml-num">19</span>
+      <span class="level-badge lb-mid">Medio</span>
+    </span>
+  </span>
+  <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+</a>
+    <a class="glass-card module-lesson-card" href="floats.html">
+  <span class="ml-icon" aria-hidden="true"><i class="fa fa-arrow-right-long"></i></span>
+  <span class="ml-body">
+    <span class="ml-title">Floats & Clear</span>
+    <span class="ml-desc">La propiedad float nació para resolver un problema concreto: que el texto fluyera alrededor de una imag…</span>
+    <span class="ml-meta">
+      <span class="ml-num">20</span>
+      <span class="level-badge lb-mid">Medio</span>
+    </span>
+  </span>
+  <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+</a>
+    <a class="glass-card module-lesson-card" href="flexbox.html">
+  <span class="ml-icon" aria-hidden="true"><i class="fa fa-arrows-left-right"></i></span>
+  <span class="ml-body">
+    <span class="ml-title">Flexbox</span>
+    <span class="ml-desc">Flexbox distribuye elementos en una sola dirección (fila o columna) con alineación, reparto de espacio…</span>
+    <span class="ml-meta">
+      <span class="ml-num">21</span>
+      <span class="level-badge lb-mid">Medio</span>
+    </span>
+  </span>
+  <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+</a>
+    <a class="glass-card module-lesson-card" href="grid.html">
+  <span class="ml-icon" aria-hidden="true"><i class="fa fa-border-all"></i></span>
+  <span class="ml-body">
+    <span class="ml-title">CSS Grid</span>
+    <span class="ml-desc">CSS Grid organiza el contenido en filas y columnas, con áreas nombradas control preciso en dos dimensio…</span>
+    <span class="ml-meta">
+      <span class="ml-num">22</span>
+      <span class="level-badge lb-mid">Medio</span>
+    </span>
+  </span>
+  <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+</a>
+    <a class="glass-card module-lesson-card" href="subgrid.html">
+  <span class="ml-icon" aria-hidden="true"><i class="fa fa-border-all"></i></span>
+  <span class="ml-body">
+    <span class="ml-title">Subgrid</span>
+    <span class="ml-desc">Subgrid permite que un elemento grid hijo herede las tracks del grid padre. Ideal para alinear contenid…</span>
+    <span class="ml-meta">
+      <span class="ml-num">23</span>
+      <span class="level-badge lb-adv">Avanzado</span>
+    </span>
+  </span>
+  <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+</a>
+    <a class="glass-card module-lesson-card" href="multicolumn.html">
+  <span class="ml-icon" aria-hidden="true"><i class="fa fa-table-columns"></i></span>
+  <span class="ml-body">
+    <span class="ml-title">Multi-column</span>
+    <span class="ml-desc">El módulo Multi-column distribuye texto en columnas tipo periódico, fluyendo automáticamente de una a o…</span>
+    <span class="ml-meta">
+      <span class="ml-num">24</span>
+      <span class="level-badge lb-mid">Medio</span>
+    </span>
+  </span>
+  <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+</a>
+    <a class="glass-card module-lesson-card" href="aspect-ratio.html">
+  <span class="ml-icon" aria-hidden="true"><i class="fa fa-expand"></i></span>
+  <span class="ml-body">
+    <span class="ml-title">Aspect Ratio</span>
+    <span class="ml-desc">Antes de 2021, mantener una proporción fija (como 16:9) requería el &quot;padding-top hack&quot;. Hoy es una sola…</span>
+    <span class="ml-meta">
+      <span class="ml-num">25</span>
+      <span class="level-badge lb-mid">Medio</span>
+    </span>
+  </span>
+  <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+</a>
+    <a class="glass-card module-lesson-card" href="contain.html">
+  <span class="ml-icon" aria-hidden="true"><i class="fa fa-boxes-stacked"></i></span>
+  <span class="ml-body">
+    <span class="ml-title">Contain & Content-visibility</span>
+    <span class="ml-desc">El containment le dice al navegador que un subárbol es independiente: sus cambios de layout o estilo no…</span>
+    <span class="ml-meta">
+      <span class="ml-num">26</span>
+      <span class="level-badge lb-adv">Avanzado</span>
+    </span>
+  </span>
+  <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+</a>
+    <a class="glass-card module-lesson-card" href="responsive.html">
+  <span class="ml-icon" aria-hidden="true"><i class="fa fa-mobile-screen"></i></span>
+  <span class="ml-body">
+    <span class="ml-title">Diseño Responsive</span>
+    <span class="ml-desc">Media queries adaptan layout, tipografía y colores al ancho del viewport para móvil, tablet y escritori…</span>
+    <span class="ml-meta">
+      <span class="ml-num">27</span>
+      <span class="level-badge lb-mid">Medio</span>
+    </span>
+  </span>
+  <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+</a>
+    <a class="glass-card module-lesson-card" href="imagenes-responsive.html">
+  <span class="ml-icon" aria-hidden="true"><i class="fa fa-images"></i></span>
+  <span class="ml-body">
+    <span class="ml-title">Imágenes responsive</span>
+    <span class="ml-desc">Las imágenes suelen ser el activo más pesado de una página. Con srcset , sizes y picture el navegador e…</span>
+    <span class="ml-meta">
+      <span class="ml-num">28</span>
+      <span class="level-badge lb-mid">Medio</span>
+    </span>
+  </span>
+  <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+</a>
+    <a class="glass-card module-lesson-card" href="container-queries.html">
+  <span class="ml-icon" aria-hidden="true"><i class="fa fa-compress"></i></span>
+  <span class="ml-body">
+    <span class="ml-title">Container Queries</span>
+    <span class="ml-desc">Las media queries responden al tamaño de la pantalla; las container queries responden al tamaño del con…</span>
+    <span class="ml-meta">
+      <span class="ml-num">29</span>
+      <span class="level-badge lb-adv">Avanzado</span>
+    </span>
+  </span>
+  <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+</a>
+    <a class="glass-card module-lesson-card" href="print.html">
+  <span class="ml-icon" aria-hidden="true"><i class="fa fa-print"></i></span>
+  <span class="ml-body">
+    <span class="ml-title">Print CSS</span>
+    <span class="ml-desc">Facturas, tickets, recibos y reportes PDF generados desde HTML necesitan reglas específicas para impres…</span>
+    <span class="ml-meta">
+      <span class="ml-num">30</span>
+      <span class="level-badge lb-mid">Medio</span>
+    </span>
+  </span>
+  <i class="fa fa-arrow-right ml-arrow" aria-hidden="true"></i>
+</a>
+  </div>
+</section>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

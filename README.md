@@ -5,10 +5,10 @@
 **De nivel básico a experto: teoría, demos en vivo, quizzes, glosario, recursos y proyecto final.**
 
 [![Web](https://img.shields.io/badge/Web-Apaza--Victor-green?style=for-the-badge&logo=github&logoColor=white)](https://apaza-victor.github.io/Guia-Completa-de-CSS/)
-[![Lecciones](https://img.shields.io/badge/Lecciones-48-blue?style=for-the-badge&logo=readme&logoColor=white)]()
-[![Páginas](https://img.shields.io/badge/Páginas-52-6f42c1?style=for-the-badge)]()
+[![Lecciones](https://img.shields.io/badge/Lecciones-65-blue?style=for-the-badge&logo=readme&logoColor=white)]()
+[![Páginas](https://img.shields.io/badge/Páginas-70-6f42c1?style=for-the-badge)]()
 [![Demos](https://img.shields.io/badge/Demos%20en%20vivo-26%2B-20c997?style=for-the-badge)]()
-[![Quizzes](https://img.shields.io/badge/Quizzes-15-fd7e14?style=for-the-badge)]()
+[![Quizzes](https://img.shields.io/badge/Quizzes-29-fd7e14?style=for-the-badge)]()
 [![Responsive](https://img.shields.io/badge/Responsive-320px%20a%204K-dc3545?style=for-the-badge)]()
 [![Licencia](https://img.shields.io/badge/Licencia-Abierta-0d6efd?style=for-the-badge)]()
 
@@ -37,10 +37,10 @@ Copyright © 2026 · [Apaza-Victor](https://github.com/Apaza-Victor) — Todos l
 
 | | Característica | Detalle |
 |---|---|---|
-| 🎓 | **5 módulos** | Fundamentos, Layout, UI, Glosario y Recursos, con 48 lecciones |
-| 📄 | **52 páginas** | HTML independientes conectadas mediante rutas relativas |
+| 🎓 | **6 módulos** | Fundamentos, Maquetación, Estilos y efectos, Cheatsheets, Glosario y Recursos, con 72 lecciones |
+| 📄 | **80 páginas** | HTML independientes conectadas mediante rutas relativas |
 | 🎨 | **26+ demos** | Ejemplos interactivos en vivo para experimentar |
-| ✅ | **15 quizzes** | Autoevaluación con feedback inmediato |
+| ✅ | **29 quizzes** | Autoevaluación con feedback inmediato |
 | 🔗 | **93 recursos** | En 10 categorías con buscador (docs, herramientas, juegos, gratuitos) |
 | 📖 | **Glosario** | Más de 70 términos buscables con filtro alfabético |
 | 🌗 | **Modo oscuro/claro** | Con persistencia en `localStorage` |
@@ -58,10 +58,11 @@ Copyright © 2026 · [Apaza-Victor](https://github.com/Apaza-Victor) — Todos l
 | **I · Fundamentos de CSS** | Introducción, Sintaxis, Selectores, Colores, Tipografía, Reset & Normalize, Unidades, @font-face, Fuentes Variables, OpenType & @font-palette, text-wrap & A11y | Básico–Avanzado |
 | **II · Layout y Posicionamiento** | Box Model, Display, Posicionamiento, Flexbox, Grid, Subgrid, Multi-column, Aspect Ratio, Contención, Diseño Responsive, Container Queries, Print CSS | Básico–Avanzado |
 | **III · UI, Efectos y CSS Moderno** | Transiciones, Transformaciones, Animaciones, Filtros, Máscaras & clip-path, Shapes, Scroll Animations, Scroll Snap, Variables, Pseudo-clases, Pseudo-elementos, Funciones, Errores, @layer, Nesting, @property, Logical Properties, overscroll & touch, Formularios, CSS Counters, Scrollbars, object-fit, **Proyecto Final** | Medio–Avanzado |
-| **IV · Glosario** | Diccionario A-Z con más de 70 términos | Todos |
-| **V · Recursos Web** | 93 enlaces, 10 categorías (documentación, herramientas, juegos, recursos gratis) | — |
+| **IV · Cheatsheets y Recetas** | Flexbox y Grid, Unidades y Colores, Animaciones y Efectos, Recetas de Componentes | Básico–Medio |
+| **V · Glosario** | Diccionario A-Z con más de 70 términos | Todos |
+| **VI · Recursos Web** | 93 enlaces, 10 categorías (documentación, herramientas, juegos, recursos gratis) | — |
 
-Cada módulo (Fundamentos, Layout, UI) tiene su hub `index.html` con las **lecciones esenciales** como archivos `.html` independientes. El resto de lecciones vive en la carpeta `lecciones/`, y la página **Todas las lecciones** (`pages/lecciones/`) lista las 48 agrupadas por módulo.
+Cada sección (Fundamentos, Maquetación, Estilos y efectos, Cheatsheets) tiene su propia carpeta con su hub `index.html` y todas sus lecciones como archivos `.html` independientes. Glosario y Recursos Web viven como página única dentro de la guía.
 
 ---
 
@@ -92,16 +93,31 @@ La guía se publica automáticamente en [apaza-victor.github.io/Guia-Completa-de
 ```text
 css-master-guide/
 ├── index.html              # Hub principal (portada + módulos)
-├── pages/                  # 52 páginas (solo carpetas del header)
-│   ├── fundamentos/        # Módulo I (index.html + 7 lecciones esenciales)
-│   ├── layout/             # Módulo II (index.html + 6 lecciones esenciales)
-│   ├── ui/                 # Módulo III (index.html + 9 lecciones esenciales, incl. Proyecto Final)
-│   ├── lecciones/          # 24 lecciones adicionales + índice de las 48
-│   ├── glosario.html       # Módulo IV (página suelta)
-│   └── recursos.html       # Módulo V (página suelta)
+├── pages/                  # 80 páginas (solo carpetas del header)
+│   ├── fundamentos/        # Módulo I (index.html + 14 lecciones)
+│   ├── maquetacion/        # Módulo II (index.html + 16 lecciones)
+│   ├── estilos-efectos/    # Módulo III (index.html + 36 lecciones)
+│   ├── cheatsheets/        # Módulo IV (index.html + 4 lecciones)
+│   ├── glosario.html       # Página suelta de referencia
+│   └── recursos.html       # Página suelta de referencia
 ├── assets/
-│   ├── css/styles.css      # Estilos globales
-│   ├── js/main.js          # Lógica global (quizzes, buscador, router, glosario, recursos)
+│   ├── css/
+│   │   ├── base.css        # Tokens (variables) + reset
+│   │   ├── layout.css      # Nav, sidebar, footer y layout general
+│   │   ├── components.css  # Tarjetas, quizzes, demos, editor, etc.
+│   │   ├── responsive.css  # Media queries del sitio
+│   │   └── print.css       # Estilos de impresión
+│   ├── js/
+│   │   ├── data/           # Datos separados de la lógica (fuente canónica):
+│   │   │                   # sections.js, quizzes.js, resources.js, glossary.js y checklist.js
+│   │   ├── core.js         # Utilidades globales (rutas, tabs, copy, toast)
+│   │   ├── theme.js        # Tema claro/oscuro del sistema
+│   │   ├── nav.js          # Navegación, TOC, favoritos y estado
+│   │   ├── search.js       # Buscador
+│   │   ├── quiz.js         # Motor de quizzes
+│   │   ├── render.js       # Render de recursos, glosario, checklist y selector-game
+│   │   ├── demos.js        # Demos interactivas
+│   │   └── main.js         # Init y orquestación
 │   └── img/                # Imágenes estáticas (logo SVG)
 ├── src/
 │   └── index.source.html   # Fuente canónica de las secciones (entrada del generador, en git)
@@ -134,22 +150,25 @@ Para editar contenido: modifica `src/index.source.html` y ejecuta `node scripts/
 
 1. Agrega una nueva `<section>` en la fuente (`src/index.source.html`)
 2. Registra la lección en el array `GROUPS` de `scripts/build-pages.mjs` (id, label, file; icon/level/kw para las nuevas)
-3. Si la lección nueva tiene quiz, añade su data en `QUIZZES` de `assets/js/main.js`
+3. Si la lección nueva tiene quiz, añade su data en `QUIZZES` de `assets/js/data/quizzes.js`
 4. Ejecuta `node scripts/build-pages.mjs`
 
-El array `SECTIONS` de `assets/js/main.js` (con numeración secuencial y rutas `page`/`file`) se regenera automáticamente, y con él se actualizan sidebar, favoritos y buscador.
+El array `SECTIONS` (con numeración secuencial y rutas `page`/`file`) se regenera automáticamente en `assets/js/data/sections.js`, y con él se actualizan sidebar, favoritos y buscador.
 
 ### Archivos clave
 
 | Archivo | Rol |
 |---------|-----|
 | `index.html` | Hub principal (hero + tarjetas de módulos) |
-| `pages/*/index.html` | Hub de cada módulo (lecciones esenciales) |
-| `pages/*/<leccion>.html` | Lecciones esenciales (breadcrumb y paginación) |
-| `pages/lecciones/<leccion>.html` | Lecciones adicionales del curso |
-| `pages/lecciones/index.html` | Índice completo (48 lecciones agrupadas por módulo) |
-| `assets/css/styles.css` | Todos los estilos (tokens, layout, responsive, componentes) |
-| `assets/js/main.js` | Lógica global (quizzes, demos, buscador, temas, router) |
+| `pages/fundamentos/` | Módulo I: sintaxis, selectores, colores, tipografía… (14 lecciones) |
+| `pages/maquetacion/` | Módulo II: box model, flex, grid, responsive… (16 lecciones) |
+| `pages/estilos-efectos/` | Módulo III: efectos, componentes y CSS moderno (36 lecciones) |
+| `pages/cheatsheets/` | Módulo IV: cheatsheets de Flexbox/Grid, unidades/colores, animaciones y recetas (4 lecciones) |
+| `pages/glosario.html`, `pages/recursos.html` | Páginas sueltas de referencia (glosario y recursos) |
+| `assets/css/base.css`, `layout.css`, `components.css`, `responsive.css`, `print.css` | Estilos divididos por responsabilidad (tokens/reset, layout, componentes, responsive y print) |
+| `assets/js/data/*.js` | Datos separados de la lógica: sections.js, quizzes.js, resources.js, glossary.js y checklist.js (fuente canónica) |
+| `assets/js/core.js`, `theme.js`, `nav.js`, `search.js`, `quiz.js`, `render.js`, `demos.js` | Módulos por responsabilidad (utilidades, tema, navegación, buscador, quizzes, render de secciones y demos) |
+| `assets/js/main.js` | Init y orquestación (no contiene datos: los lee de `assets/js/data/`) |
 
 Consulta `docs/ARCHITECTURE.md` para la documentación completa de la arquitectura.
 

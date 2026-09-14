@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Box Model · Layout y Posicionamiento | CSS Master Guide</title>
+<meta name="description" content="Lección Box Model del módulo Layout y Posicionamiento de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-th-large"></i> Layout y Posicionamiento</a>
+  <span class="sep">/</span>
+  <span class="current">Box Model</span>
+</nav>
+
+<section id="boxmodel" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon rose"><i class="fa fa-box"></i></div>
+    <div style="flex:1"><div class="section-num">15 · Box Model</div><h2 class="section-title">Modelo de Caja</h2><div class="section-meta"><span class="level-badge lb-basic">Básico</span><span class="read-time"><i class="fa fa-clock"></i> ~12 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('boxmodel',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <div class="module-intro" data-aos="fade-up">
+  <div class="module-intro-head"><i class="fa fa-graduation-cap"></i> La clave de toda regla CSS: Selector · Propiedad · Valor</div>
+  <p>Cualquier línea de CSS se construye igual: un <strong>selector</strong> elige <em>a quién</em> se aplica el estilo (un elemento, una clase, un id…), una <strong>propiedad</strong> decide <em>qué</em> se cambia y un <strong>valor</strong> define <em>cómo</em> se ve el resultado. En <strong>Layout y Posicionamiento</strong> cada propiedad que veas —<code>display</code>, <code>position</code>, <code>grid-template-columns</code>…— usa esta misma anatomía: elige el contenedor con el selector y define el valor que lo gobierna.</p>
+  <div class="module-intro-grid">
+    <div class="module-intro-part"><span class="module-intro-name">1 · Selector</span><code class="module-intro-sel">p { }</code><small>Elige <em>a quién</em>: elemento, .clase, #id…</small></div>
+    <div class="module-intro-part"><span class="module-intro-name">2 · Propiedad</span><code class="module-intro-prop">color:</code><small>Decide <em>qué</em> se cambia: color, tamaño, posición…</small></div>
+    <div class="module-intro-part"><span class="module-intro-name">3 · Valor</span><code class="module-intro-val">#3b82f6</code><small>Define <em>cómo</em> se ve el resultado.</small></div>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span></div><pre><code class="language-css">p { color: #3b82f6; }  /* selector { propiedad: valor; } */</code></pre></div>
+</div>
+  <p>Todo elemento HTML es una caja con cuatro capas: <strong>Content → Padding → Border → Margin</strong>.</p>
+  <div style="display:flex;justify-content:center;margin:2rem 0;" data-aos="zoom-in">
+    <div class="bm-margin"><div class="bm-label">MARGIN</div><div class="bm-border"><div class="bm-label">BORDER</div><div class="bm-padding"><div class="bm-label">PADDING</div><div class="bm-content"><div class="bm-label">CONTENT</div><div style="font-size:.72rem;color:var(--accent-alt);">width × height</div></div></div></div></div>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ¡SIEMPRE en el reset! */
+*, *::before, *::after { box-sizing: border-box; }  /* el padding y border cuentan en el ancho */
+
+.caja {
+  width: 300px; height: 150px;  /* dimensión base de la caja */
+  padding: 20px;                /* espacio interno en los 4 lados */
+  padding: 10px 20px;           /* vertical horizontal */
+  padding: 5px 10px 15px 20px; /* top right bottom left */
+  border: 2px solid #3b82f6;    /* borde azul de 2px */
+  border-radius: 12px;          /* esquinas redondeadas */
+  margin: 0 auto;               /* centrar */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Define el ancho total de la caja sumando <code>padding</code> y borde, y la centra con margen automático.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>box-sizing</code>: <code>border-box</code> junto a <code>width</code>, <code>height</code>, <code>padding</code>, <code>border</code>, <code>border-radius</code> y <code>margin</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Evita que <code>padding</code> y borde rompan el layout al aumentar el tamaño de la caja.</dd>
+    </dl>
+  </div>
+  <div class="h2">Las cuatro capas de la caja, al detalle</div>
+  <div class="card-grid cols-4">
+    <div class="glass-card"><code class="chip">content</code><div class="h3">Contenido</div><p style="font-size:.82rem;">El tamaño del texto, imagen o caja hijo.</p><div class="code-explain" style="margin-top:.6rem;">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es?</dt><dd>El área visible del propio contenido; su ancho base lo fijan <code>width</code>/<code>height</code> (o el contenido si son <code>auto</code>).</dd>
+        <dt>¿Cómo se usa?</dt><dd>Imágenes y textos deben encajar en esta capa; si el contenido desborda, <code>overflow</code> decide qué se ve.</dd>
+        <dt>Casos de uso</dt><dd><code>width/height</code> fijas o <code>min/max-width</code>, <code>overflow: hidden</code> en tarjetas con imágenes.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">padding</code><div class="h3">Relleno</div><p style="font-size:.82rem;">Espacio entre contenido y borde.</p><div class="code-explain" style="margin-top:.6rem;">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es?</dt><dd>Respiración interna. 1 valor = los 4 lados; 2 = vertical horizontal; 3 = top laterales bottom; 4 = top right bottom left.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Haz clic en los valores de una <em>shorthand</em> para no "pegar" el contenido al borde; en rem se conserva la proporción global.</dd>
+        <dt>Casos de uso</dt><dd>Tarjetas, celdas, botones; <code>padding-block/padding-inline</code> respetan dirección de escritura.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">border</code><div class="h3">Borde</div><p style="font-size:.82rem;">Marco visible o transparente.</p><div class="code-explain" style="margin-top:.6rem;">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es?</dt><dd><code>border: grosor estilo color</code> en los 4 lados; <code>border-radius</code> redondea las esquinas; <code>outline</code> es un anillo que NO ocupa espacio.</dd>
+        <dt>¿Cómo se usa?</dt><dd>El truco del borde degradado apila dos fondos (padding-box y border-box) sobre un <code>border: transparent</code>.</dd>
+        <dt>Casos de uso</dt><dd>Delimitación de tarjetas, campos de formulario, estados, borde de gradiente para destacar.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">margin</code><div class="h3">Margen</div><p style="font-size:.82rem;">Separación externa con otros elementos.</p><div class="code-explain" style="margin-top:.6rem;">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es?</dt><dd>Espacio fuera de la caja. <code>margin: 0 auto</code> centra un bloque con ancho fijo; es <strong>separable</strong> (los márgenes verticales de hermanos pueden colapsar al mayor).</dd>
+        <dt>¿Cómo se usa?</dt><dd>Para separar elementos entre sí; con márgenes negativos puedes superponer ("truco del overlap"); el <code>auto</code> reparte el sobrante.</dd>
+        <dt>Casos de uso</dt><dd>Centrar bloques, crear huecos entre secciones, negativos para unir a la sección anterior.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="h2">box-sizing y colapso de márgenes</div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.ejemplo {
+  box-sizing: content-box;  /* width = solo contenido; padding+border SE SUMAN */
+  box-sizing: border-box;   /* width = TODO: contenido + padding + border */
+}
+/* Hermandos con margen vertical: los márgenes colapsan al mayor */
+.a { margin-bottom: 30px; }  .b { margin-top: 20px; }
+/* el espacio real entre .a y .b será 30px (NO 50px) */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd><code>box-sizing: border-box</code> hace que el <code>width</code> declarado incluya padding y borde, evitando sorpresas de anchos. El <strong>colapso de márgenes</strong> hace que dos márgenes verticales adyacentes se fusionen en el mayor de ambos.</dd>
+      <dt>¿Cómo y cuándo se usa?</dt><dd>Aplica el reset global <code>*, *::before, *::after { box-sizing: border-box }</code> al inicio. Para el colapso: usa un solo margen (el superior del que viene después) o <code>gap</code> en flex/grid en vez de luchar contra él.</dd>
+      <dt>Casos de uso</dt><dd>Reset obligatorio; calcular anchos de tarjetas; espaciar filas con <code>margin-bottom</code> en vez de duplicar márgenes.</dd>
+    </dl>
+  </div>
+  <div class="h2">Ajusta el Box Model</div>
+  <div class="glass-card" data-aos="fade-up">
+    <div style="display:flex;flex-wrap:wrap;gap:1.5rem;margin-bottom:1rem;">
+      <div><label style="font-size:.76rem;color:var(--text-muted);" for="pad-range">Padding: <strong id="pad-val">20</strong>px</label><br><input type="range" id="pad-range" min="0" max="60" value="20" oninput="updateBoxModel(this,'pad')" style="width:130px;" aria-label="Ajustar padding"/></div>
+      <div><label style="font-size:.76rem;color:var(--text-muted);" for="brd-range">Border: <strong id="brd-val">2</strong>px</label><br><input type="range" id="brd-range" min="0" max="20" value="2" oninput="updateBoxModel(this,'brd')" style="width:130px;" aria-label="Ajustar border"/></div>
+      <div><label style="font-size:.76rem;color:var(--text-muted);" for="mrg-range">Margin: <strong id="mrg-val">10</strong>px</label><br><input type="range" id="mrg-range" min="0" max="50" value="10" oninput="updateBoxModel(this,'mrg')" style="width:130px;" aria-label="Ajustar margin"/></div>
+    </div>
+    <div style="background:rgba(246,173,85,.12);border-radius:8px;display:inline-block;transition:padding .2s;" id="bm-outer"><div style="background:rgba(102,126,234,.15);border-radius:6px;display:inline-block;transition:padding .2s;" id="bm-middle"><div id="bm-box" style="background:linear-gradient(135deg,var(--accent),var(--accent-alt));color:#fff;font-weight:700;border-radius:4px;padding:20px;border:2px solid rgba(255,255,255,.3);text-align:center;font-size:.85rem;transition:all .2s;min-width:100px;">Content</div></div></div>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Esencial:</strong> Sin <code>box-sizing: border-box</code>, padding y border se suman al width declarado, rompiendo layouts.</span></div>
+  
+  <div class="h2">Estilos de borde — Demo visual</div>
+  <div class="border-demo-grid">
+    <div class="bd-box" style="border:3px solid var(--accent);">solid</div>
+    <div class="bd-box" style="border:3px dashed var(--accent);">dashed</div>
+    <div class="bd-box" style="border:3px dotted var(--accent);">dotted</div>
+    <div class="bd-box" style="border:3px double var(--accent);">double</div>
+    <div class="bd-box" style="border:3px groove #60a5fa;">groove</div>
+    <div class="bd-box" style="border:3px ridge #60a5fa;">ridge</div>
+    <div class="bd-box" style="border:3px inset #06b6d4;">inset</div>
+    <div class="bd-box" style="border:3px outset #06b6d4;">outset</div>
+    <div class="bd-box" style="border:none;outline:3px solid var(--accent);outline-offset:4px;">outline</div>
+    <div class="bd-box" style="border:3px solid transparent;background:linear-gradient(var(--bg-card),var(--bg-card)) padding-box,linear-gradient(135deg,var(--accent),var(--accent-2)) border-box;">gradient border</div>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Borde con gradiente */
+.gradient-border {
+  border: 3px solid transparent; /* borde transparente: base del truco */
+  background:                   /* dos fondos apilados */
+    linear-gradient(var(--bg), var(--bg)) padding-box,     /* relleno interior de la caja */
+    linear-gradient(135deg, #3b82f6, #06b6d4) border-box;  /* degradado azul como borde */
+}
+/* Outline vs Border */
+/* Border: ocupa espacio en el Box Model */
+/* Outline: NO ocupa espacio, se dibuja encima */
+outline: 2px solid red;      /* contorno que no ocupa espacio */
+outline-offset: 4px;  /* separación del borde */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Simula un borde con degradado apilando dos fondos sobre un borde transparente.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>border</code> transparente y <code>background</code> con <code>linear-gradient</code> en padding-box y <code>border-box</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Lograr bordes coloridos que la propiedad <code>border</code> por sí sola no permite.</dd>
+    </dl>
+  </div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p><strong>box-sizing</strong> es la regla que evita romper un layout: con <code>border-box</code> el ancho que declaras ya incluye <code>padding</code> y <code>border</code>, así que todo cabe donde esperas. Completa la idea con shorthands: <code>padding: 1.5rem 1.25rem</code> da aire vertical y horizontal en una línea, y <code>margin: 0 auto</code> centra la caja dentro de su contenedor.</p>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* 1. En el reset global: el width SÍ incluye padding y borde */
+*, *::before, *::after { box-sizing: border-box; }
+
+/* 2. Tarjeta con medidas predecibles y centrada */
+.card {
+  width: 100%;               /* SIEMPRE cabe dentro de su padre */
+  max-width: 320px;          /* límite en pantallas grandes */
+  margin: 0 auto;            /* el auto reparte el sobrante y centra */
+  padding: 1.5rem 1.25rem;   /* atajo: vertical y horizontal */
+  border: 1px solid #3b82f6;
+}                            /* el total visible también es 320px */</code></pre></div>
+
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Aplica <code>box-sizing: border-box</code> a todo el documento y monta una tarjeta cuyo ancho visible coincide con el declarado.</dd>
+      <dt>¿Qué se usa?</dt><dd>El selector universal <code>*</code> con <code>::before</code>/<code>::after</code>, <code>width</code>, <code>max-width</code>, el atajo <code>margin: 0 auto</code> y el shorthand de dos valores en <code>padding</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Que sumar relleno o borde nunca descoloque la tarjeta y que centrarla se reduzca a una sola línea.</dd>
+    </dl>
+  </div>
+
+  <div class="demo-box"><div class="demo-label">Resultado: una tarjeta cuyo ancho real es siempre 320px</div>
+    <div style="box-sizing:border-box;width:min(320px,100%);max-width:320px;margin:0 auto;padding:1.25rem 1.5rem;border:1px solid var(--accent);border-radius:12px;background:var(--bg-card);font-size:.82rem;">
+      <strong style="color:var(--accent);">Título de la tarjeta</strong><br>
+      Content + padding + border viven dentro del ancho declarado gracias a <code>border-box</code>; el <code>margin: 0 auto</code> la mantiene centrada.
+    </div>
+  </div>
+
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>Header / nav:</strong> con el reset global activo, los enlaces con <code>padding</code> no hacen crecer la barra ni mueven al resto de ítems.</li>
+      <li><strong>Tarjetas y contenedores:</strong> declara <code>width: 100%; max-width: 320px; margin: 0 auto</code> para que cualquier tarjeta quepa y se centre sola en su sección.</li>
+      <li><strong>Botones y formularios:</strong> con <code>border-box</code>, los inputs con <code>padding</code> y borde respetan el ancho de su columna y nunca desbordan el grid.</li>
+    </ul>
+  </div>
+
+  <ul>
+    <li><strong>Buenas prácticas:</strong> usa <code>rem</code> en <code>padding</code>/<code>margin</code> para que el aire escale con la fuente raíz.</li>
+    <li><strong>Buenas prácticas:</strong> elige el número de valores del shorthand según el caso: 1 para los cuatro lados, 2 para vertical/horizontal, 3 o 4 para asimetrías.</li>
+    <li><strong>Error típico:</strong> olvidar el reset global; con <code>content-box</code> por defecto, un <code>width: 100%</code> más <code>padding</code> desborda el padre.</li>
+    <li><strong>Error típico:</strong> usar <code>margin: 0 auto</code> en un elemento <code>inline</code> o en un flex-item con <code>flex: 1</code>: el <code>auto</code> solo centra bloques con ancho fijo.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>width</code> / <code>height</code></td><td>Fija el tamaño del área de contenido; con <code>auto</code> el contenido lo decide.</td><td><code>px, rem, %, auto</code></td><td><code>width: 300px</code></td></tr>
+        <tr><td><code>max-width</code> / <code>min-width</code></td><td>Limita cuánto puede crecer o encogerse la caja y evita desbordes.</td><td><code>&lt;length&gt;, %, none</code></td><td><code>max-width: 100%</code></td></tr>
+        <tr><td><code>box-sizing</code></td><td>Decide si el ancho declarado incluye <code>padding</code> y borde o si se suman aparte.</td><td><code>content-box, border-box</code></td><td><code>box-sizing: border-box</code></td></tr>
+        <tr><td><code>padding</code></td><td>Espacio interno entre el contenido y el borde; shorthand de 1 a 4 valores.</td><td><code>&lt;length&gt;, %</code></td><td><code>padding: 10px 20px</code></td></tr>
+        <tr><td><code>border</code></td><td>Marco que rodea el <code>padding</code>; define grosor, estilo y color en los 4 lados.</td><td><code>solid, dashed, dotted…</code></td><td><code>border: 2px solid #3b82f6</code></td></tr>
+        <tr><td><code>border-radius</code></td><td>Redondea las esquinas del borde y del fondo de la caja.</td><td><code>&lt;length&gt;, %</code></td><td><code>border-radius: 12px</code></td></tr>
+        <tr><td><code>margin</code></td><td>Separación externa entre cajas; los márgenes verticales de hermanos colapsan al mayor.</td><td><code>&lt;length&gt;, %, auto</code></td><td><code>margin: 0 auto</code></td></tr>
+        <tr><td><code>outline</code></td><td>Anillo que se dibuja encima de la caja SIN ocupar espacio en el box model.</td><td><code>solid, dashed…</code></td><td><code>outline: 2px solid red</code></td></tr>
+        <tr><td><code>outline-offset</code></td><td>Separación entre el outline y el borde de la caja.</td><td><code>&lt;length&gt;</code></td><td><code>outline-offset: 4px</code></td></tr>
+        <tr><td><code>overflow</code></td><td>Controla qué ocurre cuando el contenido supera el área de la caja.</td><td><code>visible, hidden, auto, scroll</code></td><td><code>overflow: hidden</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>*</code></td><td>Universal: base del reset global de <code>box-sizing</code> aplicado a todo elemento.</td><td>Global · (0,0,0)</td><td><code>*, *::before, *::after { box-sizing: border-box }</code></td></tr>
+        <tr><td><code>*::before</code>, <code>*::after</code></td><td>Pseudoelementos incluidos en el reset para que ninguna caja decorativa rompa anchos.</td><td>Baja · (0,0,1)</td><td><code>*::after { box-sizing: border-box }</code></td></tr>
+        <tr><td><code>.caja</code></td><td>Clase donde la lección aplica los estilos del modelo de caja.</td><td>Media · (0,1,0)</td><td><code>.caja { width: 300px; padding: 20px }</code></td></tr>
+        <tr><td><code>#app</code></td><td>Id de la raíz del layout: modificar su caja afecta a todo el documento.</td><td>Alta · (1,0,0)</td><td><code>#app { margin: 0 auto; max-width: 1200px }</code></td></tr>
+        <tr><td><code>p</code>, <code>div</code></td><td>Tipos con márgenes por defecto que deben resetearse en la base.</td><td>Baja · (0,0,1)</td><td><code>p { margin: 0 0 1rem }</code></td></tr>
+        <tr><td><code>.a + .b</code></td><td>Hermano adyacente: sus márgenes verticales se fusionan y colapsan al mayor.</td><td>Media · (0,2,0)</td><td><code>.a + .b { margin-top: 20px }</code></td></tr>
+        <tr><td><code>a:focus</code></td><td>Pseudoclase de foco: el outline da feedback accesible sin mover el layout.</td><td>Media · (0,1,1)</td><td><code>a:focus { outline: 2px solid #3b82f6 }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>content-box</code></td><td>Modo de <code>box-sizing</code> por defecto: <code>width</code> fija solo el contenido y padding + borde se suman aparte.</td><td>La caja visible crece más allá del ancho declarado.</td><td>Cuando necesitas calcular el espacio interior por separado.</td></tr>
+        <tr><td><code>border-box</code></td><td>Modo de <code>box-sizing</code> recomendado: el <code>width</code> declarado incluye contenido, padding y borde.</td><td>Anchos predecibles y layouts que no se rompen.</td><td>En el reset global y en casi todo layout.</td></tr>
+        <tr><td><code>auto</code></td><td>Palabra clave: en <code>margin</code> reparte el sobrante y centra; en <code>width/height</code> deja que el contenido decida.</td><td>Cajas centradas o tamaño adaptado al contenido.</td><td>Centrar bloques o dimensiones flexibles.</td></tr>
+        <tr><td><code>&lt;length&gt;</code> (px, rem)</td><td>Unidades fijas para padding, borde y margen; <code>rem</code> escala con la fuente raíz.</td><td>Medidas exactas y proporcionales al diseño.</td><td>Padding, bordes y huecos concretos.</td></tr>
+        <tr><td><code>%</code></td><td>Porcentaje relativo al ancho del contenedor padre en padding y margen.</td><td>Cajas que escalan con su contenedor.</td><td>Layouts fluidos y proporcionales.</td></tr>
+        <tr><td><code>10px 20px</code></td><td>Patrón shorthand de <code>padding</code> con dos valores: vertical y horizontal.</td><td>Relleno distinto por eje en una sola línea.</td><td>Botones y tarjetas con respiración simétrica.</td></tr>
+        <tr><td><code>0 auto</code></td><td>Shorthand de <code>margin</code>: 0 vertical y auto horizontal.</td><td>Centra un bloque con ancho fijo dentro de su padre.</td><td>El centrado clásico de cajas.</td></tr>
+        <tr><td><code>solid, dashed, dotted…</code></td><td>Estilos de <code>border</code> mostrados en la demo visual de la lección.</td><td>Marcos diferenciados y decorativos.</td><td>Delimitar cajas con estética variada.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-pagination"><span></span><a class="pag-link next" href="display.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Display</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

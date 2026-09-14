@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CSS Grid · Layout y Posicionamiento | CSS Master Guide</title>
+<meta name="description" content="Lección CSS Grid del módulo Layout y Posicionamiento de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-th-large"></i> Layout y Posicionamiento</a>
+  <span class="sep">/</span>
+  <span class="current">CSS Grid</span>
+</nav>
+
+<section id="grid" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon emerald"><i class="fa fa-border-all"></i></div>
+    <div style="flex:1"><div class="section-num">22 · CSS Grid</div><h2 class="section-title">CSS Grid Layout</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~16 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('grid',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.grid {
+  display: grid;                     /* activa grid en el contenedor */
+  grid-template-columns: 1fr 2fr 1fr;  /* tres columnas con pesos distintos */
+  grid-template-columns: repeat(3, 1fr);  /* tres columnas de ancho igual */
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));  /* columnas responsivas */
+  gap: 1rem;                         /* espacio entre celdas */
+  grid-template-areas:               /* nombra las zonas del layout */
+    "header header header"           /* fila superior para el header */
+    "sidebar main   main"            /* sidebar a la izquierda */
+    "footer  footer footer";          /* fila inferior para el footer */
+}
+.header { grid-area: header; }       /* asigna la celda header */
+.item-span { grid-column: span 2; grid-row: span 2; }  /* ocupa 2 columnas y 2 filas */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Define una cuadrícula de filas y columnas donde se colocan los elementos.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>display</code>: <code>grid</code>, <code>grid-template-columns</code> con repeat y minmax, <code>gap</code> y <code>grid-area</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Crear layouts de página completos y galerías que se adaptan solas.</dd>
+    </dl>
+  </div>
+  <div class="h2">La idea en pocas palabras: pistas, líneas y áreas</div>
+  <p style="font-size:.85rem;">Grid es <strong>bidimensional</strong>: defines columnas Y filas (pistas), y cada ítem puede ocupar celdas, traspasar líneas con <code>span</code> o anclarse a un <code>grid-area</code> con nombre. Todo el resto son atajos de estas tres piezas.</p>
+  <div class="demo-box" data-aos="fade-up">
+    <div class="demo-label"><i class="fa fa-table-cells"></i> 3 columnas · 3 filas · pistas nombradas y líneas numeradas</div>
+    <svg viewBox="0 0 760 240" style="width:100%;height:auto;font-family:Poppins,sans-serif;" role="img" aria-label="Diagrama de pistas y líneas de grid">
+      <rect x="20" y="20" width="720" height="200" rx="0" fill="none"/>
+      <line x1="20" y1="20" x2="740" y2="20" stroke="#f59e0b" stroke-width="2"/><line x1="20" y1="86" x2="740" y2="86" stroke="#f59e0b" stroke-width="1"/><line x1="20" y1="152" x2="740" y2="152" stroke="#f59e0b" stroke-width="1"/><line x1="20" y1="220" x2="740" y2="220" stroke="#f59e0b" stroke-width="2"/>
+      <line x1="20" y1="20" x2="20" y2="220" stroke="#3b82f6" stroke-width="2"/><line x1="260" y1="20" x2="260" y2="220" stroke="#3b82f6" stroke-width="1"/><line x1="500" y1="20" x2="500" y2="220" stroke="#3b82f6" stroke-width="1"/><line x1="740" y1="20" x2="740" y2="220" stroke="#3b82f6" stroke-width="2"/>
+      <rect x="21" y="21" width="239" height="65" rx="0" fill="rgba(59,130,246,.14)"/><text x="140" y="60" text-anchor="middle" font-size="13" font-weight="700" fill="#93c5fd">col-start</text>
+      <rect x="21" y="87" width="479" height="65" rx="0" fill="rgba(16,185,129,.12)"/><text x="260" y="128" text-anchor="middle" font-size="13" font-weight="700" fill="#6ee7b7">main: col 2 / 4 · row 2 / 3</text>
+      <text x="260" y="18" text-anchor="middle" font-size="11" fill="#93c5fd">l1</text><text x="500" y="18" text-anchor="middle" font-size="11" fill="#93c5fd">l2</text><text x="740" y="18" text-anchor="middle" font-size="11" fill="#93c5fd">l3</text>
+      <text x="14" y="86" font-size="11" fill="#fbbf24">l1</text><text x="14" y="152" font-size="11" fill="#fbbf24">l2</text>
+      <text x="360" y="236" text-anchor="middle" font-size="11" fill="var(--text-muted)">columnas (pistas verticales) · líneas numeradas l1…l4</text>
+    </svg>
+  </div>
+
+  <div class="h2">Propiedades esenciales, una a una</div>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">grid-template-columns</code><div class="h3">Definir pistas</div><p style="font-size:.83rem;">Columnas (y <code>-rows</code> para filas).</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Cada valor crea una pista: <code>1fr 2fr 1fr</code> = columna flexible doble en el centro; <code>repeat(3, 1fr)</code> = 3 iguales; <code>minmax(160px, 1fr)</code> = con mínimo y máximo.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>fr</code> reparte el espacio SOBRANTE (distinto de %); <code>auto</code> deja el contenido decidir; unidades fijas (<code>200px</code>) para carriles laterales.</dd>
+        <dt>Casos de uso</dt><dd>Sidebars fijos + contenido flexible, rejillas de tarjetas, columnas tipográficas con <code>ch</code>.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">grid-column / grid-row</code><div class="h3">Colocar y abarcar</div><p style="font-size:.83rem;">Líneas de inicio y fin (o span).</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>grid-column: 2 / 4</code> va de la línea 2 a la 4; <code>span 2</code> abarca dos pistas desde su celda natural; <code>-1</code> es la última línea (truco para estirar al final).</dd>
+        <dt>¿Cómo se usa?</dt><dd>Para destacar un ítem sobre los demás (una tarjeta ancha) o trazar el layout de página celda a celda.</dd>
+        <dt>Casos de uso</dt><dd>CTA que ocupa 2 columnas, bannermas del 1 al -1, imágenes destacadas que traspasan filas.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">grid-template-areas</code><div class="h3">Definir zonas con nombre</div><p style="font-size:.83rem;">Diagrama ASCII del layout.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Escribes la retícula con palabras y cada hijo se asigna con <code>grid-area: header</code>; los <code>.</code> dejan celdas vacías.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Perfecto para layouts de página legibles; reordenar el diseño completo se resume a cambiar el diagrama de áreas.</dd>
+        <dt>Casos de uso</dt><dd>Shells (header/sidebar/main/footer), dashboards, plantillas reutilizables de sección.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">align-items · place-items</code><div class="h3">Alineación de contenido</div><p style="font-size:.83rem;">Centrar dentro de la celda.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd><code>place-items: center</code> centra cada ítem en SU celda (alias de <code>justify-items + align-items</code>); <code>place-content</code> reparte las pistas cuando sobra espacio.</dd>
+        <dt>¿Cómo se usa?</dt><dd>El centrado clásico "cadera": un contenedor <code>grid</code> con <code>place-items: center</code> centra su hijo en ambos ejes.</dd>
+        <dt>Casos de uso</dt><dd>Splashes, iconos dentro de botones cuadrados, tarjetas con contenido alineado al centro.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">auto-rows + implicit</code><div class="h3">Pistas implícitas</div><p style="font-size:.83rem;">Lo que pasa cuando hay más ítems que pistas.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Si llegan ítems de sobra, Grid crea pistas <strong>implícitas</strong>; <code>grid-auto-rows: 150px</code> (o <code>auto-flow: dense</code>) las dimensiona y rellena huecos.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Fija <code>grid-auto-rows</code> cuando no controlas cuántos ítems llegan (feeds, galerías de usuario).</dd>
+        <dt>Casos de uso</dt><dd>Álbumes de fotos de altura uniforme, tableros de tareas, feeds infinitos sin saltos visuales.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">gap</code><div class="h3">Separación entre celdas</div><p style="font-size:.83rem;">Nunca margines los hijos.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Define el espacio entre filas y columnas (<code>row-gap / column-gap</code>) SIN afectar los bordes del contenedor.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Único lugar donde declaras la separación: pierde el sentido sumar márgenes a cada hijo.</dd>
+        <dt>Casos de uso</dt><dd>Rejillas de tarjetas, tablas de datos, alineaciones de formularios por columnas.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="h2">Simulador Grid</div>
+  <div class="glass-card" data-aos="zoom-in">
+    <div class="row g-2 mb-3">
+      <div class="col-6 col-md-4"><div class="sim-control"><label for="grid-cols">grid-template-columns</label><select id="grid-cols" onchange="updateGrid()"><option value="repeat(2,1fr)">repeat(2,1fr)</option><option value="repeat(3,1fr)" selected>repeat(3,1fr)</option><option value="repeat(4,1fr)">repeat(4,1fr)</option><option value="1fr 2fr 1fr">1fr 2fr 1fr</option><option value="repeat(auto-fit,minmax(80px,1fr))">auto-fit minmax</option></select></div></div>
+      <div class="col-6 col-md-4"><div class="sim-control"><label for="grid-gap">gap</label><select id="grid-gap" onchange="updateGrid()"><option value="4px">4px</option><option value="8px" selected>8px</option><option value="16px">16px</option><option value="24px">24px</option></select></div></div>
+      <div class="col-6 col-md-4"><div class="sim-control"><label for="grid-items">Nº de items</label><select id="grid-items" onchange="updateGrid()"><option value="4">4</option><option value="6" selected>6</option><option value="8">8</option><option value="12">12</option></select></div></div>
+    </div>
+    <div class="grid-sim-container" id="grid-container"></div>
+    <pre id="grid-code-display" style="margin-top:.8rem;font-size:.73rem;font-family:var(--font-mono);color:var(--text-muted);background:none;padding:0;"></pre>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><code>repeat(auto-fit, minmax(200px, 1fr))</code> crea un grid responsive <strong>sin media queries</strong>.</span></div>
+  
+  <div class="h2">Grid Template Areas — Demo visual</div>
+  <div class="glass-card" data-aos="fade-up">
+    <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.8rem;">Este layout de página completo usa solo <code>grid-template-areas</code>:</p>
+    <div class="grid-areas-demo">
+      <div class="ga-header">Header</div>
+      <div class="ga-sidebar">Sidebar</div>
+      <div class="ga-main">Main Content</div>
+      <div class="ga-footer">Footer</div>
+    </div>
+    <div class="code-wrap" style="margin:0;"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.layout {
+  display: grid;                    /* activa grid como layout de página */
+  grid-template-columns: 100px 1fr 1fr;  /* columna fija + dos flexibles */
+  grid-template-areas:
+    "header  header  header"        /* zona superior del header */
+    "sidebar main    main"          /* sidebar y main en el centro */
+    "footer  footer  footer";       /* pie de página abajo */
+  gap: 6px;                         /* separación mínima entre zonas */
+}
+.header  { grid-area: header; }     /* coloca el header en su zona */
+.sidebar { grid-area: sidebar; }    /* coloca el sidebar en su zona */
+.main    { grid-area: main; }       /* coloca el main en su zona */
+.footer  { grid-area: footer; }     /* coloca el footer en su zona */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Mapea un layout de página completo nombrando cada zona del <code>grid</code>.</dd>
+        <dt>¿Qué se usa?</dt><dd><code>display</code>: <code>grid</code>, <code>grid-template-columns</code>, <code>grid-template-areas</code> y <code>grid-area</code>.</dd>
+        <dt>¿Para qué sirve?</dt><dd>Diseñar la estructura de página con texto fácil de leer y mantener.</dd>
+      </dl>
+    </div>
+  </div>
+  <div class="h2">Rejillas fluidas con auto-fit y minmax</div>
+  <p>En vez de fijar columnas por breakpoint, deja que el grid calcule cuántas caben por fila.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.galeria {                     /* contenedor de tarjetas */
+  display: grid;                /* activa grid */
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));  /* tantas columnas de 160px como quepan */
+  gap: 1rem;                    /* separación uniforme entre celdas */
+}
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Crea columnas que caben por ancho, cada una entre <code>160px</code> y una fracción del espacio.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>repeat(auto-fit, minmax(160px, 1fr))</code> dentro de <code>grid-template-columns</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Rejillas de tarjetas o productos que saltan solas de 5 a 2 columnas sin media queries.</dd>
+    </dl>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">repeat(auto-fill, minmax(160px, 1fr))   /* crea columnas extras y deja huecos al final */
+repeat(auto-fit, minmax(160px, 1fr))    /* borra las sobrantes y estira las usadas */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Compara <code>auto-fill</code> y <code>auto-fit</code> cuando hay menos items que columnas posibles.</dd>
+      <dt>¿Qué se usa?</dt><dd>La palabra clave <code>auto-fill</code> o <code>auto-fit</code> en el segundo argumento de <code>repeat()</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Elegir si la fila se queda con huecos (<code>auto-fill</code>) o se llena distribuyendo espacio (<code>auto-fit</code>).</dd>
+    </dl>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> combina <code>minmax()</code> con <code>auto-fit</code> para tarjetas que aceptan cualquier ancho de pantalla sin una sola media query.</span></div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> usar <code>auto-fit</code> esperando columnas de 1fr y olvidar un <code>minmax(..., 1fr)</code>: sin mínimo la columna puede estrecharse hasta desaparecer contenido.</span></div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p><strong>repeat(auto-fit, minmax(200px, 1fr))</strong> es la rejilla que se adapta sola: el navegador calcula cuántas columnas de mínimo 200px caben y estira las que están en uso. Súmale <code>grid-column: 1 / -1</code> para que un elemento cruce el grid de la primera a la última línea, un truco perfecto para banners o separadores a ancho completo.</p>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Galería que recalcula columnas sin media queries */
+.galeria {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;   /* separación uniforme entre celdas */
+}
+
+/* Un banner cruza todas las columnas de su fila */
+.banner {
+  grid-column: 1 / -1;  /* desde la línea 1 hasta la última */
+  padding: 1rem;
+}</code></pre></div>
+
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Genera columnas que caben por ancho (cada una entre 200px y una fracción) y estira un elemento a lo ancho completo del grid.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>repeat()</code> con <code>auto-fit</code> y <code>minmax(200px, 1fr)</code> para las columnas, y <code>grid-column: 1 / -1</code> para el cruce total.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Rejillas de tarjetas que pasan de 5 a 2 columnas solas y elementos destacados que rompen la retícula sin bloques extra.</dd>
+    </dl>
+  </div>
+
+  <div class="demo-box"><div class="demo-label">Rejilla auto-fit: las columnas se recalculan solas</div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(90px,1fr));gap:.5rem;font-size:.72rem;text-align:center;">
+      <div style="padding:.6rem;border-radius:8px;background:var(--accent);color:#fff;">1</div>
+      <div style="padding:.6rem;border-radius:8px;background:var(--bg-card);border:1px solid var(--border);color:var(--text-strong);">2</div>
+      <div style="padding:.6rem;border-radius:8px;background:var(--bg-card);border:1px solid var(--border);color:var(--text-strong);">3</div>
+      <div style="padding:.6rem;border-radius:8px;background:var(--bg-card);border:1px solid var(--border);color:var(--text-strong);">4</div>
+    </div>
+  </div>
+
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>Header / nav:</strong> zonas del shell con <code>grid-template-areas</code> o columnas fluidas que reparten el ancho entre logo, buscador y acciones.</li>
+      <li><strong>Tarjetas y contenedores:</strong> galerías de productos o tarjetas con <code>auto-fit</code> + <code>minmax()</code> que se reajustan al ancho de la sección.</li>
+      <li><strong>Banners y CTA:</strong> un <code>grid-column: 1 / -1</code> convierte cualquier ítem en banda a ancho completo, ideal para ofertas o separadores dentro de la retícula.</li>
+    </ul>
+  </div>
+
+  <ul>
+    <li><strong>Buenas prácticas:</strong> cuando uses <code>auto-fit</code> declara siempre un mínimo real (<code>minmax(200px, 1fr)</code>) para que la columna nunca caiga por debajo del contenido.</li>
+    <li><strong>Buenas prácticas:</strong> usa <code>fr</code> para repartir el sobrante y evita <code>%</code> en columnas con <code>gap</code>, que tienden a desbordar.</li>
+    <li><strong>Error típico:</strong> aplicar <code>grid-column: 1 / -1</code> a un elemento que no es hijo directo del grid: solo los ítems directos pueden cruzar pistas.</li>
+    <li><strong>Error típico:</strong> olvidar <code>min-width: 0</code> en ítems con texto largo o imágenes; pueden estirar la pista y romper el grid.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>display</code></td><td>Activa el grid en el contenedor y convierte a sus hijos en ítems.</td><td><code>grid, inline-grid</code></td><td><code>display: grid</code></td></tr>
+        <tr><td><code>grid-template-columns</code></td><td>Define las columnas (pistas) del grid.</td><td><code>1fr 2fr 1fr</code>, <code>repeat()</code>, <code>minmax()</code></td><td><code>grid-template-columns: 1fr 2fr 1fr</code></td></tr>
+        <tr><td><code>grid-template-rows</code></td><td>Define las filas (pistas) del grid.</td><td>Igual que columnas</td><td><code>grid-template-rows: 100px 1fr</code></td></tr>
+        <tr><td><code>grid-template-areas</code></td><td>Dibuja el layout como diagrama ASCII con nombres de zona.</td><td>Nombres y <code>.</code> para celdas vacías</td><td><code>grid-template-areas: "header header" "sidebar main"</code></td></tr>
+        <tr><td><code>grid-area</code></td><td>Asigna un ítem a una zona nombrada o a un área concreta.</td><td>Nombre de zona, <code>1 / 1 / 3 / 3</code></td><td><code>grid-area: header</code></td></tr>
+        <tr><td><code>grid-column</code></td><td>Posiciona el ítem entre líneas verticales o abarca con <code>span</code>.</td><td><code>2 / 4</code>, <code>span 2</code>, <code>1 / -1</code></td><td><code>grid-column: span 2</code></td></tr>
+        <tr><td><code>grid-row</code></td><td>Posiciona el ítem entre líneas horizontales o abarca con <code>span</code>.</td><td>Igual que columnas</td><td><code>grid-row: span 2</code></td></tr>
+        <tr><td><code>grid-auto-rows</code></td><td>Da tamaño a las filas implícitas que el grid crea de más.</td><td><code>&lt;length&gt;, %, auto</code></td><td><code>grid-auto-rows: 150px</code></td></tr>
+        <tr><td><code>grid-auto-flow</code></td><td>Controla cómo se colocan los ítems en las pistas implícitas.</td><td><code>row, column, dense</code></td><td><code>grid-auto-flow: dense</code></td></tr>
+        <tr><td><code>gap</code></td><td>Separa filas y columnas sin tocar los bordes del contenedor.</td><td><code>&lt;length&gt;, %</code></td><td><code>gap: 1rem</code></td></tr>
+        <tr><td><code>place-items</code></td><td>Shorthand de <code>justify-items</code> + <code>align-items</code>: alinea cada ítem en su celda.</td><td><code>center, stretch, start…</code></td><td><code>place-items: center</code></td></tr>
+        <tr><td><code>place-content</code></td><td>Shorthand de <code>justify-content</code> + <code>align-content</code>: reparte las pistas sobrantes.</td><td><code>center, space-between, stretch…</code></td><td><code>place-content: center</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>.grid</code></td><td>Clase contenedor donde se declaran columnas, filas y áreas.</td><td>Media · (0,1,0)</td><td><code>.grid { display: grid }</code></td></tr>
+        <tr><td><code>.header</code>, <code>.sidebar</code>, <code>.main</code>, <code>.footer</code></td><td>Zonas nombradas del layout que se asignan con <code>grid-area</code>.</td><td>Media · (0,1,0)</td><td><code>.header { grid-area: header }</code></td></tr>
+        <tr><td><code>.galeria</code></td><td>Clase de rejilla fluida con <code>auto-fit</code> y <code>minmax()</code>.</td><td>Media · (0,1,0)</td><td><code>.galeria { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)) }</code></td></tr>
+        <tr><td><code>.item-span</code></td><td>Ítem que ocupa varias pistas con la palabra clave <code>span</code>.</td><td>Media · (0,1,0)</td><td><code>.item-span { grid-column: span 2 }</code></td></tr>
+        <tr><td><code>.grid &gt; *</code></td><td>Hijo directo: cualquier elemento se convierte automáticamente en ítem.</td><td>Media · (0,1,0)</td><td><code>.grid &gt; * { min-width: 0 }</code></td></tr>
+        <tr><td><code>.ga-header</code></td><td>Clase de la demo de <code>grid-template-areas</code> (layout de página).</td><td>Media · (0,1,0)</td><td><code>.ga-header { grid-area: header }</code></td></tr>
+        <tr><td><code>.grid &gt; .card</code></td><td>Hijo directo con clase: tarjetas que se autocolocan y abarcan filas.</td><td>Media · (0,2,0)</td><td><code>.grid &gt; .card { grid-row: span 2 }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>fr</code></td><td>Fracción del espacio sobrante: reparte el ancho disponible con pesos.</td><td>Columnas flexibles y proporcionales.</td><td><code>1fr 2fr 1fr</code> para pesos distintos.</td></tr>
+        <tr><td><code>repeat(3, 1fr)</code></td><td>Repite una misma pista el número de veces indicado.</td><td>N columnas de tamaño igual.</td><td>Retículas uniformes y ordenadas.</td></tr>
+        <tr><td><code>minmax(200px, 1fr)</code></td><td>Pista con mínimo y máximo: no baja de 200px y crece hasta 1fr.</td><td>Rejillas responsive sin media queries.</td><td>Tarjetas que se adaptan a cualquier ancho.</td></tr>
+        <tr><td><code>auto-fit</code></td><td>Borra las columnas sobrantes y estira las que están en uso.</td><td>La fila se rellena por completo.</td><td>Galerías que llenan el espacio disponible.</td></tr>
+        <tr><td><code>auto-fill</code></td><td>Crea columnas extras y deja huecos al final de la fila.</td><td>Se mantiene la estructura de la retícula.</td><td>Dashboards que reservan posiciones.</td></tr>
+        <tr><td><code>span 2</code></td><td>El ítem abarca dos pistas desde su celda natural.</td><td>Tarjetas o banners más anchos.</td><td>CTA destacados y diseños tipo revista.</td></tr>
+        <tr><td><code>-1</code></td><td>Referencia a la última línea del grid.</td><td>Estira el ítem hasta el borde final.</td><td><code>grid-column: 1 / -1</code> para anchos completos.</td></tr>
+        <tr><td><code>auto</code></td><td>La pista decide su tamaño según su contenido.</td><td>Columnas que se adaptan al texto.</td><td>Columna de contenido junto a una flexible.</td></tr>
+        <tr><td><code>dense</code></td><td>Valor de <code>grid-auto-flow</code> que rellena los huecos con ítems menores.</td><td>Grid compacto sin agujeros.</td><td>Álbumes y feeds visuales densos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h2">Quiz · CSS Grid</div>
+  <div class="quiz-box" data-quiz="grid">
+    <div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · CSS Grid</span><span class="quiz-score-badge" id="qscore-grid">0/3</span><i class="fa fa-chevron-down quiz-chevron"></i></div>
+    <div class="quiz-body" id="qbody-grid"></div>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="flexbox.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Flexbox</strong></span></a><a class="pag-link next" href="subgrid.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Subgrid</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

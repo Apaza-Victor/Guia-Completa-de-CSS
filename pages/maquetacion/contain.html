@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Contain & Content-visibility · Layout y Posicionamiento | CSS Master Guide</title>
+<meta name="description" content="Lección Contain & Content-visibility del módulo Layout y Posicionamiento de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-th-large"></i> Layout y Posicionamiento</a>
+  <span class="sep">/</span>
+  <span class="current">Contain & Content-visibility</span>
+</nav>
+
+<section id="contain" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon emerald"><i class="fa fa-boxes-stacked"></i></div>
+    <div style="flex:1"><div class="section-num">26 · Contención</div><h2 class="section-title">CSS Containment y content-visibility</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~6 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('contain',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>El <strong>containment</strong> le dice al navegador que un subárbol es independiente: sus cambios de layout o estilo no afectan al resto de la página. Eso permite optimizar el renderizado de componentes pesados (widgets, dropdowns, feeds) sin otros hacks de rendimiento.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Contiene layout + paint + style del widget */
+.widget {
+  contain: layout style paint;      /* aísla el widget del exterior */
+}
+
+/* Mayor rendimiento: contenido con tamaño propio */
+.gallery { contain: layout paint size; }   /* además reserva su tamaño */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Aísla layout, pintado y estilo de un subárbol del resto de la página.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>contain</code> con los valores <code>layout</code>, <code>style</code>, <code>paint</code> y <code>size</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Optimiza el renderizado de widgets o componentes independientes.</dd>
+    </dl>
+  </div>
+  <div class="info-box"><i class="fa fa-circle-info"></i><span><strong>contain</strong> recibe valores como <code>layout</code> (el interior no modifica el layout exterior), <code>paint</code> (lo que sale de los bordes no se pinta), <code>style</code> (contadores y quotes anidados se aíslan) y <code>size</code> (el elemento ignora su contenido para calcular su tamaño). Usa el atajo <code>contain: strict</code> = <code>layout paint style size</code>.</span></div>
+  <p>La combinación más usada en producción es <code>content-visibility: auto</code>: el contenido fuera de la pantalla no se renderiza hasta que se hace visible. Es como una <em>lazy rendering</em> nativa para listas y artículos largos.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.post {
+  content-visibility: auto;          /* renderiza al acercarse */
+  contain-intrinsic-size: 0 600px; /* reserva 600px antes de pintar */
+}
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Salta el renderizado de las entradas que aún no están en pantalla.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>content-visibility: auto</code> con <code>contain-intrinsic-size</code> para reservar altura.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Acelera listas y feeds largos ahorrando trabajo al navegador.</dd>
+    </dl>
+  </div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Cuidado:</strong> <code>content-visibility: auto</code> puede romper el <em>scroll</em> del documento si el contenido no tiene altura reservada. Acompaña siempre con <code>contain-intrinsic-size</code> para evitar saltos al hacer <code>find</code> o anclar con <code>#hash</code>.</span></div>
+  <div class="h2">will-change y el coste de rendimiento</div>
+  <p><code>will-change</code> promueve el elemento a una capa propia antes de que empiece la animación, evitando repintados. Úsalo con moderación: cada capa cuesta memoria y el navegador la mantiene mientras el valor esté presente.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.card-animada { will-change: transform, opacity; }  /* avisa de la animación entrante */
+.card-animada:hover { will-change: auto; }          /* libera la capa al terminar */
+.sticky-filtro { position: sticky; top: 0; will-change: transform; }  /* mantiene el filtro en su propia capa */
+</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Reserva al elemento una capa de aceleración por hardware para animaciones más fluidas.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>will-change</code> con las propiedades que se van a animar (<code>transform</code>, <code>opacity</code>) y <code>will-change</code>: <code>auto</code> para liberar.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Evitar el parpadeo y cronometrar sin dependencias para animar <code>transform</code> y <code>opacity</code>, que no causan reflow.</dd>
+    </dl>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> anima solo <code>transform</code> y <code>opacity</code> (compositor), combínalo con <code>content-visibility: auto</code> y <code>contain-intrinsic-size</code> para listas largas y deja el resto del layout estable.</span></div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> aplicar will-change a centenares de elementos "por si acaso" multiplica las capas y degrada el rendimiento; aplícalo poco antes de animar y revuélvelo con <code>auto</code> al terminar.</span></div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p><code>contain</code> declara que un subárbol es independiente del resto de la página: sus cambios de layout, estilo o pintado no obligan al navegador a recalcular todo el documento. Con <code>content-visibility: auto</code> ese aislamiento se convierte en renderizado perezoso para el contenido fuera de pantalla.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Widget aislado: sus cambios no se propagan al exterior */
+.widget { contain: layout paint; }  /* contención de layout y pintado */
+
+/* Post con renderizado perezoso y altura reservada */
+.post {
+  content-visibility: auto;           /* pinta al acercarse al viewport */
+  contain-intrinsic-size: 0 600px;    /* reserva 600px mientras oculto */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Aísla el cálculo de layout y pintado de un componente y salta el renderizado del contenido que aún no se ve.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>contain: layout paint</code> para el aislamiento, y <code>content-visibility: auto</code> con <code>contain-intrinsic-size</code> para reservar la altura.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para que listas largas, feeds y widgets pesados sean rápidos sin afectar al resto del documento.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Demo: contenido contenido y guardado sin renderizar</div>
+    <div style="display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));font-size:.8rem;">
+      <div style="contain:layout paint;border:1px solid var(--border);border-radius:var(--radius-sm);padding:.9rem;background:var(--bg-card);"><strong>widget</strong><br>El contenido que sobresale de la caja no se pinta fuera de ella: el layout y el pintado están contenidos.</div>
+      <div style="content-visibility:auto;contain-intrinsic-size:0 140px;border:1px solid var(--border);border-radius:var(--radius-sm);padding:.9rem;background:var(--bg-card);"><strong>post</strong><br>Este bloque reserva 140px mientras está fuera de pantalla; el navegador lo renderiza al acercarse.</div>
+    </div>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>Header/nav:</strong> aplica <code>contain: layout paint</code> al mega-menú desplegable para que al abrirse no desborde ni recalcule el layout de la página.</li>
+      <li><strong>Cajas y tarjetas:</strong> combina <code>content-visibility: auto</code> con <code>contain-intrinsic-size</code> en listados de tarjetas y feeds largos.</li>
+      <li><strong>Formularios y héroes:</strong> reserva el «contain» para los componentes críticos y deja el renderizado perezoso solo para las secciones bajo el pliegue.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Acompaña <code>content-visibility: auto</code> con <code>contain-intrinsic-size</code>: sin altura reservada el scroll salta al hacer <code>find</code> o anclar por <code>#hash</code>.</li>
+    <li>Prefiere <code>contain: layout paint</code> (sin <code>size</code>) en componentes cuyo tamaño depende del contenido: el valor <code>size</code> fuerza medidas fijas.</li>
+    <li>Error común: aplicar <code>contain: strict</code> a todo por defecto; rompe <code>position: sticky</code> y los tamaños según el contenido.</li>
+    <li>No confundas contener con ocultar: <code>content-visibility: hidden</code> no renderiza pero tampoco reserva, salvo que sumes <code>contain-intrinsic-size</code>.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>contain</code></td><td>Aísla un subárbol del resto de la página para optimizar el renderizado.</td><td><code>layout</code>, <code>style</code>, <code>paint</code>, <code>size</code></td><td><code>contain: layout style paint</code></td></tr>
+        <tr><td><code>content-visibility</code></td><td>Salta el renderizado del contenido fuera de pantalla.</td><td><code>auto</code>, <code>visible</code>, <code>hidden</code></td><td><code>content-visibility: auto</code></td></tr>
+        <tr><td><code>contain-intrinsic-size</code></td><td>Reserva el tamaño del contenido que aún no se renderiza.</td><td><code>0 600px</code>, <code>auto 300px</code></td><td><code>contain-intrinsic-size: 0 600px</code></td></tr>
+        <tr><td><code>will-change</code></td><td>Promueve el elemento a una capa de GPU antes de animar.</td><td><code>transform</code>, <code>opacity</code>, <code>auto</code></td><td><code>will-change: transform, opacity</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>.widget</code></td><td>Componente aislado con confinement de layout, estilo y pintado.</td><td>Clase · (0,1,0)</td><td><code>.widget { contain: layout style paint }</code></td></tr>
+        <tr><td><code>.gallery</code></td><td>Galería confinada que además reserva su tamaño.</td><td>Clase · (0,1,0)</td><td><code>.gallery { contain: layout paint size }</code></td></tr>
+        <tr><td><code>.post</code></td><td>Entrada con renderizado perezoso.</td><td>Clase · (0,1,0)</td><td><code>.post { content-visibility: auto }</code></td></tr>
+        <tr><td><code>.card-animada:hover</code></td><td>Hover que anima sobre la capa promovida.</td><td>Clase + pseudo-clase · (0,2,0)</td><td><code>.card-animada:hover { will-change: auto }</code></td></tr>
+        <tr><td><code>.sticky-filtro</code></td><td>Elemento fijo que mantiene su propia capa.</td><td>Clase · (0,1,0)</td><td><code>.sticky-filtro { will-change: transform }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>layout</code></td><td>Confinamiento de layout.</td><td>Cambios internos no afectan al exterior.</td><td>Widgets que redimensionan.</td></tr>
+        <tr><td><code>paint</code></td><td>Confinamiento de pintado.</td><td>Lo que sale de los bordes no se dibuja.</td><td>Componentes con overflow.</td></tr>
+        <tr><td><code>style</code></td><td>Confinamiento de estilo.</td><td>Contadores y quotes anidados quedan aislados.</td><td>Listas y espacios anidados.</td></tr>
+        <tr><td><code>size</code></td><td>Confinamiento de tamaño.</td><td>El elemento ignora el contenido para medirse.</td><td>Combinar con <code>content-visibility</code>.</td></tr>
+        <tr><td><code>strict</code></td><td>Atajo de <code>layout style paint size</code>.</td><td>Máximo aislamiento.</td><td>Componentes totalmente independientes.</td></tr>
+        <tr><td><code>auto</code></td><td>Valor de <code>content-visibility</code>.</td><td>Renderiza solo al entrar en pantalla.</td><td>Listas y feeds largos.</td></tr>
+        <tr><td><code>0 600px</code></td><td>Formato de <code>contain-intrinsic-size</code>.</td><td>Reserva ancho y alto estimados.</td><td>Reservar altura de posts.</td></tr>
+        <tr><td><code>transform</code>/<code>opacity</code></td><td>Propiedades animables en el compositor.</td><td>No provocan reflow.</td><td>Animaciones fluidas.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quiz-box" data-quiz="contain"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Containment</span><span class="quiz-score-badge" id="qscore-contain">0/2</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-contain"></div></div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="aspect-ratio.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Aspect Ratio</strong></span></a><a class="pag-link next" href="responsive.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Diseño Responsive</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

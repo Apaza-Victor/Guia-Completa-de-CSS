@@ -1,7 +1,7 @@
 # CSS Master Guide — Documentación Completa
 
-> Versión actual · Sitio multi-página generado por `scripts/build-pages.mjs` desde la fuente canónica `src/index.source.html` · 52 páginas HTML  
-> Última actualización: julio 2026
+> Versión actual · Sitio multi-página generado por `scripts/build-pages.mjs` desde la fuente de cada lección · 80 páginas HTML (index + 79)  
+> Última actualización: septiembre 2026
 
 ---
 
@@ -26,15 +26,15 @@
 
 ## 1. Descripción general
 
-**CSS Master Guide** es una guía educativa de CSS3 servida como sitio multi-página estático: un `index.html` hub con la portada y los módulos, y cada módulo con su índice y sus lecciones independientes. Las páginas se generan con un script Node (`scripts/build-pages.mjs`) a partir de la fuente canónica `src/index.source.html`. No requiere servidor, build ni instalación: se abre directamente en cualquier navegador moderno.
+**CSS Master Guide** es una guía educativa de CSS3 servida como sitio multi-página estático: un `index.html` hub con la portada y los módulos, y cada módulo con su índice y sus lecciones independientes. Cada lección vive en su propio `.html` bajo `pages/` (la propia page actúa como fuente de su contenido) y el script Node `scripts/build-pages.mjs` regenera la estructura (nav, footer, scripts de datos) de todas las páginas. No requiere servidor, build ni instalación: se abre directamente en cualquier navegador moderno.
 
 ### Características principales
 
-- **48 secciones temáticas** que cubren CSS desde nivel básico hasta avanzado
+- **72 secciones temáticas** que cubren CSS desde nivel básico hasta avanzado
 - **26 demos interactivos** en vivo, todos funcionan en el navegador
-- **15 quizzes** de autoevaluación con feedback inmediato
+- **29 quizzes** (72 preguntas + 5 retos del selector game) de autoevaluación con feedback inmediato
 - **93 recursos web** organizados en 10 categorías colapsables con buscador
-- **Glosario CSS** con más de 70 términos, buscador y filtro alfabético
+- **Glosario CSS** con más de 80 términos, buscador y filtro alfabético
 - **Modo oscuro/claro** con persistencia en localStorage
 - **6 colores de acento** intercambiables en tiempo real
 - **Tarjetas de lección con icono, nivel y concepto corto** en hubs, índice e inicio
@@ -53,26 +53,45 @@ css-master-guide/
 │
 ├── index.html                    # Hub principal (héroe + módulos)
 ├── pages/
-│   ├── fundamentos/              # Hub Módulo I + 7 lecciones esenciales
-│   ├── layout/                   # Hub Módulo II + 6 lecciones esenciales
-│   ├── ui/                       # Hub Módulo III + 9 lecciones esenciales
-│   ├── lecciones/                # 24 lecciones adicionales + índice de las 48
-│   ├── glosario.html             # Módulo IV (página suelta, sin carpeta)
-│   └── recursos.html             # Módulo V (página suelta, sin carpeta)
+│   ├── fundamentos/              # Hub Módulo I + 14 lecciones
+│   ├── maquetacion/              # Hub Módulo II + 16 lecciones
+│   ├── estilos-efectos/          # Hub Módulo III + 36 lecciones
+│   ├── cheatsheets/              # Hub Módulo IV + 4 lecciones (cheatsheets y recetas)
+│   ├── glosario.html             # Módulo V (página suelta, sin carpeta)
+│   └── recursos.html             # Módulo VI (página suelta, sin carpeta)
 │
 ├── assets/
-│   ├── css/styles.css              # Estilos globales (~730 reglas propias)
-│   ├── js/main.js                  # Lógica global (SECTIONS, quizzes, buscador, router, glosario…)
+│   ├── css/
+│   │   ├── base.css                # Tokens (:root) + reset + tipografía base
+│   │   ├── layout.css              # Navbar, footer, page-wrapper, grids globales
+│   │   ├── components.css          # Cards, quizzes, demos, editor, recursos..
+│   │   ├── responsive.css          # Media queries del sitio
+│   │   └── print.css               # Estilos de impresión (@media print)
+│   ├── js/
+│   │   ├── data/                   # Datos separados de la lógica:
+│   │   │   ├── sections.js         #   SECTIONS — se regenera con cada build
+│   │   │   ├── quizzes.js          #   QUIZZES + SEL_CHALLENGES
+│   │   │   ├── resources.js        #   RESOURCES (93 webs) + CAT_CONFIG
+│   │   │   ├── glossary.js         #   GLOSSARY (83 términos) + GLOSS_CATS
+│   │   │   └── checklist.js        #   CHECKLIST_ITEMS del proyecto final
+│   │   ├── core.js                 # Utilidades globales (rutas, tabs, copy, toast, pdf)
+│   │   ├── theme.js                # Tema claro/oscuro y color de acento
+│   │   ├── nav.js                  # Navegación, TOC, menu móvil, favoritos, estado
+│   │   ├── search.js               # Buscador interno (indexa SECTIONS)
+│   │   ├── quiz.js                 # Motor de quizzes (initQuizzes, renderQuiz…)
+│   │   ├── render.js               # Render de recursos, glosario, checklist y selector-game
+│   │   ├── demos.js                # Demos interactivas (flex, grid, colores, filtros…)
+│   │   └── main.js                 # Init y orquestación (no contiene datos)
 │   └── img/                        # Imágenes estáticas (logo CSS SVG)
-├── src/index.source.html           # Fuente canónica de las secciones (entrada del generador, trackeada en git)
+├── src/index.source.html           # Fuente canónica opcional para --refresh (no existe en el repo; el generador usa las páginas como fuente)
 ├── scripts/
-│   ├── build-pages.mjs             # Generador (páginas + index.html + SECTIONS), lee src/ + assets/
+│   ├── build-pages.mjs             # Generador (páginas + index.html + data/sections.js)
 │   ├── verify-content.mjs          # Verifica integridad 1:1 con la fuente
 │   └── validate-links.mjs          # Verifica enlaces relativos
 └── docs/ARCHITECTURE.md            # Esta documentación
 ```
 
-**Reparto de lecciones:** cada lección tiene un "home" (carpeta del módulo o `pages/lecciones/`). `LECCIONES_EXTRA` en `build-pages.mjs` decide qué lecciones adicionales viven en `lecciones/`. Los hubs solo listan las esenciales; la paginación anterior/siguiente cruza ambas carpetas con rutas relativas calculadas.
+**Reparto de lecciones:** cada lección vive en la carpeta de su módulo (`pages/<dir>/<leccion>.html`). El "home" de cada lección es su módulo (glosario y recursos son páginas sueltas en `pages/`). Los hubs listan todas las lecciones de su carpeta; la paginación anterior/siguiente cruza con rutas relativas calculadas.
 
 ### Clases contenedor principales
 
@@ -156,7 +175,7 @@ El usuario puede cambiar el acento desde la sección **Variables CSS** usando la
 
 ## 5. Secciones de contenido
 
-La guía tiene **48 secciones** en total (incluyendo hero y recursos). Cada sección `content-section` incluye:
+La guía tiene **72 secciones** en total (incluyendo las de los hubs). Cada sección `content-section` incluye:
 - Header con número, ícono, título, badge de nivel, tiempo estimado de lectura
 - Botón "Completado" que persiste en localStorage
 - Contenido: teoría + código + demos + tips
@@ -391,7 +410,7 @@ Cada recurso tiene esta estructura:
 Contiene de izquierda a derecha:
 - `.logo-icon` — cuadrado "CSS" con gradiente (enlace a `index.html`)
 - `.nav-brand` — texto "Master Guide" (oculto en ≤380px)
-- `#desktop-nav` — 7 enlaces compactos: Inicio, Fundamentos, Lecciones (index completo), Layout, UI, Glosario, Recursos (oculto en ≤1100px)
+- `#desktop-nav` — 7 enlaces compactos: Inicio, Fundamentos, Cheatsheets, Layout, UI, Glosario, Recursos (oculto en ≤1100px)
 - `.search-wrap` — buscador con resultados desplegables (oculto en ≤380px)
 - `#theme-toggle` — botón modo oscuro/claro
 - `.nav-toggle` — hamburguesa (visible en ≤1100px)
@@ -400,7 +419,7 @@ Contiene de izquierda a derecha:
 
 La web ya no tiene tabla de contenidos lateral. La navegación se apoya en:
 - **Navbar fijo** (7 enlaces) + **menú móvil** (drawer)
-- **Índice "Todas las lecciones"** (`pages/lecciones/`) que lista las 48 lecciones agrupadas por módulo
+- **Módulo Cheatsheets** (`pages/cheatsheets/`) con referencia rápida de Flexbox/Grid, unidades/colores, animaciones y recetas de componentes
 - **Breadcrumbs** y paginación anterior/siguiente dentro de cada lección
 - Tarjetas con **icono + concepto corto** en hubs e índice (`.module-lesson-card`)
 
@@ -408,7 +427,7 @@ El renderizado del antigua TOC (`buildTOC()`, `filterLevel()`, panel de favorito
 
 ### Menú móvil (drawer)
 
-Aparece desde la izquierda al tocar el hamburguesa. Contiene los 7 enlaces principales (Inicio, Fundamentos, Todas las lecciones, Layout, UI, Glosario, Recursos) con iconos. Se cierra con el botón ✕, tocando el overlay, o navegando a una sección. Sin focus-trap propio fuera del drawer.
+Aparece desde la izquierda al tocar el hamburguesa. Contiene los 7 enlaces principales (Inicio, Fundamentos, Cheatsheets, Layout, UI, Glosario, Recursos) con iconos. Se cierra con el botón ✕, tocando el overlay, o navegando a una sección. Sin focus-trap propio fuera del drawer.
 
 ### Buscador interno
 
@@ -490,6 +509,24 @@ La guía usa 4 claves en `localStorage` para persistir el estado entre sesiones:
 
 ## 12. Funciones JavaScript
 
+Los scripts están divididos por responsabilidad y se cargan en este orden en todas las páginas:
+
+```
+data/sections.js → data/quizzes.js → data/resources.js → data/glossary.js → data/checklist.js
+→ core.js → theme.js → nav.js → search.js → quiz.js → render.js → demos.js → main.js
+```
+
+- **`assets/js/data/*.js`** contienen solo datos (`SECTIONS`, `QUIZZES`, `RESOURCES`, `GLOSSARY`, `CHECKLIST_ITEMS`…) y son la **fuente canónica**; `main.js` ya no declara ninguna de esas constantes.
+- **`core.js`** — utilidades globales (rutas, tabs, acordeones, copy, toast, pdf, accents).
+- **`theme.js`** — tema claro/oscuro y cambio de color de acento.
+- **`nav.js`** — navegación, menú móvil, TOC y estado de favoritos/leídas.
+- **`search.js`** — buscador interno.
+- **`quiz.js`** — motor de quizzes.
+- **`render.js`** — render de recursos, glosario, checklist y selector-game.
+- **`demos.js`** — demos interactivas (simuladores, editores y herramientas).
+- **`main.js`** — solo el `DOMContentLoaded` que orquesta el arranque (y `initParticles`/`animateStats`).
+- La generación de estos módulos se hace con un script de build auxiliar (`split-js2.cjs`) que recompone `main.js` desde una copia limpia de la fuente original.
+
 ### Inicialización (al DOMContentLoaded)
 
 | Función | Descripción |
@@ -503,7 +540,7 @@ La guía usa 4 claves en `localStorage` para persistir el estado entre sesiones:
 | `animateStats()` | IntersectionObserver en `.hero-stats` para contar hasta el número |
 | `updateFlex()` | Renderiza el simulador de Flexbox |
 | `updateGrid()` | Renderiza el simulador de Grid |
-| `initQuizzes()` | Llama `renderQuiz()` para los 5 quizzes con datos en JS |
+| `initQuizzes()` | Llama `renderQuiz()` para los quizzes cargados desde `data/quizzes.js` |
 | `restoreDoneState()` | Restaura los botones "Completado" desde localStorage |
 | `renderResources()` | Renderiza las 9 categorías de recursos en #res-content |
 | `initChecklist()` | Renderiza el checklist del proyecto desde CHECKLIST_ITEMS |
@@ -577,13 +614,12 @@ La guía usa 4 claves en `localStorage` para persistir el estado entre sesiones:
 
 ### Añadir una nueva sección
 
-1. **Fuente:** agrega un `<section id="mi-seccion" class="content-section">` en `src/index.source.html`, siguiendo la estructura de secciones existentes.
+1. **Fuente del contenido:** agrega el `<section id="mi-seccion" class="content-section">` dentro del `.html` de la lección (o del hub si es esencial), siguiendo la estructura de secciones existentes.
 
-2. **GROUPS (build-pages.mjs):** registra la lección en el modulo correspondiente del array `GROUPS` (id, file; icon/level/kw para las nuevas). Si no es esencial, agrégala a `LECCIONES_EXTRA` para que viva en `pages/lecciones/`. El generador:
+2. **GROUPS (build-pages.mjs):** registra la lección en el modulo correspondiente del array `GROUPS` (id, file; icon/level/kw para las nuevas). El generador:
    - crea `pages/<home>/<file>.html`
-   - actualiza el índice "Todas las lecciones" (`pages/lecciones/`)
    - actualiza el hub del módulo
-   - regenera el array `SECTIONS` de `assets/js/main.js` (numeración secuencial, `page:'<home>'`, `file`)
+   - regenera el array `SECTIONS` en `assets/js/data/sections.js` (numeración secuencial, `page:'<home>'`, `file`)
    - reescribe `index.html`
 
 Ejemplo de entrada generada en `SECTIONS`:
@@ -593,7 +629,7 @@ Ejemplo de entrada generada en `SECTIONS`:
  keywords:['palabra1','palabra2']}
 ```
 
-3. **Navbar y móvil:** se generan automáticamente con `desktopNav()` (7 enlaces fijos de las secciones principales). No hay sidebar TOC: la navegación secundaria son las tarjetas de los hubs, el índice "Todas las lecciones" y el breadcrumb — solo necesitas los pasos 1 y 2, y después `node scripts/build-pages.mjs`.
+3. **Navbar y móvil:** se generan automáticamente con `desktopNav()` (7 enlaces fijos de las secciones principales). No hay sidebar TOC: la navegación secundaria son las tarjetas de los hubs, el módulo Cheatsheets y el breadcrumb — solo necesitas los pasos 1 y 2, y después `node scripts/build-pages.mjs`.
 
 ### Añadir un nuevo quiz
 
@@ -655,4 +691,4 @@ setThemeColor('#tu-color', '#tu-color-alt');
 ---
 
 *Documentación generada desde el código fuente real de `css-master-guide.html`*  
-*Archivo único · Sin dependencias de servidor · Compatible con Chrome, Firefox, Safari, Edge*
+*CSS dividido en 5 hojas y JS modular (data + core/theme/nav/search/quiz/render/demos/main) · Sin dependencias de servidor · Compatible con Chrome, Firefox, Safari, Edge*

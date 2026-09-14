@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>CSS Nesting · UI: Interfaz, Efectos y CSS Moderno | CSS Master Guide</title>
+<meta name="description" content="Lección CSS Nesting del módulo UI: Interfaz, Efectos y CSS Moderno de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-window-restore"></i> UI: Interfaz, Efectos y CSS Moderno</a>
+  <span class="sep">/</span>
+  <span class="current">CSS Nesting</span>
+</nav>
+
+<section id="nesting" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon rose"><i class="fa fa-layer-group"></i></div>
+    <div style="flex:1"><div class="section-num">49 · CSS Nesting</div><h2 class="section-title">Anidación Nativa de CSS</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('nesting',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p>CSS nativo ahora soporta anidación de selectores, similar a Sass/SCSS. Sin preprocesadores, sin build tools.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ── Sin nesting (antes) ── */
+.card { background: white; border-radius: 12px; }  /* caja base de la tarjeta */
+.card .title { font-weight: 700; }                 /* el título en negrita */
+.card .desc { color: #666; }                       /* descripción en gris */
+.card:hover { transform: translateY(-4px); }       /* la tarjeta sube al hover */
+.card:hover .title { color: #3b82f6; }            /* el título se vuelve azul */
+
+/* ── Con nesting nativo (ahora) ── */
+.card {
+  background: white;               /* fondo claro de la tarjeta */
+  border-radius: 12px;             /* esquinas redondeadas */
+
+  .title { font-weight: 700; }     /* anidado sin repetir .card */
+  .desc  { color: #666; }          /* estilo de la descripción */
+
+  &:hover {                        /* regla de hover del padre */
+    transform: translateY(-4px);   /* elevación sutil al pasar */
+
+    & .title { color: #3b82f6; }   /* solo el título cambia en hover */
+  }
+}
+
+/* ── Nesting con &) — estilo Sass ── */
+.nav {
+  display: flex;                   /* navegación en una fila */
+  gap: 1rem;                       /* espacio entre los enlaces */
+
+  & a {                            /* enlaces dentro de la navegación */
+    color: inherit;                /* hereda el color del padre */
+    text-decoration: none;         /* quita el subrayado */
+
+    &:hover { color: var(--accent); }   /* acento al pasar el cursor */
+    &.active { font-weight: 700; }      /* enlace activo resaltado */
+  }
+}
+
+/* ── Nesting con @media dentro ── */
+.container {
+  display: grid;                   /* activa la rejilla */
+  grid-template-columns: repeat(3, 1fr);  /* tres columnas iguales */
+  gap: 1rem;                       /* separación entre columnas */
+
+  @media (max-width: 768px) {     /* en pantallas pequeñas */
+    grid-template-columns: 1fr;   /* pasa a una sola columna */
+  }
+}
+
+/* ── Nesting con @container ── */
+.card-wrapper {
+  container-type: inline-size;     /* define el contenedor de consulta */
+
+  .card {
+    display: flex;                 /* los hijos van en fila */
+
+    @container (max-width: 400px) {  /* si el contenedor encoge */
+      flex-direction: column;        /* los hijos se apilan */
+    }
+  }
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Anida selectores dentro de sus padres, igual que Sass, pero con CSS nativo.</dd>
+      <dt>¿Qué se usa?</dt><dd>Bloques anidados, el selector <code>&amp;</code> para referirse al padre y consultas <code>@media</code>/<code>@container</code> anidadas.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Menos repetición de selectores y estilos más organizados y legibles.</dd>
+    </dl>
+  </div>
+  <div class="h2">Comparación: CSS Nesting vs Sass</div>
+  <div style="overflow-x:auto;">
+    <table class="perf-table">
+      <thead><tr><th>Feature</th><th>Sass</th><th>CSS Nativo</th><th>Soporte</th></tr></thead>
+      <tbody>
+        <tr><td>Selectores anidados</td><td class="perf-fast">✓ Sí</td><td class="perf-fast">✓ Sí</td><td>2023+</td></tr>
+        <tr><td><code>&</code> parent selector</td><td class="perf-fast">✓ Sí</td><td class="perf-fast">✓ Sí</td><td>2023+</td></tr>
+        <tr><td>Variables <code>$var</code></td><td class="perf-fast">✓ Sí</td><td class="perf-slow">✗ No (usa --var)</td><td>—</td></tr>
+        <tr><td>Mixins <code>@mixin</code></td><td class="perf-fast">✓ Sí</td><td class="perf-slow">✗ No (usa @layer)</td><td>—</td></tr>
+        <tr><td>Funciones custom</td><td class="perf-fast">✓ Sí</td><td class="perf-slow">✗ No</td><td>—</td></tr>
+        <tr><td>Anidación sin <code>&</code></td><td class="perf-fast">✓ Sí</td><td class="perf-fast">✓ Sí</td><td>2024+</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Recomendación:</strong> Para proyectos nuevos, usa CSS nesting nativo. Si ya usas Sass/SCSS, sigue con él — CSS nesting no reemplaza todas sus features, pero cubre el 80% de los casos de uso.</span></div>
+  <div class="success-box"><i class="fa fa-check-circle"></i><span>CSS nesting tiene soporte completo en todos los navegadores principales desde mediados de 2024.</span></div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p>La anidación nativa te permite escribir el selector del padre una sola vez y colocar dentro de su bloque los estilos de hijos, estados y consultas. El selector <code>&amp;</code> representa al padre y es la clave para los <code>:hover</code> y las variantes como <code>.active</code>, eliminando la repetición de selectores propia del CSS clásico.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Nav completo envuelto en un solo bloque */
+.nav {
+  display: flex;
+  gap: 1rem;
+
+  &amp; a {                   /* equivale a .nav a */
+    color: inherit;
+    text-decoration: none;
+
+    &amp;:hover { color: var(--accent); }   /* .nav a:hover */
+    &amp;.active { font-weight: 700; }     /* .nav a.active */
+  }
+
+  @media (max-width: 768px) {   /* media query dentro del bloque */
+    gap: .5rem;                 /* responsive sin salir del contexto */
+  }
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Agrupa selector, descendientes, pseudo-clases y media queries en un único bloque legible; el navegador lo des-anida igual que Sass, pero sin build.</dd>
+      <dt>¿Qué se usa?</dt><dd>Bloques anidados, el selector <code>&amp;</code> para referirse al padre y consultas <code>@media</code>/<code>@container</code> colocadas dentro de la regla.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Menos repetición de selectores, estilos de un componente juntos en un mismo sitio y responsive sin separar el código de su contexto.</dd>
+    </dl>
+  </div>
+  <div class="demo-box">
+    <div class="demo-label">Resultado: la barra del ejemplo con un enlace en estado activo</div>
+    <div style="display:flex;gap:1rem;align-items:center;border:1px solid var(--border);border-radius:10px;padding:.9rem 1.2rem;">
+      <span style="font-weight:800;color:var(--accent);">Logo</span>
+      <a href="#" style="color:var(--text);text-decoration:none;font-weight:700;">Inicio</a>
+      <a href="#" style="color:var(--text-muted);text-decoration:none;">Servicios</a>
+      <a href="#" style="color:var(--text-muted);text-decoration:none;">Contacto</a>
+    </div>
+    <p style="font-size:.78rem;color:var(--text-muted);margin-top:.6rem;">Un solo bloque <code>.nav</code> produce los tres enlaces, el estado activo (<code>&amp;.active</code>) y el acento del hover (<code>&amp;:hover</code>).</p>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>En el header o nav:</strong> escribe todo el menú en un único bloque <code>.nav</code> con sus enlaces, hover y variante activa anidados.</li>
+      <li><strong>En cajas y tarjetas:</strong> anida <code>.title</code>, <code>.desc</code> y el <code>&amp;:hover</code> de la tarjeta; con <code>@container</code> dentro, el mismo componente cambia de layout según su ancho.</li>
+      <li><strong>En botones y formularios:</strong> agrupa los estados del botón (<code>&amp;:hover</code>, <code>&amp;:focus-visible</code>, <code>&amp;:disabled</code>) y las pseudo-clases <code>:valid</code>/<code>:invalid</code> de cada campo en su propio bloque.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>El anidado sin <code>&amp;</code> (p. ej. <code>.title</code> suelto) es soporte reciente (2024); si necesitas compatibilidad máxima, antepone <code>&amp;</code> a los descendientes.</li>
+    <li>No anides en exceso: CSS nativo se limita a bloques de dos o tres niveles; profundidades tipo Sass pueden inflar enormemente la especificidad.</li>
+    <li>Recuerda que <code>&amp;</code> construye el selector real: <code>&amp; a</code> es <code>.nav a</code>, no un hijo directo; usa <code>&gt;</code> dentro del bloque (escrito <code>&amp; &gt; a</code>) solo si la intención es estrictamente directa.</li>
+    <li>Las variables <code>--*</code> no se reemplazan por los mixins de Sass: para lógica repetida, sigue apoyándote en <code>@layer</code> y custom properties.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>display</code></td><td>Tipo de caja del contenedor anidado (flex, grid, block…).</td><td><code>block, flex, grid</code></td><td><code>display: flex</code></td></tr>
+        <tr><td><code>gap</code></td><td>Separación entre los hijos dentro del bloque anidado.</td><td><code>1rem, 8px</code></td><td><code>gap: 1rem</code></td></tr>
+        <tr><td><code>font-weight</code></td><td>Peso del selector anidado, como el título de la tarjeta.</td><td><code>400, 700</code></td><td><code>.title { font-weight: 700 }</code></td></tr>
+        <tr><td><code>color</code></td><td>Color de texto del elemento anidado, típico del hover.</td><td><code>var(--accent), #666</code></td><td><code>&amp;.active { color: var(--accent) }</code></td></tr>
+        <tr><td><code>background</code></td><td>Fondo que recibe la regla madre del bloque anidado.</td><td><code>white, transparent</code></td><td><code>background: white</code></td></tr>
+        <tr><td><code>border-radius</code></td><td>Redondeo de esquinas de la tarjeta definido en la raíz del bloque.</td><td><code>12px, 50%</code></td><td><code>border-radius: 12px</code></td></tr>
+        <tr><td><code>transform</code></td><td>Deformación en el estado <code>&amp;:hover</code> del elemento.</td><td><code>translateY(-4px)</code></td><td><code>&amp;:hover { transform: translateY(-4px) }</code></td></tr>
+        <tr><td><code>grid-template-columns</code></td><td>Columnas de la rejilla que se anidan dentro de media queries.</td><td><code>repeat(3, 1fr), 1fr</code></td><td><code>grid-template-columns: repeat(3, 1fr)</code></td></tr>
+        <tr><td><code>flex-direction</code></td><td>Dirección de los hijos flexibles, cambiada por <code>@container</code> anidado.</td><td><code>row, column</code></td><td><code>flex-direction: column</code></td></tr>
+        <tr><td><code>container-type</code></td><td>Convierte al padre en contenedor de consultas para <code>@container</code>.</td><td><code>inline-size, size</code></td><td><code>container-type: inline-size</code></td></tr>
+        <tr><td><code>text-decoration</code></td><td>Subrayado que se elimina en el anidado de enlaces.</td><td><code>none, underline</code></td><td><code>&amp; a { text-decoration: none }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>&amp;</code></td><td>Selector del padre actual dentro del bloque anidado.</td><td>Herencia de la regla madre</td><td><code>&amp;:hover { … }</code></td></tr>
+        <tr><td><code>@media</code> anidada</td><td>Media query escrita dentro de un bloque para condicionar sus estilos.</td><td>Regla @ anidada</td><td><code>@media (max-width: 768px) { … }</code></td></tr>
+        <tr><td><code>@container</code> anidada</td><td>Consulta de contenedor anidada que responde al tamaño del padre.</td><td>Regla @ anidada</td><td><code>@container (max-width: 400px) { … }</code></td></tr>
+        <tr><td><code>.title</code></td><td>Selector de descendiente implícito: equivale a <code>.card .title</code>.</td><td>Baja (0,1,0) dentro del bloque</td><td><code>.card { .title { … } }</code></td></tr>
+        <tr><td><code>&amp;.active</code></td><td>Combinación del padre con una clase adicional.</td><td>La del padre + clase</td><td><code>&amp;.active { font-weight: 700 }</code></td></tr>
+        <tr><td><code>&amp; a</code></td><td>Selector compuesto: el padre seguido de un descendiente <code>a</code>.</td><td>Herencia de la regla madre + tipo</td><td><code>&amp; a { color: inherit }</code></td></tr>
+        <tr><td><code>&amp;:hover</code></td><td>Estado de hover anidado: equivale a <code>selector:hover</code>.</td><td>Herencia de la regla madre + pseudo-clase</td><td><code>&amp;:hover { color: var(--accent) }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>&amp;</code></td><td>Referencia al selector padre.</td><td>Compone pseudo-clases, clases o elementos sin repetir el selector.</td><td>Hover, estados y variantes dentro del mismo bloque.</td></tr>
+        <tr><td><code>(max-width: 768px)</code></td><td>Condición de media query anidada.</td><td>Aplica los estilos solo bajo ese ancho de viewport.</td><td>Responsive sin extraer el bloque de su contexto.</td></tr>
+        <tr><td><code>(max-width: 400px)</code></td><td>Condición de consulta de contenedor.</td><td>Aplica los estilos según el tamaño del contenedor padre, no del viewport.</td><td>Componentes que cambian dentro de su wrapper.</td></tr>
+        <tr><td><code>translateY(-4px)</code></td><td>Transformación de la tarjeta.</td><td>Eleva sutilmente el elemento al pasar el cursor.</td><td>Feedback de hover en tarjetas y botones.</td></tr>
+        <tr><td><code>repeat(3, 1fr)</code></td><td>Plantilla de grid.</td><td>Repite tres columnas iguales de una fracción cada una.</td><td>Rejillas regulares en escritorio.</td></tr>
+        <tr><td><code>1fr</code></td><td>Fracción de grid.</td><td>Una única columna que ocupa todo el espacio disponible.</td><td>Colapso a una columna en pantallas pequeñas.</td></tr>
+        <tr><td><code>inline-size</code></td><td>Valor de <code>container-type</code>.</td><td>Define el tipo de contenedor usando solo el ancho.</td><td>Antes de anidar una <code>@container</code>.</td></tr>
+        <tr><td><code>inherit</code></td><td>Herencia de color.</td><td>El enlace adopta el color del ancestro (aquí, el nav).</td><td>Enlaces que siguen el color del texto del menú.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+<div class="quiz-box" data-quiz="nesting"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · CSS Nesting</span><span class="quiz-score-badge" id="qscore-nesting">0/2</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-nesting"></div></div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="cascade-layers.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>@layer (Cascade Layers)</strong></span></a><a class="pag-link next" href="scope.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>@scope</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

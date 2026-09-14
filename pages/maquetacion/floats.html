@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Floats & Clear · Layout y Posicionamiento | CSS Master Guide</title>
+<meta name="description" content="Lección Floats & Clear del módulo Layout y Posicionamiento de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-th-large"></i> Layout y Posicionamiento</a>
+  <span class="sep">/</span>
+  <span class="current">Floats & Clear</span>
+</nav>
+
+<section id="floats" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon sky"><i class="fa fa-arrow-right-long"></i></div>
+    <div style="flex:1"><div class="section-num">20 · Floats</div><h2 class="section-title">Floats y clear</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~4 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('floats',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+
+  <p>La propiedad <code>float</code> nació para resolver un problema concreto: que el texto fluyera alrededor de una imagen. Hoy se prefiere flexbox o grid para maquetar, pero la vas a encontrar en webs legadas y en los volcados de texto donde no existe un layout formal. Saber leerla y limpiarla es parte del oficio.</p>
+
+  <div class="h2">Flotar y envolver texto</div>
+  <p>En su uso de origen, una imagen se flota y el texto la rodea de forma natural, como en un periódico impreso. La complicación llega cuando el contenedor pierde la altura porque sus hijos ya no ocupan el flujo normal.</p>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">img { /* selecciona cada imagen del documento */
+  float: left; /* la saca del flujo y la alinea a la izquierda */
+  margin: 0 1rem .5rem 0; /* separa el texto a la derecha y abajo */
+} /* cierra el bloque img */
+
+.clearfix::after { /* crea un pseudo-elemento al final del padre */
+  content: ""; /* sin contenido, solo para generar el bloque */
+  display: block; /* ocupa una línea propia dentro del contenedor */
+  clear: both; /* limpia los floats que provienen de sus hijos */
+} /* cierra el clearfix */</code></pre></div>
+
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Flota la imagen hacia la izquierda para que el texto la envuelva y añade un clearfix que le devuelve la altura al contenedor.</dd>
+      <dt>¿Qué se usa?</dt><dd>La propiedad <code>float</code>, un <code>margin</code> con el atajo de cuatro valores y un pseudo-elemento <code>::after</code> con <code>clear</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para envolver imágenes con texto (el caso que dio origen a <code>float</code>) sin romper el layout del padre.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">clear y el problema de la altura colapsada</div>
+  <p>Cuando un hijo flota, el padre deja de "verlo" y su altura se colapsa hasta cero. <code>clear</code> obliga a un elemento a situarse debajo de cualquier float previo, y con ese movimiento se limpiaba el layout entero.</p>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">.item { /* contenedor que recibe a los hijos flotados */
+  clear: both; /* baja de cualquier float en ambos lados */
+} /* cierra el bloque */
+
+.item-left { /* hijo que viene de un float a la izquierda */
+  clear: left; /* solo se limpia de los floats del lado izquierdo */
+} /* cierra el bloque */
+
+.item-right { /* hijo que viene de un float a la derecha */
+  clear: right; /* solo se limpia de los floats del lado derecho */
+} /* cierra el bloque */</code></pre></div>
+
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Muestra cómo <code>clear</code> empuja un elemento hacia abajo, debajo de los floats, dependiendo del lado del que vengan.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>clear</code> con los valores <code>both</code>, <code>left</code> y <code>right</code>, aplicado a un elemento dentro del contenedor.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para cortar el efecto del <code>float</code> y resolver la altura colapsada del contenedor sin hacks adicionales.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">Uso moderno: inline-start</div>
+  <p>Si todavía necesitas un <code>float</code> puntual (por ejemplo, una nota al margen), conviene usar la variante lógica: así respeta la dirección de lectura del idioma sin escribir selectores extra.</p>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">img { /* el clásico selector para imágenes sigue igual */
+  float: inline-start; /* flota al inicio del eje lógico del texto */
+  margin: 0 1rem .5rem 0; /* aire para que el texto las rodee */
+} /* cierra el bloque */
+
+.float-rtl { /* clase pensada para idiomas RTL */
+  float: inline-end; /* respeta la lectura de derecha a izquierda */
+} /* cierra el bloque */</code></pre></div>
+
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Flota hacia el inicio lógico del texto: la izquierda en idiomas LTR y la derecha en RTL de forma automática.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>float</code> con <code>inline-start</code> e <code>inline-end</code>, las variantes lógicas de <code>left</code> y <code>right</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para que un layout flotado puntual no necesite versiones distintas según la dirección de escritura.</dd>
+    </dl>
+  </div>
+
+  <div class="demo-box"><div class="demo-label">Texto que fluye alrededor de una imagen flotada</div>
+    <div class="float-demo">
+      <div class="float-img">IMG</div>
+      <p>Un párrafo de muestra que comienza junto a la imagen y sigue de largo por el hueco que deja el float a su derecha.</p>
+      <p>El texto se envuelve alrededor de la imagen mientras el ancho lo permita, igual que en un periódico impreso.</p>
+      <div class="float-clear">clear: both</div>
+    </div>
+  </div>
+
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Tip:</strong> si flotas con <code>inline-start</code> e <code>inline-end</code>, el resultado respeta idiomas RTL como el árabe o el hebreo sin escribir selectores extra.</span></div>
+
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Error común:</strong> usar floats para maquetar columnas provoca alturas colapsadas y una pila de hacks (clearfix, <code>overflow: hidden</code>...). Hoy esos layouts se construyen con Flexbox o Grid.</span></div>
+
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p><strong>display: flow-root</strong> es el relevo moderno del clearfix: crea un contexto de bloque raíz y el contenedor vuelve a "ver" a sus hijos flotados recuperando la altura, sin <code>::after</code> ni <code>overflow</code>. Si además quieres el clásico texto alrededor de una imagen, súmale <code>float: inline-start</code> para que respete idiomas LTR y RTL.</p>
+
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* El padre recupera la altura de sus hijos flotados */
+.nota { display: flow-root; }  /* nuevo contexto de bloque: sin hacks */
+
+/* Uso moderno para envolver texto en documentos */
+.nota img {
+  float: inline-start;     /* flota al inicio lógico (LTR o RTL) */
+  margin-inline-end: 1rem; /* aire en el lado del texto */
+  width: 140px;
+}</code></pre></div>
+
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Flota una imagen hacia el inicio del texto y usa <code>display: flow-root</code> para que la nota no se derrumbe a altura cero.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>display</code> con <code>flow-root</code> en el padre y <code>float</code> con <code>inline-start</code> más <code>margin-inline-end</code> en la imagen.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Conservar el uso legítimo de <code>float</code> (envolver texto) sin los hacks de limpieza de toda la vida.</dd>
+    </dl>
+  </div>
+
+  <div class="demo-box"><div class="demo-label">Texto alrededor de una imagen con flow-root y float</div>
+    <div style="display:flow-root;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;padding:.8rem;font-size:.78rem;">
+      <span style="float:left;width:64px;height:64px;margin-right:.8rem;border-radius:8px;background:linear-gradient(135deg,var(--accent),var(--accent-alt));color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;">IMG</span>
+      <p style="margin:0;color:var(--text-muted);">El texto rodea a la imagen mientras el ancho lo permite, y el contenedor conserva su altura gracias a <code>display: flow-root</code>.</p>
+    </div>
+  </div>
+
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>Header / nav legado:</strong> menús horizontales antiguos usan <code>nav li { float: left }</code>: envuelve la lista o el nav en un contenedor <code>flow-root</code> para limpiarlos sin clases auxiliares.</li>
+      <li><strong>Cajas y contenedores:</strong> sustituye el truco de <code>overflow: hidden</code> para contener floats por <code>display: flow-root</code>, que no recorta dropdowns ni tooltips.</li>
+      <li><strong>Artículos y formularios:</strong> notas al margen o imágenes flotadas en textos largos; <code>inline-start</code> adapta la posición a la dirección del idioma.</li>
+    </ul>
+  </div>
+
+  <ul>
+    <li><strong>Buenas prácticas:</strong> reserva <code>float</code> para envolver texto (su uso original) y deja las columnas y rejillas para flex o grid.</li>
+    <li><strong>Buenas prácticas:</strong> da aire a la imagen flotada con <code>margin-inline-end</code> (o <code>margin-right</code>) para que el texto no la toque.</li>
+    <li><strong>Error típico:</strong> flotar un elemento sin contenerlo; el padre queda con altura cero y la sección se superpone con la siguiente.</li>
+    <li><strong>Error típico:</strong> usar <code>overflow: hidden</code> para contener floats: recorta contenido desbordado y crea un nuevo stacking context.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>float</code></td><td>Saca el elemento del flujo normal y lo alinea a un lado para que el texto lo envuelva.</td><td><code>left, right, none, inline-start, inline-end</code></td><td><code>float: left</code></td></tr>
+        <tr><td><code>clear</code></td><td>Empuja al elemento debajo de cualquier float previo en el lado indicado.</td><td><code>none, left, right, both</code></td><td><code>clear: both</code></td></tr>
+        <tr><td><code>overflow</code></td><td>Contiene los floats: con <code>hidden</code> o <code>auto</code> el padre recupera la altura de sus hijos flotados.</td><td><code>visible, hidden, auto, scroll</code></td><td><code>overflow: hidden</code></td></tr>
+        <tr><td><code>display</code></td><td>Con el valor <code>flow-root</code> crea un nuevo contexto de bloque que contiene a los floats sin hacks.</td><td><code>block, inline, flow-root, table</code></td><td><code>display: flow-root</code></td></tr>
+        <tr><td><code>margin</code></td><td>Separa la imagen flotada del texto que la envuelve por los lados y por abajo.</td><td><code>0 1rem .5rem 0</code> (atajo)</td><td><code>margin: 0 1rem .5rem 0</code></td></tr>
+        <tr><td><code>content</code></td><td>Aporta el contenido vacío del pseudo-elemento <code>::after</code> que usa el clearfix.</td><td><code>""</code></td><td><code>content: ""</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>img</code></td><td>Selector de tipo: todas las imágenes del documento a las que se aplica el float.</td><td>Baja (0,0,1)</td><td><code>img { float: left; }</code></td></tr>
+        <tr><td><code>.clearfix</code></td><td>Clase contenedora cuyo pseudo-elemento limpia los floats de sus hijos.</td><td>Media (0,1,0)</td><td><code>.clearfix::after</code></td></tr>
+        <tr><td><code>::after</code></td><td>Pseudo-elemento que añade la última línea del contenedor, donde <code>clear</code> corta el float.</td><td>Pseudo-elemento (0,0,1)</td><td><code>.clearfix::after { clear: both; }</code></td></tr>
+        <tr><td><code>nav li</code></td><td>Selector de descendiente para los menús horizontales legados construidos con floats.</td><td>Baja (0,0,2)</td><td><code>nav li { float: left; }</code></td></tr>
+        <tr><td><code>.float-img</code></td><td>Clase de la demo: el recuadro que se flota para que los párrafos lo envuelvan.</td><td>Media (0,1,0)</td><td><code>.float-img { float: inline-start; }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>left</code></td><td>Valor clásico de <code>float</code>.</td><td>Flota el elemento a la izquierda y el texto lo envuelve por la derecha.</td><td>Imágenes y notas al margen en documentos LTR.</td></tr>
+        <tr><td><code>right</code></td><td>Valor simétrico de <code>float</code>.</td><td>Flota el elemento a la derecha y el texto lo envuelve por la izquierda.</td><td>Citas y figuras ancladas al borde derecho.</td></tr>
+        <tr><td><code>none</code></td><td>Valor por defecto de <code>float</code>.</td><td>El elemento permanece en el flujo normal sin envolver texto.</td><td>Para desactivar un float heredado o del reset.</td></tr>
+        <tr><td><code>inline-start</code></td><td>Variante lógica de <code>float</code>.</td><td>Flota hacia el inicio de línea: izquierda en LTR, derecha en RTL.</td><td>Diseños que deben respetar idiomas de derecha a izquierda.</td></tr>
+        <tr><td><code>inline-end</code></td><td>Variante lógica alternativa de <code>float</code>.</td><td>Flota hacia el final de línea de forma automática según el idioma.</td><td>Colillas y notas sueltas en interfaces bilingües LTR/RTL.</td></tr>
+        <tr><td><code>both</code></td><td>Valor de <code>clear</code>.</td><td>El elemento baja por debajo de los floats de ambos lados.</td><td>El clearfix clásico y el cierre de secciones limpias.</td></tr>
+        <tr><td><code>hidden</code></td><td>Valor de <code>overflow</code>.</td><td>Recorta el desborde y, de paso, contiene los floats del contenedor.</td><td>Rescate rápido cuando la altura del padre se ha colapsado.</td></tr>
+        <tr><td><code>flow-root</code></td><td>Valor de <code>display</code>.</td><td>Crea un contexto de formato de bloque raíz que contiene los floats.</td><td>Sustituir al hack del clearfix en proyectos modernos.</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="quiz-box" data-quiz="floats"><div class="quiz-header" onclick="toggleQuiz(this)"><i class="fa fa-brain"></i><span>Quiz · Floats</span><span class="quiz-score-badge" id="qscore-floats">0/2</span><i class="fa fa-chevron-down quiz-chevron"></i></div><div class="quiz-body" id="qbody-floats"></div></div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="cajas-contenedores.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Cajas, tarjetas y contenedores</strong></span></a><a class="pag-link next" href="flexbox.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Flexbox</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

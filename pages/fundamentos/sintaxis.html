@@ -9,12 +9,24 @@
 <meta name="color-scheme" content="light dark"/>
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
-<link rel="stylesheet" href="../../assets/css/styles.css"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
 <link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
 </head>
 <body data-depth="../../">
@@ -42,9 +54,9 @@
       
     <li><a href="../../index.html">Inicio</a></li>
     <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
-    <li><a href="../../pages/lecciones/index.html">Lecciones</a></li>
-    <li><a href="../../pages/layout/index.html">Layout</a></li>
-    <li><a href="../../pages/ui/index.html">UI</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
     <li><a href="../../pages/glosario.html">Glosario</a></li>
     <li><a href="../../pages/recursos.html">Recursos</a></li>
     </ul>
@@ -70,9 +82,9 @@
     </div>
     <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
     <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
-    <a href="../../pages/lecciones/index.html" class="mobile-link"><i class="fa fa-list-check fa-fw"></i>Todas las lecciones</a>
-    <a href="../../pages/layout/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Layout</a>
-    <a href="../../pages/ui/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>UI</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
     <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
     <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
   </div>
@@ -93,10 +105,37 @@
 <section id="sintaxis" class="content-section">
 <div class="section-header" data-aos="fade-up">
     <div class="section-icon cyan"><i class="fa fa-code"></i></div>
-    <div style="flex:1"><div class="section-num">02 · Sintaxis</div><h2 class="section-title">Sintaxis CSS</h2><div class="section-meta"><span class="level-badge lb-basic">Básico</span><span class="read-time"><i class="fa fa-clock"></i> ~4 min</span></div></div>
+    <div style="flex:1"><div class="section-num">02 · Sintaxis</div><h2 class="section-title">Sintaxis CSS</h2><div class="section-meta"><span class="level-badge lb-basic">Básico</span><span class="read-time"><i class="fa fa-clock"></i> ~15 min</span></div></div>
     <button class="mark-done-btn" onclick="markDone('sintaxis',this)"><i class="fa fa-check"></i> Completado</button>
   </div>
-  <p>Una regla CSS tiene tres partes: <strong>selector</strong>, <strong>propiedad</strong> y <strong>valor</strong>.</p>
+  <p>Toda la sintaxis de CSS se construye sobre una única pieza repetida: la <strong>regla</strong>. Cada regla elige <em>a quién</em> aplicar estilos (con un selector), y le dice <em>qué</em> cambiar (propiedad) y <em>cómo</em> (valor). Un archivo CSS no es más que una lista ordenada de estas reglas, y el resultado final es la combinación de todas según la cascada.</p>
+  <div class="h2">Anatomía de una regla, parte por parte</div>
+  <div class="card-grid cols-3" data-aos="fade-up">
+    <div class="glass-card"><code class="chip">h1 { }</code><div class="h3">Selector</div><p style="font-size:.83rem;">Indica qué elemento(s) recibe el estilo.</p><div class="code-explain" style="margin-top:.6rem;">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es y cómo se escribe?</dt><dd>Puede ser una etiqueta (<code>h1</code>), una clase (<code>.titulo</code>), un id (<code>#hero</code>), un atributo (<code>[type="email"]</code>) o una combinación con combinadores y pseudo-clases.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Varios selectores separados por coma aplican la misma regla a todos: <code>h1, h2, h3 { }</code>.</dd>
+        <dt>Casos de uso</dt><dd>Definir la tipografía base, agrupar encabezados, atacar estados (<code>:hover</code>) o posiciones (<code>:nth-child()</code>).</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">color:</code><div class="h3">Propiedad</div><p style="font-size:.83rem;">El aspecto concreto que quieres cambiar.</p><div class="code-explain" style="margin-top:.6rem;">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es y cómo se escribe?</dt><dd>Nombre en kebab-case tras el selector y terminado en dos puntos: <code>background-color</code>, <code>justify-content</code>, <code>transition-duration</code>.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Una o varias por regla, una por línea. Algunas solo aceptan un tipo de valor (una función con su propia sintaxis).</dd>
+        <dt>Casos de uso</dt><dd>Cada propiedad resuelve un problema concreto: <code>display</code> cambia el modo de layout, <code>grid-template-columns</code> define columnas, <code>animation-timing-function</code> controla la curva del movimiento.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">#3b82f6;</code><div class="h3">Valor</div><p style="font-size:.83rem;">El resultado concreto que pide la propiedad.</p><div class="code-explain" style="margin-top:.6rem;">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué es y cómo se escribe?</dt><dd>El dato que la propiedad consume, terminado en punto y coma. Depende de la propiedad: <code>color</code> acepta colores, <code>margin</code> longitudes, <code>display</code> solo palabras clave.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Los valores válidos los define la propiedad: hay <strong>keywords</strong> (<code>flex</code>, <code>hidden</code>), <strong>longitudes</strong> (<code>16px</code>, <code>1rem</code>), <strong>funciones</strong> (<code>rgb()</code>, <code>calc()</code>, <code>clamp()</code>) y <strong>variables</strong> (<code>var(--token)</code>).</dd>
+        <dt>Casos de uso</dt><dd>Un valor inválido se ignora y el elemento conserva su valor anterior (o el del navegador), sin romper la regla completa.</dd>
+      </dl>
+    </div></div>
+  </div>
 
   <div class="demo-box" data-aos="fade-up">
     <div class="demo-label">Referencia visual: anatomía de una regla</div>
@@ -205,24 +244,230 @@ h1 {
     <div class="prop-ref-card"><div class="prop-ref-name">user-select</div><div class="prop-ref-val">none | text | all</div></div>
   </div>
 
+  <div class="h2">Tipos de valor — qué puede ir a la derecha de los dos puntos</div>
+  <p style="font-size:.85rem;">Cada propiedad acepta un conjunto de valores. Conocer las <strong>familias de valores</strong> te permite adivinar qué se puede escribir en cualquier propiedad nueva:</p>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">display: flex</code><div class="h3">Palabras clave</div><p style="font-size:.83rem;">Valores predefinidos por el lenguaje.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hacen?</dt><dd>Un valor literal que solo esa propiedad entiende: <code>block</code>, <code>grid</code>, <code>visibility: hidden</code>, <code>position: sticky</code>.</dd>
+        <dt>¿Cómo se usan?</dt><dd>Se escriben tal cual, sin comillas. Son cerrados: solo cuentan los de la lista del navegador.</dd>
+        <dt>Casos de uso</dt><dd><code>display</code> para cambiar el modelo de caja, <code>object-fit: cover</code> para recortar imágenes, <code>text-align: justify</code>.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">font-size: 1.5rem</code><div class="h3">Longitudes</div><p style="font-size:.83rem;">Medidas absolutas o relativas.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hacen?</dt><dd>Dimensionan tamaño, margen, padding, borde, ancho, etc. Absolutas (<code>px</code>) vs relativas (<code>rem</code>, <code>em</code>, <code>vh</code>, <code>%</code>).</dd>
+        <dt>¿Cómo se usan?</dt><dd>La unidad acompaña al número sin espacio (<code>1.5rem</code>). <code>px</code> fijo en pantalla; <code>rem</code> sigue al tamaño de la raíz; <code>%</code> depende del contenedor.</dd>
+        <dt>Casos de uso</dt><dd><code>rem</code> para tipografía accesible, <code>%</code> para anchos de columnas, <code>vh/vw</code> para secciones a pantalla completa.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">color: hsl(210 90% 60%)</code><div class="h3">Colores</div><p style="font-size:.83rem;">Palabras, hex, rgb, hsl, oklch…</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hacen?</dt><dd>Definen el color del texto, fondo, borde, sombras y degradados.</dd>
+        <dt>¿Cómo se usan?</dt><dd>Varios formatos válidos: <code>rebeccapurple</code> (keyword), <code>#3b82f6</code> (hex), <code>rgb(59 130 246 / 0.5)</code> (con canal alfa), <code>hsl()</code> y <code>oklch()</code>.</dd>
+        <dt>Casos de uso</dt><dd><code>hsl()</code> para generar variantes con luminosidad distinta, <code>rgb(… / …)</code> para transparencias, <code>oklch()</code> para paneles predecibles.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">background: url(a.jpg) center/cover</code><div class="h3">Cómo funcionan las <em>shorthand</em> en detalle</div><p style="font-size:.83rem;">Agrupan muchas propiedades en una declaración.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hacen?</dt><dd>Sustituyen varias propiedades largas. Adición: <code>margin: 10px 20px</code> asigna los cuatro lados; <code>border</code> agrupa width/style/color.</dd>
+        <dt>¿Cómo se usan?</dt><dd>Con cuidado con el <strong>orden y las omisiones</strong>: lo que no se escribe vuelve a su valor inicial, así que una shorthand puede <strong>deshacer</strong> otra propiedad que habías fijado antes.</dd>
+        <dt>Casos de uso</dt><dd><code>transition</code>, <code>animation</code>, <code>flex: 1 1 200px</code>, <code>background</code>, <code>inset: 0</code>.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">gap: clamp(8px, 2vw, 24px)</code><div class="h3">Funciones y matemática</div><p style="font-size:.83rem;">Cálculos y valores fluidos en vivo.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hacen?</dt><dd><code>calc()</code> suma/resta unidades distintas; <code>clamp()</code> fija un mínimo, preferido y máximo; <code>min()</code>/<code>max()</code> eligen el menor/el mayor.</dd>
+        <dt>¿Cómo se usan?</dt><dd>Dentro de casi cualquier propiedad numérica: <code>width: calc(100% - 2rem)</code>, <code>font-size: clamp(1rem, 2vw + 1rem, 2rem)</code>.</dd>
+        <dt>Casos de uso</dt><dd>Tipografía fluida sin @media, rangos de tamaño, barras laterales que se adaptan, valores derivados de variables.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">font: var(--fuente)</code><div class="h3">Variables y valores globales</div><p style="font-size:.83rem;">Tokens, herencia y palabras universales.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hacen?</dt><dd><code>var(--token)</code> lee una custom property; <code>inherit</code> fuerza la herencia, <code>initial</code> vuelve al valor del navegador, <code>unset</code> hereda o reinicia según la propiedad.</dd>
+        <dt>¿Cómo se usan?</dt><dd>Define los tokens en <code>:root</code> y consúmelos donde quieras; <code>inherit</code> es útil para botones que deben usar el color heredado.</dd>
+        <dt>Casos de uso</dt><dd>Sistemas de tema claro/oscuro, tokens de color y espacio, componentes que respetan la tipografía del padre.</dd>
+      </dl>
+    </div></div>
+  </div>
+
   <div class="h2">At-rules esenciales</div>
-  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">@import url('otro.css');          /* importar otro archivo */
-@charset "UTF-8";                 /* codificación del archivo */
-@media (max-width: 768px) { }    /* responsive */
-@keyframes nombre { }            /* animaciones */
-@font-face { }                   /* fuentes personalizadas */
-@supports (display: grid) { }   /* detección de soporte */
-@layer base, components, utils;  /* cascade layers (moderno) */
-@container (min-width: 400px) {} /* container queries (moderno) */</code></pre></div>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">@import</code><div class="h3">Importar otra hoja de estilos</div><p style="font-size:.83rem;">Trae un archivo CSS al inicio del tuyo.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">@import url("reset.css");</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Carga otra hoja antes de procesar la tuya; solo es válida al inicio del archivo.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Antepuesta a cualquier regla. Con HTML suele preferirse <code>&lt;link&gt;</code> porque descarga en paralelo.</dd>
+        <dt>Casos de uso</dt><dd>Unir resets, fuentes e iconos en un solo archivo de entrada.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">@media</code><div class="h3">Diseño responsive</div><p style="font-size:.83rem;">Reglas condicionadas a la pantalla o el dispositivo.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">@media (max-width: 768px) {
+  .grid { grid-template-columns: 1fr; }
+}</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Aplica el bloque solo si se cumplen las condiciones: ancho (<code>min-/max-width</code>), orientación, tema (<code>prefers-color-scheme</code>), input (<code>hover</code>), impresión (<code>print</code>).</dd>
+        <dt>¿Cómo se usa?</dt><dd>Hoy se recomienda <strong>mobile-first</strong>: base sin @media y breakpoints con <code>min-width</code> que escalan hacia arriba.</dd>
+        <dt>Casos de uso</dt><dd>Colunar el grid en móvil, ocultar menús, cambiar tamaños de tipografía fluida, tema oscuro automático.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">@supports</code><div class="h3">Detección de soporte</div><p style="font-size:.83rem;">Progressive enhancement por característica.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">@supports (display: grid) {
+  .layout { display: grid; }
+}</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Ejecuta el bloque solo si el navegador soporta la declaración o selectores entre paréntesis.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Se escribe la base normal y luego la mejora dentro de <code>@supports</code>; ayuda con <code>:has()</code>, <code>@container</code> o <code>gap</code> en flex antiguo.</dd>
+        <dt>Casos de uso</dt><dd>Mejoras gráficas opcionales, fondos con <code>color-mix()</code>, cebadas de grid con degradado de layout.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">@keyframes + @font-face</code><div class="h3">Animaciones y tipografías</div><p style="font-size:.83rem;">Definir movimientos y cargar fuentes.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">@keyframes saltar {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-8px); }
+}
+@font-face {
+  font-family: "MiFuente";
+  src: url("mi-fuente.woff2") format("woff2");
+}</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hacen?</dt><dd><code>@keyframes</code> declara estados (porcentajes o <code>from/to</code>) que luego consume <code>animation</code>; <code>@font-face</code> registra una fuente con su familia y archivo.</dd>
+        <dt>¿Cómo se usan?</dt><dd>El nombre del keyframe se referencia en <code>animation-name</code>; la familia de <code>@font-face</code> se usa con <code>font-family</code>.</dd>
+        <dt>Casos de uso</dt><dd>Micro-animaciones reutilizables (entrada, latido), fuentes locales sin depender de Google Fonts.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">@layer</code><div class="h3">Cascade layers (orden explícito)</div><p style="font-size:.83rem;">Prioridad independiente del orden del archivo.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">@layer base, componentes, utilidades;
+@layer base { * { margin: 0 } }
+@layer utilidades { .texto-rojo { color: red } }</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Agrupa reglas por prioridad: la última capa declarada gana, independientemente de dónde esté escrita cada regla en los archivos.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Se declaran las capas y luego se reparten bloques entre ellas; los estilos sin capa siempre ganan a los que tienen capa.</dd>
+        <dt>Casos de uso</dt><dd>Ordenar reset &lt; componentes &lt; utilidades &lt; personalización sin depender de la especificidad.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">@container</code><div class="h3">Container queries (el futuro del responsive)</div><p style="font-size:.83rem;">Reglas según el tamaño del contenedor, no de la pantalla.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">.card { container-type: inline-size; }
+@container (min-width: 400px) {
+  .card { display: grid; }
+}</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Permite que el componente reaccione al ancho de su propio contenedor en vez del viewport: el mismo widget cambia dentro de una columna estrecha o un panel ancho.</dd>
+        <dt>¿Cómo se usa?</dt><dd>El padre declara <code>container-type</code> y los hijos usan <code>@container</code>.</dd>
+        <dt>Casos de uso</dt><dd>Tarjetas, tablas, widgets reutilizados en lugares de distinto tamaño (componentes verdaderamente encapsulados).</dd>
+      </dl>
+    </div></div>
+  </div>
+
+  <div class="h2">La cascada, el origen del nombre (CSS)</div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">p { color: blue; }     /* gana: llega después con igual especificidad */
+.card p { color: red; }  /* especificidad (0,1,1) vence al orden */
+p { color: blue !important; }  /* !important gana a toda especificidad */</code></pre></div>
   <div class="code-explain">
     <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
     <dl>
-      <dt>¿Qué hace?</dt><dd>Enmarcan bloques de reglas que el navegador solo aplica cuando se cumple una condición: el ancho de pantalla (<code>@media</code>), el soporte del navegador (<code>@supports</code>), el tamaño de un contenedor (<code>@container</code>) o un momento de la animación (<code>@keyframes</code>).</dd>
-      <dt>¿Qué se usa?</dt><dd>La arroba seguida de una palabra clave y un bloque <code>{ … }</code>: <code>@import</code> para traer otras hojas, <code>@media</code> para diseño responsive, <code>@keyframes</code> para animaciones, <code>@font-face</code> para tipografías y los modernos <code>@layer</code> y <code>@container</code>.</dd>
-      <dt>¿Para qué sirve?</dt><dd>Trasladar la lógica condicional al propio CSS: cada regla se aplica, se ignora o queda en segundo plano según el contexto, sin JavaScript ni condicionales en el HTML.</dd>
+      <dt>¿Qué hace?</dt><dd>Cuando varias reglas coinciden, la cascada decide en este orden: <strong>origen y capa</strong> → <strong>especificidad</strong> → <strong>orden de aparición</strong>. <code>!important</code> invierte el peso pero mantiene la misma comparación posterior.</dd>
+      <dt>¿Qué se usa?</dt><dd>Combinar capas (<code>@layer</code>), medir la especificidad del selector y, en último extremo, ordenar de forma deliberada las hojas importadas.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para predecir qué estilo gana y para escribir CSS "plano" donde las reglas se sobrescriben de forma natural y previsible.</dd>
     </dl>
   </div>
   <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Cascade Layers (@layer)</strong> es una de las features más importantes de CSS moderno. Permite ordenar la especificidad sin importar el orden de los archivos.</span></div>
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p>Una regla CSS consta de un <strong>selector</strong> y de <strong>declaraciones</strong>, pero en un archivo real lo que más se nota es el uso de <strong>shorthand</strong>: propiedades que agrupan varias en una sola línea. Saber qué agrupa cada shorthand y en qué orden hace el CSS más corto y predecible.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Shorthands: una línea agrupa varias propiedades */
+.card {
+  padding: 1rem 2rem;              /* vertical 1rem, horizontal 2rem */
+  border: 2px solid #3b82f6;       /* ancho, estilo y color */
+  font: 700 1rem/1.5 'Poppins', sans-serif; /* peso, tamaño/línea, familia */
+}                                   /* ojo: lo omitido vuelve a su valor inicial */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Reduce varias declaraciones a una sola línea siguiendo un orden fijo.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>padding</code> (sentido horario), <code>border</code> (ancho, estilo, color) y <code>font</code> (peso, tamaño/línea, familia).</dd>
+      <dt>¿Para qué sirve?</dt><dd>CSS más compacto y legible, siempre que recuerdes que los valores omitidos se reinician al valor inicial.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Resultado visual</div>
+    <div style="border:2px solid #3b82f6;border-radius:.5rem;padding:1rem 2rem;font:700 1rem/1.5 'Poppins',sans-serif;">Una tarjeta construida solo con shorthands: border + padding + font</div>
+  </div>
+  <div class="glass-card"><strong class="h3">Cómo aplicarlo en un proyecto real</strong><ul style="margin-top:.5rem;">
+    <li>En el <strong>HEADER</strong> y la marca: usa el shorthand <code>font</code> para el logotipo (<code>font: 800 1.4rem/1 'Poppins'</code>) y <code>transition</code> para la navegación que responde al hover.</li>
+    <li>En <strong>CAJAS</strong> y tarjetas: <code>padding</code> y <code>border</code> en una línea cada uno; evita redefinir la shorthand si solo cambias una parte.</li>
+    <li>En <strong>BOTONES</strong> y formularios: <code>background</code> y <code>transition</code> agrupan imagen, posición y la velocidad del feedback al pasar el mouse.</li>
+  </ul></div>
+  <ul style="margin:.6rem 0 0 1.2rem;">
+    <li>Una propiedad por línea cuando no uses shorthand; no amontones declaraciones sin motivo.</li>
+    <li>Termina toda declaración con <code>;</code>, incluso la última de la regla.</li>
+    <li>Cuidado con las shorthands que resetean: escribir <code>background</code> después de <code>background-image</code> borra la imagen anterior.</li>
+    <li>Indenta el contenido entre llaves y agrupa las propiedades del mismo bloque para leer la regla de arriba a abajo.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>color</code></td><td>Pinta el color del texto de la regla.</td><td><code>#3b82f6</code>, <code>red</code>, <code>hsl(239 84% 67%)</code></td><td><code>color: #3b82f6</code></td></tr>
+        <tr><td><code>font-size</code></td><td>Tamaño de la letra.</td><td><code>1rem</code>, <code>16px</code>, <code>clamp(…)</code></td><td><code>font-size: 2rem</code></td></tr>
+        <tr><td><code>font-weight</code></td><td>Grosor de la letra.</td><td><code>400</code>, <code>700</code>, <code>800</code></td><td><code>font-weight: 800</code></td></tr>
+        <tr><td><code>text-align</code></td><td>Alineación del texto dentro de su bloque.</td><td><code>left</code>, <code>center</code>, <code>justify</code></td><td><code>text-align: center</code></td></tr>
+        <tr><td><code>background</code></td><td>Shorthand del fondo de la caja.</td><td><code>white</code>, <code>url(…)</code>, <code>linear-gradient(…)</code></td><td><code>background: white</code></td></tr>
+        <tr><td><code>border</code></td><td>Shorthand: borde de <code>border-width</code>, <code>border-style</code> y <code>border-color</code>.</td><td><code>1px solid #e2e8f0</code></td><td><code>border: 1px solid #e2e8f0</code></td></tr>
+        <tr><td><code>border-radius</code></td><td>Radio de las esquinas.</td><td><code>12px</code>, <code>50%</code>, <code>.5em</code></td><td><code>border-radius: 12px</code></td></tr>
+        <tr><td><code>padding</code></td><td>Shorthand del espacio interior (sentido horario: arriba, derecha, abajo, izquierda).</td><td><code>1.5rem</code>, <code>5px 10px</code></td><td><code>padding: 1.5rem</code></td></tr>
+        <tr><td><code>margin</code></td><td>Shorthand del espacio exterior de la caja.</td><td><code>0 auto</code>, <code>10px 20px</code></td><td><code>margin: 0 auto</code></td></tr>
+        <tr><td><code>transition</code></td><td>Shorthand para animar propiedades: <code>property duration timing delay</code>.</td><td><code>transform .3s ease</code>, <code>all .2s</code></td><td><code>transition: transform .3s ease</code></td></tr>
+        <tr><td><code>display</code></td><td>Elige el modo de layout del elemento.</td><td><code>block</code>, <code>flex</code>, <code>grid</code>, <code>none</code></td><td><code>display: grid</code></td></tr>
+        <tr><td><code>opacity</code></td><td>Opacidad del elemento, de 0 (invisible) a 1 (opaco).</td><td><code>0</code>, <code>.5</code>, <code>1</code></td><td><code>opacity: .5</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>h1 { }</code></td><td>De tipo o etiqueta: estiliza todos los elementos con esa etiqueta.</td><td>(0,0,1)</td><td><code>h1 { font-size: 2rem }</code></td></tr>
+        <tr><td><code>.clase { }</code></td><td>De clase: reutilizable en distintos elementos.</td><td>(0,1,0)</td><td><code>.card { border-radius: 12px }</code></td></tr>
+        <tr><td><code>#id { }</code></td><td>De id: único por página.</td><td>(1,0,0)</td><td><code>#hero { display: flex }</code></td></tr>
+        <tr><td><code>h1, h2, h3 { }</code></td><td>Lista de selectores: misma regla para varios selectores separados por coma.</td><td>La del más específico</td><td><code>h1, h2, h3 { line-height: 1.25 }</code></td></tr>
+        <tr><td><code>.card:hover { }</code></td><td>Pseudo-clase sobre una clase: estado del puntero en la tarjeta.</td><td>(0,2,0)</td><td><code>.card:hover { transform: translateY(-4px) }</code></td></tr>
+        <tr><td><code>[type="email"] { }</code></td><td>De atributo con valor exacto: campos de un tipo concreto.</td><td>(0,1,0)</td><td><code>input[type="email"] { border: 1px solid #3b82f6 }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>flex</code></td><td>Palabra clave de <code>display</code>.</td><td>Convierte el contenedor en un modelo de caja flexible.</td><td>Layouts unidimensionales con <code>display</code>.</td></tr>
+        <tr><td><code>hidden</code></td><td>Palabra clave de <code>visibility</code>.</td><td>Oculta el elemento visualmente conservando su espacio.</td><td>Contenido que se muestra u oculta sin JS.</td></tr>
+        <tr><td><code>16px</code></td><td>Longitud absoluta.</td><td>Tamaño fijo en la pantalla, independiente de la fuente.</td><td>Bordes, sombras y medidas que deben ser exactas.</td></tr>
+        <tr><td><code>1.5rem</code></td><td>Longitud relativa al root.</td><td>Escala con el <code>font-size</code> de <code>&lt;html&gt;</code>.</td><td>Tipografía y espacios accesibles.</td></tr>
+        <tr><td><code>calc(100% - 2rem)</code></td><td>Función matemática.</td><td>Combina unidades distintas en un solo valor.</td><td>Anchos restados a un contenedor o margen.</td></tr>
+        <tr><td><code>clamp(1rem, 2vw + 1rem, 2rem)</code></td><td>Función fluida.</td><td>Fija un mínimo, un valor preferido y un máximo.</td><td>Tipografía fluida sin media queries.</td></tr>
+        <tr><td><code>var(--token)</code></td><td>Variable / custom property.</td><td>Consume un valor definido en <code>:root</code> o en el padre.</td><td>Temas claro/oscuro y tokens de diseño.</td></tr>
+        <tr><td><code>rgb(59 130 246 / 0.5)</code></td><td>Color con canal alfa.</td><td>Color semitransparente en un solo valor.</td><td>Overlays, halos y variantes de marca.</td></tr>
+        <tr><td><code>inherit</code></td><td>Valor global.</td><td>Fuerza la herencia del valor del padre.</td><td>Botones e inputs que siguen el color del entorno.</td></tr>
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <div class="section-pagination"><a class="pag-link prev" href="introduccion.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Introducción</strong></span></a><a class="pag-link next" href="selectores.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Selectores</strong></span><i class="fa fa-arrow-right"></i></a></div>
@@ -252,12 +497,12 @@ h1 {
       </ul>
     </div>
     <div>
-      <div class="footer-title">Layout y Efectos</div>
+      <div class="footer-title">Maquetación y efectos</div>
       <ul class="footer-links">
-        <li><a href="../../pages/layout/flexbox.html">Flexbox</a></li>
-        <li><a href="../../pages/layout/grid.html">CSS Grid</a></li>
-        <li><a href="../../pages/ui/animaciones.html">Animaciones</a></li>
-        <li><a href="../../pages/ui/filtros.html">Filtros CSS</a></li>
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
       </ul>
     </div>
     <div>
@@ -273,7 +518,7 @@ h1 {
       <div class="footer-title">Cierre de la guía</div>
       <ul class="footer-links">
         <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
-        <li><a href="../../pages/ui/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
         <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
       </ul>
     </div>
@@ -285,12 +530,24 @@ h1 {
 <div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
 
 
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
 <script src="../../assets/js/main.js"></script>
 
 </body>

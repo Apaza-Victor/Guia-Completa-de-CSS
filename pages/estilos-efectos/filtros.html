@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Filtros CSS · UI: Interfaz, Efectos y CSS Moderno | CSS Master Guide</title>
+<meta name="description" content="Lección Filtros CSS del módulo UI: Interfaz, Efectos y CSS Moderno de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-window-restore"></i> UI: Interfaz, Efectos y CSS Moderno</a>
+  <span class="sep">/</span>
+  <span class="current">Filtros CSS</span>
+</nav>
+
+<section id="filtros" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon teal"><i class="fa fa-wand-sparkles"></i></div>
+    <div style="flex:1"><div class="section-num">37 · Filtros CSS</div><h2 class="section-title">Filtros &amp; Efectos</h2><div class="section-meta"><span class="level-badge lb-adv">Avanzado</span><span class="read-time"><i class="fa fa-clock"></i> ~15 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('filtros',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">filter: blur(4px);   /* desenfoca el elemento 4px */
+filter: brightness(1.5);   /* aumenta el brillo */
+filter: contrast(2);   /* duplica el contraste */
+filter: grayscale(1);   /* convierte a escala de grises */
+filter: hue-rotate(120deg);   /* desplaza el tono del color */
+filter: saturate(3);   /* triplica la saturación */
+filter: drop-shadow(4px 4px 8px rgba(0,0,0,.5));   /* sombra que sigue la forma */
+filter: invert(1);   /* invierte los colores */
+/* Combinar */
+filter: brightness(1.2) contrast(1.1) saturate(1.3);   /* varios filtros a la vez */
+
+/* backdrop-filter: aplica al fondo DETRÁS del elemento */
+.glass {
+  background: rgba(255,255,255,.1);   /* fondo muy transparente */
+  backdrop-filter: blur(16px) saturate(1.5);   /* difumina lo que hay detrás */
+  border: 1px solid rgba(255,255,255,.2);   /* borde sutil de cristal */
+}                              /* cierra la regla .glass */
+
+/* clip-path: recortar la forma */
+clip-path: circle(50%);   /* recorta el elemento en círculo */
+clip-path: polygon(50% 0%, 0% 100%, 100% 100%);   /* recorta en triángulo */
+clip-path: ellipse(55% 40% at 50% 50%);   /* recorta en elipse centrada */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Aplica efectos visuales a imágenes, fondos y formas recortadas.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>filter</code>, <code>backdrop-filter</code> y <code>clip-path</code> con sus funciones de valor.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Lograr glassmorphism y siluetas recortadas sin imágenes extra.</dd>
+    </dl>
+  </div>
+
+  <div class="h2">Funciones de filter al detalle</div>
+  <p style="font-size:.85rem;">Cada función de <code>filter</code> aplica un efecto visual distinto al elemento. Se pueden encadenar varias en una sola declaración y se aplican en el orden escrito. Los valores típicos usan porcentajes, números sin unidad o grados.</p>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">blur()</code><div class="h3">Desenfoque</div><p style="font-size:.83rem;">Aplica un desenfoque gaussiano al elemento.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">filter: blur(4px);     /* desenfoque moderado */
+filter: blur(0);        /* sin desenfoque */
+filter: blur(0.5rem);   /* unidades relativas */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Difumina los píxeles del elemento con un radio de desenfoque gaussiano. A mayor valor, mayor desenfoque y menos detalle visible.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Acepta solo valores positivos en <code>px</code>, <code>rem</code> o <code>em</code>. El valor <code>0</code> queda sin efecto. No acepta porcentajes ni negativos.</dd>
+        <dt>Casos de uso</dt><dd>Fondos difuminados detrás de modales, glassmorphism (con <code>backdrop-filter</code>), desenfoque progresivo al cargar imágenes, ocultar contenido sensible.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">brightness()</code><div class="h3">Brillo</div><p style="font-size:.83rem;">Ajusta el brillo multiplicando cada canal de color.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">filter: brightness(1);   /* brillo original */
+filter: brightness(1.5); /* 50% más brillante */
+filter: brightness(0.4); /* 60% más oscuro */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Multiplica cada canal de color por el valor indicado. <code>1</code> (o <code>100%</code>) es el original; valores menores oscurecen, mayores aclaran.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Acepta un número decimal o porcentaje. <code>brightness(0)</code> produce negro total; <code>brightness(2)</code> duplica el brillo.</dd>
+        <dt>Casos de uso</dt><dd>Oscurecer imágenes en hover para resaltar texto, efecto encendido/apagado, simular iluminación y realzar fotos subexpuestas.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">contrast()</code><div class="h3">Contraste</div><p style="font-size:.83rem;">Ajusta la diferencia entre las luces y las sombras.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">filter: contrast(1);   /* contraste original */
+filter: contrast(2);   /* contraste muy alto */
+filter: contrast(0.5); /* imagen lavada */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Ajusta la diferencia entre zonas claras y oscuras. A mayor contraste, más marcada la distinción entre luces y sombras.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Acepta número o porcentaje. <code>1</code> es original, <code>0</code> convierte todo a gris medio, <code>&gt;1</code> aumenta y <code>&lt;1</code> reduce el contraste.</dd>
+        <dt>Casos de uso</dt><dd>Mejorar legibilidad de texto sobre imágenes, fotos blanco y negro de alto contraste, previsualizar accesibilidad de contraste.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">grayscale()</code><div class="h3">Escala de grises</div><p style="font-size:.83rem;">Elimina la saturación de los colores del elemento.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">filter: grayscale(1);   /* gris total */
+filter: grayscale(0.5); /* 50% desaturado */
+filter: grayscale(0);   /* colores originales */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Convierte los colores a escala de grises. <code>1</code> (o <code>100%</code>) es totalmente gris; <code>0</code> deja los colores originales.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Acepta un número (0–1) o porcentaje (0%–100%). Se anima suavemente con transiciones para pasar de color a gris.</dd>
+        <dt>Casos de uso</dt><dd>Imágenes en gris hasta que cargan, tarjetas que ganan color en hover, efecto nostálgico, indicar contenido deshabilitado.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">hue-rotate()</code><div class="h3">Rotación de tono</div><p style="font-size:.83rem;">Desplaza todos los colores alrededor del círculo cromático.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">filter: hue-rotate(0deg);   /* original */
+filter: hue-rotate(90deg);  /* desplaza 90° en el círculo */
+filter: hue-rotate(180deg); /* color complementario */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Rota todos los colores del elemento alrededor del círculo cromático (modelo HSL). Un giro de 180° produce el color complementario.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Acepta valores en grados (<code>deg</code>). Un giro completo es <code>360deg</code> y vuelve al original. Se puede animar con transiciones.</dd>
+        <dt>Casos de uso</dt><dd>Cambiar la paleta de un icono al vuelo, efectos psicodélicos, temas cromáticos estacionales, animaciones de color continuas.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">saturate()</code><div class="h3">Saturación</div><p style="font-size:.83rem;">Ajusta la intensidad de los colores del elemento.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">filter: saturate(1);   /* saturación original */
+filter: saturate(2);   /* colores muy vivos */
+filter: saturate(0);   /* sin color (gris) */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Multiplica la saturación de cada color. <code>0</code> elimina toda saturación; valores <code>&gt;1</code> intensifican los colores.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Acepta un número decimal o porcentaje. Valores como <code>1.5</code> o <code>2</code> producen colores muy vivos; <code>&lt;0.5</code> los apaga.</dd>
+        <dt>Casos de uso</dt><dd>Hacer vibrantes imágenes destacadas, atenuar fondos, simular modo daltonismo, realzar fotos apagadas.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">sepia()</code><div class="h3">Tono sepia</div><p style="font-size:.83rem;">Aplica un tinte marrón amarillento estilo fotografía antigua.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">filter: sepia(1);    /* sepia completo */
+filter: sepia(0.4);  /* sepia parcial */
+filter: sepia(0);    /* sin efecto */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Convierte los colores a tonos sepia (marrón cálido). <code>1</code> es el efecto completo; <code>0</code> no aplica ningún cambio.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Acepta un número (0–1) o porcentaje. Combinado con <code>contrast()</code> da un look retro más cinematográfico.</dd>
+        <dt>Casos de uso</dt><dd>Efecto vintage en imágenes, filtros de cámara en galerías, indicar contenido antiguo o histórico.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">invert()</code><div class="h3">Inversión de colores</div><p style="font-size:.83rem;">Invierte todos los colores: se ve como un negativo fotográfico.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">filter: invert(1);   /* inversión total */
+filter: invert(0.5); /* 50% invertido */
+filter: invert(0);   /* colores originales */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Convierte cada color a su opuesto: blanco ↔ negro, rojo ↔ cian. Produce el efecto de negativo fotográfico.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Acepta un número (0–1) o porcentaje. <code>invert(1)</code> invierte por completo; valores intermedios producen un efecto parcial.</dd>
+        <dt>Casos de uso</dt><dd>Modo oscuro rápido sobre un bloque, efecto artístico, detectar transparencias sobre fondos, filtros de accesibilidad.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">drop-shadow()</code><div class="h3">Sombra recortada</div><p style="font-size:.83rem;">Añade una sombra que sigue la forma real del elemento.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">filter: drop-shadow(4px 4px 8px rgba(0,0,0,.5));
+img { filter: drop-shadow(2px 2px 4px #000); }</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Crea una sombra que respeta la silueta real (transparencia y <code>clip-path</code>) del elemento, a diferencia de <code>box-shadow</code> que siempre es rectangular.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Acepta offset-x, offset-y, radio de desenfoque y color (los mismos que <code>box-shadow</code> pero sin <code>spread</code>).</dd>
+        <dt>Casos de uso</dt><dd>Sombras de PNG con transparencia, iconos SVG con sombra fiel a su forma, siluetas decorativas sobre fondos complejos.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">opacity()</code><div class="h3">Opacidad de filtro</div><p style="font-size:.83rem;">Función que ajusta la transparencia, combinable con otros filtros.</p><div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i></button></div><pre><code class="language-css">filter: opacity(0.5); /* 50% transparente */
+filter: opacity(1);   /* completamente opaco */</code></pre></div>
+    <div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Ajusta la opacidad del elemento igual que la propiedad <code>opacity</code>, pero como función de filtro puede encadenarse con otras.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Acepta un número (0–1) o porcentaje. El valor <code>0</code> es totalmente transparente; <code>1</code> (o <code>100%</code>) es opaco.</dd>
+        <dt>Casos de uso</dt><dd>Fade-out en cargas, hacer semitransparente un grupo con una sola regla, combinar <code>blur(0)</code> con <code>opacity(0)</code> en transiciones.</dd>
+      </dl>
+    </div></div>
+  </div>
+
+  <div class="h2">filter vs backdrop-filter</div>
+  <p style="font-size:.85rem;">Aunque comparten la familia, <code>filter</code> y <code>backdrop-filter</code> operan en capas distintas del navegador.</p>
+  <div class="card-grid sel-grid">
+    <div class="glass-card"><code class="chip">filter</code><div class="h3">Filtro del elemento</div><p style="font-size:.83rem;">Aplica el efecto sobre el contenido del propio elemento y todos sus hijos.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Transforma los píxeles del propio elemento: sus colores, su forma y su transparencia. El resultado afecta al elemento y a todo lo que contiene.</dd>
+        <dt>¿Cómo se usa?</dt><dd><code>filter: blur(4px) brightness(1.2);</code> desenfoca y aclara el elemento. Se aplica tras el pintado, antes del compositing.</dd>
+        <dt>Casos de uso</dt><dd>Efectos sobre imágenes, iconos y cards completas; procesado visual directo del contenido del elemento.</dd>
+      </dl>
+    </div></div>
+    <div class="glass-card"><code class="chip">backdrop-filter</code><div class="h3">Filtro detrás</div><p style="font-size:.83rem;">Aplica el efecto sobre lo que hay DETRÁS del elemento, visible a través de su fondo transparente.</p><div class="code-explain">
+      <div class="ce-title"><i class="fa fa-graduation-cap"></i> Detalle</div>
+      <dl>
+        <dt>¿Qué hace?</dt><dd>Difumina o ajusta el fondo situado debajo del elemento, pero solo en el área que este cubre. El elemento en sí no se modifica.</dd>
+        <dt>¿Cómo se usa?</dt><dd>Requiere un <code>background</code> semitransparente para ser visible: <code>background: rgba(255,255,255,.15); backdrop-filter: blur(12px);</code></dd>
+        <dt>Casos de uso</dt><dd>Glassmorphism (efecto cristal esmerilado), navbars flotantes, paneles que difuminan el contenido de fondo.</dd>
+      </dl>
+    </div></div>
+  </div>
+  <div class="warn-box"><i class="fa fa-triangle-exclamation"></i><span><strong>Rendimiento:</strong> <code>filter</code> y <code>backdrop-filter</code> son costosos para la GPU: generan una capa de composición extra y repintan cada vez que cambian. Úsalos con moderación, evita animarlos a la vez sobre elementos grandes o superpuestos, y da a elementos fuera de pantalla el valor <code>none</code>.</span></div>
+  <div class="info-box"><i class="fa fa-circle-info"></i><span><strong>Soporte:</strong> <code>backdrop-filter</code> está soportado en Chrome, Edge, Safari y Firefox 103+. Para máxima compatibilidad, ofrece un fallback con <code>background</code> más opaco que mantenga la legibilidad.</span></div>
+
+  <div class="demo-box"><div class="demo-label">Hover para ver el filtro</div>
+    <div class="filter-demo-box">
+      <div class="filter-item fi-blur"><div class="filter-swatch"></div><div class="filter-label">blur(4px)</div></div>
+      <div class="filter-item fi-brightness"><div class="filter-swatch"></div><div class="filter-label">brightness</div></div>
+      <div class="filter-item fi-contrast"><div class="filter-swatch"></div><div class="filter-label">contrast</div></div>
+      <div class="filter-item fi-grayscale"><div class="filter-swatch"></div><div class="filter-label">grayscale</div></div>
+      <div class="filter-item fi-hue"><div class="filter-swatch"></div><div class="filter-label">hue-rotate</div></div>
+      <div class="filter-item fi-saturate"><div class="filter-swatch"></div><div class="filter-label">saturate</div></div>
+      <div class="filter-item fi-drop"><div class="filter-swatch"></div><div class="filter-label">drop-shadow</div></div>
+      <div class="filter-item fi-invert"><div class="filter-swatch"></div><div class="filter-label">invert</div></div>
+    </div>
+  </div>
+  <div class="h2">Clip-path: formas CSS</div>
+  <div class="demo-box"><div class="demo-label">Hover para escalar · formas con clip-path</div>
+    <div class="clip-demo">
+      <div><div class="clip-box cp-circle">circle</div><div class="anim-label">circle(50%)</div></div>
+      <div><div class="clip-box cp-ellipse">ellipse</div><div class="anim-label">ellipse</div></div>
+      <div><div class="clip-box cp-tri">tri</div><div class="anim-label">triangle</div></div>
+      <div><div class="clip-box cp-star">star</div><div class="anim-label">star</div></div>
+      <div><div class="clip-box cp-hex">hex</div><div class="anim-label">hexagon</div></div>
+      <div><div class="clip-box cp-arrow">arrow</div><div class="anim-label">arrow</div></div>
+    </div>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>Glassmorphism:</strong> combina <code>backdrop-filter: blur(16px)</code> con un fondo semitransparente. ¡Las cards de esta página usan exactamente eso!</span></div>
+  
+  <div class="h2">Laboratorio de filtros — Controles en vivo</div>
+  <div class="filter-slider-wrap" data-aos="fade-up">
+    <div class="filter-subject" id="filter-subject-demo"></div>
+    <div class="filter-controls">
+      <div class="fc-group"><span class="fc-label">blur <span class="fc-value" id="fv-blur">0px</span></span><input type="range" min="0" max="20" value="0" oninput="updateFilters()" id="fs-blur" style="width:100%;" aria-label="Blur"/></div>
+      <div class="fc-group"><span class="fc-label">brightness <span class="fc-value" id="fv-brightness">1</span></span><input type="range" min="0" max="30" value="10" oninput="updateFilters()" id="fs-brightness" style="width:100%;" aria-label="Brightness"/></div>
+      <div class="fc-group"><span class="fc-label">contrast <span class="fc-value" id="fv-contrast">1</span></span><input type="range" min="0" max="30" value="10" oninput="updateFilters()" id="fs-contrast" style="width:100%;" aria-label="Contrast"/></div>
+      <div class="fc-group"><span class="fc-label">grayscale <span class="fc-value" id="fv-grayscale">0%</span></span><input type="range" min="0" max="100" value="0" oninput="updateFilters()" id="fs-grayscale" style="width:100%;" aria-label="Grayscale"/></div>
+      <div class="fc-group"><span class="fc-label">hue-rotate <span class="fc-value" id="fv-hue">0deg</span></span><input type="range" min="0" max="360" value="0" oninput="updateFilters()" id="fs-hue" style="width:100%;" aria-label="Hue rotate"/></div>
+      <div class="fc-group"><span class="fc-label">saturate <span class="fc-value" id="fv-saturate">1</span></span><input type="range" min="0" max="30" value="10" oninput="updateFilters()" id="fs-saturate" style="width:100%;" aria-label="Saturate"/></div>
+    </div>
+    <div id="filter-code-out" style="margin-top:.8rem;font-size:.75rem;font-family:var(--font-mono);color:var(--text-muted);background:var(--bg-2);border-radius:var(--radius-sm);padding:.5rem .8rem;cursor:pointer;" onclick="copyFilterCode()" title="Clic para copiar">filter: none;</div>
+    </div>
+
+  <div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p><code>filter</code> transforma los píxeles del propio elemento (y de sus hijos), mientras que <code>backdrop-filter</code> transforma solo lo que se ve a través de su fondo. Con <code>clip-path</code> decides además qué parte del elemento se pinta. Son la base del glassmorphism y de las siluetas recortadas sin imágenes extra.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Panel de cristal: difumina solo lo que tiene detrás */
+.panel {
+  background: rgba(255,255,255,.12);        /* base translúcida */
+  backdrop-filter: blur(14px) saturate(1.4);/* desenfoque + color */
+  border: 1px solid rgba(255,255,255,.25);  /* borde de cristal */
+}
+
+/* Foto que gana color al pasar el cursor */
+.foto { filter: grayscale(1); transition: filter .3s; }
+.foto:hover { filter: grayscale(0); }
+
+/* Avatar recortado en círculo */
+.avatar { clip-path: circle(50%); }</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Difumina el fondo tras el panel con <code>backdrop-filter</code>, pasa la foto a gris con <code>grayscale()</code> y recorta el avatar con <code>clip-path: circle(50%)</code>.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>backdrop-filter: blur(14px) saturate(1.4)</code>, <code>filter: grayscale(1)</code> y <code>clip-path: circle(50%)</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Efectos de cristal, estados de hover y avatares recortados con puro CSS.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Gris a color, panel de cristal y avatar recortado</div>
+    <div style="display:flex;gap:1rem;align-items:center;flex-wrap:wrap;">
+      <div style="background:linear-gradient(135deg,var(--accent),var(--accent-2));border-radius:var(--radius-sm);width:120px;height:96px;filter:grayscale(1);transition:filter .3s;"></div>
+      <div style="background:linear-gradient(135deg,#f43f5e,#fb923c);width:90px;height:90px;clip-path:circle(50%);"></div>
+      <div style="padding:1rem 1.2rem;border:1px solid rgba(255,255,255,.25);border-radius:var(--radius-sm);background:rgba(255,255,255,.08);font-size:.76rem;color:var(--text-strong);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);">panel con backdrop-filter</div>
+      <p style="font-size:.76rem;color:var(--text-muted);max-width:100%;width:100%;">La primera caja está en gris con <code>grayscale(1)</code>; el círculo usa <code>clip-path: circle(50%)</code>; el panel difumina lo que hay detrás.</p>
+    </div>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>HEADER/nav:</strong> barra flotante con <code>backdrop-filter: blur(16px)</code> y fondo semitransparente para difuminar el contenido al hacer scroll.</li>
+      <li><strong>CAJAS/TARJETAS:</strong> aplica <code>filter: grayscale(1)</code> a tarjetas deshabilitadas y color al pasar el cursor.</li>
+      <li><strong>BOTONES/HERO:</strong> recorta siluetas llamativas con <code>clip-path: polygon(...)</code> y avatares con <code>circle(50%)</code>.</li>
+    </ul>
+  </div>
+  <ul>
+    <li><code>filter</code> y <code>backdrop-filter</code> generan una capa de composición extra: úsalos con moderación y no los animes sobre elementos grandes.</li>
+    <li><code>backdrop-filter</code> no se ve sin un fondo semitransparente en el elemento; ofrece también un fallback más opaco.</li>
+    <li><code>drop-shadow()</code> sigue la silueta real: para iconos SVG y PNG con transparencia no uses <code>box-shadow</code>.</li>
+    <li>El área recortada con <code>clip-path</code> pierde los clics fuera de la forma: mantén visibles enlaces y botones dentro.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>filter</code></td><td>Aplica funciones de filtro al propio elemento y a sus hijos.</td><td><code>blur(), brightness(), contrast(), grayscale(), hue-rotate(), saturate(), sepia(), invert(), drop-shadow(), opacity()</code></td><td><code>filter: grayscale(1);</code></td></tr>
+        <tr><td><code>backdrop-filter</code></td><td>Aplica el filtro a lo que hay detrás del elemento.</td><td><code>blur(), saturate()</code> y demás funciones</td><td><code>backdrop-filter: blur(16px);</code></td></tr>
+        <tr><td><code>clip-path</code></td><td>Recorta la forma visible del elemento.</td><td><code>circle(), ellipse(), polygon(), inset()</code></td><td><code>clip-path: circle(50%);</code></td></tr>
+        <tr><td><code>-webkit-backdrop-filter</code></td><td>Prefijo para Safari y navegadores antiguos del <code>backdrop-filter</code>.</td><td>Los mismos valores que <code>backdrop-filter</code></td><td><code>-webkit-backdrop-filter: blur(8px);</code></td></tr>
+        <tr><td><code>background</code></td><td>Base semitransparente que hace visible el efecto <code>backdrop-filter</code>.</td><td><code>rgba(255,255,255,.1)</code></td><td><code>background: rgba(255,255,255,.1);</code></td></tr>
+        <tr><td><code>border</code></td><td>Borde sutil de los paneles de cristal (glassmorphism).</td><td><code>1px solid rgba(255,255,255,.2)</code></td><td><code>border: 1px solid rgba(255,255,255,.2);</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>img / .card</code></td><td>Elementos que reciben el filtro directamente.</td><td>Etiqueta (0,0,1) / clase (0,1,0)</td><td><code>img { filter: grayscale(1); }</code></td></tr>
+        <tr><td><code>.glass</code></td><td>Clase del panel de cristal que difumina lo que tiene detrás.</td><td>Clase (0,1,0)</td><td><code>.glass { backdrop-filter: blur(16px); }</code></td></tr>
+        <tr><td><code>:hover</code></td><td>Mostrar o limpiar el filtro al pasar el cursor.</td><td>Pseudo-clase (0,1,0)</td><td><code>.card:hover { filter: none; }</code></td></tr>
+        <tr><td><code>dialog::backdrop</code></td><td>Pseudo-elemento del modal donde se aplica <code>backdrop-filter</code>.</td><td>Pseudo-elemento (0,1,0)</td><td><code>dialog::backdrop { backdrop-filter: blur(4px); }</code></td></tr>
+        <tr><td><code>.filter-item / .filter-subject</code></td><td>Elementos de la demo en vivo con sliders de filtros.</td><td>Clase (0,1,0)</td><td><code>.filter-subject { filter: blur(4px); }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>blur(4px)</code></td><td>Desenfoque gaussiano; solo admite valores positivos en px/rem/em.</td><td>Difumina el detalle y suaviza el contenido.</td><td>Glassmorphism y fondos de modales.</td></tr>
+        <tr><td><code>brightness(1.5)</code></td><td>Multiplica el brillo por canal; menor que 1 oscurece y mayor aclara.</td><td>Imagen más clara u oscura.</td><td>Hover con mayor iluminación.</td></tr>
+        <tr><td><code>contrast(2)</code></td><td>Ajusta la diferencia entre luces y sombras.</td><td>Valores altos dejan la imagen más marcada.</td><td>Mejorar la legibilidad sobre imágenes.</td></tr>
+        <tr><td><code>grayscale(1)</code></td><td>Convierte a escala de grises (0 a 1).</td><td>Elimina todo el color del elemento.</td><td>Tarjetas que ganan color al pasar el cursor.</td></tr>
+        <tr><td><code>hue-rotate(120deg)</code></td><td>Rota el tono en el círculo cromático.</td><td><code>180deg</code> produce el color complementario.</td><td>Cambiar la paleta de iconos.</td></tr>
+        <tr><td><code>saturate(2)</code></td><td>Multiplica la intensidad del color.</td><td>Colores más vivos y saturados.</td><td>Destacar imágenes y fondos.</td></tr>
+        <tr><td><code>sepia(1)</code></td><td>Tinte marrón estilo fotografía antigua (0 a 1).</td><td>Look retro y cálido.</td><td>Filtros vintage de galerías.</td></tr>
+        <tr><td><code>invert(1)</code></td><td>Invierte los colores (negativo fotográfico).</td><td>El blanco pasa a negro y el rojo a cian.</td><td>Modo oscuro rápido en bloques.</td></tr>
+        <tr><td><code>drop-shadow(4px 4px 8px #000)</code></td><td>Sombra que sigue la silueta real; no soporta la palabra <code>spread</code>.</td><td>Sombra fiel a la forma de los píxeles visibles.</td><td>PNG con transparencia e iconos SVG.</td></tr>
+        <tr><td><code>opacity(0.5)</code></td><td>Transparencia usada como función encadenable de filtro.</td><td>0 es totalmente transparente.</td><td>Fade-outs y estados semitransparentes.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="background.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Background avanzado</strong></span></a><a class="pag-link next" href="masks.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Máscaras y clip-path</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

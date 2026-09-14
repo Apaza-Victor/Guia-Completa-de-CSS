@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>text-wrap & A11y · Fundamentos de CSS | CSS Master Guide</title>
+<meta name="description" content="Lección text-wrap & A11y del módulo Fundamentos de CSS de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-lightbulb"></i> Fundamentos de CSS</a>
+  <span class="sep">/</span>
+  <span class="current">text-wrap & A11y</span>
+</nav>
+
+<section id="textwrap" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon amber"><i class="fa fa-paragraph"></i></div>
+    <div style="flex:1"><div class="section-num">11 · Text-wrap &amp; Accesibilidad</div><h2 class="section-title">text-wrap y Accesibilidad CSS</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~5 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('textwrap',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p><code>text-wrap: balance</code> y <code>text-wrap: pretty</code> son las nuevas propiedades tipográficas de CSS que mejoran automáticamente la legibilidad.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* ── text-wrap: balance — títulos equilibrados ── */
+h1, h2, h3 {
+  text-wrap: balance;  /* distribuye el texto en líneas iguales */
+}
+
+/* ── text-wrap: pretty — párrafos limpios ── */
+p {
+  text-wrap: pretty;   /* evita viudas y huérfanos */
+}
+
+/* ── Accesibilidad: prefers-reduced-motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;      /* animaciones casi instantáneas */
+    animation-iteration-count: 1 !important;    /* solo una repetición */
+    transition-duration: 0.01ms !important;     /* transiciones sin duración */
+    scroll-behavior: auto !important;           /* scroll instantáneo */
+  }
+}
+
+/* ── prefers-contrast ── */
+@media (prefers-contrast: high) {
+  :root {
+    --text: #000;                  /* texto negro puro */
+    --bg: #fff;                    /* fondo blanco puro */
+    --border: #000;                /* bordes en negro */
+  }
+  .glass-card { backdrop-filter: none; background: white; }   /* quita el cristal */
+}
+
+/* ── :focus-visible — teclado solo ── */
+:focus-visible {
+  outline: 3px solid var(--accent);   /* anillo de foco visible */
+  outline-offset: 3px;                /* separado del elemento */
+}
+:focus:not(:focus-visible) { outline: none; }   /* sin borde al hacer clic */
+
+/* ── prefers-color-scheme ── */
+@media (prefers-color-scheme: light) {
+  :root { --bg: #fff; --text: #111; }   /* colores claros automáticos */
+}
+
+/* ── Forced colors (Windows High Contrast) ── */
+@media (forced-colors: active) {
+  .btn { border: 2px solid ButtonText; }   /* respeta los colores forzados */
+}
+
+/* ── Content visibility — performance ── */
+.off-screen {
+  content-visibility: auto;        /* omite render fuera de pantalla */
+  contain-intrinsic-size: 0 500px; /* reserva la altura estimada */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Equilibra los títulos, limpia los párrafos y respeta las preferencias de accesibilidad.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>text-wrap: balance/pretty</code> y media queries como <code>prefers-reduced-motion</code>, <code>prefers-contrast</code> y <code>forced-colors</code>.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Texto más legible y experiencias adaptadas a cada usuario.</dd>
+    </dl>
+  </div>
+  <div class="h2">Demo: text-wrap: balance</div>
+  <div class="glass-card" data-aos="fade-up">
+    <p style="font-size:.82rem;color:var(--text-muted);margin-bottom:.8rem;">Compara cómo se distribuye el texto con y sin balance:</p>
+    <div style="max-width:400px;">
+      <div style="margin-bottom:1rem;">
+        <div style="font-size:.7rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:.4rem;">Sin text-wrap (default)</div>
+        <h3 style="text-wrap:wrap;font-size:1.3rem;line-height:1.3;">Los frameworks CSS modernos hacen que el diseño sea más fácil</h3>
+      </div>
+      <div>
+        <div style="font-size:.7rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:.4rem;">Con text-wrap: balance</div>
+        <h3 style="text-wrap:balance;font-size:1.3rem;line-height:1.3;">Los frameworks CSS modernos hacen que el diseño sea más fácil</h3>
+      </div>
+    </div>
+  </div>
+  <div class="h2">Media queries de preferencias del usuario</div>
+  <div style="overflow-x:auto;">
+    <table class="perf-table">
+      <thead><tr><th>Media Query</th><th>Detecta</th><th>Uso</th></tr></thead>
+      <tbody>
+        <tr><td><code>prefers-color-scheme</code></td><td>Tema del sistema (dark/light)</td><td>Dark mode automático</td></tr>
+        <tr><td><code>prefers-reduced-motion</code></td><td>Usuario quiere menos movimiento</td><td>Deshabilitar animaciones</td></tr>
+        <tr><td><code>prefers-contrast</code></td><td>Alto contraste solicitado</td><td>Colores más nítidos</td></tr>
+        <tr><td><code>prefers-reduced-data</code></td><td>Conexión lenta (experimental)</td><td>Reducir imágenes</td></tr>
+        <tr><td><code>forced-colors</code></td><td>Windows High Contrast Mode</td><td>Adaptar bordes/colores</td></tr>
+        <tr><td><code>scripting</code></td><td>JavaScript habilitado/deshabilitado</td><td>Fallbacks sin JS</td></tr>
+        <tr><td><code>pointer: fine/coarse</code></td><td>Tipo de puntero (mouse/touch)</td><td>Tamaños de toque</td></tr>
+        <tr><td><code>hover: hover</code></td><td>Soporte de hover</td><td>Mostrar tooltips solo en desktop</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span><strong>text-wrap: pretty</strong> es ideal para párrafos largos — evita que la última línea quede con una sola palabra (viuda) o que un título termine en una línea huérfana.</span></div>
+<div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p><code>text-wrap: balance</code> iguala la longitud de las líneas de un título; <code>text-wrap: pretty</code> evita viudas y huérfanas en párrafos. Ambas mejoran la legibilidad sin tocar el tamaño de letra.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Títulos equilibrados y párrafos limpios */
+h1, h2, h3 {
+  text-wrap: balance;   /* reparte el texto en líneas parejas */
+}
+p {
+  text-wrap: pretty;    /* evita que la última línea quede con una palabra */
+}
+
+/* Chips y etiquetas en una sola línea */
+.tag { text-wrap: nowrap; white-space: nowrap; }</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Cambia cómo se rompe el texto en líneas para que el bloque quede visualmente armónico.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>text-wrap: balance</code> en títulos y <code>text-wrap: pretty</code> en párrafos; <code>nowrap</code> reservado a etiquetas cortas.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para que un titular no deje una línea de una sola palabra ni un párrafo termine con una viuda.</dd>
+    </dl>
+  </div>
+  <div class="demo-box">
+    <div class="demo-label">El mismo titular, con y sin balance</div>
+    <div style="max-width:400px;">
+      <div style="font-size:.7rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin-bottom:.4rem;">Sin balance</div>
+      <h3 style="text-wrap:wrap;font-size:1.15rem;line-height:1.3;">Los frameworks CSS modernos aceleran el diseño</h3>
+      <div style="font-size:.7rem;color:var(--text-muted);font-weight:700;text-transform:uppercase;letter-spacing:1px;margin:1rem 0 .4rem;">Con balance</div>
+      <h3 style="text-wrap:balance;font-size:1.15rem;line-height:1.3;">Los frameworks CSS modernos aceleran el diseño</h3>
+    </div>
+  </div>
+  <div class="glass-card" data-aos="fade-up">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>Header y navegación:</strong> aplica <code>text-wrap: balance</code> al eslogan o subtítulo del logo; las líneas quedan centradas con elegancia.</li>
+      <li><strong>Tarjetas y contenedores:</strong> equilibra el título de cada card y deja <code>pretty</code> en las descripciones para que ninguna última línea quede huérfana.</li>
+      <li><strong>Hero y secciones de presentación:</strong> usa <code>balance</code> en el titular principal y etiquetas con <code>nowrap</code> para badgets que no deben partirse.</li>
+    </ul>
+  </div>
+  <ul>
+    <li>Aplica <code>balance</code> solo a títulos de 2-3 líneas; un titular de una sola línea no gana nada con él.</li>
+    <li>Para bloques largos usa <code>pretty</code>, no <code>balance</code>: equilibrar todo el texto cuesta más y no aporta.</li>
+    <li>Evita <code>nowrap</code> en párrafos: fuerza desbordes horizontales en pantallas pequeñas.</li>
+    <li>Combínalo con un <code>line-height</code> holgado para que el equilibrio de longitudes se aprecie.</li>
+  </ul>
+
+  <div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>text-wrap</code></td><td>Modo global de envoltura del texto dentro de su bloque.</td><td><code>wrap, nowrap, balance, pretty</code></td><td><code>text-wrap: balance</code></td></tr>
+        <tr><td><code>text-wrap-mode</code></td><td>Permite o prohíbe el salto de línea (herencia de <code>white-space</code>).</td><td><code>wrap, nowrap</code></td><td><code>text-wrap-mode: nowrap</code></td></tr>
+        <tr><td><code>text-wrap-style</code></td><td>Algoritmo de equilibrio o embellecido de las últimas líneas.</td><td><code>auto, balance, pretty</code></td><td><code>text-wrap-style: balance</code></td></tr>
+        <tr><td><code>white-space</code></td><td>Controla los espacios y los saltos de línea del texto.</td><td><code>normal, nowrap, pre, pre-wrap</code></td><td><code>white-space: nowrap</code></td></tr>
+        <tr><td><code>overflow-wrap</code> / <code>word-break</code></td><td>Rompe palabras largas dentro de la línea para evitar desbordes.</td><td><code>break-word, break-all</code></td><td><code>overflow-wrap: break-word</code></td></tr>
+        <tr><td><code>hyphens</code></td><td>Guiones automáticos en párrafos justificados.</td><td><code>auto, none, manual</code></td><td><code>hyphens: auto</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>h1, h2, h3</code></td><td>Títulos que se equilibran para que el reparto de líneas sea armónico.</td><td>Lista de elementos · (0,0,1)</td><td><code>h1, h2, h3 { text-wrap: balance; }</code></td></tr>
+        <tr><td><code>p</code></td><td>Párrafos largos que se embellecen con <code>pretty</code>.</td><td>Elemento · (0,0,1)</td><td><code>p { text-wrap: pretty; }</code></td></tr>
+        <tr><td><code>.glass-card</code></td><td>Tarjetas semitransparentes que reciben los ajustes de contraste.</td><td>Clase · (0,1,0)</td><td><code>.glass-card { backdrop-filter: none; }</code></td></tr>
+        <tr><td><code>:root</code></td><td>Raíz del documento donde se redefinen las variables por preferencia del usuario.</td><td>Pseudo-clase · (0,1,0)</td><td><code>:root { --bg: #fff; }</code></td></tr>
+        <tr><td><code>:focus-visible</code></td><td>Elemento enfocado por teclado, señalizado con un anillo.</td><td>Pseudo-clase · (0,1,0)</td><td><code>:focus-visible { outline: 3px solid var(--accent); }</code></td></tr>
+        <tr><td><code>@media (prefers-reduced-motion: reduce)</code></td><td>Regla que desactiva las animaciones para quien las evita.</td><td>Regla at · media</td><td><code>@media (prefers-reduced-motion: reduce) { * { animation: none; } }</code></td></tr>
+        <tr><td><code>@media (prefers-contrast: high)</code></td><td>Regla que eleva el contraste de tipografías y bordes.</td><td>Regla at · media</td><td><code>@media (prefers-contrast: high) { :root { --text: #000; } }</code></td></tr>
+        <tr><td><code>@media (forced-colors: active)</code></td><td>Regla que respeta los colores forzados de Windows High Contrast.</td><td>Regla at · media</td><td><code>@media (forced-colors: active) { .btn { border: 2px solid ButtonText; } }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>balance</code></td><td>Equilibra el número de caracteres por línea.</td><td>Todas las líneas visibles quedan con una longitud pareja.</td><td>Títulos y encabezados de tarjeta.</td></tr>
+        <tr><td><code>pretty</code></td><td>Optimiza las últimas líneas del párrafo.</td><td>Evita viudas y huérfanas al final del bloque.</td><td>Párrafos largos y texto editorial.</td></tr>
+        <tr><td><code>wrap</code></td><td>Permite el salto de línea normal.</td><td>El texto fluye y se ajusta al ancho del contenedor.</td><td>Valor por defecto del contenido habitual.</td></tr>
+        <tr><td><code>nowrap</code></td><td>Prohíbe el salto de línea.</td><td>El texto se mantiene en una línea, con riesgo de desborde.</td><td>Etiquetas cortas y chips.</td></tr>
+        <tr><td><code>pre-wrap</code></td><td>Conserva espacios y permite los saltos automáticos.</td><td>El texto mantiene su formato y aún puede ajustarse.</td><td>Bloques de código con longitudes variables.</td></tr>
+        <tr><td><code>break-word</code></td><td>Rompe una palabra solo si no cabe de otro modo.</td><td>Evita desbordes puntuales sin partir si no hace falta.</td><td>URLs y cadenas largas dentro de párrafos.</td></tr>
+        <tr><td><code>auto</code></td><td>Sin guiones o variante por defecto según contexto.</td><td>Mantiene el comportamiento estándar del navegador.</td><td>Valor base para <code>hyphens</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="opentype.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>OpenType & @font-palette</strong></span></a><a class="pag-link next" href="listas.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>Listas</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="es" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>object-fit · UI: Interfaz, Efectos y CSS Moderno | CSS Master Guide</title>
+<meta name="description" content="Lección object-fit del módulo UI: Interfaz, Efectos y CSS Moderno de la CSS Master Guide."/>
+<meta name="theme-color" content="#3b82f6"/>
+<meta name="color-scheme" content="light dark"/>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin/>
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet" media="print" onload="this.media='all'"/>
+<noscript>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet"/>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css" rel="stylesheet"/>
+</noscript>
+<link rel="stylesheet" href="../../assets/css/base.css"/>
+<link rel="stylesheet" href="../../assets/css/layout.css"/>
+<link rel="stylesheet" href="../../assets/css/components.css"/>
+<link rel="stylesheet" href="../../assets/css/responsive.css"/>
+<link rel="stylesheet" href="../../assets/css/print.css"/>
+<link rel="icon" type="image/svg+xml" href="../../assets/img/css3-logo.svg"/>
+</head>
+<body data-depth="../../">
+<a href="#main-content" class="skip-link">Saltar al contenido principal</a>
+<div id="progress-bar" role="progressbar" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100" aria-label="Progreso de lectura"></div>
+
+<nav id="main-nav" role="navigation" aria-label="Navegación principal">
+  <div class="nav-inner">
+    <a class="nav-brand" href="../../index.html" aria-label="CSS Master Guide inicio">
+      <span class="logo-badge" aria-hidden="true">
+        <svg class="logo-icon" viewBox="0 100.62 362.734 411.38" role="img" aria-label="Logo oficial de CSS" focusable="false">
+          <g transform="translate(-74.633 0)">
+            <polygon points="437.367,100.62 404.321,470.819 255.778,512 107.644,470.877 74.633,100.62" fill="#264de4"/>
+            <polygon points="376.03,447.246 404.27,130.894 256,130.894 256,480.523" fill="#2965f1"/>
+            <polygon points="150.31,268.217 154.38,313.627 256,313.627 256,268.217" fill="#ebebeb"/>
+            <polygon points="256,176.305 255.843,176.305 142.132,176.305 146.26,221.716 256,221.716" fill="#ebebeb"/>
+            <polygon points="256,433.399 256,386.153 255.801,386.206 205.227,372.55 201.994,336.333 177.419,336.333 156.409,336.333 162.771,407.634 255.791,433.457" fill="#ebebeb"/>
+            <polygon points="311.761,313.627 306.49,372.521 255.843,386.191 255.843,433.435 348.937,407.634 349.62,399.962 360.291,280.411 361.399,268.217 369.597,176.305 255.843,176.305 255.843,221.716 319.831,221.716 315.699,268.217 255.843,268.217 255.843,313.627" fill="#ffffff"/>
+          </g>
+        </svg>
+      </span>
+      <span class="nav-brand-text">Master<span class="brand-acc">Guide</span></span>
+    </a>
+    <ul class="nav-links" id="desktop-nav" aria-label="Secciones">
+      
+    <li><a href="../../index.html">Inicio</a></li>
+    <li><a href="../../pages/fundamentos/index.html">Fundamentos</a></li>
+    <li><a href="../../pages/cheatsheets/index.html">Cheatsheets</a></li>
+    <li><a href="../../pages/maquetacion/index.html">Maquetación</a></li>
+    <li><a href="../../pages/estilos-efectos/index.html">Estilos y efectos</a></li>
+    <li><a href="../../pages/glosario.html">Glosario</a></li>
+    <li><a href="../../pages/recursos.html">Recursos</a></li>
+    </ul>
+    <div class="nav-actions">
+      <div class="search-wrap" role="search">
+        <i class="fa fa-search si"></i>
+        <input type="search" id="search-input" placeholder="Buscar…" autocomplete="off" aria-label="Buscar tema o propiedad CSS" aria-expanded="false"/>
+        <div id="search-results" role="listbox" aria-label="Resultados" aria-live="polite"></div>
+      </div>
+      <button id="theme-toggle" aria-label="Cambiar tema"><i class="fa fa-sun" id="theme-icon"></i></button>
+      <button class="nav-toggle" id="nav-toggle" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+        <i class="fa fa-bars"></i>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<div id="mobile-menu" role="dialog" aria-label="Menú" aria-modal="true" aria-hidden="true">
+  <div class="mobile-drawer">
+    <div class="mobile-drawer-header">
+      <span style="font-weight:800;color:var(--text-strong);font-size:.9rem;"><i class="fa fa-book" style="color:var(--accent);margin-right:.4rem;"></i>Navegación</span>
+      <button class="mobile-close" id="close-menu" aria-label="Cerrar menú"><i class="fa fa-times"></i></button>
+    </div>
+    <a href="../../index.html" class="mobile-link"><i class="fa fa-home fa-fw"></i>Inicio</a>
+    <a href="../../pages/fundamentos/index.html" class="mobile-link"><i class="fa fa-layer-group fa-fw"></i>Fundamentos</a>
+    <a href="../../pages/cheatsheets/index.html" class="mobile-link"><i class="fa fa-clipboard-list fa-fw"></i>Cheatsheets</a>
+    <a href="../../pages/maquetacion/index.html" class="mobile-link"><i class="fa fa-grip-vertical fa-fw"></i>Maquetación</a>
+    <a href="../../pages/estilos-efectos/index.html" class="mobile-link"><i class="fa fa-window-restore fa-fw"></i>Estilos y efectos</a>
+    <a href="../../pages/glosario.html" class="mobile-link"><i class="fa fa-book-open fa-fw"></i>Glosario</a>
+    <a href="../../pages/recursos.html" class="mobile-link"><i class="fa fa-globe fa-fw"></i>Recursos</a>
+  </div>
+  <div style="flex:1" id="menu-overlay"></div>
+</div>
+
+<div class="page-wrapper">
+<main id="main-content" tabindex="-1">
+
+<nav class="breadcrumb-mod" aria-label="Ruta de navegación">
+  <a href="../../index.html"><i class="fa fa-home"></i> Inicio</a>
+  <span class="sep">/</span>
+  <a href="./index.html"><i class="fa fa-window-restore"></i> UI: Interfaz, Efectos y CSS Moderno</a>
+  <span class="sep">/</span>
+  <span class="current">object-fit</span>
+</nav>
+
+<section id="objectfit" class="content-section">
+<div class="section-header" data-aos="fade-up">
+    <div class="section-icon cyan"><i class="fa fa-image"></i></div>
+    <div style="flex:1"><div class="section-num">59 · Object-fit</div><h2 class="section-title">object-fit &amp; object-position</h2><div class="section-meta"><span class="level-badge lb-mid">Medio</span><span class="read-time"><i class="fa fa-clock"></i> ~4 min</span></div></div>
+    <button class="mark-done-btn" onclick="markDone('objectfit',this)"><i class="fa fa-check"></i> Completado</button>
+  </div>
+  <p><code>object-fit</code> controla cómo una imagen o video se ajusta dentro de su contenedor, similar a <code>background-size</code> pero para elementos reales.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Imagen que cubre su contenedor sin deformarse */
+img {
+  width: 200px; /* ancho fijo del marco */
+  height: 200px; /* alto fijo del marco */
+  object-fit: cover;        /* recorta para llenar */
+  object-position: center;  /* punto de recorte */
+}
+
+/* object-fit: contain — cabe dentro sin recortar */
+.video { aspect-ratio: 16/9; object-fit: contain; } /* la imagen completa cabe entera */
+
+/* object-fit: fill — estira (default, puede deformar) */
+.fill { object-fit: fill; } /* estira y puede deformar la imagen */
+
+/* object-fit: none — tamaño original, sin ajuste */
+.original { object-fit: none; } /* respeta el tamaño real de la imagen */
+
+/* object-fit: scale-down — como none pero reduce si es necesario */
+.scale-down { object-fit: scale-down; } /* reduce solo si sobra espacio */</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Ajusta cómo la imagen o el video llenan su contenedor manteniendo su proporción real.</dd>
+      <dt>¿Qué se usa?</dt><dd><code>object-fit</code> con <code>cover</code>, <code>contain</code>, <code>fill</code>, <code>none</code> y <code>scale-down</code>, más <code>object-position</code> para el recorte.</dd>
+      <dt>¿Para qué sirve?</dt><dd>Para que las imágenes cubran su caja sin deformarse en avatares y galerías.</dd>
+    </dl>
+  </div>
+  <div class="demo-box"><div class="demo-label">Demo interactiva: object-fit</div>
+    <div id="objectfit-demo" style="display:flex;flex-wrap:wrap;gap:1rem;align-items:flex-start;"></div>
+    <div style="margin-top:.8rem;display:flex;gap:.4rem;flex-wrap:wrap;">
+      <button class="none-toggle-btn" onclick="setObjectFit('cover')">cover</button>
+      <button class="none-toggle-btn" onclick="setObjectFit('contain')">contain</button>
+      <button class="none-toggle-btn" onclick="setObjectFit('fill')">fill</button>
+      <button class="none-toggle-btn" onclick="setObjectFit('none')">none</button>
+      <button class="none-toggle-btn" onclick="setObjectFit('scale-down')">scale-down</button>
+    </div>
+  </div>
+  <div class="tip-box"><i class="fa fa-lightbulb"></i><span>Combinación ganadora: <code>aspect-ratio</code> + <code>object-fit: cover</code> + <code>object-position: center</code> — perfecto para avatares, thumbnails y galerías que mantienen proporción.</span></div>
+<div class="h2">Conceptos con ejemplos y cómo aplicarlos</div>
+  <p><code>object-fit</code> decide cómo un elemento reemplazado (imagen o video) llena la caja que tú le das, manteniendo o no su proporción real. Su pareja <code>object-position</code> elige <strong>qué zona</strong> se mantiene visible cuando la imagen se recorta: es la solución para que un avatar o una galería no deforme jamás las fotos.</p>
+  <div class="code-wrap"><div class="code-header"><div class="code-dots"><span class="d1"></span><span class="d2"></span><span class="d3"></span></div><span class="code-lang">CSS</span><button class="copy-btn" onclick="copyCode(this)"><i class="fa fa-copy"></i> Copiar</button></div><pre><code class="language-css">/* Avatar uniforme: la foto cubre el marco y se recorta sin estirarse */
+.avatar {
+  width: 120px;              /* marco cuadrado */
+  height: 120px;
+  border-radius: 50%;        /* se recorta en círculo después del encaje */
+  object-fit: cover;         /* llena el marco recortando lo que sobra */
+  object-position: center;   /* encuadra el centro de la foto */
+}
+
+/* Miniaturas de un grid: todos los bordes a mitad */
+.galeria img {
+  width: 260px; height: 180px;
+  object-fit: cover;
+  object-position: 50% 30%;  /* recorta dejando visible la parte alta */
+}</code></pre></div>
+  <div class="code-explain">
+    <div class="ce-title"><i class="fa fa-graduation-cap"></i> Explicación</div>
+    <dl>
+      <dt>¿Qué hace?</dt><dd>Ajusta la imagen dentro del marco definido sin tocar su archivo. <code>cover</code> llena y recorta; <code>contain</code> muestra la imagen entera y deja bandas vacías.</dd>
+      <dt>¿Qué se usa?</dt><dd>La propiedad <code>object-fit</code> con <code>cover</code> y <code>object-position</code> con porcentajes o palabras clave (<code>center</code>, <code>top</code>).</dd>
+      <dt>¿Para qué sirve?</dt><dd>Que avatares, thumbnails y galerías luzcan uniformes sin deformar ni re-cortar la imagen en un editor.</dd>
+    </dl>
+  </div>
+  <div class="demo-box">
+    <div class="demo-label">Simulación visual: cover vs contain sobre el mismo motivo</div>
+    <div style="display:flex;flex-wrap:wrap;gap:1.5rem;align-items:flex-end;">
+      <div style="text-align:center;">
+        <div style="width:120px;height:120px;border-radius:12px;overflow:hidden;background:repeating-linear-gradient(45deg,#3b82f6 0 24px,#10b981 24px 48px);background-size:cover;"></div>
+        <small style="color:var(--text-muted);">cover · llena y recorta</small>
+      </div>
+      <div style="text-align:center;">
+        <div style="width:120px;height:120px;border-radius:12px;background:repeating-linear-gradient(45deg,#3b82f6 0 24px,#10b981 24px 48px);background-size:contain;background-repeat:no-repeat;background-position:center;"></div>
+        <small style="color:var(--text-muted);">contain · cabe entera</small>
+      </div>
+    </div>
+  </div>
+  <div class="glass-card">
+    <strong class="h3">Cómo aplicarlo en un proyecto real</strong>
+    <ul>
+      <li><strong>En el header o nav:</strong> el logo de la navbar fija <code>height</code> y <code>object-fit: contain</code> para que nunca se deforme ni se enmarque mal.</li>
+      <li><strong>En cajas y tarjetas:</strong> avatares y miniaturas con <code>aspect-ratio: 1/1</code> + <code>object-fit: cover</code> + <code>object-position: center</code> para recortes uniformes.</li>
+      <li><strong>En el hero y galerías:</strong> imágenes de cabecera con <code>object-fit: cover</code> y <code>object-position: 50% 30%</code> para conservar la parte interesante de la foto al encuadrar.</li>
+    </ul>
+  </div>
+  <ul>
+    <li><code>object-fit</code> solo actúa con <code>width</code>, <code>height</code> o <code>aspect-ratio</code> explícitos; sin ellos la imagen usa su tamaño natural y la propiedad no se nota.</li>
+    <li>Prefiere <code>cover</code> sobre <code>fill</code> siempre que la apariencia importe: <code>fill</code> llena el marco pero deforma la imagen.</li>
+    <li>Ajusta <code>object-position</code> con porcentajes para los retratos (rostros arriba/centro) en vez de recortar a mano cada foto.</li>
+    <li>Para videos embebidos o iframes, recuerda que <code>video</code> también acepta <code>object-fit</code>; <code>iframe</code> responde de forma desigual entre navegadores.</li>
+  </ul>
+
+<div class="h2">Tablas comparativas</div>
+  <p style="font-size:.85rem;">Referencia rápida de la lección: propiedades, selectores y valores que acabas de estudiar, con su concepto.</p>
+
+  <div class="h3">Propiedades</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Propiedad</th><th>Qué controla · concepto</th><th>Valores clave</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>object-fit</code></td><td>Ajusta cómo la imagen o el video llena su contenedor manteniendo, o no, su proporción.</td><td><code>fill, contain, cover, none, scale-down</code></td><td><code>object-fit: cover</code></td></tr>
+        <tr><td><code>object-position</code></td><td>Define el punto de la imagen desde el que se recorta o se alinea dentro del marco.</td><td><code>center, top, left, 50% 50%</code></td><td><code>object-position: center</code></td></tr>
+        <tr><td><code>object-view-box</code></td><td>Recorta la caja de referencia del elemento reemplazado con una forma <code>inset()</code> antes de encajar el objeto.</td><td><code>inset()</code></td><td><code>object-view-box: inset(20%)</code></td></tr>
+        <tr><td><code>aspect-ratio</code></td><td>Fija la proporción del marco para que el objeto no se deforme al cambiar el ancho.</td><td><code>1/1, 16/9, 4/3</code></td><td><code>aspect-ratio: 1/1</code></td></tr>
+        <tr><td><code>width</code> / <code>height</code></td><td>Dimensionan la caja del elemento sobre la que actúa <code>object-fit</code>.</td><td><code>200px, 50%, auto</code></td><td><code>width: 200px</code></td></tr>
+        <tr><td><code>overflow</code></td><td>Controla qué hacer con el contenido que desborda la caja, como el recorte de <code>cover</code>.</td><td><code>visible, hidden, clip</code></td><td><code>overflow: hidden</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Selectores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Selector</th><th>Qué selecciona · concepto</th><th>Nivel/Especificidad</th><th>Ejemplo</th></tr></thead>
+      <tbody>
+        <tr><td><code>img</code></td><td>Las imágenes, elementos reemplazados y caso de uso típico de <code>object-fit</code>.</td><td>Elemento · (0,0,1)</td><td><code>img { object-fit: contain; }</code></td></tr>
+        <tr><td><code>video</code></td><td>Los videos embebidos, también reemplazados y ajustables con el mismo encaje.</td><td>Elemento · (0,0,1)</td><td><code>video { object-fit: cover; }</code></td></tr>
+        <tr><td><code>iframe</code></td><td>Los marcos embebidos, otro elemento reemplazado que respeta el encaje.</td><td>Elemento · (0,0,1)</td><td><code>iframe { object-fit: fill; }</code></td></tr>
+        <tr><td><code>.thumb img</code></td><td>Miniaturas dentro de un contenedor con clase, para recortarlas siempre de forma uniforme.</td><td>Clase + elemento · (0,1,1)</td><td><code>.thumb img { object-fit: cover; }</code></td></tr>
+        <tr><td><code>:is(img, video)</code></td><td>Agrupa elementos reemplazados para aplicarles el mismo ajuste sin repetir la regla.</td><td>Pseudo-clase · (0,0,1)</td><td><code>:is(img, video) { object-fit: cover; }</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="h3">Valores</div>
+  <div style="overflow-x:auto;">
+    <table class="shorthand-table">
+      <thead><tr><th>Valor</th><th>Concepto</th><th>Efecto</th><th>Cuándo usarlo</th></tr></thead>
+      <tbody>
+        <tr><td><code>fill</code></td><td>Valor por defecto: estira el contenido para llenar la caja.</td><td>Llena siempre, pero puede deformar la imagen.</td><td>Cuando la deformación no importa.</td></tr>
+        <tr><td><code>contain</code></td><td>El objeto cabe completo dentro del marco conservando su proporción.</td><td>Pueden quedar bandas vacías laterales o superiores.</td><td>Para mostrar la imagen entera sin recortes.</td></tr>
+        <tr><td><code>cover</code></td><td>El objeto cubre todo el marco y se recorta el excedente.</td><td>Sin deformación, pero parte de la imagen queda fuera.</td><td>Avatares, thumbnails y galerías uniformes.</td></tr>
+        <tr><td><code>none</code></td><td>Muestra el tamaño original de la imagen, sin ajustarlo a la caja.</td><td>Si excede, el exceso se recorta con <code>overflow: hidden</code>.</td><td>Para respetar la resolución real del archivo.</td></tr>
+        <tr><td><code>scale-down</code></td><td>Combina <code>none</code> y <code>contain</code>: solo reduce si el original no cabe.</td><td>Nunca amplía ni deforma.</td><td>Cuando solo quieres evitar desbordes, no reescalar.</td></tr>
+        <tr><td><code>center</code></td><td>Posición de recorte centrada para <code>object-position</code>.</td><td>Apunta el encuadre al centro de la imagen.</td><td>Retratos centrados con <code>cover</code>.</td></tr>
+        <tr><td><code>50% 50%</code></td><td>Posición con porcentajes en los dos ejes de la caja.</td><td>Sitúa el punto de anclaje del encuadre de forma exacta.</td><td>Encuadres finos con <code>object-position</code>.</td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<div class="section-pagination"><a class="pag-link prev" href="scrollbars.html"><i class="fa fa-arrow-left"></i><span><small>Lección anterior</small><strong>Custom Scrollbars</strong></span></a><a class="pag-link next" href="view-transitions.html"><span style="text-align:right;"><small>Siguiente lección</small><strong>View Transitions</strong></span><i class="fa fa-arrow-right"></i></a></div>
+
+</main>
+</div><!-- /page-wrapper -->
+
+<footer id="site-footer">
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand">CSS<span>Master</span>Guide</div>
+      <p class="footer-desc">La guía definitiva de CSS3. Teoría, práctica, quizzes y demos en vivo, organizada en módulos.</p>
+      <div class="social-links">
+        <a href="#" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+        <a href="#" class="social-btn" aria-label="Twitter/X"><i class="fab fa-x-twitter"></i></a>
+        <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+        <a href="#" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+      </div>
+    </div>
+    <div>
+      <div class="footer-title">Fundamentos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/fundamentos/introduccion.html">Introducción</a></li>
+        <li><a href="../../pages/fundamentos/sintaxis.html">Sintaxis</a></li>
+        <li><a href="../../pages/fundamentos/selectores.html">Selectores</a></li>
+        <li><a href="../../pages/fundamentos/colores.html">Colores</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Maquetación y efectos</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/maquetacion/flexbox.html">Flexbox</a></li>
+        <li><a href="../../pages/maquetacion/grid.html">CSS Grid</a></li>
+        <li><a href="../../pages/estilos-efectos/animaciones.html">Animaciones</a></li>
+        <li><a href="../../pages/estilos-efectos/filtros.html">Filtros CSS</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Recursos externos</div>
+      <ul class="footer-links">
+        <li><a href="https://developer.mozilla.org/es/docs/Web/CSS" target="_blank" rel="noopener noreferrer">MDN Web Docs</a></li>
+        <li><a href="https://css-tricks.com" target="_blank" rel="noopener noreferrer">CSS-Tricks</a></li>
+        <li><a href="https://web.dev/learn/css" target="_blank" rel="noopener noreferrer">web.dev/learn/css</a></li>
+        <li><a href="https://www.w3schools.com/css/" target="_blank" rel="noopener noreferrer">W3Schools</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-title">Cierre de la guía</div>
+      <ul class="footer-links">
+        <li><a href="../../pages/glosario.html"><i class="fa fa-book-open" style="margin-right:.3rem;color:var(--accent);"></i>Glosario CSS</a></li>
+        <li><a href="../../pages/estilos-efectos/proyecto-final.html"><i class="fa fa-rocket" style="margin-right:.3rem;color:var(--accent);"></i>Proyecto Final</a></li>
+        <li><a href="../../pages/recursos.html"><i class="fa fa-globe" style="margin-right:.3rem;color:var(--accent);"></i>Recursos Web</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">© <span id="footer-year"></span> Apaza-Victor · CSS Master Guide. Todos los derechos reservados. · <span style="color:var(--accent);">Aprende. Practica. Domina.</span></div>
+</footer>
+
+<button id="back-top" aria-label="Volver arriba"><i class="fa fa-arrow-up"></i></button>
+<div class="toast-wrap" id="toast-wrap" aria-live="polite"></div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-css.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-markup.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-javascript.min.js" defer></script>
+<script src="../../assets/js/data/sections.js"></script>
+<script src="../../assets/js/data/quizzes.js"></script>
+<script src="../../assets/js/data/resources.js"></script>
+<script src="../../assets/js/data/glossary.js"></script>
+<script src="../../assets/js/data/checklist.js"></script>
+<script src="../../assets/js/core.js"></script>
+<script src="../../assets/js/theme.js"></script>
+<script src="../../assets/js/nav.js"></script>
+<script src="../../assets/js/search.js"></script>
+<script src="../../assets/js/quiz.js"></script>
+<script src="../../assets/js/render.js"></script>
+<script src="../../assets/js/demos.js"></script>
+<script src="../../assets/js/main.js"></script>
+
+</body>
+</html>
